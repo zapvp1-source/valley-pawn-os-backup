@@ -10,10 +10,23 @@ busy_reason() {
   pgrep -f "monthly_prestage_runner.py" >/dev/null && { echo "month-end prestage running"; return; }
   pgrep -f "bravo_pull.sh|monday_pull.sh|morning_pull.sh|daily_report.sh|scrap_closeout_run.sh|forfeiture_winback_weekly.sh|bravo_relaunch.sh|bravo_ensure_healthy|funds_verification.sh|bravo_map_run.sh" >/dev/null && { echo "a Bravo job is running"; return; }
   [ -n "$(find "$BRAVO/triggers" -maxdepth 1 -name '*.json' -mmin -30 2>/dev/null | head -1)" ] && { echo "trigger waiting"; return; }
-  bravo_busy 10 && { echo "pipeline active in last 10 min"; return; }
+  bravo_busy ${IDLE:-10} && { echo "pipeline active in last ${IDLE:-10} min"; return; }
   bash "$G" check >/dev/null 2>&1 || { echo "foreground guard held"; return; }
   echo ""
 }
+# 2026-11-28: optional 3rd arg "gap" = wait (up to 18 min) for a quiet gap instead of refusing: nothing finished in
+# the last 6 min, no trigger waiting, and the next eBay takedown watch (:07/:27/:47) at least 4 min away.
+IDLE=10
+if [ "$3" = "gap" ]; then
+  IDLE=6; W0=$(date +%s)
+  while :; do
+    m=$((10#$(date +%M) % 20)); togo=$(( (27 - m) % 20 )); [ $togo -eq 0 ] && togo=20
+    w=$(busy_reason)
+    [ -z "$w" ] && [ $togo -ge 4 ] && [ $togo -le 18 ] && break
+    [ $(( $(date +%s) - W0 )) -gt 1080 ] && { echo "BUSY: no quiet gap in 18 min (${w:-ebay watch due}) - not started"; exit 0; }
+    sleep 20
+  done
+fi
 why=$(busy_reason)
 if [ -n "$why" ]; then echo "BUSY: $why - not started"; vlog "busy: $why"; exit 0; fi
 bash "$G" acquire "$AGENT" >/dev/null 2>&1

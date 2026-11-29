@@ -1,3 +1,40 @@
+## 2026-11-28 ~2:45 PM ET (Texting: Bravo has no text-capable event left on, all five stores)
+- Bravo Schedule Mobile Event, all 5 stores: app invitations (New Loan, New Layaway) off; the three locked AUTO events (Layaway Notice 5-day, Loan Past Due Notice 1-day-after, Layaway Late Notice) off. Saved and re-read verified per store. New AHK mode `autooff`; `mobile_events_gold_off.sh` gained a `gap` wait option.
+- Chekkit now sends the app invitation at all five stores, and sends app customers the three reminders Bravo no longer does (planner change, backup in fleet/_backups). Detail and rollback: `Loan Reminder Texts/STATUS.md`.
+
+## 2026-11-28 (review replies, native)
+
+- nightly-chekkit-review-responses (native review_reply.py): 7 replies posted (CUL 1, WAY 3, HAR 0, LEX 1, ROA 2); 0 low-star review(s) sent to Joshua as drafts.
+
+## 2026-11-28 ~5:20 PM ET (preston-assistant: Harrisonburg texting hours + new-hire 30/60/90)
+- Harrisonburg now open every Wednesday 10-6 and closes Saturday 5 PM (Preston 11/27-28). Chekkit HAR location: weekly hours set (Wed 10:00-18:00 open, Sat close 17:00) and Out of Office reply rewritten to the new hours; Automatic Reply and Missed Call Message unchanged. fleet/missed_call_text_config.json HAR: days add Wed, close_by_weekday {"5":"17:00"}, hours_text "Mon-Fri 10am-6pm, Sat 10am-5pm" (feeds missed_call_text + chekkit_ai_responder; backup fleet/_backups/missed_call_text_config.json.bak-pre-harwed-20261128). bin/missed_call_report.py closed-days note now says Wednesday Lexington only (backup .bak-pre-harwed-20261128). Zoom HAR hours were done 11/27. Google/website hours still pending (Zoom thread follow-up).
+- New-hire 30/60/90 for Preston (Camden, Stephanie, Brendon/BK, Joseph, Joshua Burnett) computed from Bravo Warehouse sales_ledger (associate, from 10/1) + intake_items (loans/buys by associate, from 6-7/2026); hire dates from Gusto. Layaways have no associate field. Posted in #preston-goldilocks thread.
+
+## 2026-11-28 (social — brand posts stop repeating the same images; Joshua: "we are using the same images over and over")
+
+- Root cause: `bin/social_weekly.py` brand_hero() took the alphabetically-last BRAND file not used *in that run* — no history, no pillar match. Only 6 BRAND heroes exist (all 2026-07), so every week since 10/05 the value_warranty slot got `warranty_heritage_..._TEXTCOMPOSED.png` and story_team got `value_goldbuy_...png` (8 and 7 times; story posts carried a gold-buy graphic).
+- Fix (additive, backup `fleet/_backups/social_weekly.py.bak-pre-brandmedia-20261128`): NEW `brand_media()` — value_warranty uses one of THIS week's real store deal photos (store rotates by week; caption contract gets the item via `photo_item`); other pillars use a pillar-matched BRAND hero not used in 60 days (history read from state/plans); nothing fresh → text-only post. No image repeats inside 60 days. Tested on the 11/23 deals: how_it_works → text, value_warranty → Waynesboro KitchenAid stand mixer photo, story_team → heritage_shenandoah hero. Takes effect with Monday 11/30's weekly batch.
+
+# Valley Pawn - Enterprise Changelog
+
+Newest first. Material changes to the business operating system. Read this BEFORE any build, fix or diagnosis.
+
+## 2026-11-28 (listings fix loop)
+- FIXED: BBB's old "Gold-N-Pawn Inc" Roanoke profile is removed (live 404, gone from search). BBB branch phones now correct in search. LQ-049 new: Bing Lexington shows Thursday closed (needs Bing Places sign-in). Detail: Listing Management/fix-loop/FIX_LOG.md.
+
+## 2026-11-28 ~11:50 AM ET (new native agent bravo-hang-check)
+- INCIDENT: a Layaway Deposits export test (Bravo Warehouse thread) froze Bravo at 11:07 AM; it stayed Not Responding until Joshua noticed at 11:33, because the health gate only runs at 5 AM, 5 PM and before a pull. Relaunched 11:38-11:42 via bravo_health_watchdog.sh (gate PASS CUL).
+- NEW com.valleypawn.bravo-hang-check (bin/bravo_hang_check.sh, minutes 7/22/37/52, Type B: asks Windows if Bravo.exe is responding, no screen contact). Two "not responding" reads 4 min apart -> runs the existing watchdog. Nothing existing was changed.
+- Do not test the Layaway Deposits export again without a screenshot plan; it hangs Bravo every time (3 of 3).
+
+## 2026-11-28 ~11:15 AM ET (Bravo Warehouse money trail)
+- Bravo Warehouse money trail: added pipeline cells loan-disposition-v2, supp-loan-disposition, lost-damaged-v2 (new handler files, originals untouched; old loan-disposition and loan-journal cells open the wrong tile because of duplicate element map names). Loan Journal / Loan History / Layaway Journal are single-ticket lookups, not bulk. layaway-deposits-v2 registered but export hangs Bravo, not queued. Warehouse gained loan_outcomes and loan_payments; LEX Oct 2026 ties to End of Month to the penny. Queue extended. Detail: Bravo Warehouse/STATUS.md.
+
+## 2026-11-28
+
+- Native agent appeared: com.valleypawn.wh-backfill.plist
+- Native agent LOADED: com.valleypawn.wh-backfill
+
 ## 2026-11-27 ~10:10 PM ET (instock-nightly: Drive publish fix)
 - Bravo pulls ran clean all three nights (11/24, 11/25, 11/26: every store, every row). The publish step died on Drive's "Resource deadlock avoided" writing As Of.txt (ledger rows 11/26, 11/27).
 - FIX bin/instock_merge.py: each Drive write goes to a fresh temp name, is renamed into place and retried 6x (20 s apart); the dated History copy and As Of.txt are extras that can no longer block the main list. Backup fleet/_backups/instock_merge.py.bak-pre-drivefix-20261127. Republish of 2026-11-26 queued (host_queue/instock-republish-20261127.sh).
@@ -11054,3 +11091,12 @@ Newest first. Material changes to the business operating system. Read this BEFOR
 - Step 5: searched Gmail (from:noreply@elemetal.com, Nov and Oct windows, plus a broad "elemetal settlement" sweep and an ahartley@elemetal.com sweep) -- no new "Elemetal - Settlement information" email. The only Elemetal threads in-window were shipping/logistics, not settlements: Nov 25 Norfolk shipment-documents (tracking label for this month's scrap, just shipped), a Nov label-request thread, an Oct 30 check-in receipt, and two weekend trading-price-sheet emails. The one true settlement thread in the Nov window (1a1a3418c8f56bdc) was already in processed_message_ids from a prior run (October's settlement, already closed/archived).
 - Read makes sense with the shipping cadence seen this year: Nov scrap shipped 11/25, so its settlement will likely land in December, not November. Nothing new to do today.
 - No workbook written, no state.json change needed (nothing new to record), no Slack post (no newly-archived CLOSED month), no DM to Joshua (routine no-op day, per the job's own "don't post Slack noise for nothing-yet runs" rule and the standing failure/notification policy).
+
+## 2026-11-28 ~6:49 AM ET (insurance-inbox-watch, Cowork scheduled run, LINKED via device bridge)
+- 817 Richmond LRO (Farming Infinity LLC, RE-RICHMOND-817): DocuSign application fully signed by Joshua 11/27 (envelope B08864B5-1A45-8BA0-829D-A7BAE095393B); corrected proposal raised building replacement cost $577K->$632K and equipment breakdown $622K->$677K (premium unchanged $3,505.31/yr). INSURANCE_REGISTRY.json + INSURANCE_PORTFOLIO.md updated, last_verified 2026-11-28. Still open: confirm DCCU mortgagee endorsement, confirm payment, confirm Loc 5 removed from IK29P109337 w/ pro-rata credit (OPEN_ITEMS_REGISTER.md).
+
+## 2026-11-28 ~9:04 AM ET (precious-metals-settlement, Cowork scheduled run, LINKED via device bridge)
+- Loaded enterprise-map, state (logs/state.json: archived_months through 2026-10, processed_message_ids current, 7 ids). Target month 2026-11.
+- Step 3 (archive check, current + prior 2 months): nothing pending -- 2026-09 and 2026-10 already archived; no 2026-11 CLOSED/REVIEW file exists yet.
+- Step 5: searched Gmail (from:noreply@elemetal.com Nov + Oct windows with has:attachment, plus a subject:settlement newer_than:5d sweep and an ahartley@elemetal.com newer_than:7d sweep) -- no new "Elemetal - Settlement information" email. Nov window only had the known 11/25 Norfolk shipment-documents thread and the already-processed settlement thread (October's, 1a1a3418c8f56bdc). Oct window likewise all previously processed.
+- Consistent with the 11/27 read: Nov scrap shipped 11/25, so its settlement will likely land in December. Nothing new to do today -- no workbook, no Slack post, no DM (routine no-op day).

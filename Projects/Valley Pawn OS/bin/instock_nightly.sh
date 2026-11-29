@@ -13,13 +13,16 @@ ST_DIR="$OS_DIR/fleet/state/instock"; mkdir -p "$ST_DIR"
 [ $NOPULL -eq 0 ] && [ -f "$ST_DIR/nightly_done_$D" ] && { vlog "already published for $D"; exit 0; }
 # A store's list counts only if it was pulled after that day's close (7 PM), so a daytime test pull is never
 # mistaken for the nightly one. (--no-pull publishes whatever is on disk for the date.)
-have() { [ -s "$BRAVO/output/${D}_$1_instock-all.tsv.meta" ] && [ -n "$(find "$BRAVO/output/${D}_$1_instock-all.tsv" -newermt "$D 19:00:00" 2>/dev/null)" ]; }
+fresh() { [ -s "$BRAVO/output/${D}_$1_$2.tsv.meta" ] && [ -n "$(find "$BRAVO/output/${D}_$1_$2.tsv" -newermt "$D 19:00:00" 2>/dev/null)" ]; }
+# 2026-11-28: pull the DETAILED list (cell instock-detail: location, maker, model, serial, metal type, purity, weight).
+# On the 2:35 AM catch-up, any store still without it gets the basic list (cell instock-all) so the night still publishes.
 if [ $NOPULL -eq 0 ]; then
+  CELL=instock-detail; [ "$(date +%H%M)" -ge 0230 ] && [ "$(date +%H)" -lt 12 ] && CELL=instock-all
   for GRP in CUL,HAR,LEX ROA,WAY; do
     for try in 1 2; do
-      WANT=""; for ST in ${GRP//,/ }; do have $ST || WANT="$WANT,$ST"; done; WANT="${WANT#,}"
+      WANT=""; for ST in ${GRP//,/ }; do fresh $ST instock-detail || fresh $ST instock-all || WANT="$WANT,$ST"; done; WANT="${WANT#,}"
       [ -z "$WANT" ] && break
-      bash "$BIN/bravo_pull.sh" instock-all "$D" "$WANT" "instock-all-$D-${GRP%%,*}-$(date +%H%M)" >> "$VLOG/$AGENT.log" 2>&1
+      bash "$BIN/bravo_pull.sh" $CELL "$D" "$WANT" "$CELL-$D-${GRP%%,*}-$(date +%H%M)" >> "$VLOG/$AGENT.log" 2>&1
       sleep 30
     done
   done

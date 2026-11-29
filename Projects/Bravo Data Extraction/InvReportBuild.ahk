@@ -63,7 +63,9 @@ GoMain() {
             GoResult(st, "SKIP title bar not " . st)
             continue
         }
-        if (MODE = "invprobe")
+        if (MODE = "rptprobe")
+            GoRptProbe(st)
+        else if (MODE = "invprobe")
             GoInvProbe(st)
         else if (MODE = "layprobe")
             GoLayProbe(st)
@@ -2779,4 +2781,50 @@ GoItemBuild(st, doSave) {
     MerWrite(outFile, out)
     GoResult(st, tag . " " . verdict . " / dialog " . (closed ? "closed" : "STILL OPEN"))
     try BackToDashboard()
+}
+
+; ---- read-only probe of report parameter dialogs (2026-11-28). Opens each tile, dumps, Cancels. Never clicks Ok.
+RptProbeTiles() {
+    return ["Loan Journal", "Loan Disposition", "Supplemental Loan Disposition", "Loan History", "Layaway Journal", "Layaway Deposits", "Layaway History"]
+}
+
+GoRptProbe(st) {
+    global DUMP_COUNT
+    summary := ""
+    for tile in RptProbeTiles() {
+        key := StrReplace(StrReplace(tile, " ", "_"), "/", "_")
+        out := "# tile: " . tile . "`r`n"
+        verdict := "?"
+        try {
+            BackToDashboard()
+            Sleep(800)
+            DismissPopups()
+            ClickByName("Reports", 8000)
+            Sleep(2000)
+            DismissPopups()
+            DoubleClickByName(tile, 8000)
+            Sleep(4500)
+            DUMP_COUNT := 0
+            LayDumpSkipGrid(GetBravoRoot(), 0, &out)
+            LayDumpWindows(&out, "after tile " . tile)
+            LayShot(st . "_rpt_" . key)
+            if ExistsByName("Export...")
+                verdict := "rendered-without-dialog"
+            else
+                verdict := "dialog"
+            c := MerFind(GetBravoRoot(), {Name: "Cancel", Type: "Button"})
+            if c {
+                c.Click("left")
+                Sleep(1500)
+                verdict .= " cancelled"
+            }
+        } catch as e {
+            verdict := "ERROR " . e.Message
+        }
+        MerWrite(OUT_DIR . "\" . st . "_rpt_" . key . ".txt", out)
+        summary .= tile . "=" . verdict . "; "
+        try BackToDashboard()
+        Sleep(1000)
+    }
+    GoResult(st, "RPTPROBE " . summary)
 }

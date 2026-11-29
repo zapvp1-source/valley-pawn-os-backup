@@ -3185,3 +3185,39 @@ Jewelry Count — Friday 11/27 (expected = system on-hand, counted = PM count sh
 
 Roanoke — count sheet not readable.
 
+
+## RUN RECORD — 2026-11-28 (Saturday) — native jewelry-onhand-nightly-pull
+
+Open: CUL HAR LEX ROA WAY. Bravo freeze-window CSVs: all open stores. Sheets: CUL ok (Sandi-Cole, 17:34); HAR NOT USED — count sheet not readable; LEX ok (Uriah, 18:18); ROA ok (Benjie-Moore, 17:27); WAY ok (Stephanie, 17:25).
+
+Jewelry Count — Saturday 11/28 (expected = system on-hand, counted = PM count sheet)
+
+| Store | Category | Expected | Counted | Variance |
+|---|---|---|---|---|
+| CUL | Rings | 700 | 700 | 0 |
+| CUL | Bracelets | 130 | 130 | 0 |
+| CUL | Earrings | 175 | 175 | 0 |
+| CUL | Pendants | 235 | 234 | -1 |
+| CUL | Necklaces | 158 | 157 | -1 |
+| **CUL Total** | | **1398** | **1396** | **-2** |
+| LEX | Rings | 308 | 308 | 0 |
+| LEX | Bracelets | 36 | 36 | 0 |
+| LEX | Earrings | 43 | 43 | 0 |
+| LEX | Pendants | 47 | 47 | 0 |
+| LEX | Necklaces | 42 | 42 | 0 |
+| **LEX Total** | | **476** | **476** | **0** |
+| ROA | Rings | 603 | 603 | 0 |
+| ROA | Bracelets | 143 | 143 | 0 |
+| ROA | Earrings | 76 | 75 | -1 |
+| ROA | Pendants | 178 | 178 | 0 |
+| ROA | Necklaces | 157 | 157 | 0 |
+| **ROA Total** | | **1157** | **1156** | **-1** |
+| WAY | Rings | 377 | 377 | 0 |
+| WAY | Bracelets | 50 | 50 | 0 |
+| WAY | Earrings | 60 | 60 | 0 |
+| WAY | Pendants | 71 | 71 | 0 |
+| WAY | Necklaces | 77 | 77 | 0 |
+| **WAY Total** | | **635** | **635** | **0** |
+
+Harrisonburg — count sheet not readable.
+

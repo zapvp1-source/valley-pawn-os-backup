@@ -111,6 +111,10 @@ Persistent
 #Include reports\SoldHistoryAll.ahk   ; sold items by date range, clipboard copy (additive 2026-11-27, Bravo Warehouse)
 #Include reports\TicketHistory.ahk   ; loans / buys written by date range (additive 2026-11-27, Bravo Warehouse)
 #Include reports\ItemMaster.ahk   ; every item, all statuses, by status date (additive 2026-11-27, Bravo Warehouse)
+#Include reports\LoanDispositionV2.ahk   ; additive 2026-11-28, Bravo Warehouse money trail
+#Include reports\SuppLoanDisposition.ahk   ; additive 2026-11-28
+#Include reports\LostDamagedV2.ahk   ; additive 2026-11-28
+#Include reports\LayawayDepositsV2.ahk   ; additive 2026-11-28
 #Include reports\CoinsOnHand.ahk
 #Include reports\EmployeeActivityRange.ahk
 #Include reports\ForfeitureWinback.ahk
@@ -255,6 +259,10 @@ Main() {
     REPORT_HANDLERS["loans-written"] := PullLoansWritten   ; additive 2026-11-27
     REPORT_HANDLERS["buys-written"] := PullBuysWritten   ; additive 2026-11-27
     REPORT_HANDLERS["item-master"] := PullItemMasterAll   ; additive 2026-11-27
+    REPORT_HANDLERS["loan-disposition-v2"] := PullLoanDispositionV2   ; additive 2026-11-28
+    REPORT_HANDLERS["supp-loan-disposition"] := PullSuppLoanDisposition   ; additive 2026-11-28
+    REPORT_HANDLERS["lost-damaged-v2"] := PullLostDamagedV2   ; additive 2026-11-28
+    REPORT_HANDLERS["layaway-deposits-v2"] := PullLayawayDepositsV2   ; additive 2026-11-28
     REPORT_HANDLERS["coins-onhand"]         := PullCoinsOnHand
     REPORT_HANDLERS["employee-activity-range"] := PullEmployeeActivityRange
     REPORT_HANDLERS["forfeiture-winback"]            := PullForfeitureWinback

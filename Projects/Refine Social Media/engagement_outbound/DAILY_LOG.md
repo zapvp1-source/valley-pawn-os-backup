@@ -1,5 +1,31 @@
 # Outbound engagement — daily log (newest first)
 
+## 2026-11-28 late (POST mode — Joshua: "post", 23:45–00:16 ET)
+- Lexington own-page replies: Goshen debate post (one wrap-up comment: Goshen = town, Goshen Pass = Rt 39 along the Maury) and Pumpkinseeds mural post (wrap-up: Bier's Pharmacy, doctors upstairs, framing shop, mural for Sommersby) + reply to Chris Lavigne's "new facts" note.
+- Shares: Harrisonburg (MRL Stories & Cookies with Mrs. Claus, Sat 12/19 1–2 PM, Central Library), Culpeper (CRI letters to Santa at Hundred Acre Books through 12/6), Waynesboro (Christmas Parade Sat 12/5 6 PM). Facts re-read on each source post.
+- Comments: Roanoke (RVSPCA Zipper), Culpeper (Museum of Culpeper History first-Thanksgiving debate), Waynesboro (Wayne Theatre auditions). Follow: Roanoke → Roanoke Regional Chamber.
+- Not found: Mark Lyon comment on Culpeper page (not visible on the timeline) — carry over.
+- Note for runs: content flags for Lexington — a reader asked for fresher facts beyond the bricks/mural themes; tell the topic bank.
+- No warnings. Switched back to Joshua Davis (confirmed).
+
+## 2026-11-28 (daily PREP run, 12:42–12:55 ET, level 1 all pages, Small Business Saturday) — picks queued for the next POST-mode chat, nothing published by this run
+- Mode: PREP (per RUNBOOK). Browsed as Joshua Davis only (composer read "What's on your mind, Joshua?" at start and end); never switched into a store page, no Post/Share/Follow clicks. Facebook signed in, no checkpoint, no warnings. A Messenger chat window was open on Joshua's profile — not touched.
+- Folders not connected at start; device_request_folder_access granted unattended (per 11/10 note).
+- No POST-mode chat since 11/19 morning (ledger unchanged at 88 rows), so nothing to sync into WATCHLIST.
+- QUEUE cleaned: lapsed unposted — Lexington W&L gratitude comment (11/28 08:55), Roanoke Feeding SWVA turkeys comment (11/28 11:30). Still pending: Roanoke follow → Roanoke Regional Chamber; Culpeper share → CRI letters to Santa (to 11/29 12:45); Waynesboro share → Christmas Parade Dec 5 (to 11/29 11:41).
+- New picks (permalinks opened and confirmed):
+  - Roanoke comment → Roanoke Valley SPCA, Zipper foster-to-adopt feature (posted ~10:45 today; to 11/30 10:30).
+  - Culpeper comment → Museum of Culpeper History, first-Thanksgiving history essay (posted ~09:45 today; to 11/30 09:30).
+  - Waynesboro comment → Wayne Theatre, audition registration for Silent Sky / Les Misérables / Sightlines concert (posted ~09:45 today; to 11/30 09:30).
+  - Harrisonburg share → Massanutten Regional Library, Stories & Cookies with Mrs. Claus, Sat Dec 19, 1PM–2PM, Central Library (posted ~10:50 today; to 11/30 10:30) — Harrisonburg's first share since 10/31.
+  - Lexington, Brand: no picks.
+- Skipped on purpose: Small Business Saturday / shop-small promos (Main Street Lexington, Harrisonburg Farmers Market); Main Street Lexington Candlelight Processional "this evening" and Museum caboose open Sun 11/29 (date-tied); Mill Mountain Zoo Giving Tuesday ZooChoo ask (money ask); Lexington mayor swearing-in (political); Culpeper Chamber Legislative Conference (political); JMU "For our seniors" share (too little to comment on); DNR regional finals (name students / outside towns); Waynesboro Parks parade countdown (near-repeat of queued parade share); Waynesboro Library sandbag notice and SNP Skyline Drive closures (weather/closings); BRP Helene reopening (6 days old); SNP turkey share (political thread).
+- Ramp: all pages hold level 1. Share week (Mon 11/23–Sun 11/29): none used; Culpeper, Waynesboro queued (lapse Sun midday); Harrisonburg queued (counts this week if posted Sunday, else week of 11/30).
+- Watchlist: 23 pages re-checked; none newly dormant; no unresolved entries. No town follow searches this run (Roanoke follow still pending).
+- Reply / follow-back candidates for POST mode: unchanged carry-overs (Mark Lyon on Valley Pawn-Culpeper; ~10 commenters on a Valley Pawn-Lexington post; "Synster Gates Fan" mention on Valley Pawn; Kelsey L Iane and 3 others followed Valley Pawn-Lexington — follow back only if offered).
+- Needs a person: none new.
+- Totals this run: comments 0 (3 new queued), shares 0 (1 new queued), replies 0, follows 0 (1 pending), new pages resolved 0.
+
 ## 2026-11-27 (daily PREP run, 12:42–13:00 ET, level 1 all pages, Black Friday) — picks queued for the next POST-mode chat, nothing published by this run
 - Mode: PREP (per RUNBOOK). Browsed as Joshua Davis only (composer read "What's on your mind, Joshua?" at start and end); never switched into a store page, no Post/Share/Follow clicks. Facebook signed in, no checkpoint, no warnings. A Messenger chat window was open on Joshua's profile — not touched.
 - Folders not connected at start; device_request_folder_access granted unattended (per 11/10 note).

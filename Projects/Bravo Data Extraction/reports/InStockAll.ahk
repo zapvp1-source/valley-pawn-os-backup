@@ -172,6 +172,11 @@ PullInStockCore(store, asOfDate, outputDir, reportName, slug) {
         if (loaded != "" && !InStr(loaded, reportName))
             throw Error("wrong report loaded: " . loaded)
 
+        ; a newly saved report keeps Bravo's default 250 row cap; raise it for this run only
+        if (slug = "instock-detail") {
+            FwbSetMaxRows("20000")
+            Sleep(800)
+        }
         LogMessage("  step 4: click Ok")
         Sleep(2500)
         ActivateBravo()
@@ -219,6 +224,8 @@ PullInStockCore(store, asOfDate, outputDir, reportName, slug) {
         LogMessage("  step 5: grid reports " . expected . " rows; copying")
         if (expected <= 0)
             throw Error("could not read the grid's row total")
+        if (expected = 250 || expected = 5000 || expected = 20000)
+            throw Error("grid reports exactly " . expected . " rows - looks like a row cap, refusing")
 
         captured := IsaClipDump(outputPath)
         LogMessage("    [clip] expected=" . expected . " captured=" . captured)

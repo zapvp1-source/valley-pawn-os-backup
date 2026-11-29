@@ -431,3 +431,18 @@ Claims verified:
 - Store hours: Lexington "open until 6 today" (Fri) ✔; Roanoke "open until 5 today" (Sat 11/28) ✔; Brand/BrandIG/BrandTwitter "all five stores open 10-6 today / this Black Friday" (Fri 11/27) ✔ — matches standing hours.
 Skipped (evergreen/product/history): Culpeper Depot (FB+GBP), Lexington mural (FB+GBP), all product, Pinterest, YouTube Shorts, weekly-finds posts.
 Unverifiable: none.
+
+## 2026-11-28 (Sat) — daily fact-check, 36h window
+
+Posts checked: 19 (Publer scheduled, 11/28 10:40 through 11/29 15:00 ET). Edited: 2. Published-wrong: 0.
+
+Claims verified:
+- Roanoke FB + GBP_Roanoke (15:00 11/29): City of Roanoke tree lighting Fri Dec 4 2026, Salem Ave plaza behind the Market Building, ceremony 5:30 PM, lighting 6:20 PM; Dickens of a Christmas 44th year, 6-10 PM Dec 4, 11, 18. Source: https://www.downtownroanoke.org/events/signature-events/dickens-of-a-christmas (2026 page).
+- Harrisonburg FB + GBP_Harrisonburg (15:00 11/29): Winter Wonderfest/Holiday Parade Sat Dec 5 2026, 7 PM from Rockingham County Office Building, south on Main St to City Hall, tree lighting Court Square after, theme "Festival of Lights"; no cancellation notice. Source: https://harrisonburgva.gov/holiday-parade (2026 page).
+- Waynesboro FB + GBP_Waynesboro (15:00 11/29): A Christmas Story: The Musical Dec 4-13 2026 (https://www.waynetheatre.org/events/a-christmas-story-the-musical); 100th anniversary year and reopening in 2016 (https://virginialiving.com/culture/wayne-theatre-celebrates-its-100th-and-10th-anniversaries/, 6/16/2026); Jan 18 1926 opening per waynetheatre.org/about-us (verified 11/27 run).
+- Roanoke FB (10:40 11/28): "open until 5 today" (Sat) ✔ standing hours.
+Edits:
+  - Waynesboro FB 6b0497d2…: "restored and reopened by 2017" → "reopened, restored, in 2016"; "This season is called 'For the Love'" (unverifiable) → "A Christmas Story: The Musical runs Dec. 4 through Dec. 13". APPLIED.
+  - GBP_Waynesboro 6b0497da…: "100th year" → "100th anniversary"; "restored and reopened by 2017" → "reopened, restored, in 2016"; "For the Love" season → A Christmas Story: The Musical, Dec. 4-13. APPLIED.
+Skipped (evergreen/product/history): Culpeper Depot (FB+GBP), Lexington mural (FB+GBP), product posts, Pinterest, YouTube Shorts, weekly-finds posts.
+Unverifiable: "For the Love" season title (second day running; not found on venue site) — removed. Note: venue rentals page lists 385 seats today; "opened with 650 seats" kept as historical.

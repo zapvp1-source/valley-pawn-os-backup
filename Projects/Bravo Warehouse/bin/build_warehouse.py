@@ -50,6 +50,9 @@ CREATE TABLE sales_ledger(store TEXT, sold_date TEXT, item_no TEXT, description 
 CREATE TABLE ticket_items(kind TEXT, store TEXT, ticket_no TEXT, category TEXT, description TEXT, disposition TEXT, disposition_date TEXT, due_date TEXT, pull_date TEXT, customer TEXT, amount REAL, age_days INT, written_date TEXT, last_payment TEXT, pulled TEXT, file TEXT);
 CREATE TABLE ledger_files(file TEXT PRIMARY KEY, store TEXT, d1 TEXT, d2 TEXT, lines INT, cost REAL, price_sold REAL, report_total_cost REAL, ties INT, used INT);
 CREATE TABLE eom_report(file TEXT PRIMARY KEY, store TEXT, d1 TEXT, d2 TEXT, full_month INT, pulled TEXT, inv_start REAL, inv_buys_qty REAL, inv_buys_amt REAL, inv_expirations_qty REAL, inv_expirations_amt REAL, returns_cost REAL, vendor_amt REAL, transfers_in REAL, transfers_out REAL, cos_qty REAL, cos_amt REAL, shrink_qty REAL, shrink_amt REAL, refined_qty REAL, refined_amt REAL, inv_end_qty REAL, inv_end REAL, loan_start REAL, lb_new_qty REAL, lb_new_amt REAL, lb_redeemed_qty REAL, lb_redeemed_amt REAL, lb_expired_qty REAL, lb_expired_amt REAL, loan_end_qty REAL, loan_end REAL, new_loans_n REAL, new_loans_amt REAL, buys_n REAL, buys_amt REAL, redemptions_n REAL, redemptions_principal REAL, instore_interest REAL, instore_fees REAL, instore_misc REAL, expired_buys_n REAL, expired_buys_amt REAL, net_sales REAL, sales_total REAL, cogs REAL, sales_profit REAL);
+CREATE TABLE loan_outcomes(basis TEXT, store TEXT, ticket_no TEXT, customer TEXT, date_made TEXT, maturity_date TEXT, loan_amount REAL, orig_charge REAL, status TEXT, closing_date TEXT, charge_collected REAL, addl_charges_collected REAL, principal_collected REAL, lost_ticket_fee REAL, ext_payments INT, ext_total REAL, win_start TEXT, win_end TEXT, pulled TEXT, file TEXT, PRIMARY KEY(basis, store, ticket_no));
+CREATE TABLE loan_payments(basis TEXT, store TEXT, ticket_no TEXT, pay_date TEXT, amount REAL, file TEXT);
+CREATE INDEX ix_lp ON loan_payments(store, ticket_no);
 CREATE TABLE item_master(store TEXT, item_no TEXT, status TEXT, status_date TEXT, category TEXT, source TEXT, type TEXT, description TEXT, location TEXT, serial_no TEXT, sku TEXT, last_sold_to TEXT, customer TEXT, vendor TEXT, invoice_no TEXT, cost REAL, price REAL, last_sold_price REAL, date_to_inventory TEXT, inventory_age REAL, sale_price REAL, qty REAL, reference_no TEXT, last_ticket_no TEXT, manufacturer TEXT, model TEXT, jewelry_weight TEXT, metal_type TEXT, metal_purity TEXT, metal_weight TEXT, quality TEXT, win_start TEXT, win_end TEXT, file TEXT);
 CREATE INDEX ix_im ON item_master(store,item_no);
 CREATE INDEX ix_im_t ON item_master(store,last_ticket_no);
@@ -185,6 +188,58 @@ def load_eom(db, names, reg):
         with open(cpath + ".tmp", "w") as fh: json.dump(new, fh)
         os.replace(cpath + ".tmp", cpath)
     except Exception: pass
+
+def loan_disp_parse(path):
+    """Loan Disposition / Supplemental Loan Disposition export. One ticket row, then continuation rows holding
+    further extension payments and (for closed tickets) the closing date and amounts collected."""
+    try: txt = open(path, encoding="utf-8-sig", newline="").read()
+    except UnicodeDecodeError: txt = open(path, encoding="cp1252", newline="").read()
+    rows = list(csv.reader(io.StringIO(txt)))
+    d1 = d2 = None; start = None
+    for i, r in enumerate(rows[:12]):
+        j = " ".join(r)
+        m = re.search(r"Reporting Dates:.*?(\d{1,2}/\d{1,2}/\d{4})\s*-\s*(\d{1,2}/\d{1,2}/\d{4})", j)
+        if m: d1, d2 = iso(m[1]), iso(m[2])
+        if r and r[0].strip() == "Pawn Ticket Number": start = i + 1
+    if start is None or not d1 or not any("Report printed on" in " ".join(r) for r in rows[-3:]): return None
+    g = lambda r, k: r[k].strip() if len(r) > k else ""
+    out = []; cur = None
+    for r in rows[start:]:
+        if not any(c.strip() for c in r) or "Report printed on" in g(r, 0): continue
+        if g(r, 0) == "Pawn Ticket Number": continue
+        if g(r, 0):
+            cur = {"ticket": g(r, 0), "customer": g(r, 1), "made": iso(g(r, 2)), "mat": iso(g(r, 3)), "amt": money(g(r, 4)), "chg": money(g(r, 5)), "status": g(r, 6), "closed": None, "psc": None, "addl": None, "prin": None, "lost": None, "pay": []}
+            if not re.match(r"^[A-Z]{1,3}-?[A-Z]{0,3}\d", cur["ticket"]) or cur["amt"] is None: cur = None; continue
+            out.append(cur)
+        if cur is None: continue
+        if g(r, 7) and iso(g(r, 7)):
+            cur["closed"] = iso(g(r, 7))
+        if g(r, 8) and iso(g(r, 8)) and money(g(r, 9)) is not None:
+            cur["pay"].append((iso(g(r, 8)), money(g(r, 9))))
+        for k, n in ((10, "psc"), (11, "addl"), (12, "prin"), (13, "lost")):
+            v = money(g(r, k))
+            if v is not None: cur[n] = v
+    return d1, d2, out
+
+def load_loan_outcomes(db, names, reg):
+    """basis 'made' = Loan Disposition (tickets written in the window, as they stood on the pull date);
+    basis 'closed' = Supplemental Loan Disposition (tickets closed in the window). Newest pull wins per ticket."""
+    files = []
+    for f in names:
+        m = re.match(r"^(\d{4}-\d{2}-\d{2})_([A-Z]{3})_(loan-disposition-v2|supp-loan-disposition)\.csv$", f)
+        if m and m.group(2) in STORES: files.append((os.path.getmtime(os.path.join(OUT, f)), f, m.group(2), "made" if m.group(3) == "loan-disposition-v2" else "closed"))
+    best = {}
+    for mt, f, st, basis in sorted(files):
+        try: res = loan_disp_parse(os.path.join(OUT, f))
+        except Exception: res = None
+        ds = "loan_outcomes_" + basis
+        if not res: reg(f, ds, st, None, None, 0, 0, "unreadable or cut off"); continue
+        d1, d2, recs = res; pulled = datetime.date.fromtimestamp(mt).isoformat()
+        for t in recs: best[(basis, st, t["ticket"])] = (t, d1, d2, pulled, f)
+        reg(f, ds, st, d1, d2, len(recs), 1, "as of " + pulled)
+    for (basis, st, tk), (t, d1, d2, pulled, f) in best.items():
+        db.execute("INSERT INTO loan_outcomes VALUES(" + ",".join("?" * 20) + ")", (basis, st, tk, t["customer"], t["made"], t["mat"], t["amt"], t["chg"], t["status"], t["closed"], t["psc"], t["addl"], t["prin"], t["lost"], len(t["pay"]), round(sum(a for _, a in t["pay"]), 2), d1, d2, pulled, f))
+        for pd, a in t["pay"]: db.execute("INSERT INTO loan_payments VALUES(?,?,?,?,?,?)", (basis, st, tk, pd, a, f))
 
 def main():
     out = os.path.join(PROJ, "Bravo Warehouse", "bravo_warehouse.sqlite")
@@ -368,6 +423,7 @@ def main():
                 db.execute("INSERT INTO item_master VALUES(" + ",".join("?" * 34) + ")", (st, col(h, r, "Number"), col(h, r, "Status"), iso(col(h, r, "Date")), col(h, r, "Category"), col(h, r, "Source"), col(h, r, "Type"), col(h, r, "Description"), col(h, r, "Location"), col(h, r, "Serial Number"), col(h, r, "SKU Number"), col(h, r, "Last Sold To"), col(h, r, "Customer"), col(h, r, "Vendor"), col(h, r, "Invoice #"), money(col(h, r, "Cost")), money(col(h, r, "Price")), money(col(h, r, "Last Sold Price")), iso(col(h, r, "Date to Inventory")), money(col(h, r, "Inventory Age")), money(col(h, r, "Sale Price")), money(col(h, r, "Quantity")), col(h, r, "Reference Number"), col(h, r, "Last Ticket Number"), col(h, r, "Manufacturer"), col(h, r, "Model"), col(h, r, "Total Jewelry Weight"), col(h, r, "Metal Type/Color"), col(h, r, "Metal Purity"), col(h, r, "Metal Weight"), col(h, r, "Quality"), d1, d2, f)); n += 1
         reg(f, "item_master", st, d1, d2, n, ok, note)
     load_eom(db, names, reg)
+    load_loan_outcomes(db, names, reg)
     db.executescript(VIEWS)
     db.execute("CREATE TABLE build_info(built_at TEXT, note TEXT)")
     db.execute("INSERT INTO build_info VALUES(?,?)", (datetime.datetime.now().isoformat(timespec="seconds"), "full rebuild from pipeline output"))

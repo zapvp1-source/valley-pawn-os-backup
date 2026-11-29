@@ -76,6 +76,16 @@ GoMain() {
             GoOff(st)
             GoVerify(st)
         }
+        else if (MODE = "autooff") {
+            ; 2026-11-28 (Joshua: "loop until ... all texting is off in bravo"): the events still on AUTO or SMS
+            ; have no delivery drop-down, so they are switched OFF by their checkbox. Chekkit sends those reminders.
+            if (STORES.Length != 1) {
+                GoResult(st, "AUTOOFF refused: one store per run")
+                continue
+            }
+            GoAutoOff(st)
+            GoVerify(st)
+        }
         else if (MODE = "noauto") {
             if (STORES.Length != 1) {
                 GoResult(st, "NOAUTO refused: one store per run")
@@ -1577,4 +1587,86 @@ GoOffMatch(title) {
     if (MODE = "invitesoff")
         return (title = "MobilePawn New Loan" || title = "MobilePawn New Layaway")
     return InStr(title, "gold") > 0
+}
+
+; ============================================================================
+; autooff (2026-11-28). ONE store per run. Unchecks every enabled event whose delivery choice reads NTFAUT or
+; NTFSMS (the only two that can bill a Bravo text). Nothing else is touched. Presses Ok only if every such event
+; cleared; otherwise Cancel.
+; ============================================================================
+GoAutoOff(st) {
+    if !MerOpenEditor() {
+        GoResult(st, "AUTOOFF editor did not open")
+        try BackToDashboard()
+        return
+    }
+    pane := MerFind(GetBravoRoot(), {ClassName: "ScrollViewer"})
+    title := "", cb := 0, changed := 0, failed := 0, already := 0, log := ""
+    for k in pane.GetChildren() {
+        c := "", n := "", v := ""
+        try c := k.ClassName
+        if (c = "CheckBox") {
+            cb := k
+            title := ""
+            continue
+        }
+        if (title = "" && c = "TextBlock") {
+            try n := k.Name
+            title := n
+            continue
+        }
+        if (title = "" && c = "BravoMaskedTextBox") {
+            title := "(custom)"
+            continue
+        }
+        if (c = "BravoComboBox" && cb) {
+            try v := k.Value
+            if (v != "NTFAUT" && v != "NTFSMS") {
+                cb := 0
+                continue
+            }
+            ts := -1
+            try ts := cb.ToggleState
+            if (ts = 0) {
+                already += 1
+                log .= " [" . title . ":already-off]"
+            } else {
+                try cb.TogglePattern.Toggle()
+                Sleep(800)
+                ts2 := -1
+                try ts2 := cb.ToggleState
+                if (ts2 = 0) {
+                    changed += 1
+                    log .= " [" . title . ":" . v . " off]"
+                } else {
+                    failed += 1
+                    log .= " [" . title . ":FAILED]"
+                }
+            }
+            cb := 0
+        }
+    }
+    line := "AUTOOFF changed=" . changed . " already=" . already . " failed=" . failed . log
+    if (changed > 0 && failed = 0) {
+        okt := MerFind(GetBravoRoot(), {Name: "Ok", Type: "Text"})
+        if !okt {
+            GoResult(st, line . " | Ok not found, Cancel")
+            MerCancelAll(st)
+            try BackToDashboard()
+            return
+        }
+        okt.Click("left")
+        Sleep(4000)
+        MerWaitNotHung(90)
+        if ExistsByName(EDITOR_TEXT) {
+            line .= " | editor-still-open, Cancel"
+            MerCancelAll(st)
+        } else
+            line .= " | saved"
+    } else {
+        line .= " | nothing saved"
+        MerCancelAll(st)
+    }
+    GoResult(st, line)
+    try BackToDashboard()
 }

@@ -346,3 +346,27 @@ Proposed wording (waiting on Joshua's OK, then: edit the 3 gold campaigns + remo
 - App invitation built: TEMPLATES["app_invite"] = "Valley Pawn {store}: thanks for coming in! Shop and make payments from your phone with our free app thevalleypawn.com/app Text STOP to unsubscribe" (151 max). plan_invites: loan written / layaway started in the last 7 days, MobilePawn Not Activated, phone on file, not store DNT, not opted out, not dead, one per phone per 7 days (ledger key invite|phone). Sent only where fleet/state/loan_reminders_live/<STORE>.invites exists (CUL created); always recorded in trial/<date>/invites_<STORE>.csv.
 - Loan list window widened to +32 days (reports/LoanReminders.ahk) so loans written today are listed; watcher validate+restart queued 9:52 PM (20261127-2152-wvalidate).
 - Bravo script mode `invitesoff` (unchecks "MobilePawn New Loan" + "MobilePawn New Layaway", one store per run). Culpeper tonight ~1:05 AM; other four Mon 11/30 if Culpeper is clean Sat + Sun.
+
+## 2026-11-28 1:35 AM ET (Bravo: last AUTO events are locked; Culpeper app invitations off)
+- `noauto` run at CUL 1:25 AM: changed=0 failed=3, nothing saved (Bravo untouched). Cause found in the re-read: the 15 events named "MobilePawn ..." (3 on NTFAUT, 5 on NTFIPN, 7 on NTFREE) have NO drop-down arrow at any setting. Bravo gives no delivery choice on them; only the on/off checkbox can be changed. Every event that does have a drop-down is already on MobilePawn (app only) at all five stores. `noauto` therefore not run at HAR/LEX/ROA/WAY (same layout, AUT=3 each); the 2:20 AM window was cancelled.
+- The three locked AUTO events: MobilePawn Layaway Notice (5 days before), MobilePawn Loan Past Due Notice (1 day after), MobilePawn Layaway Late Notice (every 5 days). Whether they can ever bill as a text is the open question already with Bravo billing (Gmail thread 1a2200e25e776fb6). If Bravo says yes, the fix is the checkbox (off), which also stops the app notice for app users.
+- `invitesoff` CUL 1:31 AM: rows=20 gold=2 turned_off=2 already_off=0 saved. Re-read: only "MobilePawn New Loan" and "MobilePawn New Layaway" went 1->0. Chekkit invitation goes out at CUL from 9:15 AM today (17 in plan). Baseline: output/mobile_events/baseline_pre_noauto_20261128/.
+- Watcher restart confirmed (tonight's loan list runs to due date 12/29 = +32 days). Nightly 10:40 PM pull clean at all five stores.
+
+## 2026-11-28 9:55 AM ET (Saturday sends verified)
+- 9:15 AM: 98 planned, 96 accepted, 2 refused as opted out (recorded). CUL 28 of 29 (incl. 17 app invitations, first day), HAR 18, LEX 12, ROA 22, WAY 16 of 17.
+- No reply yet from Bravo billing (thread 1a2200e25e776fb6).
+- Next: Mon 11/30 2:20 AM invitesoff at HAR/LEX/ROA/WAY, flag created per store only after its Bravo save is verified; Mon 9:50 AM verify; Sat 12/5 one-week count.
+
+## 2026-11-28 2:45 PM ET (Bravo: every event that could bill a text is OFF at all five stores)
+Joshua 11:31 AM "why wouldnt we turn all stores off now" and 1:06 PM "loop until all this is solid and all texting is off in bravo".
+- App invitations: `invitesoff` saved and re-read verified at HAR 1:08 PM, LEX 1:11, ROA 1:44, WAY 1:56 (CUL was 1:31 AM). Only "MobilePawn New Loan" and "MobilePawn New Layaway" went 1->0. Flags `fleet/state/loan_reminders_live/<STORE>.invites` now exist for all five (Chekkit invitation from the next 9:15 AM send).
+- Locked AUTO events: new mode `autooff` (MobileEventsGoldOff.ahk, backup .bak-pre-autooff-20261128) unchecks every enabled event reading NTFAUT/NTFSMS. Saved and verified: CUL 2:18 PM, HAR 2:22, LEX 2:36, ROA 2:39, WAY 2:42. Each store: exactly three events 1->0 (MobilePawn Layaway Notice 5-day, MobilePawn Loan Past Due Notice 1-day-after, MobilePawn Layaway Late Notice); AUTO/SMS events still on = 0 everywhere. Baselines: output/mobile_events/baseline_pre_invitesoff_20261128/ and baseline_pre_autooff_20261128/.
+- What Bravo still sends: app-only (NTFIPN) and the locked "FREE" MobilePawn loan courtesy / 1-day layaway app messages, plus onboarding app messages. No event with a text-capable setting remains on.
+- Planner (`loan_reminders_plan.py`, backup fleet/_backups/loan_reminders_plan.py.bak-pre-autooff-20261128): app customers now get three reminders from Chekkit because Bravo's are off: loan 1-day-after past due, layaway 5-day notice, layaway late. Their other reminders stay Bravo app messages. Scratch test on 11/27 lists: CUL 29->42, HAR 18->40, LEX 12->24, ROA 22->40, WAY 17->32 (includes invitations at the four new stores); all <=160. 11 unit tests pass. First production run: tonight 10:40 PM.
+- `mobile_events_gold_off.sh`: optional 3rd arg `gap` waits up to 18 min for a quiet slot between the eBay takedown watch runs (:07/:27/:47) instead of refusing (backup fleet/_backups/mobile_events_gold_off.sh.bak-pre-gapwait-20261128).
+- Rollback for any event: re-check its box in Customers > Schedule Mobile Event; planner backup above.
+- digital-marketing-settlement pull (to prove billed text count early) did not render for CUL 11/1-11/27; proof is the December Bravo invoice and Bravo billing's reply (Gmail 1a2200e25e776fb6).
+
+## 2026-11-29 12:12 AM ET (first plan with the changed planner: clean)
+- Plan for Sun 11/29 built 11:39 PM from lists pulled after close at all five stores, no errors, no duplicates, longest text 156. CUL 36, HAR 48, LEX 23, ROA 33, WAY 34 (174 total; includes app invitations at all five and the three reminders app customers now get from Chekkit).

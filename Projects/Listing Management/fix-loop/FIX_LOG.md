@@ -1,5 +1,16 @@
 # Listings Fix Loop — FIX_LOG (newest first)
 
+## 2026-11-28 — daily run (scheduled, unattended, Joshua's Chrome) — 7 actions
+- **Ingest:** no new presence scorecard (latest 11/22) or FFL_DRIFT (11/22); nothing new to add.
+- **Due today:** nothing (BBB items due 11/29; everything else later or blocked). Used the run for early live checks.
+- **FIXED (proved live):** LQ-006 BBB "Gold-N-Pawn Inc" Roanoke profile (0613-11000478) is gone: Page not found under both URL slugs and no longer in BBB search. BBB W. Virginia acted on the 11/19 email (no written reply).
+- **PARTIAL (LQ-005):** BBB search now shows each Valley Pawn branch with its own phone; still, the Waynesboro branch page header shows Lexington's number and the Culpeper branch is missing. Follow up tomorrow with Lesley (check-replies first).
+- **Still wrong:** LQ-004 BBB "Dixie Pawn" Harrisonburg still live (follow up 11/29 with LQ-005). LQ-009 YP Roanoke still "Gold-N-Pawn", Wednesday missing; Thryv Client Care case has no new reply since 11/26.
+- **NEW LQ-049 (blocked_signin):** Bing Lexington still shows Thursday Closed with no holiday marker, two days after Thanksgiving. Same Bing Places sign-in as LQ-048. Final re-check 11/30.
+- **Sign-in probe:** Apple Business ❌, Bing Places ❌, BrightLocal connector ❌ (refused). [LISTINGS] HUMAN_QUEUE row: Bing item now also names Lexington's Thursday.
+- **Saturday #ai-marketing line:** written to the outbox (fixed this week: 6).
+- Proof: evidence/2026-11-28_live_checks.txt.
+
 ## 2026-11-27 — daily run (scheduled, unattended, Joshua's Chrome) — 2 actions
 - **Ingest:** no new presence scorecard (latest 11/22) or FFL_DRIFT (11/22). Today's AI-visibility scratch (run-20261127.md) shows correct facts for Valley Pawn in Roanoke and Harrisonburg answers; nothing new to queue.
 - **Due today:** nothing. Every submitted item's verify date is 11/29 or later; everything else is blocked_signin / joshua_decision / tracking. Used the run for two early live checks instead.

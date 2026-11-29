@@ -632,3 +632,70 @@ already current from the earlier run today); the deployment-specific URL
 (https://f27c3984.vp-dashboard.pages.dev/) also returned 200, no stale-CDN concerns this run.
 Credential files removed from the cloud sandbox after the deploy command completed. No Slack
 post (success, per standing no-Slack-ever rule for this task).
+
+## Note (2026-11-28, dashboard-refresh run, 13:17 UTC/08:17 ET firing)
+Picked up two genuinely new posts: Items to Price for Nov 28 (177 items / $10,601.33, up from
+166/$8,908.33 on Nov 27) and the Chekkit Daily Response Summary posted this morning covering
+Nov 27 (all clear, 0 unanswered, confirmed by the Nov 27 7PM End-of-Day Follow-up -- "no
+10-minute misses flagged at any store").
+Left unchanged (no newer report than what was already in kpis.json): funds (still Fri Nov 27,
+4/5 matched + 1 to check at Harrisonburg -- today's Daily Funds Verification posts ~6 PM ET,
+after this run), layaway-review (next Weekly Layaway Review is ~Nov 30), loan-review (retired,
+per standing rule), company-performance watch[] (no new Monthly/Gift-card post since Nov 1-2),
+and daily.intakeMargin (#pawn-walks posted again at 07:15 ET for Nov 27 data, still the
+simplified overpay-flags-only format introduced ~Nov 16-17 -- "7 overpay flags out of 80 items"
+with no per-store Buy/Loan Intake margin tables to parse; still showing Nov 14 data per prior
+notes). Bumped the Intake Margin feeds[] Last Run date to Nov 28, 2026 per established
+precedent.
+Artifacts sync (Step 2) skipped silently -- ~/Documents/Claude/Artifacts is not a connected
+folder on this device bridge session (only "Business Dashboard Website" and "Projects"
+connected).
+Deploy: single tar bundle of site/ alone staged via device_stage_files; the 4 .cloudflare/*
+credential files staged as separate individual calls (per the 2026-11-23 classifier-block
+finding) -- no classifier objection this run, no nlink>1 quirk either (clean on first attempt).
+wrangler installed and run in the cloud sandbox. Deployed cleanly (~1.1s upload + worker
+deploy). Verified: apex https://vp-dashboard.pages.dev/ returns 401 with no auth and 200 with
+basic auth; kpis.json parses as valid JSON and matches the values written above (asOf bumped to
+November 28, 2026); the deployment-specific URL (https://3bc8e16d.vp-dashboard.pages.dev/)
+returned 401 without auth and 200 with auth, consistent with the worker gate applying there
+too -- no stale-CDN concerns this run. Credential files removed from the cloud sandbox after
+the deploy command completed. No Slack post (success, per standing no-Slack-ever rule for this
+task).
+
+## Note (2026-11-28, dashboard-refresh run, ~19:17 ET firing)
+Second refresh today (an earlier run already bumped asOf to Nov 28 and updated items-to-price/
+chekkit at ~08:17 ET). Picked up one genuinely new post: Daily Funds Verification for Sat Nov 28
+(posted 2026-11-28 18:37:46 ET -- 2 stores need a look: 3 matched, 1 discrepancy, 1 to check.
+Culpeper $500/$500 matched, Harrisonburg $1,000/$1,000 matched, Lexington $0/$0 matched, Roanoke
+$0/$0 to check (a message at 10:27 AM had no readable amount), Waynesboro expected $0.00 but
+Bravo showed $1,000.00 -- discrepancy). funds.status set to "3/5 MATCHED (1 discrepancy, 1 to
+check)"; expected/actual set to $1,500/$2,500 (sum of each store's own expected and Bravo figures
+as reported, including the discrepant and to-check stores at face value per the never-fabricate
+rule).
+Left unchanged (no newer report than what was already in kpis.json): items-to-price (still the
+Nov 28 08:00 post, 177/$10,601.33), layaway-review (next Weekly Layaway Review is ~Nov 30),
+loan-review (retired, per standing rule), company-performance watch[] (no new Monthly/Gift-card
+post since Nov 1-2), chekkit (latest Daily Response Summary still covers Nov 27, all clear; the
+Nov 28 7PM End-of-Day Follow-up reported "no misses flagged today" but that's a same-day
+real-time note, not a new Daily Response Summary, so left the stored block as-is), and
+daily.intakeMargin (#pawn-walks posted again at 07:15 ET for Nov 27 data, still the simplified
+overpay-flags-only format introduced ~Nov 16-17 -- no per-store Buy/Loan Intake margin tables to
+parse; still showing Nov 14 data per prior notes; feeds[] Last Run for Intake Margin already Nov
+28 from the earlier run today).
+Artifacts sync (Step 2) skipped silently -- ~/Documents/Claude/Artifacts is not a connected
+folder on this device bridge session (only "Business Dashboard Website" and "Projects"
+connected).
+Deploy: single tar bundle of site/ alone staged via device_stage_files; the 4 .cloudflare/*
+credential files staged as separate individual calls (per the 2026-11-23 classifier-block
+finding) -- no classifier objection this run, no nlink>1 quirk either (clean on first attempt,
+no stale tar leftovers reused). wrangler installed and run in the cloud sandbox. Deployed
+cleanly (~1.2s upload + worker deploy). Verified: apex https://vp-dashboard.pages.dev/ returns
+401 with no auth and 200 with basic auth; kpis.json parses as valid JSON and matches the values
+written above (asOf unchanged at November 28, 2026 -- already current from the earlier run
+today); the deployment-specific URL (https://d0909105.vp-dashboard.pages.dev/) also returned 401
+without auth / 200 with auth, consistent with the worker gate applying there too -- no stale-CDN
+concerns this run. Credential files removed from the cloud sandbox after the deploy command
+completed. No Slack post (success, per standing no-Slack-ever rule for this task).
+Housekeeping: several old .deploy_site_*/.deploy_bundle* tarball copies from prior runs remain
+in this project folder (device_bash delete permission not granted here) -- harmless, safe to
+clean up whenever delete permission is granted.

@@ -107,3 +107,25 @@ After each batch: rebuild, read COVERAGE.md.
 - `cost-adjustment`, `lost-stolen-or-damaged`: still queued behind the 10:40 PM loan reminders when this was written; check `results/`.
 - Per-trigger logs: `Bravo Data Extraction/logs/wh-test-<cell>-LEX-2026-10.log`.
 - Not yet verified: first nightly `wh-backfill` run at 11:20 PM (look for new markers in `Valley Pawn OS/fleet/state/wh-backfill/done/` and `~/Library/Logs/valleypawn/wh-backfill.log`).
+
+## Update 11/28 about 11:15 AM: money trail reports diagnosed and fixed
+
+What was wrong with the five failing pulls (all found with a read-only probe, InvReportBuild.ahk mode `rptprobe`, dumps in Bravo Data Extraction/output/inv_reports/LEX_rpt_*.txt):
+- Loan Journal, Loan History, Layaway Journal, Layaway History ask for ONE ticket or layaway number. They are single-ticket lookups, not bulk reports. Not usable for history. Shorter date ranges cannot help.
+- Loan Disposition: the old handler opened the wrong tile (its element map name LD_ELEMENTS is also defined in LayawayDeposits.ahk). Same clash for LoanJournal/LayawayJournal (LJ_ELEMENTS).
+- Lost Stolen or Damaged: four date boxes (Event Opened range, Event Closed range); old handler filled the left column only.
+
+New additive cells (originals untouched), watcher backup bravo_watcher.ahk.bak-pre-moneytrail-v2-20261128:
+- `loan-disposition-v2` (reports/LoanDispositionV2.ahk): every loan and buy WRITTEN in the window, with status, closing date, every extension payment (date, amount), charges collected. File <end>_<STORE>_loan-disposition-v2.csv.
+- `supp-loan-disposition` (reports/SuppLoanDisposition.ahk): every ticket CLOSED in the window, same columns.
+- `lost-damaged-v2` (reports/LostDamagedV2.ahk): sets the Opened range by ValuePattern, blanks Closed, refuses the file unless its header shows the requested dates. This report only holds formal loss events (LEX: 563 items in all history, mostly a 2022 audit), so one all-history pull per store is queued. Day-to-day shrink is in item_master (status SHRINK).
+- `layaway-deposits-v2` (reports/LayawayDepositsV2.ahk): registered but NOT working. Layaway Deposits takes a date range and previews, but Bravo stops responding on export (old and new handler alike, 3 tries). Not queued. Next step: try a one-day range or xlsx export with a screenshot before retrying. Do not loop on it, each try hangs Bravo for 3 minutes.
+
+Proof, LEX October 2026 against End of Month: new loans 93 / $12,729.00 match exactly; redemptions 73 / $11,427.00 match exactly; expired buys 79 / $9,726.70 match exactly; buys 73 / $9,461.70 less 2 bought loans ($192.00) = 71 / $9,269.70 match exactly. Expired loans 28 / $3,081 vs End of Month 31 / $3,211 (3 tickets, $130 open).
+
+Warehouse: new tables loan_outcomes (basis made|closed, newest pull wins per ticket) and loan_payments (every extension payment). Backup build_warehouse.py.bak-pre-loanoutcomes-20261128.
+
+Queue (backup backfill_queue.txt.bak-20261128a): loan-disposition-v2 and supp-loan-disposition by quarter, 2025-2026 near the top and 2021-2024 after the Jan 2025 block; lost-damaged-v2 one all-history line; cost-adjustment and transfers by quarter at the end. Loaders for lost-damaged, cost-adjustment and transfers are not written yet (write them when the first files land).
+
+## Update 11/28 about 11:50 AM: Bravo hang and the fix
+The third Layaway Deposits export test left Bravo Not Responding from 11:07 AM. Health gate relaunched it 11:38-11:42 (PASS CUL). New native agent com.valleypawn.bravo-hang-check checks every 15 minutes and runs the health watchdog when Bravo is frozen. Rule for this project: any test of a report that has hung Bravo before must end its job file with a line running bravo_health_watchdog.sh.

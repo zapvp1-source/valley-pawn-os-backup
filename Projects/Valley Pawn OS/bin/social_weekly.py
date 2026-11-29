@@ -120,6 +120,54 @@ def brand_hero(used):
     return sorted(c)[-1] if c else None
 
 
+BRAND_MEDIA_COOLDOWN_DAYS = 60
+PILLAR_HERO_WORDS = {"how_it_works": ("howpawnworks", "how", "loan", "layaway"),
+                     "value_warranty": ("warranty", "value", "goldbuy", "promise"),
+                     "story_team": ("heritage", "story", "team", "staff", "store", "family")}
+
+
+def recent_brand_media(days=BRAND_MEDIA_COOLDOWN_DAYS):
+    """Every image a brand slot used in the last `days` days (from the saved weekly plans)."""
+    cut = (dt.datetime.now(ET).date() - dt.timedelta(days=days)).isoformat()
+    seen = set()
+    for f in glob.glob(os.path.join(RSM, "state", "plans", "plan_20*.json")):
+        b = os.path.basename(f)
+        if "results" in b or b[5:15] < cut:
+            continue
+        try:
+            for s in json.load(open(f)).get("slots", []):
+                if s.get("lane") == "brand" and s.get("media_path"):
+                    seen.add(os.path.basename(s["media_path"]))
+        except Exception:
+            pass
+    return seen
+
+
+def brand_media(slot, used, deals, week):
+    """2026-11-28 (Joshua: "we are using the same images over and over"). The old brand_hero() picked the
+    alphabetically-last BRAND file every week (only 6 exist, all July 2026), so the same two ran 8 weeks running.
+    Now: value_warranty uses one of THIS week's real store deal photos (rotating store by week) and the caption is
+    told the item; other pillars use a BRAND hero matching the pillar that has not run in 60 days; if none is
+    fresh, the post goes out as text (text posts out-reach photos on our pages - audit 10/20). Never repeats an
+    image inside 60 days."""
+    pillar = (slot.get("contract") or {}).get("pillar", "")
+    recent = recent_brand_media() | {os.path.basename(u) for u in used}
+    if pillar == "value_warranty" and deals:
+        n = dt.date.fromisoformat(week).isocalendar()[1]
+        order = deals[n % len(deals):] + deals[:n % len(deals)]
+        for d in order:
+            ph = d.get("photo")
+            if ph and os.path.exists(ph) and os.path.basename(ph) not in recent:
+                slot["contract"]["photo_item"] = {"store": d["store"], "product": d["product"], "price": d.get("price"),
+                                                  "note": "the photo shows this real item at this store - the caption must name it and tie it to the 30-day warranty / value angle"}
+                return ph
+    words = PILLAR_HERO_WORDS.get(pillar, ())
+    cands = [p for p in glob.glob(os.path.join(HEROES, "*", "*BRAND*"))
+             if p.lower().endswith((".png", ".jpg", ".jpeg")) and "firearm" not in p.lower()
+             and os.path.basename(p) not in recent and any(w in os.path.basename(p).lower() for w in words)]
+    return sorted(cands)[-1] if cands else None
+
+
 def write_captions(slot, kb):
     rules = slot["contract"].get("channel_rules") or {a: vps_plan._rules_for(a) for a in slot["accounts"]}
     extra = ("\n\nCOMMUNITY KNOWLEDGE BASE (use one real, named place/event from it):\n" + kb) if slot["lane"] == "community" else ""
@@ -312,7 +360,7 @@ def main():
         if s["kind"] == "video" and not os.path.exists(s.get("media_path") or ""):
             continue
         if s["lane"] == "brand" and not s.get("media_path"):
-            h = brand_hero(used)
+            h = brand_media(s, used, deals, week)
             if h:
                 s["media_path"] = h; used.add(h)
             else:

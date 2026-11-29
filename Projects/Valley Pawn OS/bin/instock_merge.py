@@ -29,40 +29,60 @@ def main():
     os.makedirs(STATE, exist_ok=True)
     status = {"date": d, "published": False, "stores": {}, "problems": []}
     rows = []
+    EXTRA = ["Metal Type/Color", "Metal Purity", "Metal Weight", "Total Jewelry Weight", "Manufacturer", "Model",
+             "Serial Number", "Location", "Quality", "Source", "Type", "Last Ticket Number", "Quantity"]
+    need = ["Number", "Status", "Category", "Description", "Cost", "Price", "Date"]
+    status["detail"] = {}
     for code, name in STORES:
-        p = os.path.join(OUT, f"{d}_{code}_instock-all.tsv")
-        if not os.path.isfile(p):
-            status["problems"].append(f"{code}: list missing"); continue
-        meta = {}
-        try:
-            for ln in open(p + ".meta", encoding="utf-8-sig"):
-                if "=" in ln:
-                    k, v = ln.strip().split("=", 1); meta[k] = v
-        except OSError:
-            pass
-        txt = open(p, encoding="utf-8-sig", newline="").read()
-        rd = list(csv.reader(io.StringIO(txt), delimiter="\t"))
-        rd = [r for r in rd if any(c.strip() for c in r)]
-        if not rd:
-            status["problems"].append(f"{code}: empty file"); continue
-        hdr = [h.strip() for h in rd[0]]
-        need = ["Number", "Status", "Category", "Description", "Cost", "Price", "Date"]
-        if any(h not in hdr for h in need):
-            status["problems"].append(f"{code}: unexpected columns {hdr}"); continue
-        ix = {h: hdr.index(h) for h in need}
-        body = rd[1:]
-        exp = int(meta.get("expected", "-1") or -1)
-        if exp != len(body):
-            status["problems"].append(f"{code}: {len(body)} rows but Bravo reported {exp}"); continue
+        # 2026-11-28: prefer the detailed pull (cell instock-detail); fall back to the basic one for that store.
+        got = None
+        for kind in ("instock-detail", "instock-all"):
+            p = os.path.join(OUT, f"{d}_{code}_{kind}.tsv")
+            if not os.path.isfile(p):
+                continue
+            meta = {}
+            try:
+                for ln in open(p + ".meta", encoding="utf-8-sig"):
+                    if "=" in ln:
+                        k, v = ln.strip().split("=", 1); meta[k] = v
+            except OSError:
+                pass
+            txt = open(p, encoding="utf-8-sig", newline="").read()
+            rd = [r for r in csv.reader(io.StringIO(txt), delimiter="\t") if any(c.strip() for c in r)]
+            if not rd:
+                continue
+            hdr = [h.strip() for h in rd[0]]
+            if any(h not in hdr for h in need):
+                continue
+            body = rd[1:]
+            exp = int(meta.get("expected", "-1") or -1)
+            if exp != len(body) or len(body) in (250, 5000, 20000):
+                continue
+            got = (kind, hdr, body, txt); break
+        if not got:
+            status["problems"].append(f"{code}: no complete list"); continue
+        kind, hdr, body, txt = got
+        status["detail"][code] = (kind == "instock-detail")
+        col = {h: i for i, h in enumerate(hdr)}
+        def g(r, h):
+            i = col.get(h)
+            return r[i].strip() if i is not None and i < len(r) else ""
         for r in body:
-            r = r + [""] * (len(hdr) - len(r))
-            dt = r[ix["Date"]].strip(); age = ""; iso = dt
+            dt = g(r, "Date to Inventory") or g(r, "Date"); age = ""; iso = dt
             m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", dt)
             if m:
                 dd = datetime.date(int(m[3]), int(m[1]), int(m[2])); iso = dd.isoformat(); age = (day - dd).days
-            rows.append([name, code, r[ix["Number"]].strip(), r[ix["Category"]].strip(), r[ix["Description"]].strip(),
-                         money(r[ix["Cost"]]), money(r[ix["Price"]]), iso, age, r[ix["Status"]].strip()])
+            rows.append([name, code, g(r, "Number"), g(r, "Category"), g(r, "Description")]
+                        + [g(r, h) for h in EXTRA]
+                        + [money(g(r, "Cost")), money(g(r, "Price")), iso, age, g(r, "Status")])
         status["stores"][code] = len(body)
+        # the Bravo Warehouse loader reads <date>_<ST>_instock-all.tsv; keep that file present when only detail was pulled
+        basic = os.path.join(OUT, f"{d}_{code}_instock-all.tsv")
+        if kind == "instock-detail" and not os.path.isfile(basic):
+            with open(basic, "w", newline="", encoding="utf-8") as f:
+                w = csv.writer(f, delimiter="\t", lineterminator="\r\n"); w.writerow(need)
+                for r in body: w.writerow([g(r, h) for h in need])
+            open(basic + ".meta", "w").write(f"expected={len(body)}\r\ncaptured={len(body)}\r\nmethod=from-instock-detail\r\n")
     prev = {}
     try:
         prev = json.load(open(os.path.join(STATE, "last_published.json"))).get("stores", {})
@@ -72,7 +92,7 @@ def main():
         if prev.get(code) and abs(n - prev[code]) > 0.20 * prev[code]:
             status["problems"].append(f"{code}: {n} items vs {prev[code]} last published (over 20% change)")
     if len(status["stores"]) == len(STORES) and not status["problems"]:
-        head = ["Store", "Store Code", "Item Number", "Category", "Description", "Cost", "Price", "In Inventory Since", "Days On Shelf", "Status"]
+        head = ["Store", "Store Code", "Item Number", "Category", "Description"] + EXTRA + ["Cost", "Price", "In Inventory Since", "Days On Shelf", "Status"]
         local = os.path.join(OUT, f"{d}_ALL_instock.csv")
         with open(local, "w", newline="", encoding="utf-8-sig") as f:
             w = csv.writer(f); w.writerow(head); w.writerows(rows)

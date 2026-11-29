@@ -1,6 +1,97 @@
 # Sent mail — last 7 days (iCloud + all other Mail accounts)
 
-_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-11-28 00:09 EST._
+_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-11-29 00:12 EST._
+
+**[zapvp1@me.com]** ### 2026-11-28 12:48 EST — Following up on your early trade-in
+- From: Joshua Davis <zapvp1@me.com>
+- To: Julian King <julking@reply.tesla.com>
+
+Yes, so order as normal and the 500.00 will show up automatically?
+
+Joshua Davis
+
+> On Nov 28, 2026, at 12:46 PM, Julian King <julking@tesla.com> wrote:
+> 
+> $500 tesla loyalty, Avoid over milage fees and wear and tear fees with a trade in.
+> 
+> Best Regards,
+> Julian King
+> Tesla Advisor
+> Henderson, NV
+> 
+> The content of this message is the proprietary and confidential property of Tesla Inc, and should be treated as such. If you are not the intended recipient and have received this message in error, please delete this message from your computer system and notify me immediately by reply e-mail. Any unauthorized use or distribution of the content of this message is prohibited.
+> 
+>
+
+**[zapvp1@me.com]** ### 2026-11-28 12:43 EST — Following up on your early trade-in
+- From: Joshua Davis <zapvp1@me.com>
+- To: Julian King <julking@reply.tesla.com>
+
+Ok we filled out the form, 34300 purchase price and what were the other incentives?
+
+How do I get those before ordering?
+Joshua Davis
+
+> On Nov 28, 2026, at 12:32 PM, Joshua Davis <zapvp1@me.com> wrote:
+> 
+> Can you send the link to the form as well/
+> 
+> Joshua Davis
+> 
+> 
+> 
+> 
+> 
+>> On Nov 28, 2026, at 12:29 PM, Julian King <julking@tesla.com> wrote:
+>> 
+>> estimated pay off amount $32,631
+>> 
+>> Best Regards,
+>> Julian King
+>> Tesla Advisor
+>> Henderson, NV
+>> 
+>> The content of this message is the proprietary and confidential property of Tesla Inc, and should be treated as such. If you are not the intended recipient and have received this message in error, please delete this message from your computer system and notify me immediately by reply e-mail. Any unauthorized use or distribution of the content of this message is prohibited.
+>> 
+>> 
+>
+
+**[zapvp1@me.com]** ### 2026-11-28 12:32 EST — Following up on your early trade-in
+- From: Joshua Davis <zapvp1@me.com>
+- To: Julian King <julking@reply.tesla.com>
+
+Can you send the link to the form as well/
+
+Joshua Davis
+
+> On Nov 28, 2026, at 12:29 PM, Julian King <julking@tesla.com> wrote:
+> 
+> estimated pay off amount $32,631
+> 
+> Best Regards,
+> Julian King
+> Tesla Advisor
+> Henderson, NV
+> 
+> The content of this message is the proprietary and confidential property of Tesla Inc, and should be treated as such. If you are not the intended recipient and have received this message in error, please delete this message from your computer system and notify me immediately by reply e-mail. Any unauthorized use or distribution of the content of this message is prohibited.
+> 
+>
+
+**[zapvp1@me.com]** ### 2026-11-28 12:13 EST — VT10i – lost keys, safe won't open (Amazon order 113-1778907-9113030)
+- From: Joshua Davis <zapvp1@me.com>
+- To: support@vaulteksafe.com
+
+> Hi,
+> 
+> I have a Vaultek VT10i bought on Amazon on July 15, 2017 (order #113-1778907-9113030, $229.99, shipped to Joshua Davis, 282 Bald Rock Rd, Verona, VA 24482).
+> 
+> The safe is malfunctioning: when I scan my fingerprint it clicks and shows green, but the lid won't open. I've lost the backup keys and the manual, so I can't get to the P/N inside the battery door.
+> 
+> Can you help me get replacement keys, and let me know the repair options?
+> 
+> Joshua Davis
+> (804) 930-4221
+>
 
 **[zapvp1@me.com]** ### 2026-11-27 15:16 EST — Event accepted: Joshua Davis - 15 minutes meeting
 - From: zapvp1@me.com

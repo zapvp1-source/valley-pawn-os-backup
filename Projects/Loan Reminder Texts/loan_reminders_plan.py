@@ -102,7 +102,10 @@ def plan_layaways(code, town, pull, send, contacts, dead, sent_keys):
         if not kind: continue
         due_n += 1
         lay = (r.get("Layaway Number") or "").strip()
-        if (r.get("MobilePawn") or "").strip().lower() == "activated":
+        # 11/28: Bravo's 5-day layaway notice and layaway late notice are switched off (they were the last events
+        # that could bill a Bravo text), so app customers get those two from Chekkit too. Only the 1-day notice
+        # is still left to Bravo's app message.
+        if (r.get("MobilePawn") or "").strip().lower() == "activated" and kind == "layaway_notice" and (send - nd).days == -1:
             app_n += 1; continue
         cust = (r.get("Customer") or "").strip()
         c = contacts.get(rc.norm_name(cust), [])
@@ -254,7 +257,9 @@ def main():
         tickets = rc.tickets_from_rows(rows)
         live = [t for t in tickets if t["disposition"] in rc.LIVE_DISPOSITIONS]
         due_today = [t for t in live if t["due"] and rc.loan_kind(t["due"], send)]
-        text_side = [t for t in tickets if not app.get(t["ticket"])]
+        # 11/28: Bravo's 1-day-after past due notice is switched off, so app customers get that one text from
+        # Chekkit. Their other loan reminders stay with Bravo's app messages.
+        text_side = [t for t in tickets if not app.get(t["ticket"]) or (t["due"] and (send - t["due"]).days == 1)]
         optouts = lines(os.path.join(STATE, "chekkit_optouts", code + ".tsv"))
         dead = lines(os.path.join(STATE, "chekkit_failed", code + ".txt"))
         contacts = contacts_for(code, optouts)
@@ -317,7 +322,7 @@ def main():
         why = collections.Counter(s["reason"].split(" (")[0] for s in skipped if not s["reason"].startswith("not on loan"))
         summary["stores"][code] = {
             "open_loans_in_list": len(live), "loans_with_a_reminder_today": len(due_today),
-            "left_to_bravo_app_notice": sum(1 for t in due_today if app.get(t["ticket"])),
+            "left_to_bravo_app_notice": sum(1 for t in due_today if app.get(t["ticket"]) and (send - t["due"]).days != 1),
             "texts_planned": len(texts), "courtesy": kinds.get("courtesy", 0), "past_due": kinds.get("past_due", 0),
             "counted_texts": sum(t["segments"] for t in texts), "longest": max([len(t["text"]) for t in texts] or [0]),
             "skipped": dict(why), "chekkit_optouts_known": len(optouts), "bravo_rows": len(rows),
