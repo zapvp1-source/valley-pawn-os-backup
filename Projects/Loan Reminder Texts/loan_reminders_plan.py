@@ -29,7 +29,8 @@ def contacts_for(code, optouts):
     """{norm_name: [{'phone','dnt'}]} - for each name, the phone(s) in the NEWEST export that lists that name."""
     best = {}   # name -> (file date, set(phones))
     pats = [("*_%s_forfeiture-winback-comparison-contacts.csv" % code, "Name", "Phone"),
-            ("*_%s_chekkit-invites-range.csv" % code, "first_name", "phone")]
+            ("*_%s_chekkit-invites-range.csv" % code, "first_name", "phone"),
+            ("*_%s_reminder-phones.csv" % code, "first_name", "phone")]   # 11/29: nightly, last 7 days' customers
     for pat, ncol, pcol in pats:
         for f in glob.glob(os.path.join(BRAVO_OUT, pat)):
             d = fdate(f)
@@ -200,6 +201,17 @@ def plan_invites(code, town, pull, send, rows, optouts, dead, ledger_path):
                     if n and (n not in con or d >= con[n][0]): con[n] = (d, r)
         except OSError:
             pass
+    # 11/29: brand-new customers are often not in the weekly contact lists yet; fall back to the nightly
+    # reminder-phones list (newest file per name), which also carries the store's do-not-text flag.
+    rp = {}
+    for f in sorted(glob.glob(os.path.join(BRAVO_OUT, "*_%s_reminder-phones.csv" % code))):
+        try:
+            with open(f, newline="", encoding="utf-8-sig", errors="replace") as fh:
+                for r in csv.DictReader(fh):
+                    n, ph = rc.norm_name(r.get("first_name")), rc.phone10(r.get("phone"))
+                    if n and ph: rp.setdefault(n, {})[ph] = (r.get("dnt") or "").strip().upper() == "DNT"
+        except OSError:
+            pass
     recent = {}
     if os.path.exists(ledger_path):
         for l in open(ledger_path):
@@ -228,16 +240,21 @@ def plan_invites(code, town, pull, send, rows, optouts, dead, ledger_path):
         seen.add(n)
         c = con.get(n, (None, None))[1]
         phone = rc.phone10(c.get("Phone")) if c else ""
+        dnt = bool(c) and (c.get("SMS") or "").strip().upper() == "DNT"
+        if not phone and len(rp.get(n, {})) == 1:
+            phone, dnt = next(iter(rp[n].items()))
         key = "invite|%s" % phone
+        nkey = "invite|name:%s" % n      # 11/29: one invitation per person per 7 days even if the phone on file changes
         if mp.lower() != "not activated": why["has the app or not eligible"] += 1
         elif not phone: why["no phone on file yet"] += 1
-        elif (c.get("SMS") or "").strip().upper() == "DNT": why["store marked do-not-text"] += 1
+        elif nkey in recent: why["invited in the last 7 days"] += 1
+        elif dnt: why["store marked do-not-text"] += 1
         elif phone in optouts: why["opted out in Chekkit"] += 1
         elif phone in dead: why["dead number"] += 1
         elif key in recent: why["invited in the last 7 days"] += 1
         else:
             body = rc.TEMPLATES["app_invite"].format(store=town)
-            texts.append({"store": town, "phone": phone, "kind": "app_invite", "text": body, "name": name.title(), "keys": [key], "segments": 1 if len(body) <= 160 else 2})
+            texts.append({"store": town, "phone": phone, "kind": "app_invite", "text": body, "name": name.title(), "keys": [key, nkey], "segments": 1 if len(body) <= 160 else 2})
     return texts, {"new_loan_or_layaway_customers": len(seen), "why_not": dict(why)}
 
 

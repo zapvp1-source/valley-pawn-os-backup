@@ -74,7 +74,7 @@ PEOPLE_URLS = ["https://app.gusto.com/payroll_admin/people",
                "https://app.gusto.com/payroll_admin/employees"]
 DEPT_URL = "https://app.gusto.com/payroll_admin/departments"
 STORES = ["Culpeper", "Harrisonburg", "Lexington", "Roanoke", "Waynesboro"]
-WED_STORES = ["Culpeper", "Roanoke", "Waynesboro"]
+WED_STORES = ["Culpeper", "Harrisonburg", "Roanoke", "Waynesboro"]  # Harrisonburg open Wed from 2026-11-29 (Joshua)
 NEVER = {"preston peters", "sandi cole", "sandra cole", "chadd mcclintic", "george moore", "george b moore", "benjie moore"}  # salaried managers never listed (Joshua 2026-11-13)
 OVERRIDES = {"bridgett grayson": "Bree Grayson", "george b moore": "Benjie Moore", "george moore": "Benjie Moore"}
 STATUS_LABELS = {"Clocked in": "in", "On Break": "break", "Clocked out": "out"}
@@ -793,12 +793,12 @@ def build(today, statuses, roster, wed, supplement_only=False):
     if supplement_only:
         head = "🕙 *Valley Pawn — Daily Clock-In Check (Waynesboro)* | %s @ 10:15 AM" % date
     elif wed:
-        head = "🕙 *Valley Pawn — Daily Clock-In Check (Culpeper, Roanoke & Waynesboro)* | %s @ 10:15 AM" % date
+        head = "🕙 *Valley Pawn — Daily Clock-In Check (Culpeper, Harrisonburg, Roanoke & Waynesboro)* | %s @ 10:15 AM" % date
     else:
         head = "🕙 *Valley Pawn — Daily Clock-In Check* | %s @ 10:15 AM" % date
     parts = [head]
     if wed and not supplement_only:
-        parts.append("_Harrisonburg and Lexington are closed on Wednesdays._")
+        parts.append("_Lexington is closed on Wednesdays._")
     total = len(cin) + len(brk) + len(out)
     if cin and not brk and not out:
         parts.append("✅ All %d employees are clocked in. Great start to the day!" % total)

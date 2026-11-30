@@ -6,62 +6,6 @@
 - 3 installer file(s) >100MB, >14d old in ~/Downloads (Joshua-only to delete): 116M install_backblaze.dmg, 177M Intuit Meeting.dmg, 116M install_backblaze_005_b1f03755763e4dc02e48d27ec2fde9d55651aac6.dmg
 - **ESCALATE**: 248 scheduled-task file(s) under ~/Documents/Claude/Scheduled are iCloud-evicted (dataless) right now — this breaks automation silently. Last successful Time Machine backup was 239h ago (> 72h threshold).
 
-## 2026-10-19 22:00 — OK
-- / : 460Gi used / 12Gi avail (13%)
-- /System/Volumes/Data : 460Gi used / 344Gi avail (81%)
-- Time Machine last success: 0.1h ago
-- Local snapshot thinning ran (backup <24h old): Thinned local snapshots:
-com.apple.TimeMachine.2026-10-19-181528.local
-com.apple.TimeMachine.2026-10-19-191536.local
-com.apple.TimeMachine.2026-10-19-201607.local
-com.apple.TimeMachine.2026-10-19-2116
-- Dataless (iCloud-evicted) files under Scheduled: 0
-- 4 installer file(s) >100MB, >14d old in ~/Downloads (Joshua-only to delete): 116M install_backblaze.dmg, 177M Intuit Meeting.dmg, 353M Claude.dmg, 116M install_backblaze_005_b1f03755763e4dc02e48d27ec2fde9d55651aac6.dmg
-
-## 2026-10-20 06:00 — OK
-- / : 460Gi used / 12Gi avail (15%)
-- /System/Volumes/Data : 460Gi used / 361Gi avail (84%)
-- Time Machine last success: 0.1h ago
-- Local snapshot thinning ran (backup <24h old): Thinned local snapshots:
-com.apple.TimeMachine.2026-10-19-221615.local
-com.apple.TimeMachine.2026-10-19-231629.local
-com.apple.TimeMachine.2026-10-20-001711.local
-com.apple.TimeMachine.2026-10-20-0117
-- Dataless (iCloud-evicted) files under Scheduled: 0
-- 4 installer file(s) >100MB, >14d old in ~/Downloads (Joshua-only to delete): 116M install_backblaze.dmg, 177M Intuit Meeting.dmg, 353M Claude.dmg, 116M install_backblaze_005_b1f03755763e4dc02e48d27ec2fde9d55651aac6.dmg
-
-## 2026-10-20 10:00 — OK
-- / : 460Gi used / 12Gi avail (13%)
-- /System/Volumes/Data : 460Gi used / 344Gi avail (81%)
-- Time Machine last success: 0.9h ago
-- Local snapshot thinning ran (backup <24h old): Thinned local snapshots:
-com.apple.TimeMachine.2026-10-20-051913.local
-com.apple.TimeMachine.2026-10-20-061920.local
-com.apple.TimeMachine.2026-10-20-071938.local
-com.apple.TimeMachine.2026-10-20-0820
-- Dataless (iCloud-evicted) files under Scheduled: 0
-- 4 installer file(s) >100MB, >14d old in ~/Downloads (Joshua-only to delete): 116M install_backblaze.dmg, 177M Intuit Meeting.dmg, 353M Claude.dmg, 116M install_backblaze_005_b1f03755763e4dc02e48d27ec2fde9d55651aac6.dmg
-
-## 2026-10-20 14:00 — OK
-- / : 460Gi used / 12Gi avail (13%)
-- /System/Volumes/Data : 460Gi used / 343Gi avail (81%)
-- Time Machine last success: 0.8h ago
-- Local snapshot thinning ran (backup <24h old): Thinned local snapshots:
-com.apple.TimeMachine.2026-10-20-102103.local
-com.apple.TimeMachine.2026-10-20-122116.local
-- Dataless (iCloud-evicted) files under Scheduled: 0
-- 4 installer file(s) >100MB, >14d old in ~/Downloads (Joshua-only to delete): 116M install_backblaze.dmg, 177M Intuit Meeting.dmg, 353M Claude.dmg, 116M install_backblaze_005_b1f03755763e4dc02e48d27ec2fde9d55651aac6.dmg
-
-## 2026-10-20 18:00 — OK
-- / : 460Gi used / 12Gi avail (13%)
-- /System/Volumes/Data : 460Gi used / 347Gi avail (82%)
-- Time Machine last success: 0.4h ago
-- Local snapshot thinning ran (backup <24h old): Thinned local snapshots:
-com.apple.TimeMachine.2026-10-20-142135.local
-com.apple.TimeMachine.2026-10-20-162242.local
-- Dataless (iCloud-evicted) files under Scheduled: 0
-- 4 installer file(s) >100MB, >14d old in ~/Downloads (Joshua-only to delete): 116M install_backblaze.dmg, 177M Intuit Meeting.dmg, 353M Claude.dmg, 116M install_backblaze_005_b1f03755763e4dc02e48d27ec2fde9d55651aac6.dmg
-
 ## 2026-10-20 22:00 — OK
 - / : 460Gi used / 12Gi avail (13%)
 - /System/Volumes/Data : 460Gi used / 345Gi avail (82%)
@@ -1958,6 +1902,41 @@ com.apple.TimeMachine.2026-11-28-083400.local
 - / : 460Gi used / 17Gi avail (31%)
 - /System/Volumes/Data : 460Gi used / 380Gi avail (91%)
 - Time Machine last success: 2.0h ago
+- Local snapshot thinning ran (backup <24h old): skipped: Time Machine backup in progress
+- Dataless (iCloud-evicted) files under Scheduled: 0
+
+## 2026-11-29 06:00 — OK
+- / : 460Gi used / 17Gi avail (30%)
+- /System/Volumes/Data : 460Gi used / 379Gi avail (91%)
+- Time Machine last success: 2.2h ago
+- Local snapshot thinning ran (backup <24h old): skipped: Time Machine backup in progress
+- Dataless (iCloud-evicted) files under Scheduled: 0
+
+## 2026-11-29 10:00 — OK
+- / : 460Gi used / 17Gi avail (32%)
+- /System/Volumes/Data : 460Gi used / 382Gi avail (92%)
+- Time Machine last success: 5.2h ago
+- Local snapshot thinning ran (backup <24h old): skipped: Time Machine backup in progress
+- Dataless (iCloud-evicted) files under Scheduled: 0
+
+## 2026-11-29 14:00 — OK
+- / : 460Gi used / 17Gi avail (35%)
+- /System/Volumes/Data : 460Gi used / 387Gi avail (93%)
+- Time Machine last success: 9.2h ago
+- Local snapshot thinning ran (backup <24h old): skipped: Time Machine backup in progress
+- Dataless (iCloud-evicted) files under Scheduled: 0
+
+## 2026-11-29 18:00 — OK
+- / : 460Gi used / 17Gi avail (32%)
+- /System/Volumes/Data : 460Gi used / 383Gi avail (92%)
+- Time Machine last success: 1.0h ago
+- Local snapshot thinning ran (backup <24h old): skipped: Time Machine backup in progress
+- Dataless (iCloud-evicted) files under Scheduled: 0
+
+## 2026-11-29 22:00 — OK
+- / : 460Gi used / 17Gi avail (32%)
+- /System/Volumes/Data : 460Gi used / 384Gi avail (92%)
+- Time Machine last success: 1.4h ago
 - Local snapshot thinning ran (backup <24h old): skipped: Time Machine backup in progress
 - Dataless (iCloud-evicted) files under Scheduled: 0
 

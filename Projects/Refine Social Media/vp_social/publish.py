@@ -30,7 +30,7 @@ _FORBIDDEN = [
     (re.compile(r"seven days a week|7 days a week", re.I), "no store is open 7 days/week"),
     # 2026-10-01: 5pm close is checked by _bad_5pm_close() below (valid only for Culpeper/Roanoke on Saturday).
     (re.compile(r"\bmon(?:day)?\s*(?:-|–|—|through|thru|to)\s*sat(?:urday)?\b[,:]?\s*(?:from\s*)?10(?::00)?\s*(?:am|a\.m\.)?\s*(?:-|–|—|to|until)\s*6", re.I),
-     "stale hours: Culpeper, Roanoke & Waynesboro are Mon-Fri 10-6, Sat 10-5; Harrisonburg & Lexington close Wed"),
+     "stale hours: Culpeper, Roanoke, Waynesboro & Harrisonburg are Mon-Fri 10-6, Sat 10-5; Lexington closes Wed"),
     (re.compile(r"dixie pawn", re.I), "never 'Dixie Pawn'"),
     (re.compile(r"full circle finance", re.I), "never the legal entity name customer-facing"),
     (re.compile(r"\b(gun|guns|firearm|firearms|rifle|pistol|handgun|shotgun|ammo|ammunition)\b", re.I), "no firearms on social"),
@@ -42,7 +42,7 @@ _PHONE = re.compile(r"\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}")
 # 2026-10-01 (Joshua): ONLY the 6-day stores close at 5pm, and ONLY on Saturday (Culpeper & Roanoke; Waynesboro from 2026-10-14).
 _FIVE_PM_CLOSE = re.compile(r"open (?:until|till|til) 5(?::00)?\s*p\.?m|clos(?:es?|ing) at 5(?::00)?\s*p\.?m|"
                             r"10(?::00)?\s*(?:am|a\.m\.)?\s*(?:-|–|—|to)\s*5(?::00)?\s*(?:pm|p\.m\.)", re.I)
-_SIX_DAY = re.compile(r"culpeper|roanoke|waynesboro", re.I)
+_SIX_DAY = re.compile(r"culpeper|roanoke|waynesboro|harrisonburg", re.I)  # HAR 6-day from 2026-11-29 (Joshua)
 
 # 2026-10-14 (Joshua): Waynesboro is a 6-day store (Mon-Fri 10-6, Sat 10-5, closed Sun). Block its OLD hours:
 # "closed Wed", the 5-day "Mon, Tue, Thu..." list, or "Sat 10-6" in a clause that names Waynesboro
@@ -56,8 +56,8 @@ _WAY_STALE = re.compile(r"clos(?:ed|es)\s+(?:on\s+)?wed|\bmon(?:day)?s?,?\s*tue(
 _WAY_SAT6 = re.compile(r"(?:clos(?:e|es|ing)\s+at|open\s+(?:until|till|til)|\buntil|\btill|\btil)\s*6(?![\d:])(?!\s*(?:am|a\.m))", re.I)
 _DAY_WORD = re.compile(r"\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\b", re.I)
 _WAY_OLD_GROUP = re.compile(r"harrisonburg,\s*waynesboro,?\s*(?:&|and)\s*lexington", re.I)
-_FIVE_DAY_STORE = re.compile(r"harrisonburg|lexington", re.I)
-_WAYNESBORO = re.compile(r"waynesboro", re.I)
+_FIVE_DAY_STORE = re.compile(r"lexington", re.I)  # 2026-11-29: Lexington is the only store closed Wed
+_WAYNESBORO = re.compile(r"waynesboro|harrisonburg", re.I)  # stores whose OLD 5-day hours must be blocked (HAR added 2026-11-29)
 
 
 def _targets_waynesboro(account_keys) -> bool:
@@ -172,9 +172,9 @@ def qa_caption(text: str, account_key: str, kind: str, min_words: int) -> list[s
         if pat.search(t):
             problems.append(f"forbidden: {why}")
     if _bad_5pm_close(t, account_key):
-        problems.append("forbidden: only Culpeper, Roanoke & Waynesboro close at 5pm, and only on Saturday")
+        problems.append("forbidden: only Culpeper, Roanoke, Waynesboro & Harrisonburg close at 5pm, and only on Saturday")
     if _way_stale_hours(t, account_key):
-        problems.append("forbidden: stale Waynesboro hours -- Waynesboro is Mon-Fri 10-6, Sat 10-5, closed Sun (open Wed from 10/14)")
+        problems.append("forbidden: stale Waynesboro/Harrisonburg hours -- both are Mon-Fri 10-6, Sat 10-5, closed Sun (open Wed)")
     if account_key.startswith("GBP_"):
         if "#" in t:
             problems.append("GBP: hashtags")

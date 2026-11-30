@@ -63,7 +63,10 @@ def decide(calls, mcfg, icfg, state, now, lookback_min):
     cool = dt.timedelta(minutes=icfg.get("cooldown_minutes", 30))
     out, batch = [], set()
     for c in calls:
-        if mct.norm(c.get("direction")) != "inbound" or str(c.get("ivr_key") or "") != str(icfg.get("app_link_key", "2")):
+        # any press of the app-link key counts (since 2026-11-29 key 1 holds the caller for a team
+        # member, so a later key or a queue answer must not cancel the text)
+        pressed = [str(k) for k in (c.get("ivr_keys") or [c.get("ivr_key") or ""])]
+        if mct.norm(c.get("direction")) != "inbound" or str(icfg.get("app_link_key", "2")) not in pressed:
             continue
         code = mct.store_for(c, stores)
         cid = c.get("id") or c.get("call_id")

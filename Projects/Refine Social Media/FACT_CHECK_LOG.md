@@ -446,3 +446,14 @@ Edits:
   - GBP_Waynesboro 6b0497da…: "100th year" → "100th anniversary"; "restored and reopened by 2017" → "reopened, restored, in 2016"; "For the Love" season → A Christmas Story: The Musical, Dec. 4-13. APPLIED.
 Skipped (evergreen/product/history): Culpeper Depot (FB+GBP), Lexington mural (FB+GBP), product posts, Pinterest, YouTube Shorts, weekly-finds posts.
 Unverifiable: "For the Love" season title (second day running; not found on venue site) — removed. Note: venue rentals page lists 385 seats today; "opened with 650 seats" kept as historical.
+
+## 2026-11-29 (Sun) — daily fact-check, 36h window
+
+Posts checked: 12 (Publer scheduled, 11/29 12:10 through 11/30 12:10 ET). Edited: 0. Published-wrong: 0.
+
+Claims re-verified this morning (primary pages, 2026, no cancellation/postponement/date-change notices):
+- Harrisonburg FB 6b049826… + GBP_Harrisonburg 6b04982f… (15:00 11/29): Winter Wonderfest / Holiday Parade Sat Dec 5 2026, 7 PM from Rockingham County Office Building, south on Main St to City Hall, tree lighting in Court Square after, theme "Festival of Lights". Source: https://harrisonburgva.gov/holiday-parade
+- Roanoke FB 6b0498d0… + GBP_Roanoke 6b0498d9… (15:00 11/29): City tree lighting Fri Dec 4 2026 ("this Friday" correct on Sun 11/29), Salem Ave plaza behind the Market Building, ceremony 5:30 PM, lighting 6:20 PM; Dickens of a Christmas 44th year, 6-10 PM Dec 4, 11, 18. Source: https://www.downtownroanoke.org/events/signature-events/dickens-of-a-christmas
+- Waynesboro FB 6b0497d2… + GBP_Waynesboro 6b0497da… (15:00 11/29): A Christmas Story: The Musical, Wayne Theatre, 521 W. Main St, Dec 4 (7 PM) – Dec 13 (2 PM) 2026. Source: https://www.waynetheatre.org/events/a-christmas-story-the-musical . 100th anniversary / 2016 reopening verified 11/27–11/28 runs (waynetheatre.org/about-us; virginialiving.com 6/16/2026).
+Skipped (evergreen/history/product): Culpeper Depot (FB+GBP), Lexington mural (FB+GBP), BrandYouTube Shorts x2 (no dated claims).
+Unverifiable: none.

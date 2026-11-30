@@ -1,6 +1,6 @@
 # Sent mail — last 7 days (iCloud + all other Mail accounts)
 
-_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-11-29 00:12 EST._
+_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-11-30 00:08 EST._
 
 **[zapvp1@me.com]** ### 2026-11-28 12:48 EST — Following up on your early trade-in
 - From: Joshua Davis <zapvp1@me.com>

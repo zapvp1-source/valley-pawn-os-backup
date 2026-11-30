@@ -1,48 +1,48 @@
-# CPU Guard — 2026-11-29 00:10 EST
+# CPU Guard — 2026-11-30 00:12 EST
 
 Native agent com.valleypawn.cpu-guard (bin/cpu_guard.sh), every 5 min. See header of the script.
 
 ## Load
-0:10  up 6 days,  9:28, 1 user, load averages: 5.28 6.29 7.30
+0:12  up 7 days,  9:30, 1 user, load averages: 9.10 9.41 9.83
 
 ## Process states (R=running, U=waiting on disk)
 ```
-  11 R  654 S    1 U 
+   8 R  654 S    4 U 
 1 sort
 1 ps
 1 head
 1 /usr/libexec/rtcreportingd
 1 /usr/libexec/diskimagesiod
 1 /usr/libexec/dasd
-1 /System/Library/PrivateFrameworks/iCloudDriveCore.framework/Versions/A/Support/bird
-1 /System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd
+1 /sbin/launchd
+1 /System/Library/CoreServices/TimeMachine/backupd
 ```
 
 ## Top CPU right now
 ```
  %CPU NI   PID COMM
-112.6  0 79050 /Applications/Google Drive.app/Contents/MacOS/Google Drive
- 38.1  0  1239 /Applications/Parallels Desktop.app/Contents/MacOS//Parallels VM.app/Contents/MacOS/prl_vm_app
- 21.2  0   425 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
- 14.8  0   403 /usr/libexec/dasd
- 10.1  0   729 /System/Library/PrivateFrameworks/iCloudDriveCore.framework/Versions/A/Support/bird
-  7.8  0   726 /System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd
-  7.2  0   679 /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd
-  6.0  0  4099 /usr/libexec/trustd
-  5.1  0   694 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter
-  5.0  0   746 /usr/libexec/rtcreportingd
-  4.2  0   721 /usr/libexec/nsurlsessiond
+140.0  0  1239 /Applications/Parallels Desktop.app/Contents/MacOS//Parallels VM.app/Contents/MacOS/prl_vm_app
+111.4  0 40869 /Applications/Google Drive.app/Contents/MacOS/Google Drive
+ 60.3  0   403 /usr/libexec/dasd
+ 24.7  0   425 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+  8.7  0   428 /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow
+  6.2  0   694 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter
+  5.6  0   433 /usr/libexec/runningboardd
+  3.8  0   746 /usr/libexec/rtcreportingd
+  3.6  0 17249 /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd
+  3.5  0  1120 /usr/libexec/sysmond
+  3.3  0 31816 /bin/bash
 ```
 
 ## Memory
 ```
-total = 6144.00M  used = 4553.00M  free = 1591.00M  (encrypted)
-System-wide memory free percentage: 53%
+total = 5120.00M  used = 4462.19M  free = 657.81M  (encrypted)
+System-wide memory free percentage: 51%
 ```
 
 ## Camera agents (nice should be 10)
 ```
-61350  0   0.0 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /Users
+31762  0   0.0 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /Users
 ```
 
 ## Hot processes (pid, consecutive 5-min samples >150%, %cpu, name)
@@ -71,8 +71,8 @@ drwxr-xr-x@ 9 joshuadavis  staff  288 Nov  7 13:25 tracks
 
 /Users/joshuadavis/.vp-studio/offsync/unified-search:
 total 15987656
-drwxr-xr-x@ 5 joshuadavis  staff         160 Nov 28 05:28 .
+drwxr-xr-x@ 5 joshuadavis  staff         160 Nov 29 05:06 .
 drwxr-xr-x@ 4 joshuadavis  staff         128 Nov  7 13:23 ..
--rw-r--r--@ 1 joshuadavis  staff  8185647104 Nov 28 23:34 index.db
--rw-r--r--@ 1 joshuadavis  staff       32768 Nov 28 23:34 index.db-shm
+-rw-r--r--@ 1 joshuadavis  staff  8185647104 Nov 29 23:42 index.db
+-rw-r--r--@ 1 joshuadavis  staff       32768 Nov 29 23:41 index.db-shm
 ```

@@ -1,5 +1,25 @@
 # Outbound engagement — daily log (newest first)
 
+## 2026-11-29 (daily PREP run, 12:42–13:20 ET, level 1 all pages, Sunday) — picks queued for the next POST-mode chat, nothing published by this run
+- Mode: PREP (per RUNBOOK). Browsed as Joshua Davis only (composer read "What's on your mind, Joshua?" at start and end); never switched into a store page, no Post/Share/Follow clicks. Facebook signed in, no checkpoint, no warnings.
+- Folders not connected at start; device_request_folder_access granted unattended (per 11/10 note).
+- Synced from last night's POST chat (ledger now 98 rows): all 7 queued items posted, removed from QUEUE.json; WATCHLIST last_share → Culpeper 11/29, Waynesboro 11/29, Harrisonburg 11/28; Roanoke Regional Chamber followed_as_page = true.
+- Today's caps already spent by the 00:02–00:14 POST chat: Roanoke, Culpeper, Waynesboro comments. So their new picks are for Mon 11/30.
+- New picks (permalinks opened and confirmed):
+  - Roanoke share → Downtown Roanoke, Inc. (with City of Roanoke), Dickens of a Christmas Night One Fri Dec 4, 6-10pm, tree lighting 6:15pm (posted 11/28 07:47; lapses Mon 11/30 07:45). Roanoke's 11/23 share week is unused, so posting today is fine.
+  - Waynesboro comment → Waynesboro.Com WinterFest recap (posted 11/28 21:38; to 11/30 21:30).
+  - Culpeper comment → Culpeper County Library, BlueCareer skilled-trades spotlight (posted 11/29 10:00; to 12/1 10:00).
+  - Harrisonburg comment → Massanutten Regional Library, yarn painting for young artists (posted ~11:55 today; to 12/1 11:45).
+  - Lexington comment → Lexington & Rockbridge Area Tourism, Candlelight Processional reel share (posted 11:32 today; to 12/1 11:30).
+  - Brand comment → Shenandoah National Park, woolly bear folklore (posted 11/28 13:00; to 11/30 13:00).
+  - Lexington follows (sweep 'Lexington VA church'): St. Patrick Catholic Church (221 W. Nelson St), First Baptist Church of Lexington (103 N Main St).
+- Skipped on purpose: Mill Mountain Zoo ZooChoo history (Giving Tuesday donation ask); CRI Holiday Open House & Tree Lighting today (date-tied); DRI ambassadors tote giveaway, Visit Harrisonburg and HDR Small Business Saturday / Follow Friday giveaway (promos); Waynesboro.Com parade packet pickup (near-repeat of the parade share); DNR regional finals and JMU preview (outside town / game played); News-Gazette staff birthday; SNP Byrd VC closing (closing); BRP Helene reopening (old).
+- Ramp: all pages hold level 1. Share week Mon 11/30 opens for every page; Roanoke's Dickens share counts for 11/23 if posted today, else 11/30.
+- Watchlist: 16 pages re-checked; none newly dormant; no unresolved entries.
+- Reply / follow-back candidates for POST mode: Mark Lyon comment on Valley Pawn-Culpeper (not found last night, carry over); "Synster Gates Fan" mention on Valley Pawn; Kelsey L Iane and 3 others followed Valley Pawn-Lexington (follow back only if offered).
+- Needs a person: none new.
+- Totals this run: comments 0 (5 queued), shares 0 (1 queued), replies 0, follows 0 (2 queued), new pages resolved 0.
+
 ## 2026-11-28 late (POST mode — Joshua: "post", 23:45–00:16 ET)
 - Lexington own-page replies: Goshen debate post (one wrap-up comment: Goshen = town, Goshen Pass = Rt 39 along the Maury) and Pumpkinseeds mural post (wrap-up: Bier's Pharmacy, doctors upstairs, framing shop, mural for Sommersby) + reply to Chris Lavigne's "new facts" note.
 - Shares: Harrisonburg (MRL Stories & Cookies with Mrs. Claus, Sat 12/19 1–2 PM, Central Library), Culpeper (CRI letters to Santa at Hundred Acre Books through 12/6), Waynesboro (Christmas Parade Sat 12/5 6 PM). Facts re-read on each source post.

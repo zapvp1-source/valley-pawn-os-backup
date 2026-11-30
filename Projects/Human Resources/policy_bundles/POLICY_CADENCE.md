@@ -1,5 +1,10 @@
 # Monthly Policy Update ("Policy Day") — the only way policies reach employees
 
+> **UPDATED 2026-11-29 (CEO 11/17): from January 2027 the cycle is — 1st: the update goes to Preston to review; by the 10th: Preston approves
+> or sends changes (nothing goes to staff without his approval on record); the 15th: Policy Day (Gusto + one #policy-announcements post);
+> the 25th: sign-by; the 26th: unsigned names to Preston. Exact steps: POLICY_DAY_RUNBOOK.md "CADENCE CHANGE". December 2026 still releases
+> Tue 12/1 (approved by Preston 11/27). The 25th-cutoff / 26th-preview / 1st-business-day rows in the calendar below apply through December 2026 only.**
+
 Set by Joshua 2026-10-21: "we don't want to continuously blast them with updates, we need a cadence like monthly where they can sign one ack for all new policies and guidelines" · "policy day should include ALL new policies not just compliance policies" · "we need to coordinate all new policy and procedure updates and acknowledgments to the field once a month, not sporadically."
 
 ## The rule

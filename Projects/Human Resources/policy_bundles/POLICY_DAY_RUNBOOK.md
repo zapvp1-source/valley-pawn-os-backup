@@ -3,6 +3,22 @@
 Rules in `POLICY_CADENCE.md` govern. This file is the HOW. Unattended: act, don't ask. Paths are relative to
 `~/Documents/Claude/Projects/`. Base = `Human Resources/policy_bundles/`.
 
+## CADENCE CHANGE — from January 2027 (CEO 2026-11-17, "Preston's approval before we post"; overrides the dates below)
+December 2026 is unchanged (approved by Preston 11/27, releases Tue 12/1). Starting with the January 2027 update:
+- **Cutoff:** items approved by the last day of the previous month.
+- **Phase A, the 1st (or first run on/after the 1st):** build the update for THIS month and email it to **Preston only** (preston@fcfpawn.com,
+  from jdavis@fcfpawn.com via the Mac Mail Sender, PDF attached, NO cc/bcc to Joshua). Subject `<Month> Policy Update — please review and approve`.
+  Body in Joshua's voice, one phone screen: one line per item, "Review and let me know if we're good or what needs changing by the 10th.
+  Goes to the teams in Gusto on the 15th." Also include the planned #policy-announcements text.
+- **Phase B, approval = Preston.** His reply that says approve/approved/good/yes (or "approved after <change>") is the approval
+  (approval_evidence = his message id + words). He sends changes → apply, rebuild, reply once in the same thread with the revised PDF, keep waiting.
+  A change that contradicts a CEO decision on record → hold that item out, record it in state `needs_joshua`, and tell Joshua once (one short email).
+  No reply by the 8th → one nudge in the same thread: "Need your ok on the policy update by the 10th so it can go out on the 15th."
+  No approve by the 14th → send nothing, roll items to next month, tell Joshua once.
+  Joshua may still say "stop"/"hold" at any time; that wins.
+- **Policy Day = the 15th** (next business day if not one). Sign-by = the 25th (same rule). Unsigned list to Preston = the 26th (same rule).
+- The cloud scheduled task "Monthly Policy Update — Preston review & approval" is DISABLED; this runner owns the whole cycle.
+
 ## Fixed facts
 - Signatures go through **Gusto** (Team document with signature, current team + all future hires) using the `gusto-access` skill. Company UUID 15bc2823-564f-4c1a-8464-9b0e7d79d3e8.
 - **Gusto sign-in:** open https://app.gusto.com/payroll_admin in Claude in Chrome. On the login page click "Sign in with Google" and pick jdavis@fcfpawn.com. Never type a password or a code; never use a password manager. If a password or code is asked for: stop, add ONE line to `Life OS/HUMAN_QUEUE.md` ("Gusto wants a code — sign in once with 'Sign in with Google' in Chrome on the Mac and tick Remember this device"), retry next run.

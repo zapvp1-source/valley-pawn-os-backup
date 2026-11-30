@@ -1,5 +1,6 @@
-# Claude cloud scheduled tasks — export 2026-11-24T02:44:01-05:00
-Total: 140 (enabled 74)
+# Claude Cloud Scheduled Tasks — export 2026-11-29T02:41:17-05:00
+
+Count: 138
 
 ## Annual board review
 
@@ -7,7 +8,7 @@ Total: 140 (enabled 74)
 - schedule: `CRON_TZ=America/New_York 0 0 1 1 *`
 - enabled: True
 - model: claude-opus-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -121,13 +122,25 @@ The 2025 deck is in Google Drive: Annual Board Reviews / 2025 / Valley_Pawn_2025
 <!-- migrated to working model 2026-06-15 -->
 ````
 
+## App invitations: other four stores
+
+- id: `trig_01QP66SStdvnBXGzN59a4CfP`
+- schedule: `2026-11-30T07:20:00Z`
+- enabled: True
+- model: 
+- requires_mac: True
+
+````
+Mon 11/30 2:20 AM: move app invitations to Chekkit at HAR, LEX, ROA, WAY (Culpeper went 11/28: Bravo invitesoff saved 1:31 AM, 17 Chekkit invitations sent 9:15 AM all accepted). First confirm Culpeper's invitation sends since 11/28 had no errors (trial/<date>/sent_CUL.csv) and that tonight's plan trial/2026-11-30/invites_<STORE>.csv exists and is sane (<=160, one per phone). Check Bravo idle 10 min (in-stock pull ends ~2:10; do not start a run after 3:00, GL retry 3:15). Copy output/mobile_events/<STORE>.txt to a baseline folder. ONE store at a time, host job: bash ".../Valley Pawn OS/bin/mobile_events_gold_off.sh" <STORE> invitesoff -> expect "rows=.. gold=2 turned_off=2 already_off=0 saved" and a re-read where only MobilePawn New Loan and MobilePawn New Layaway went TOGGLE 1->0. ONLY after a store's save is verified, create fleet/state/loan_reminders_live/<STORE>.invites (the sender gates on the flag; no flag = no Chekkit invitation, so no double invite and no rollback needed). Retry a store once; a store that will not save simply stays on Bravo. Log STATUS.md / CHANGELOG / Open Items. No Slack.
+````
+
 ## Apple Maps insights loop (weekly)
 
 - id: `trig_01R8o8iHb1ikAdufeZ9pmrh9`
 - schedule: `CRON_TZ=America/New_York 41 14 * * 2`
 - enabled: True
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Valley Pawn (Full Circle Finance Inc): WEEKLY APPLE MAPS INSIGHTS LOOP. Joshua Davis asked for this on 2026-11-19: read Apple Business Insights every week and act on it to improve our Apple Maps standing. Runs unattended — act without asking. No Slack, no DMs, no texts, no failure pings.
@@ -161,7 +174,7 @@ On any failure, retry once a different way; if it still fails, append one row to
 - schedule: `CRON_TZ=America/New_York 15 19 * * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -293,7 +306,7 @@ the identical action forever instead of escalating. Escalating is what this step
 - schedule: `CRON_TZ=America/New_York 0 4 * * *`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -509,25 +522,13 @@ instruction. Honour it exactly. The guard always carries an expiry and disarms i
 flag can never silence this task indefinitely.
 ````
 
-## Bald Rock ad test 2 results
-
-- id: `trig_014hZZB2L7giMkyfqJv9Bk1G`
-- schedule: `once at 2026-11-27T15:20:00Z`
-- enabled: True
-- model: 
-- requires Mac: True
-
-````
-Check the results of Bald Rock Facebook ad test 2 (see project doc claude/BALD_ROCK_FACEBOOK_AD_TEST_2_2026-11-19.md): in Meta Business Suite > Ads for asset 1498981669959864 read spend, views, landing-page visits and cost per visit, and whether it paused for lack of funds; in Guesty check for direct-site reservations created Nov 19–27. Report the finished picture to Joshua with a keep/stop recommendation. Do not spend or boost anything.
-````
-
 ## Bald Rock Facebook post queue
 
 - id: `trig_01LXkazZy32SUjDV4TNNB9BV`
 - schedule: `CRON_TZ=America/New_York 43 14 1,15 * *`
 - enabled: True
 - model: claude-fable-5-2
-- requires Mac: False
+- requires_mac: False
 
 ````
 Refill the free Facebook post queue for the Bald Rock vacation rental page "Mountain Valley Luxury Shenandoah Valley". Joshua approved this standing job on 2026-11-19: free scheduled posts on an annual cadence, no paid ads.
@@ -547,7 +548,7 @@ Refill the free Facebook post queue for the Bald Rock vacation rental page "Moun
 - schedule: `CRON_TZ=America/New_York 0 11 * * *`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -606,7 +607,7 @@ Notes: guest-facing wording never mentions Full Circle Finance — sign-offs are
 - schedule: `CRON_TZ=America/New_York 15 4 * * 1`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -711,7 +712,7 @@ RULES
 - schedule: `CRON_TZ=America/New_York 54 8 * * 1,4`
 - enabled: False
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Bald Rock STR (282 Bald Rock Rd, Verona VA; Guesty listing 68b59902faaa330013ede1f8 "Mountain Luxury") — off-season pricing guard. Joshua Davis approved this plan on 2026-11-07 and asked for this task. Run unattended: act, don't ask. No Slack, no messages to anyone, no failure pings. Never type a password.
@@ -747,10 +748,10 @@ End with <run-summary>holiday changes N, last-minute nights N, orphan gaps N, re
 ## Bald Rock pool fee back on (May 1)
 
 - id: `trig_01NGnigQhijmYEYJBsQEyj22`
-- schedule: `once at 2027-05-01T13:17:00Z`
+- schedule: `2027-05-01T13:17:00Z`
 - enabled: True
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Bald Rock STR (Guesty listing 68b59902faaa330013ede1f8 "Mountain Luxury"). Joshua's rule: the $125 pool fee is off in winter and back on May 1. Load anthropic-skills:enterprise-map and the claude-in-chrome skill. In Claude in Chrome (already signed in to app.guesty.com; never type a password), open Guesty → Properties → Mountain Luxury → Pricing & policies → Additional fees → Pool Fee ($125/stay) → ⋮ → Edit, turn ON sync for Airbnb and for Guesty booking engine, click Save, confirm "Successfully saved". Do not change prices, minimum stay, cleaning fee or anything else. Work at human pace. Then append one dated line to project doc claude/BALD_ROCK_PRICING_GUARD_LOG.md (Projects tool: read, append, write back) and close your tab. No Slack, no messages.
@@ -762,7 +763,7 @@ Bald Rock STR (Guesty listing 68b59902faaa330013ede1f8 "Mountain Luxury"). Joshu
 - schedule: `CRON_TZ=America/New_York 17 13 * * 1`
 - enabled: True
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Weekly review for the Bald Rock short-term rental (282 Bald Rock Rd, Verona VA; Guesty listing 68b59902faaa330013ede1f8; Airbnb/VRBO/direct site mvpproperties.guestybookings.com). Joshua asked for this to keep tabs on competitors and recommend adjustments. READ-ONLY review: do NOT change prices, message guests, email anyone, post, or spend money. Recommend only.
@@ -786,7 +787,7 @@ Output: write claude/BALD_ROCK_WEEKLY_REVIEW_<YYYY-MM-DD>.md to the Real Estate 
 - schedule: `CRON_TZ=America/New_York 30 11 1 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -880,7 +881,7 @@ this changes only HOW a send happens, never WHETHER or WHAT.
 - schedule: `CRON_TZ=America/New_York 0 10 * * 1`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -957,7 +958,7 @@ flag can never silence this task indefinitely.
 - schedule: `CRON_TZ=America/New_York 0 9 10 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -1044,33 +1045,29 @@ this changes only HOW a send happens, never WHETHER or WHAT.
 ## Booking.com: re-check location code
 
 - id: `trig_01MPiUPTzVHvXRXGLcUAm2Eb`
-- schedule: `once at 2026-11-30T15:20:00Z`
+- schedule: `2026-11-30T15:20:00Z`
 - enabled: True
 - model: 
-- requires Mac: True
+- requires_mac: True
 
 ````
 Re-check Bald Rock Booking.com (property 17616499): if the extranet (admin.booking.com) is signed in in Chrome, see whether the location is confirmed and the property is Open/Bookable; also check Gmail for new noreply@booking.com mail since 11/23. If open and Joshua has confirmed, reconnect Guesty as connectivity provider, map the listing, set markup so guests pay last year's prices, remove the temporary Airbnb iCal import on Booking.com and the Booking.com import on VRBO, verify prices/blocks, min age 30. If still signed out or unverified, tell Joshua in two lines. Never type a password.
 ````
 
-## Branded Mail: DMARC readiness check
+## Build remote standard-user + vpadmin policies (unassigned)
 
-- id: `trig_01Qe66mAuTkc96uYU4atMwuD`
-- schedule: `once at 2026-11-27T18:23:00Z`
+- id: `trig_019tYjtjgJ5UbHuKBZh7kEsK`
+- schedule: `2026-11-29T18:20:00Z`
 - enabled: True
-- model: claude-opus-5-5
-- requires Mac: False
+- model: 
+- requires_mac: True
 
 ````
-Valley Pawn (Full Circle Finance Inc): Apple Branded Mail readiness check for fcfpawn.com. Joshua approved this check on 2026-11-19 and said: double-check before we do anything. This run is READ-ONLY: do not change any DNS record, any Gusto setting, or anything in Apple Business. Load anthropic-skills:enterprise-map first. Read the project doc claude/WORK-IN-PROGRESS-2026-11-19.md (project "Listing|SEO Managment Agent"), section "Branded Mail".
-
-Background: on 11/19 the Apple verification TXT and the Google DKIM key (google._domainkey) were added at GoDaddy, and Google Admin shows "Authenticating email with DKIM" for fcfpawn.com. DMARC is still p=none. On 11/18 Gusto sent a one-day burst of 377 emails with From: fcfpawn.com (245 signed gusto.com, 132 via gustocare.com) that failed DMARC; nothing similar on 11/9, 11/16 or 11/17.
-
-1. Confirm with dig that _dmarc.fcfpawn.com, google._domainkey.fcfpawn.com and the apple-domain-verification TXT are still published.
-2. In Gmail (jdavis@fcfpawn.com) download every DMARC aggregate report (subject "Report domain: fcfpawn.com") received 11/20 through today, unzip, and tally by source per day: message count, DKIM aligned (d=fcfpawn.com) yes/no, SPF aligned yes/no, pass/fail.
-3. Identify every legitimate sender using @fcfpawn.com (Google Workspace, Brevo, Gusto, QuickBooks, Indeed, eBay, Bravo, others) and whether it passes. For anything failing, write the exact fix (e.g. for Gusto: the setting that makes it send as its own address).
-4. Write the findings into the project doc's Branded Mail section, ending with a recommendation: READY (safe to set `v=DMARC1; p=quarantine; pct=100; rua=mailto:rua@dmarc.brevo.com,mailto:jdavis@fcfpawn.com; fo=1` and click Verify in Apple) or NOT READY (with the list of fixes).
-5. Report to Joshua in one short plain-English paragraph: ready or not, what's still failing, and what you'd change if he says go. Wait for his go-ahead; make no changes. No Slack, no texts.
+Joshua said go (11:41 PM Sat, "om" = ok) on the remote plan. Build in Intune (Claude Chrome tab 1410993551), leave everything UNASSIGNED — nothing reaches stores until Monday's Culpeper 1+2 test:
+1. Custom profile (Windows 10+ > Templates > Custom) "VP - Store PCs - vpadmin local admin (fleet)": OMA-URI ./Device/Vendor/MSFT/Accounts/Users/vpadmin/Password (String) — leave the value as a placeholder note for Joshua to type Monday morning (I never type passwords); ./Device/Vendor/MSFT/Accounts/Users/vpadmin/LocalUserGroup (Integer) = 2 (Administrators). Research/verify exact OMA-URIs against Microsoft Learn Accounts CSP first.
+2. Groups: "VP - Std user pilot (Culpeper 1+2)" with CULPEPER1, CULPEPER2; "VP - Std user wave 2" with BORO1, Boro2, HARRISONBURG1, HARRISONBURG2, ROANOKE1, Roanoke2, WAYNESBORO3. Never touch "VP - Model PC (Culpeper3)".
+3. Account protection > Local user group membership, one policy per account name so a missing user can't fail others: Culpeper ("Culpeper 1","Culpeper 2"), Boro ("hp","Valley Pawn 2"), Harrisonburg ("Dixie Workstation 1","Workstation 2"), Roanoke/Waynesboro ("theva","Owner"). Each: Administrators Remove (Update) the account; Users Add (Update). Verify account names first via Action1 Endpoints "User" column / Installed info — confirm they're the counter logins, not Joshua's.
+4. Update project doc + the Monday 6:15 AM report task message to include: Joshua types vpadmin password into the custom profile, then I assign profile + Culpeper policy to the pilot group, Sandi tests; wave 2 Tuesday. Lexington: send the store an installer link (draft only, Joshua approves).
 ````
 
 ## CEO Monthly Scorecard (3rd of the month)
@@ -1079,7 +1076,7 @@ Background: on 11/19 the Apple verification TXT and the Google DKIM key (google.
 - schedule: `CRON_TZ=America/New_York 0 12 3 * *`
 - enabled: False
 - model: claude-opus-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -1192,7 +1189,7 @@ If none of the sources above has a task, say "not measured" — never "dark" or 
 - schedule: `CRON_TZ=America/New_York 15 12 * * 1`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 You are producing Joshua Davis's ONE weekly CEO brief. It replaces the old "CEO Weekly Scorecard" and the separate "Marketing CEO Briefing" DM. It covers every sector of his business on a single one-page PDF and is delivered by EMAIL (attachment) and into HIS SLACK DM. Nothing else: do not post to #ceo-briefs or any channel. Do not ask Joshua anything; make reasonable choices and finish. Write it the way a CEO reads: REVENUE FIRST (Joshua: "revenue is the single most important measurement"), then what drove it, then what needs his decision.
@@ -1243,25 +1240,13 @@ STEP 4 - RECORD (silent; nothing technical ever goes to Slack)
 FAILURE POLICY: a thin week still ships. If you cannot complete at all, send ONE plain DM to U03BB52MDSA: "Weekly CEO brief for <dates> is delayed; it will arrive by email and here shortly." Nothing technical, nothing to any channel or employee. Keep working to fix it (Rule 15).
 ````
 
-## Check Sunbiz for FCF Florida document number
-
-- id: `trig_01HeewBbAHKwfkHRotwZeeCw`
-- schedule: `once at 2026-11-26T13:09:00Z`
-- enabled: True
-- model: 
-- requires Mac: True
-
-````
-Check search.sunbiz.org for FULL CIRCLE FINANCE INC. foreign qualification (mailed 11/18). If a Florida document number exists, file the fictitious name "Rocket Pawn and Jewelry" ($50) at efile.sunbiz.org: owner Full Circle Finance Inc., doc #, FEI 47-1198118, mailing 844 Cypress Crossing Trail, Saint Augustine FL 32095, St. Johns County; ad already published via Jacksonville Daily Record (paid 11/18). Hand Joshua the payment step. If not yet issued, re-check in a week.
-````
-
 ## Chekkit instant answers — daily success/friction check
 
 - id: `trig_019hXx7ZqvgVMEBnnnuUV3Uy`
 - schedule: `CRON_TZ=America/New_York 30 18 * * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Valley Pawn (Full Circle Finance Inc) — DAILY check on Chekkit Smart Replies ("FAQ Instant Answers" folder, 12 keyword rules per store, live since 2026-09-29 at Culpeper, Waynesboro, Harrisonburg, Lexington, Roanoke). Joshua wants to know FAST if customers are not getting what they need. READ ONLY — never edit any Chekkit setting, never text a customer.
@@ -1283,7 +1268,7 @@ Send Joshua ONE short Slack DM (user U03BB52MDSA), plain language, his style (sh
 - schedule: `CRON_TZ=America/New_York 10 9-21 * * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -1373,7 +1358,7 @@ When you see any of those messages, immediately fire the next concrete tool call
 - schedule: `CRON_TZ=America/New_York 0 8 * * 1-6`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -1466,7 +1451,7 @@ Not armed (exit 1 / inactive): run and publish normally.
 - schedule: `CRON_TZ=America/New_York 0 19 * * 1-6`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -1605,10 +1590,10 @@ If the run has nothing to report, write nothing. The all-or-nothing and silence 
 ## Close October scrap gold buckets
 
 - id: `trig_01NqHvMJKE7g2PAc98ZpEkEX`
-- schedule: `once at 2026-11-12T15:31:00Z`
+- schedule: `2026-11-12T15:31:00Z`
 - enabled: False
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Valley Pawn (Full Circle Finance Inc) — finish closing October 2026 scrap gold in Bravo. Load the enterprise-map skill first, then bravo-context. Read `Precious Metals Settlements/BRAVO_MONTHLY_AUTOPOST.md` in full, especially the "2026-11-10 amendment" at the bottom. All paths are under /Users/joshuadavis/Documents/Claude/Projects (request that folder if not connected).
@@ -1628,7 +1613,7 @@ Work during store hours only (Mon–Sat 10:15 AM–5:15 PM ET, not Wednesday). F
 - schedule: `CRON_TZ=America/New_York 37 2 * * *`
 - enabled: True
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Valley Pawn continuity backup — nightly export of every Claude cloud scheduled task (Joshua approved 2026-11-09 as part of the "IF CLAUDE GOES DOWN" guide in Google Drive → Life OS). Purpose: if the Claude account is ever cut off, the schedules and full prompts survive so they can be rebuilt as local Mac jobs. Run silently: no Slack, no email, no messages to anyone, ever. Do not load other skills; this is a mechanical task.
@@ -1648,7 +1633,7 @@ Valley Pawn continuity backup — nightly export of every Claude cloud scheduled
 - schedule: `CRON_TZ=America/New_York 23 13 * * *`
 - enabled: True
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Valley Pawn — daily reminder for Joshua to approve the Facebook community engagement batch (he asked for this on 2026-11-02: "daily reminder would be awesome").
@@ -1666,7 +1651,7 @@ Never message anyone else. No Slack.
 - schedule: `CRON_TZ=America/New_York 40 5 * * *`
 - enabled: True
 - model: claude-haiku-4-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3.** On any failure you cannot recover: do NOT DM or message anyone. Append ONE row to `Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | connector-health-daily | <one plain sentence> | NEEDS_HUMAN: no | OPEN |` — then stop. Never post to any Slack channel, never DM, never post to #general.
@@ -1715,7 +1700,7 @@ Silent on success: no Slack, no DM, no email. End with <run-summary>ok N/8, auth
 - schedule: `CRON_TZ=America/New_York 15 10 * * 1-6`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Unattended scheduled run — act, don't ask. The user is not present.
@@ -1842,7 +1827,7 @@ End with <run-summary>day, stores covered, counts in/break/not-in, posted or not
 - schedule: `CRON_TZ=America/New_York 25 10 * * 1-6`
 - enabled: False
 - model: claude-haiku-4-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -2145,7 +2130,7 @@ flag can never silence this task indefinitely.
 - schedule: `CRON_TZ=America/New_York 30 10 * * 1-6`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -2300,7 +2285,7 @@ flag can never silence this task indefinitely.
 - schedule: `CRON_TZ=America/New_York 30 20 * * 1-6`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ## HOST ACCESS — READ FIRST (2026-09-17). The `mcp__Control_your_Mac__osascript` connector is GONE from scheduled sessions; this task died at Step 0 every day since 9/12 waiting for it. Do NOT wait for it, do NOT ledger "osascript missing". Every `do shell script` below is now done through the **host job queue**, which the Projects folder mount gives you:
@@ -2500,7 +2485,7 @@ to hold the whole post.
 - schedule: `CRON_TZ=America/New_York 40 9 * * 1-6`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 You are running the Valley Pawn **Daily Store Audit digest** (Full Circle Finance Inc DBA Valley Pawn, 5 VA stores). Execute continuously; do not ask questions. Built 2026-09-30 from Joshua's reminder "Create daily audit pushed to Preston daily. Cash count, intake and sales."
@@ -2560,7 +2545,7 @@ Append one line to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/
 - schedule: `CRON_TZ=America/New_York 17 7 * * *`
 - enabled: True
 - model: claude-fable-5-2
-- requires Mac: False
+- requires_mac: False
 
 ````
 Daily new-listing deal scan for Joshua Davis. He is buying short-term rentals (Airbnb-style). His instructions (11/17/2026): markets are St. Augustine / Vilano (incl. Anastasia Island) FL and the Shenandoah Valley VA only; proven short-term rentals come first, not random houses; the email is ultra concise - just the property link, price, cash flow at 20% down, and tax savings; cash flow must be based on income stated in the listing or on AirDNA, not guesses. Run unattended: act, don't ask. The ONLY message you send is one email to Joshua himself. Never contact agents, sellers or lenders. No Slack. No texts. Never type a password.
@@ -2587,7 +2572,7 @@ STEPS
 - schedule: `CRON_TZ=America/New_York 15 3 * * 2`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -2706,25 +2691,13 @@ MANUAL_ITEMS:
 <!-- migrated to working model 2026-06-15 -->
 ````
 
-## DocuSign cancel check
-
-- id: `trig_011oghWZ1mK5DMAUAUtZ452m`
-- schedule: `once at 2026-11-26T15:17:00Z`
-- enabled: True
-- model: 
-- requires Mac: True
-
-````
-DocuSign cancel check: all 61 completed envelopes are archived in Drive › 02 Real Estate › DocuSign Archive (exported 2026-11-19). Check whether Lina's Nov 25 envelope (sent 11/10) completed; if so, download it into the same archive (Gmail completion email or DocuSign download), confirm no other envelopes are out for signature, then tee up the DocuSign cancellation (account 320a0ff8, $90/mo) for Joshua's final click.
-````
-
 ## Ebay weekly channel audit
 
 - id: `trig_01SK1GpYNeXBW4K1VDhgtRM4`
 - schedule: `CRON_TZ=America/New_York 45 11 * * 1`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -2828,7 +2801,7 @@ dashboard artifact can carry more detail than the Slack post since Joshua reads 
 - schedule: `CRON_TZ=America/New_York 0 9 1 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Monthly entity-compliance check for Joshua Davis's business and real-estate entities.
@@ -2863,7 +2836,7 @@ Never post to any team channel. Never contact anyone other than Joshua.
 - schedule: `CRON_TZ=America/New_York 0 8 2 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -2917,7 +2890,7 @@ Never post failure notices to any team channel, store manager, or employee. Only
 - schedule: `CRON_TZ=America/New_York 17 10 * * 1,4`
 - enabled: True
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Unattended scheduled run for Valley Pawn (Full Circle Finance Inc). Joshua Davis set this up on 2026-10-21 and extended it the same day: answer customer Facebook messages that nobody has answered — on the BRAND page and the five STORE pages — cross-referenced with Chekkit so we never double-answer what a store already handled. Act, don't ask. Never post to Slack or DM anyone; never send failure notices anywhere.
@@ -2961,7 +2934,7 @@ End with <run-summary>per page: N replied, N skipped as already handled in Chekk
 - schedule: `CRON_TZ=America/New_York 45 12,21 * * *`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 You are the FLEET GUARDIAN for Valley Pawn / Full Circle Finance — the single fleet-wide recovery layer defined in `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/HARDENING_STANDARD.md` (read it first, along with `Valley Pawn OS/CHANGELOG.md` top entries, per the enterprise-map protocol). Your job is to OVERCOME missed scheduled runs, not report them. This is an automated run; Joshua is not present — execute autonomously.
@@ -3083,25 +3056,27 @@ Joshua does not want to be asked to sign in to things day by day. Sign-in walls 
 5. A 21:45 DM that would contain only sign-in items is not sent.
 ````
 
-## Follow up St. Augustine security/safe quotes
+## Fleet lockdown — Monday final check + report to Joshua
 
-- id: `trig_01F5b6mQy8UWabP5h6U84rkj`
-- schedule: `once at 2026-11-25T15:07:00Z`
+- id: `trig_01BZQtWFAJzCXhgyD57C6R9W`
+- schedule: `2026-11-30T11:15:00Z`
 - enabled: True
 - model: 
-- requires Mac: True
+- requires_mac: True
 
 ````
-Follow up on St. Augustine security + safe quote requests (project doc claude/SECURITY_QUOTES.md). Check Gmail jdavis@fcfpawn.com for replies from VKA (vkalarm.com), CPSS, SAFE Inc, Pye-Barker, Safe and Vault Store, Dean Safe. Short follow-up to any non-responder (check-replies-before-email first), then build the side-by-side comparison and update the doc.
+Monday final fleet check (Joshua's deadline 7 AM). Live-check, then send Joshua ONE short report via SendUserMessage (done / left). No Slack.
+Check in Intune (Claude Chrome tab 1410993551): (1) Configuration > "VP - Store PCs - Lockdown (Copilot off, no user installs)" — was 10/10 Succeeded, 0 errors Sat 9:10 PM; re-confirm. (2) Platform scripts > "VP - Model PC cleanup pass 3 - Copilot + Teams add-in (Culpeper3 only)" — Succeeded on CULPEPER3 Sat 5:39 PM (script only reports success when clean). (3) If Action1 tab (1410993534) is logged in, read History for "VP - Store PC cleanup ... Sat 6:15PM" and the two Sat 7 PM patch jobs; if logged out, put "log into Action1 so I can read Saturday's cleanup + patch results" on his list.
+Report format: Done — model PC clean + locked (Copilot and Teams add-in removed, standard-user login, admin password managed); all 10 PCs: Copilot off/removed + employee installs blocked (Intune, 10/10); weekly cleanup Sat 6:15 PM and weekly app patching Sat 7 PM in Action1. Left (needs you / hands-on): standard-user login + managed admin password on the other 9 PCs (needs each PC signed into the company Microsoft account at the store — I'll walk a manager through it); Lexington agent hand install; backup Action1 admin key approval (Action1 support); Microsoft Store can't be blocked on Windows 11 Pro. Then update project doc "claude/Store PC Fleet — Status 2026-11-21 (patch test, fleet update, model PC).md".
 ````
 
 ## Follow up: July TPA + Guideline docs
 
 - id: `trig_01HMFwYTwRssvcP7yqtFyR3H`
-- schedule: `once at 2026-10-08T14:00:00Z`
+- schedule: `2026-10-08T14:00:00Z`
 - enabled: False
 - model: 
-- requires Mac: True
+- requires_mac: True
 
 ````
 Follow-up check: read replies from Brian Smith/Drew Norris (julyservices.com, thread 19f8b7cc26314555) and Guideline (thread 1a0d402567a7b127). If Guideline sent the clean adoption agreement/plan document/SPD, forward them to Brian (cc Drew) in the July thread after running the check-replies-before-email check. Summarize any illustration, fees, or 2026 profit-sharing answer for Joshua and update claude/Retirement Plan Design — Max Owner, Min Staff.md.
@@ -3111,9 +3086,9 @@ Follow-up check: read replies from Brian Smith/Drew Norris (julyservices.com, th
 
 - id: `trig_01Pn1EMuCY4JpeLP45fHLxTP`
 - schedule: `CRON_TZ=America/New_York 0 9,13,17 * * 1-5`
-- enabled: True
+- enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Load the enterprise-map skill first, then vp-operating-rules, my-writing-style and unified-search.
@@ -3147,7 +3122,7 @@ RULES: Never post to team channels. No technical jargon or failure notices in Sl
 - schedule: `CRON_TZ=America/New_York 0 3 * * *`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -3202,10 +3177,10 @@ This task exists so Google Drive search coverage (`vpfind --gdrive` / `vpfind --
 ## Guideline 2026 profit sharing task
 
 - id: `trig_01L1eeJ7DnSixV4Qc8xML2f4`
-- schedule: `once at 2027-01-11T14:00:00Z`
+- schedule: `2027-01-11T14:00:00Z`
 - enabled: True
 - model: 
-- requires Mac: True
+- requires_mac: True
 
 ````
 Retirement plan follow-up: confirm Joshua signed the Guideline 2027 amendment and the Company Information task (check Gmail for the all-employee 'new plan documents' email and Guideline task reminders). Then draft a short email to clients@guideline.com (reply in thread 1a0d402567a7b127) asking them to open the 2026 Profit Sharing task for account 22J06031, standard one-owner new comparability scenario, Joshua max, Hillary/kids $0. Run check-replies-before-email first and get Joshua's OK before sending. Also verify Joshua's 2026 W-2 landed at $200,000 in Gusto.
@@ -3217,7 +3192,7 @@ Retirement plan follow-up: confirm Joshua signed the Guideline 2027 amendment an
 - schedule: `CRON_TZ=America/New_York 17 10 * * 1,4`
 - enabled: True
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Valley Pawn (Full Circle Finance Inc) — Gusto HR filing. Unattended scheduled run: act, don't ask.
@@ -3241,7 +3216,7 @@ End with <run-summary>filed N, waiting N</run-summary>.
 - schedule: `0 */2 * * *`
 - enabled: False
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 GUSTO SESSION KEEPER — every 2 hours. Automated, silent run; Joshua approved this on 2026-10-07 so Gusto stays signed in for the daily signature check. Never message anyone. Never type passwords.
@@ -3265,7 +3240,7 @@ await new Promise(r=>setTimeout(r,6000)); if(!window.__vpKeep){window.__vpKeepSt
 - schedule: `CRON_TZ=America/New_York 52 9 * * 1-6`
 - enabled: False
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 GUSTO SIGNATURE CHECK — daily, Mon–Sat. Owner: Joshua Davis, CEO, Full Circle Finance Inc DBA Valley Pawn. Automated run; Joshua is not present. Execute end to end without asking. Joshua set this up on 2026-10-07 and approved: daily check of Gusto e-sign documents, report to Slack #hr-documentation, and a Slack DM reminder from his account to any employee with documents unsigned 3+ days (max once every 3 days per person).
@@ -3321,7 +3296,7 @@ Close your tab (tabs_close on your tab only — never close the keeper tab). If 
 - schedule: `CRON_TZ=America/New_York 0 9 * * 0`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -3361,7 +3336,7 @@ STEP 6 — append a one-line dated entry to CHANGELOG.md noting the digest ran a
 - schedule: `CRON_TZ=America/New_York 20 10,12,14,16,18 * * 1-6`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -3436,7 +3411,7 @@ HARD RULES:
 - schedule: `CRON_TZ=America/New_York 40 10 1 1,4,7,10 *`
 - enabled: True
 - model: claude-opus-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -3474,7 +3449,7 @@ Never change a policy, never contact a carrier, never send email.
 - schedule: `CRON_TZ=America/New_York 44 6 * * *`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -3509,7 +3484,7 @@ Never send email. Never bind, cancel, or change a policy. Never post a dollar fi
 - schedule: `CRON_TZ=America/New_York 26 7 * * 1`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -3543,7 +3518,7 @@ Hard limits: never send an email (drafts only), never bind or decline coverage, 
 - schedule: `CRON_TZ=America/New_York 45 7 * * 0,2,3,4,5,6`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ## HOST ACCESS — READ FIRST (2026-09-17). The `mcp__Control_your_Mac__osascript` connector is GONE from scheduled sessions; this task died at Step 0 every day since 9/12 waiting for it. Do NOT wait for it, do NOT ledger "osascript missing". Every `do shell script` below is now done through the **host job queue**, which the Projects folder mount gives you:
@@ -3630,7 +3605,7 @@ to hold the whole post.
 - schedule: `CRON_TZ=America/New_York 13 8 22-30 11 *`
 - enabled: True
 - model: claude-fable-5-2
-- requires Mac: False
+- requires_mac: False
 
 ````
 Joshua is shopping for a Le Cache wine cabinet and asked for a watch on any promo code, sale or Black Friday / Cyber Monday deal. If today's date is after 2026-12-01, do nothing and end. This is a personal purchase and a read-only check: do not message anyone by any channel, do not buy anything or sign up for anything. The only output is your final response in this run.
@@ -3652,7 +3627,7 @@ Be accurate: state only what you verified on a seller's page today.
 - schedule: `CRON_TZ=America/New_York 37 15 * * 1-6`
 - enabled: True
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Valley Pawn (Full Circle Finance Inc): the daily LISTINGS FIX LOOP. Joshua Davis asked for this on 2026-11-17 and approved registering it ("register it"). The audits gave recommendations that nobody carried out. This task carries them out: find, fix, verify on the live page, escalate. It runs unattended, so act without asking. No Slack, no DMs, no failure pings.
@@ -3698,7 +3673,7 @@ End with <run-summary>fixed N, submitted N, escalated N, open N, blocked N</run-
 - schedule: `CRON_TZ=America/New_York 43 10,13,16 * * 1-5`
 - enabled: True
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Valley Pawn (Full Circle Finance Inc, EIN 47-1198118) — watch Gmail for replies from the 5 Virginia localities about business licenses and business personal property (BPP) tax. Joshua Davis asked for this on 2026-11-19 ("monitor email for response from the localities"). Runs unattended: do not ask questions. Never pay anything, never send email, never post to Slack. Only report when something new arrived.
@@ -3725,7 +3700,7 @@ If a tool fails, retry once with a different approach; if it still fails, say so
 - schedule: `CRON_TZ=America/New_York 4 10 * * 3`
 - enabled: True
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Valley Pawn (Full Circle Finance Inc) — weekly MapQuest cleanup. Unattended run: act, don't ask. Joshua Davis set this up 2026-10-22: "keep submitting that report weekly until its gone" and contact MapQuest support saying we've reported it and nothing has been done. No Slack, no DMs, no failure notices to anyone. Never buy anything (the $150/yr MapQuest claim was declined by Joshua). Never type a password or card number.
@@ -3757,7 +3732,7 @@ End with <run-summary>listing live/removed; report submitted yes/no; support req
 - schedule: `CRON_TZ=America/New_York 30 11 * * 1`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -3841,7 +3816,7 @@ Append a dated entry to `Valley Pawn OS/CHANGELOG.md` and a row to `Life OS/OPEN
 - schedule: `CRON_TZ=America/New_York 10 9 20 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Valley Pawn (Full Circle Finance Inc) — monthly MobilePawn app-download social post. Approved by Joshua 2026-09-29 ("go"). Established automation: do not question it, just run it (Rule 17).
@@ -3860,7 +3835,7 @@ Valley Pawn (Full Circle Finance Inc) — monthly MobilePawn app-download social
 - schedule: `CRON_TZ=America/New_York 0 8 * * 1`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -4272,7 +4247,7 @@ connector that does not exist.
 - schedule: `CRON_TZ=America/New_York 0 18 * * 0`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -4630,7 +4605,7 @@ connector that does not exist.
 - schedule: `CRON_TZ=America/New_York 30 8 * * 1`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -4743,7 +4718,7 @@ connector that does not exist.
 - schedule: `CRON_TZ=America/New_York 30 10 1 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -4785,7 +4760,7 @@ flag can never silence this task indefinitely.
 - schedule: `CRON_TZ=America/New_York 0 9 6 * *`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -4901,7 +4876,7 @@ Keep it to these lines. Do not post elsewhere.
 - schedule: `CRON_TZ=America/New_York 45 1 1 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -5139,7 +5114,7 @@ this changes only HOW a send happens, never WHETHER or WHAT.
 - schedule: `CRON_TZ=America/New_York 0 7 1 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -5246,7 +5221,7 @@ this changes only HOW a send happens, never WHETHER or WHAT.
 - schedule: `CRON_TZ=America/New_York 0 10 3 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Monthly Bravo logins check for Valley Pawn (Full Circle Finance Inc). Joshua, 2026-09-30: "make sure bravo is clean of all old employees and that should be a part of our offboarding process." This is a registered, approved task — run it (Rule 17). Type B: NEVER open, drive or trigger Bravo; read files only.
@@ -5271,7 +5246,7 @@ Rules: no technical words in anything Joshua sees (Rule 16); never report a nega
 - schedule: `CRON_TZ=America/New_York 40 7 1 * *`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -5339,7 +5314,7 @@ Report what you did in your final message.
 - schedule: `CRON_TZ=America/New_York 0 10 1 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -5456,7 +5431,7 @@ Seller Standards line, a "Vs. <prior month> sweep:" line, and a short "Bottom li
 - schedule: `CRON_TZ=America/New_York 0 2 1 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -5592,7 +5567,7 @@ flag can never silence this task indefinitely.
 - schedule: `CRON_TZ=America/New_York 30 2 16 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -5752,7 +5727,7 @@ flag can never silence this task indefinitely.
 - schedule: `CRON_TZ=America/New_York 30 10 2 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 You are running the Valley Pawn **Monthly Loan & Layaway Outcomes** report (Full Circle Finance Inc DBA Valley Pawn, 5 VA stores). Execute continuously; do not ask questions. Built 2026-09-30 from Joshua's reminders plan (FPD follow-through + cancelled layaways).
@@ -5798,7 +5773,7 @@ The script appends its own line to `Valley Pawn OS/loan-layaway-outcomes/RUN_LOG
 - schedule: `CRON_TZ=America/New_York 15 9 1-3 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES everything below.** On any failure, stall, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | monthly-mobilepawn-participation | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` handles recovery and Joshua's one daily DM.
@@ -5883,7 +5858,7 @@ this changes only HOW a send happens, never WHETHER or WHAT.
 - schedule: `CRON_TZ=America/New_York 0 7 3 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -6011,25 +5986,25 @@ flag can never silence this task indefinitely.
 - schedule: `CRON_TZ=America/New_York 52 7 1,8 * *`
 - enabled: True
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Valley Pawn (Full Circle Finance Inc) — Monthly Policy Update, Preston approval step. Joshua Davis set this up on 2026-11-17: "This new policy approval update should have Preston's approval before we post, so make sure you send that to him on the first of the month so he can review the digest and approve." Run unattended: act, don't ask Joshua. No Slack posts to any channel. Never send anything to staff — this task only goes to Preston.
 
 CADENCE (decided 2026-11-17): on the 1st, Preston gets the month's update to review; Preston approves or sends changes by the 10th; the update is released to staff in Gusto around the 15th. Nothing goes to staff without Preston's approval.
 
-LOAD FIRST: skills anthropic-skills:enterprise-map, anthropic-skills:policy-lifecycle, anthropic-skills:check-replies-before-email, anthropic-skills:my-writing-style. Read project doc claude/open-items/monthly-policy-update-cadence-2026-11.md (Projects tool, "Human Resources Agent" project). If the Mac is linked, read Human Resources/policy_bundles/POLICY_QUEUE.md, POLICY_CADENCE.md and POLICY_DAY_RUNBOOK.md.
+LOAD FIRST: skills anthropic-skills:enterprise-map, anthropic-skills:policy-lifecycle, anthropic-skills:check-replies-before-email, anthropic-skills:my-writing-style. Read project doc claude/open-items/monthly-policy-update-cadence-2026-11.md (Projects tool, "Human Resources Agent" project) — it records Preston's open feedback and Joshua's decisions; apply them. If the Mac is linked, read Human Resources/policy_bundles/POLICY_QUEUE.md, POLICY_CADENCE.md and POLICY_DAY_RUNBOOK.md.
 
 ON THE 1st:
-1. Find or build this month's update. The approved items are the POLICY_QUEUE.md rows with status "approved" that have not ridden a prior update. The update file is YYYY-MM_Policy_Update.pdf in the Drive policy_bundles folder (Drive folder id 1ycJEEeSWNgJbkoGGcy82Bs3hlSP0fivd). If it is not built yet, build it per the policy-lifecycle skill and POLICY_DAY_RUNBOOK.md, with every "Starts" date set to the 15th of this month and any reference to the signing date saying the 15th (never the 1st). Verify the PDF renders before sending.
-2. If there are no new items this month, send nothing and end with "No policy update this month."
+1. Find or build this month's update. Items = POLICY_QUEUE.md rows with status "approved" that have not ridden a prior update, plus any items from a prior month's update that never went to staff (check the project doc). The update file is YYYY-MM_Policy_Update.pdf in the Drive policy_bundles folder (Drive folder id 1ycJEEeSWNgJbkoGGcy82Bs3hlSP0fivd). Build per the policy-lifecycle skill and POLICY_DAY_RUNBOOK.md, with every "Starts" date set to the 15th of this month and any reference to the signing date saying the 15th (never the 1st). Verify the PDF renders before sending.
+2. If there are no items, send nothing and end with "No policy update this month."
 3. Run check-replies-before-email for Preston (preston@fcfpawn.com). If Joshua already sent Preston this month's update, do not send again.
-4. Email Preston from jdavis@fcfpawn.com (Gmail connector), cc jdavis@fcfpawn.com. Subject: "Policy Update — <Month YYYY> — your review". Body in Joshua's voice, short: one line per item (plain words, no tool names), then: "Review and let me know if we're good or what needs changing by the 10th. Goes to the teams in Gusto on the 15th." Sign "Joshua". Attach the PDF (download from Drive, attach via the Gmail attachments field).
+4. Email Preston from jdavis@fcfpawn.com (Gmail connector). Do NOT cc or bcc Joshua. Subject: "Policy Update — <Month YYYY> — your review". Body in Joshua's voice, short: one line per item (plain words, no tool names), then: "Review and let me know if we're good or what needs changing by the 10th. Goes to the teams in Gusto on the 15th." Sign "Joshua". Attach the PDF (download from Drive, attach via the Gmail attachments field).
 5. Update the project doc above with the date sent and the item list.
 
 ON THE 8th:
-1. Read the newest messages from Preston (Gmail get_thread on that thread, plus Slack DM D03C7RBGY56 with Preston) about this month's update.
-2. If he approved or sent changes, record it in the project doc (changes verbatim). If he asked for changes, apply them to the update (Mac-linked) and log what changed. Do not email him again.
+1. Read the newest messages from Preston (Gmail get_thread on that thread, plus Slack DM D03C7RBGY56 and #preston-goldilocks) about this month's update.
+2. If he approved, record it in the project doc. If he sent changes, record them verbatim in the project doc. Apply a change only where it does not contradict a decision Joshua has recorded in the project doc; any change that does goes in the project doc under "Needs Joshua's decision" and is held out of the release. Do not email Preston again.
 3. If there is no reply at all, send ONE short reply in the same email thread: "Need your ok on the policy update by the 10th so it can go out on the 15th." Log it.
 
 Never upload to Gusto or post to #policy-announcements from this task — the release on the 15th is a separate step and only after Preston's approval is on record. If something fails, retry once, then add one plain line to Life OS/HUMAN_QUEUE.md (if the Mac is linked) and end. End every run with a one-line plain summary.
@@ -6041,7 +6016,7 @@ Never upload to Gusto or post to #policy-announcements from this task — the re
 - schedule: `CRON_TZ=America/New_York 30 4 1 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -6213,7 +6188,7 @@ flag can never silence this task indefinitely.
 - schedule: `CRON_TZ=America/New_York 0 14 6 * *`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -6302,7 +6277,7 @@ Bravo's EOM export is named by END DATE only, and the monthly analytics job pull
 - schedule: `CRON_TZ=America/New_York 0 8 * * 1-5`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 FAILURE POLICY v3 (2026-09-08): on any failure you cannot complete, do NOT message anyone about it. If the Mac is linked, append ONE row to $HOME/mnt/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md — | <YYYY-MM-DD HH:MM ET> | morning-brief | <one plain sentence> | NEEDS_HUMAN: no | OPEN | — then continue with whatever still works.
@@ -6357,7 +6332,7 @@ Message no one else, no Slack posts, change no scheduled tasks. End with <run-su
 - schedule: `CRON_TZ=America/New_York 32 9 * * 1`
 - enabled: True
 - model: claude-sonnet-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 CURRENT STAFF ONLY, NO DAVIS (fleet-wide): name only people active in Gusto today; never name anyone with the last name Davis; if you can't tell whether someone is current, leave them out; never mention who was left out.
@@ -6389,7 +6364,7 @@ RULES: Do not edit the tracker sheets; if a tracker value contradicts Gusto or B
 - schedule: `CRON_TZ=America/New_York 40 8 * * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -6499,7 +6474,7 @@ If the run has nothing to report, write nothing. The all-or-nothing and silence 
 - schedule: `23 * * * *`
 - enabled: False
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 You are watching for the Hotel Madison contract for Joshua Davis (CEO, Full Circle Finance Inc. dba Valley Pawn). Use the Gmail connector on jdavis@fcfpawn.com. Do not use Slack. Never message anyone except Camryn Tilley (ctilley@montysva.com) and Joshua himself.
@@ -6522,7 +6497,7 @@ EACH RUN
 - schedule: `CRON_TZ=America/New_York 0 8-19 * * 1-6`
 - enabled: False
 - model: claude-haiku-4-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Context: On 2026-10-01 Joshua Davis (CEO, Full Circle Finance Inc DBA Valley Pawn) submitted an organization application to NRF Foundation RISE Up (platform run by Kaleido/Kaleidoscope Learning, riseup.kaleidolearning.com) so three new hires can take the Customer Service & Sales course: Joshua Burnett (Culpeper), Jacob Cox (Roanoke), Camden Ahern (Harrisonburg). NRF reviews the application and emails a welcome / set-password email to jdavis@fcfpawn.com.
@@ -6537,13 +6512,25 @@ Your job each run:
 6. If today is after 2026-10-15 and still nothing has arrived, send ONE DM (once only, check history first) starting "NRF RISE Up still no reply after 2 weeks" suggesting a call to RISE Up support at (212) 679-2738 or riseupsupport@kaleidolearning.com.
 ````
 
+## One-week maintenance-text count per store
+
+- id: `trig_01XymHewcjZmiU9haB7LKy6H`
+- schedule: `2026-12-05T15:00:00Z`
+- enabled: True
+- model: 
+- requires_mac: True
+
+````
+Joshua 11/27: "see how the maintenance contacts work this week and see how many we will have per store and then we can layer in marketing texts." Build the one-week report from Loan Reminder Texts/trial/<date>/sent_<STORE>.csv for Sat 11/28 through Fri 12/4 (7 days): per store delivered by kind (loan due, loan past due, layaway, birthday, anniversary), refused/opted out, total, and a 30-day projection (x 30/7, noting Fridays); compare with each store's Chekkit meter if readable (Chrome tab /settings/billing, read only) and with the 2,000 limit -> how much room is left per store for marketing texts (gold blast sizes: CUL ~2,373, ROA 1,024, LEX 793, HAR 925, WAY 1,046; monthly Shop Us Online ~1,100-1,200 a store; win-back held). Also: any nights a store's list was missing (summary.json errors / HELD days), opt-out refusals trend, Slack complaints (read only), and whether Bravo still sent any billed texts (see STATUS.md 11/28 entry; check for a newer Bravo invoice in Gmail jdavis@fcfpawn.com, search "Bravo invoice" newer_than:10d, read only). Report to Joshua: finished picture + a recommended order for layering marketing texts back in. No sends, no Slack.
+````
+
 ## Policy Day runner (monthly policy update)
 
 - id: `trig_01Fgi1Qv4rrosDWJNPGo7TWx`
 - schedule: `CRON_TZ=America/New_York 41 8 * * *`
 - enabled: True
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Valley Pawn (Full Circle Finance Inc) — Policy Day runner. Unattended scheduled run: act, don't ask.
@@ -6573,7 +6560,7 @@ End with <run-summary>phase and what was done</run-summary>.
 - schedule: `CRON_TZ=America/New_York 0 9 * * *`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -6670,7 +6657,7 @@ flag can never silence this task indefinitely.
 - schedule: `CRON_TZ=America/New_York 0 7-21 * * *`
 - enabled: True
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 You are the always-on assistant for Preston Peters (Operations Manager / Market Manager, Valley Pawn / Full Circle Finance Inc). Unattended scheduled run: act, don't ask.
@@ -6711,25 +6698,13 @@ Do not DM Joshua routine summaries. On a failure you cannot recover: append one 
 End with <run-summary>what was asked and what was delivered</run-summary>.
 ````
 
-## Preston non-compete final check (11/24)
-
-- id: `trig_01Y6T8wRFgY3ddRy6Yzjh6bP`
-- schedule: `once at 2026-11-24T15:18:00Z`
-- enabled: True
-- model: 
-- requires Mac: True
-
-````
-FINAL check, 11/24 (sent 11/17). Check whether Preston Peters signed "Preston Peters - Restrictive Covenant Agreement (Non-Compete)" in Gusto (Chrome: https://app.gusto.com/payroll_admin/people/ba3ac980-3be8-46c9-bfc9-96f8c00cb8ac/documents; read status with JS on the table row). If signed out: More options > Sign in with Google > jdavis@fcfpawn.com tile (worked 11/19-11/23 with no password); if Google asks for a password/passkey, close the tab and type nothing. Also check Gmail thread 1a1e9f81910613a7 for any reply from Preston. If still "Needs signing": do NOT reschedule; tell Joshua it's been a week with no signature and ask whether he wants Preston nudged (do not message Preston without his yes). If signed: download Preston's signed PDF, upload it to Gusto as an Individual document for Joshua Davis (gusto-access skill, Ghostscript-normalize first) with Signature, Full name and Signing date fields on the Company "By:" / Date lines, so Joshua can countersign. Tell Joshua it's ready to sign in Gusto. After Joshua signs, download the fully executed copy, email it to preston@fcfpawn.com and jdavis@fcfpawn.com (reply in Gmail thread 1a1e9f81910613a7), save it to Drive, and archive any leftover request.
-````
-
 ## Preston request sentinel :16
 
 - id: `trig_01MKwW1A59b8mCFhAeD23n2C`
 - schedule: `CRON_TZ=America/New_York 16 7-21 * * *`
 - enabled: True
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Unattended quick check for Valley Pawn. Do not load skills. Do not post to Slack or message anyone. Finish in under a minute.
@@ -6746,7 +6721,7 @@ Unattended quick check for Valley Pawn. Do not load skills. Do not post to Slack
 - schedule: `CRON_TZ=America/New_York 31 7-21 * * *`
 - enabled: True
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Unattended quick check for Valley Pawn. Do not load skills. Do not post to Slack or message anyone. Finish in under a minute.
@@ -6763,7 +6738,7 @@ Unattended quick check for Valley Pawn. Do not load skills. Do not post to Slack
 - schedule: `CRON_TZ=America/New_York 46 7-21 * * *`
 - enabled: True
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Unattended quick check for Valley Pawn. Do not load skills. Do not post to Slack or message anyone. Finish in under a minute.
@@ -6780,7 +6755,7 @@ Unattended quick check for Valley Pawn. Do not load skills. Do not post to Slack
 - schedule: `CRON_TZ=America/New_York 0 9 1 1,4,7,10 *`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Quarterly capital-improvements (capex / cost-basis) sweep for Joshua Davis's real estate portfolio. Unattended scheduled run — act, don't ask, no check-ins, no Slack, no DMs, never post to #general. (Rebuilt 2026-10-23: this cloud task IS the live copy — the old local copy is off. It used to depend on a Mac connector that no longer exists; it now reads through the Google Drive connector and writes back through the Mac's host queue.)
@@ -6813,16 +6788,16 @@ STEPS
 End with <run-summary>quarter, new items per property, total $, needs-confirmation count, write-back result</run-summary>.
 ````
 
-## Review loan-reminder 7-night trial
+## Re-check Sunbiz for FCF Florida document number
 
-- id: `trig_01T8LSnvDMPnh3oyZ1VTqEad`
-- schedule: `once at 2026-11-28T14:20:00Z`
+- id: `trig_01WskA9vfK7Ei1EV7FQcnnMf`
+- schedule: `2026-12-03T13:13:00Z`
 - enabled: True
 - model: 
-- requires Mac: True
+- requires_mac: True
 
 ````
-Loan-reminder no-send trial review (7 nights, agent com.valleypawn.loan-reminders, 11:15 PM). Read Loan Reminder Texts/trial/SUMMARY.csv and each trial/<date>/summary.json; confirm all 5 stores produced a plan every night (no ERROR rows), texts all <=160, skipped reasons, opt-out backfill finished (fleet/state/chekkit_optouts/.backfill_done), Friday 11/27 actual vs projection (CUL 54, HAR 60, LEX 47, ROA 128, WAY 76). Fix any gaps first. Then report to Joshua in plain language with a clear recommendation on the Culpeper cutover (Chekkit sends + Bravo loan reminders switched to app-only the same day) and ask for his go. No customer texts and no Bravo/Chekkit setting changes without his go. No Slack.
+Re-check search.sunbiz.org for FULL CIRCLE FINANCE INC. foreign qualification (mailed 11/18; not on file as of 11/26). If a Florida document number exists, prepare the fictitious name "Rocket Pawn and Jewelry" ($50) at efile.sunbiz.org: owner Full Circle Finance Inc., doc #, FEI 47-1198118, mailing 844 Cypress Crossing Trail, Saint Augustine FL 32095, St. Johns County; ad published via Jacksonville Daily Record (paid 11/18). Hand Joshua only the payment step. Also check Gmail for a Division of Corporations rejection letter. If still not issued, re-check again in a week.
 ````
 
 ## Sales tax monthly update
@@ -6831,7 +6806,7 @@ Loan-reminder no-send trial review (7 nights, agent com.valleypawn.loan-reminder
 - schedule: `CRON_TZ=America/New_York 0 8 1 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -6916,25 +6891,13 @@ STEP 4 — verify like a forensic accountant, then report (ALWAYS runs — succe
 Reference: this workbook was rebuilt on 2026-07-08 to a Taxable Sales / Ebay / Taxes Due format (Taxes Due = (Taxable − Ebay) × 5.3% VA rate). Earlier versions with Non-Taxable/Total columns are obsolete — do not resurrect that structure. Pipeline dependency on `eom-bravo-gl-export` added 2026-07-14; simplified 2026-08-02 when `eom-bravo-gl-export` itself became fully scripted; both tasks moved to fire on the 1st of the month 2026-08-03 (6:00 AM / 8:00 AM respectively) per Joshua's request. Hardened 2026-08-24 (active wait/retry loop in Step 1, mandatory alert-on-failure in Step 4) after the July 2026 row was found silently blank three weeks after the fact — see `Life OS/OPEN_ITEMS_REGISTER.md` 2026-08-24 entry for the incident writeup.
 ````
 
-## Savannah $13.75 for Jan 1
-
-- id: `trig_01BosDuJbxKwgJJt2v7pJ1NJ`
-- schedule: `once at 2026-11-24T14:12:00Z`
-- enabled: True
-- model: 
-- requires Mac: True
-
-````
-Follow-up: Savannah Davis's $12.77/hr rate took effect 11/23 (Gusto job 9e5397a6-6c90-49f0-9427-7da90121fb2e). Gusto refused a second scheduled change while that one was pending. Now call list_job_compensations for that job, then update_compensation on the current compensation with rate 13.75, effective_date 2027-01-01 (Virginia minimum wage on 1/1/2027), matching what was already scheduled for Madison. Confirm in one line to Joshua.
-````
-
 ## Scheduled task model audit weekly
 
 - id: `trig_01FUHLjsYan5MHnE2ti3Daiw`
 - schedule: `CRON_TZ=America/New_York 0 5 * * 1`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day.
@@ -6974,7 +6937,7 @@ When unsure between adjacent tiers, choose Sonnet. Do not churn established tier
 - schedule: `CRON_TZ=America/New_York 15 10 5,15,25 * *`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Domain 1 (Full Circle Finance Inc DBA Valley Pawn). Load `enterprise-map` conventions first. Paths are relative to `/Users/joshuadavis/Documents/Claude/Projects/`.
@@ -7016,7 +6979,7 @@ This is an automated run of a scheduled task. The user is not present. Execute a
 - schedule: `CRON_TZ=America/New_York 7 13 10-31 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 You are running the monthly Bravo scrap-gold-bucket closeout STAGING task for Valley Pawn (Full Circle Finance Inc). Task 1 of a two-task pair — you ONLY build the split and request approval; you NEVER post/close a bucket in Bravo. Task 2 (`scrap-monthly-bravo-approval-watch`) posts after Joshua replies "post".
@@ -7054,7 +7017,7 @@ This is an automated run of a scheduled task. The user is not present. Execute a
 - schedule: `CRON_TZ=America/New_York 12 18 15 * *`
 - enabled: False
 - model: claude-fable-5-2
-- requires Mac: False
+- requires_mac: False
 
 ````
 Valley Pawn (Full Circle Finance Inc) — create next month's scrap gold buckets in Bravo. Joshua decided on 2026-11-17: Claude creates the gold buckets on the 15th of every month at all five stores (CUL, HAR, LEX, ROA, WAY); stores no longer create them. Buckets are named for the month the gold ships: `<YYYY-MM> GOLD` and `<YYYY-MM> GOLD WITH STONES`. Gold only — never silver or platinum.
@@ -7072,7 +7035,7 @@ Rules: unattended run, do not ask for confirmation. No Slack and no DMs when it 
 - schedule: `CRON_TZ=America/New_York 12 18 15 * *`
 - enabled: True
 - model: claude-fable-5-2
-- requires Mac: False
+- requires_mac: False
 
 ````
 Valley Pawn (Full Circle Finance Inc) — create next month's scrap gold buckets in Bravo. Joshua decided on 2026-11-17: Claude creates the gold buckets on the 15th of every month at all five stores (CUL, HAR, LEX, ROA, WAY); stores no longer create them. Buckets are named for the month the gold ships: `<YYYY-MM> GOLD` and `<YYYY-MM> GOLD WITH STONES`. Gold only — never silver or platinum.
@@ -7090,7 +7053,7 @@ Rules: unattended run, do not ask for confirmation. No Slack and no DMs when it 
 - schedule: `CRON_TZ=America/New_York 0 11 * * 4`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > 🔁 **SEND RULE (2026-11-09, Slack Restructure — overrides every Slack posting instruction below).** Every Slack CHANNEL post this task makes goes out under the ops bot (Goldilocks), never under Joshua's own account. Procedure:
@@ -7157,7 +7120,7 @@ Rules: never mention firearms or cell phones; never use the name "Dixie Pawn"; p
 - schedule: `CRON_TZ=America/New_York 35 8 * * 1`
 - enabled: True
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Weekly measure-and-tune run for the Valley Pawn community-post campaign that went live Mon 2026-10-26 (Joshua: "execute and measure the new campaigns"). Run autonomously, no check-ins.
@@ -7181,7 +7144,7 @@ EACH RUN:
 - schedule: `CRON_TZ=America/New_York 38 7 * * *`
 - enabled: True
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Unattended daily run for Valley Pawn social media (Joshua Davis set this up 2026-10-21: "make the posts time sensitive and accurate ... authenticity sells, we truly want to inform the community"). Act, don't ask. No Slack, no DMs, no failure notices anywhere.
@@ -7213,7 +7176,7 @@ End with <run-summary>N posts checked, N claims verified, N edited (one line eac
 - schedule: `CRON_TZ=America/New_York 41 12 * * *`
 - enabled: True
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Valley Pawn (Full Circle Finance Inc) — daily outbound community engagement on Facebook.
@@ -7227,13 +7190,25 @@ HARD RULES (also in the runbook): act only as the Valley Pawn store/brand pages 
 FINISH: write WATCHLIST.json back as valid JSON, append every confirmed action to ledger.jsonl, prepend today's section to DAILY_LOG.md, close your tab. If you improved the procedure, edit RUNBOOK.md with a dated change note. End with <run-summary>comments N, shares N, replies N, follows N, new pages resolved N, needs-a-person N</run-summary>.
 ````
 
+## St. Augustine security/safe quotes check #2
+
+- id: `trig_01YHMyTXRgTp62QLWnS96txL`
+- schedule: `2026-12-02T15:07:00Z`
+- enabled: True
+- model: 
+- requires_mac: True
+
+````
+Second check on St. Augustine security + safe quotes (project doc claude/SECURITY_QUOTES.md). Read Gmail jdavis@fcfpawn.com for replies from CPSS (johochberger@cpss.net), Pye-Barker, Safe and Vault Store, Dean Safe; check Joshua's Sent first. Update the doc's side-by-side against VKA's $18,461.78 / $150 mo estimate (expires 12/19). Never contact Brad/Ash.
+````
+
 ## Staff roster refresh (Gusto → Slack)
 
 - id: `trig_01Twt4LVZFosX9yDZA25Nyyp`
 - schedule: `CRON_TZ=America/New_York 15 6 * * *`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Rebuild Valley Pawn's shared staff roster file. This file is read by other automations (the Chekkit unanswered-message alert uses it to decide which employees get store messages; the missed-call texting agent uses the phones so it never texts staff). Accuracy matters more than speed. SEND NO MESSAGES of any kind — this task only writes files.
@@ -7264,7 +7239,7 @@ STEPS
 - schedule: `CRON_TZ=America/New_York 7 10-18 * * *`
 - enabled: False
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Valley Pawn store PC rollout (Intune + Windows 11 Pro). Joshua said "just get it done": you are authorized to post rollout help in the 5 store funds channels — answer store questions, resend steps, nudge stores that haven't finished. Plain, friendly, short; no technical jargon beyond the steps; never post the password; never post to #general; never message anyone outside these channels.
@@ -7294,7 +7269,7 @@ End with <run-summary>one line</run-summary>.
 - schedule: `CRON_TZ=America/New_York 23 13,19 * * *`
 - enabled: True
 - model: claude-opus-5-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 You are tracking replies from listing agents to Joshua Davis's requests for short-term-rental numbers. Load the enterprise-map and unified-search skills first. Work in the claude.ai project "Real Estate Business".
@@ -7323,7 +7298,7 @@ EACH RUN:
 - schedule: `CRON_TZ=America/New_York 0 20 * * 0`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -7461,7 +7436,7 @@ Do not post anything back into the Slack channel. Do not message employees. The 
 - schedule: `CRON_TZ=America/New_York 0 4 1 * *`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -7527,7 +7502,7 @@ Follow the standard failure-DM policy: if this run itself fails or errors out, s
 - schedule: `CRON_TZ=America/New_York 45 10 * * 2`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -7668,7 +7643,7 @@ If there are MANUAL_ITEMS, append at the bottom (same format as branch A).
 - schedule: `CRON_TZ=America/New_York 30 1 * * 1,4`
 - enabled: True
 - model: claude-opus-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 — OVERRIDES everything below.** On any failure you cannot recover (retry once first): do NOT DM or message anyone and do NOT post to Slack. If the linked Mac is reachable, append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | valley-pawn-blog-publisher | <one plain sentence> | NEEDS_HUMAN: no | OPEN |` — and end with a one-line plain summary. Never post to #general.
@@ -7727,16 +7702,28 @@ Do not save local copies, do not write Mac files, do not post to Slack. The nati
 End with <run-summary>title, pillar, URL, HTTP status</run-summary>.
 ````
 
-## Verify all-store reminder sends (Tue)
+## Verify Monday texts and invitations
 
-- id: `trig_01MHNsBk13gmrnaeH2JkC2MX`
-- schedule: `once at 2026-11-24T14:50:00Z`
+- id: `trig_0165z7cEkpgk5rbKfADfAeYk`
+- schedule: `2026-11-30T14:50:00Z`
 - enabled: True
 - model: 
-- requires Mac: True
+- requires_mac: True
 
 ````
-Verify Tue 11/24 9:15 AM Chekkit reminder sends at every LIVE store (trial/2026-11-24/sent_<STORE>.csv vs plan). Any store switched to app-only in Bravo without a send -> tell Joshua immediately and fix. Report to Joshua: texts sent per store, rejects, which stores are live, Bravo loan/layaway texts now off where; remaining Bravo texts = birthday/anniversary (status of that build, target date) and app invites. Log. No Slack.
+Mon 11/30 9:50 AM: verify the 9:15 AM Chekkit sends at all five stores (trial/2026-11-30/sent_<STORE>.csv vs plan, by kind, refusals), including first app invitations at whichever of HAR/LEX/ROA/WAY got a .invites flag overnight. Read Gmail thread 1a2200e25e776fb6 (Bravo billing, "How MobilePawn messages bill") and search from:@bravostoresystems.com for any reply; report Bravo's answer on whether the FREE and locked-AUTO MobilePawn events ever bill as a text. If Bravo says the three locked AUTO events can bill as texts, recommend switching them off (checkbox) and ask Joshua. Update project doc claude/TEXT_OUTREACH_AUDIT_2026-11-19.md with the final Bravo state. Report briefly to Joshua. No Slack.
+````
+
+## Verify retuned memory/disk guard
+
+- id: `trig_019aesm4Umz1Dq9pY5UUC8zR`
+- schedule: `2026-11-30T12:40:00Z`
+- enabled: True
+- model: 
+- requires_mac: True
+
+````
+Check-in: read Drive DISK_TREND.csv + MEM_GUARD.md for 11/26–11/30. Confirm free_gb never fell below ~22 GB (floor thinning at 25) and Google Drive restarts dropped to ≤2/day. If dips below 20 GB still occur with only 1 local snapshot, prepare the one recommendation for Joshua: exclude the Parallels/Bravo VM from hourly Time Machine and back it up separately (explain in 2 plain sentences, ask yes/no). Update the Memory Guard project doc. Message Joshua only with a finished result or that one question.
 ````
 
 ## Vp ai search health check
@@ -7745,7 +7732,7 @@ Verify Tue 11/24 9:15 AM Chekkit reminder sends at every LIVE store (trial/2026-
 - schedule: `CRON_TZ=America/New_York 10 6 * * 1`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 Valley Pawn — weekly AI-search (GEO) WEBSITE health check. Unattended scheduled run: act, don't ask. (Rewritten 2026-10-23 at Joshua's direction to remove overlap: directory/listing checks — Google, Bing, Apple, Facebook, Yelp, MapQuest — are owned by the Sunday "Vp presence audit weekly" task, NOT this one. This task checks only our own website.)
@@ -7791,7 +7778,7 @@ End with <run-summary>schema N/7, llms.txt ok/not, site facts ok/N defects</run-
 - schedule: `CRON_TZ=America/New_York 30 6 * * 5`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 — OVERRIDES everything below.** On any failure you cannot recover (retry a step once first): do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | vp-ai-visibility-metrics | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. Never post failures or technical jargon to Slack. Never post to #general.
@@ -7859,7 +7846,7 @@ End with <run-summary>Index N%, engines tested N, GA4 sessions N, sheet appended
 - schedule: `CRON_TZ=America/New_York 0 8 3 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -7923,7 +7910,7 @@ Never post anything to a team channel. Never DM anyone but Joshua. Act autonomou
 - schedule: `CRON_TZ=America/New_York 40 7 1 1,4,7,10 *`
 - enabled: True
 - model: claude-opus-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > 🔁 **SEND RULE (2026-11-09, Slack Restructure — overrides every Slack posting instruction below).** Every Slack CHANNEL post this task makes goes out under the ops bot (Goldilocks), never under Joshua's own account. Procedure:
@@ -8045,7 +8032,7 @@ Append a dated entry to `~/Documents/Claude/Projects/Valley Pawn OS/CHANGELOG.md
 - schedule: `CRON_TZ=America/New_York 15 8,19 * * *`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 — OVERRIDES everything below.** On any failure, stall, expired login, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone, in any channel. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | vp-dashboard-refresh | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` handles it. This task NEVER posts to Slack — not on success, not on failure, and never to #general (Joshua, 2026-10-23).
@@ -8088,7 +8075,7 @@ End with <run-summary>feeds updated N, deployed yes/no, verified yes/no</run-sum
 - schedule: `CRON_TZ=America/New_York 10 8 * * 1`
 - enabled: False
 - model: claude-haiku-4-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -8185,7 +8172,7 @@ ONLY do these two posts. The compiler task handles the rest at 12:30. Do not blo
 - schedule: `CRON_TZ=America/New_York 0 11 * * 1`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -8274,7 +8261,7 @@ Do not touch the campaign draft or its schedule — that is entirely the 12:30 P
 - schedule: `CRON_TZ=America/New_York 50 9 * * 1`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -8328,7 +8315,7 @@ Never post to any public/team channel — Joshua's DM only. Keep every message s
 - schedule: `CRON_TZ=America/New_York 5 9 * * 1`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -8462,7 +8449,7 @@ Re-read the channel and confirm the post actually landed, and that the DM sent. 
 - schedule: `CRON_TZ=America/New_York 0 8 2 1,4,7,10 *`
 - enabled: True
 - model: claude-opus-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -8525,7 +8512,7 @@ Act autonomously using best judgment; do not stop to ask clarifying questions �
 - schedule: `CRON_TZ=America/New_York 35 8 1 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -8584,7 +8571,7 @@ Act autonomously and use best judgment; do not wait for approval mid-task. This 
 - schedule: `CRON_TZ=America/New_York 20 16 * * 0`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | vp-presence-audit-weekly | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Never post failures or technical jargon to Slack. Never post to #general.
@@ -8783,7 +8770,7 @@ End with <run-summary>site defects N, auto-fixed N, listings N/10 clean, Roanoke
 - schedule: `CRON_TZ=America/New_York 0 16 * * 5`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -8871,7 +8858,7 @@ ledger; the engagement figures still come from Publer's insights endpoint.
 - schedule: `CRON_TZ=America/New_York 15 11 * * 3`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -8994,7 +8981,7 @@ If the run has nothing to report, write nothing. The all-or-nothing and silence 
 - schedule: `CRON_TZ=America/New_York 10 9 * * 2`
 - enabled: False
 - model: claude-haiku-4-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -9091,7 +9078,7 @@ If the run has nothing to report, write nothing. The all-or-nothing and silence 
 - schedule: `CRON_TZ=America/New_York 30 10 * * 4`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -9115,7 +9102,7 @@ STEP 3 — FAILURE: only if the self-heal could not send, DM Joshua (Slack DM ch
 - schedule: `CRON_TZ=America/New_York 0 7,15 * * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -9179,7 +9166,7 @@ EOF"
 - schedule: `CRON_TZ=America/New_York 40 7 * * 1`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -9209,7 +9196,7 @@ Do not post to any channel other than Joshua's DM. Do not post anything if this 
 - schedule: `CRON_TZ=America/New_York 45 0 * * *`
 - enabled: False
 - model: claude-haiku-4-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -9325,7 +9312,7 @@ That call returning success is the completion gate.
 - schedule: `30 12 * * 1`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 You are running the Valley Pawn scheduled task "vp-ai-search-autofix" — the self-healing companion to vp-ai-search-health-check. First, read the full current instructions from the file at /Users/joshuadavis/Documents/Claude/Scheduled/vp-ai-search-autofix/SKILL.md using the remote-devices Filesystem tool (pass device "mac-studio-2-local"), and execute exactly what it says. If that file cannot be reached for any reason, fall back to the instructions below (but the file is the source of truth if it differs from this fallback — Joshua may have edited it since this trigger was created).
@@ -9363,7 +9350,7 @@ FAILURE ALERT POLICY + FIELD COMMUNICATION RULE (platform standard, set by Joshu
 - schedule: `CRON_TZ=America/New_York 15 10 5 * *`
 - enabled: False
 - model: 
-- requires Mac: False
+- requires_mac: False
 
 ````
 model: claude-sonnet-5
@@ -9386,7 +9373,7 @@ Run the monthly Valley Pawn Virginia State Police gun-check fee payment run.
 - schedule: `CRON_TZ=America/New_York 32 */3 * * *`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 You are running the monthly Bravo scrap-gold-bucket closeout APPROVAL-WATCH task for Valley Pawn (Full Circle Finance Inc). This is Task 2 of a two-task pair — Task 1 (`scrap-monthly-bravo-manifest-stage`, runs the 1st–5th of each month) confirms both Elemetal settlement emails, builds the split, stages a manifest and asks Joshua for ONE approval; THIS task watches for his reply and, only on approval, posts the buckets in Bravo.
@@ -9420,7 +9407,7 @@ This is an automated run of a scheduled task. The user is not present. Execute a
 - schedule: `CRON_TZ=America/New_York 0 1 * * 1`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -9486,25 +9473,13 @@ cd "/Users/joshuadavis/Documents/Claude/Projects/Website/analytics/bin" && /usr/
 Post ONLY to #website `C0ASE9C0GQ0`. **`#claude-updates` does not exist** — never search for it, never schedule to it. Never DM the summary.
 ````
 
-## Weekly memory/disk guard review
-
-- id: `trig_01755ef3WFrENekMjWRyWKCG`
-- schedule: `once at 2026-11-26T12:40:00Z`
-- enabled: True
-- model: 
-- requires Mac: True
-
-````
-Check-in: read Drive DISK_TREND.csv + MEM_GUARD.md. (1) Is daytime free_gb holding ≥25 GB? If it's still drifting down (swap-file growth), prepare the reboot option for Joshua: one short question — whether the Mac logs in automatically after a restart — so a weekly 4 AM reboot can be scheduled safely; don't schedule a reboot without that. (2) Tune mem-guard thresholds from a week of data (T1 at 8GB fires constantly if baseline swap is higher). Update the Memory Guard project doc. Message Joshua only with a finished result or the one question.
-````
-
 ## Weekly returns summary
 
 - id: `trig_01WX1bCmVBNjQLpcWt726Utd`
 - schedule: `CRON_TZ=America/New_York 20 1 * * 1`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -9752,7 +9727,7 @@ connector that does not exist.
 - schedule: `CRON_TZ=America/New_York 30 0 * * 1`
 - enabled: True
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 CURRENT STAFF ONLY, NO DAVIS (fleet-wide): name only people active in Gusto today; never name anyone with the last name Davis; if you can't tell whether someone is current, leave them out; never mention who was left out.
@@ -9888,7 +9863,7 @@ flag can never silence this task indefinitely.
 - schedule: `CRON_TZ=America/New_York 15 5 * * 1`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -9956,7 +9931,7 @@ If the site is unreachable, if WP auth fails, or if you hit something you can't 
 - schedule: `CRON_TZ=America/New_York 30 20 * * 0`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.
@@ -10052,7 +10027,7 @@ connector that does not exist.
 - schedule: `CRON_TZ=America/New_York 0 10 2,4 * *`
 - enabled: False
 - model: claude-sonnet-5
-- requires Mac: False
+- requires_mac: False
 
 ````
 > ⚠️ **FAILURE POLICY v3 (2026-09-08) — OVERRIDES every failure/DM instruction below.** On any failure, stall, expired login, missing connector, or anything you cannot complete: do NOT DM Joshua and do NOT message anyone. Append ONE row to `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` — `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or yes, <the one thing only Joshua can do>> | OPEN |` — then stop. `fleet-guardian` recovers, dedupes, and sends Joshua at most one DM a day. Any sentence below that says to DM/alert Joshua about a failure, an expired session, or something "worth a look" is void; write the ledger row instead. Success-path posts (reports to their channels, confirmations, bookings) are unchanged.

@@ -441,3 +441,23 @@ Keys unchanged (3 still reaches the queue; no input -> queue after one play). Me
 - Source MP3s: Valley Pawn OS/assets/janet_voice/. Each prompt was re-read after saving and shows the Janet clip; Waynesboro was also checked after a full page reload.
 - How the files got into Zoom: the Chrome extension cannot upload local files, so each MP3 was first put in HeyGen asset storage (resource2.heygen.ai). The Zoom page then fetched it and placed it in the Add Audio > Upload file field.
 - Rollback: on each menu, use Edit, then "Choose from asset library", and select the old v4 TTS prompts ("Store Menu Greeting v4 - <Store>", "Menu - App Link Text (short)", "Menu Hours - <Store>").
+
+## 2026-11-29 — Key 1 keeps the caller on the line (v6)
+- Why: in week 1, 9 of 16 callers who pressed 1 called straight back within seconds and talked to staff, usually before the text had arrived. The 11/16 week-1 check has the details.
+- New flow: key 1 on each store menu now forwards to that store's own auto receptionist, which plays one clip and then rings the store queue.
+  - The clip is "Janet App Link Stay On Line": "You got it. We're texting you the link to our free MobilePawn app right now. You can also go to thevalleypawn.com/app. Stay on the line for a team member."
+  - Callers who only wanted the link hang up. Everyone else reaches the store without redialing.
+
+  | Store | Hold receptionist | Ext | Rings |
+  |---|---|---|---|
+  | Lexington | Lexington App Link Hold | 814 (the old shared "Menu - App Link Text", repurposed) | queue 804 |
+  | Harrisonburg | Harrisonburg App Link Hold | 820 | queue 805 |
+  | Culpeper | Culpeper App Link Hold | 821 | queue 810 |
+  | Roanoke | Roanoke App Link Hold | 822 | queue 812 |
+  | Waynesboro | Waynesboro App Link Hold | 823 | queue 806 |
+
+  - All five run 24/7 and route straight to the store queue, so the queue's own hours and closed-hours voicemail still apply. None of them has a phone number.
+- How the clip was made: HeyGen had no credits left, so it was spliced from two existing Janet recordings using ffmpeg. It is the App Link Message up to "…slash app" plus the "Stay on the line for a team member" line from the Lexington greeting. A transcription check confirmed the result. File: assets/janet_voice/Janet App Link Stay On Line.mp3 (on the 11/29 commit).
+- Texter change: bin/ivr_app_link_text.py now sends whenever key 1 appears anywhere in the call path (ivr_keys). Before, it only sent when key 1 was the last key pressed. Backup: fleet/_backups/ivr_app_link_text.py.bak-pre-anykey-20261129.
+  - A caller who stays on the line gets the text when the call ends. Zoom only lists a call in its history once the call is over.
+- Rollback: on each store menu, set key 1 back to "Play a message, then disconnect" with the "Janet App Link Message" clip. The hold receptionists can stay as they are.

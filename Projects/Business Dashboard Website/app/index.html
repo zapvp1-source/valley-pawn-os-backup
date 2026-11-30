@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Valley Pawn Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light;--bg:#f5f6f8;--panel:#fff;--line:#e3e6eb;--text:#191c21;--muted:#646b76;--faint:#8b929c;
+--nav:#111a2b;--navtext:#c9d2e3;--accent:#257de0;--good:#0a7a2f;--bad:#c62f32;--warn:#a56a00;--hover:#eef2f7;
+--s-CUL:#257de0;--s-HAR:#f47230;--s-LEX:#00b894;--s-ROA:#f2a600;--s-WAY:#ee7fac;--grid:#e9ecf0}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14161a;--panel:#1c1f25;--line:#2c3038;--text:#eef0f3;
+--muted:#a2a9b4;--faint:#7c838e;--nav:#0d1117;--navtext:#aeb8cb;--accent:#4a9bf0;--good:#3ecb6b;--bad:#f06a6c;--warn:#e0a63a;
+--hover:#252a32;--s-CUL:#338ced;--s-HAR:#e76624;--s-LEX:#00a888;--s-ROA:#d28e05;--s-WAY:#e24d8b;--grid:#2a2e36}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);display:flex}
+nav{width:208px;flex:none;background:var(--nav);color:var(--navtext);display:flex;flex-direction:column;padding:18px 10px 12px}
+nav .brand{color:#fff;font-weight:700;font-size:16px;padding:0 10px 2px}
+nav .sub{font-size:11.5px;padding:0 10px 16px;color:#8090ab}
+nav button{all:unset;display:block;padding:9px 12px;border-radius:8px;cursor:pointer;margin:1px 0;font-size:14px}
+nav button:hover{background:rgba(255,255,255,.07)}
+nav button.on{background:rgba(255,255,255,.13);color:#fff;font-weight:600}
+nav button:focus-visible{outline:2px solid var(--accent)}
+nav .fresh{margin-top:auto;font-size:11.5px;padding:10px;color:#8090ab;line-height:1.5}
+main{flex:1;min-width:0;overflow:auto;padding:22px 28px 60px}
+h1{font-size:22px;margin:0 0 2px;text-wrap:balance}
+h2{font-size:15px;margin:0 0 10px}
+.lead{color:var(--muted);margin:0 0 18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.row{display:grid;gap:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 16px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.tile .k{font-size:12px;color:var(--muted)}
+.tile .v{font-size:23px;font-weight:650;font-variant-numeric:tabular-nums;margin-top:2px}
+.tile .d{font-size:12px;color:var(--muted);margin-top:2px}
+.hero .v{font-size:34px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:600;text-align:right;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child,th.l,td.l{text-align:left}
+tr:last-child td{border-bottom:0}
+tr.total td{font-weight:650;border-top:2px solid var(--line)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.up{color:var(--good)}.down{color:var(--bad)}.muted{color:var(--muted)}.faint{color:var(--faint)}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600;background:var(--hover);color:var(--muted)}
+.pill.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.pill.ok{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
+.bar{height:6px;border-radius:3px;background:var(--hover);min-width:70px}
+.bar i{display:block;height:6px;border-radius:3px}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.ctl button,.ctl select,.ctl input{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+.ctl input{cursor:text;min-width:240px}
+.ctl button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ctl button:disabled{opacity:.4;cursor:default}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:16px;margin-bottom:16px}
+.grid3 th,.grid3 td{padding:7px 6px}
+.grid3 .panel{overflow-x:auto}
+td:first-child{white-space:nowrap}
+.grid3 .panel{margin:0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:2px 0 6px}
+svg text{font:11.5px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--muted)}
+.tip{position:fixed;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:9;display:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tip b{display:block;margin-bottom:3px}
+.lib{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+.lib .list{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;max-height:calc(100vh - 170px);overflow:auto;position:sticky;top:0}
+.lib .list h3{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);margin:12px 10px 4px}
+.lib .list button{all:unset;display:block;width:100%;box-sizing:border-box;padding:7px 10px;border-radius:8px;cursor:pointer}
+.lib .list button:hover{background:var(--hover)}
+.lib .list button.on{background:color-mix(in srgb,var(--accent) 15%,transparent)}
+.lib .list button:focus-visible{outline:2px solid var(--accent)}
+.lib .list .t{display:block;font-weight:600;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lib .list .m{display:block;font-size:12px;color:var(--muted)}
+.post{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 22px;min-width:0}
+.post .body{max-width:900px;overflow-wrap:anywhere}
+.post .body p{margin:0 0 3px;min-height:.6em}
+.post .body ul{margin:2px 0 6px;padding-left:20px}
+.post .body li{margin:1px 0}
+.post .body blockquote{margin:6px 0;padding:2px 12px;border-left:3px solid var(--line);color:var(--muted)}
+.post .body hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+.post .body code{background:var(--hover);border-radius:4px;padding:0 4px;font-size:12.5px}
+.post .body pre{background:var(--hover);border-radius:8px;padding:10px;overflow:auto;font-size:12.5px}
+.post a{color:var(--accent)}
+.empty{color:var(--muted);padding:26px;text-align:center}
+.flagtabs button .n{opacity:.75;margin-left:4px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="brand">Valley Pawn</div>
+  <div class="sub">Dashboard</div>
+  <div id="nav"></div>
+  <div class="fresh" id="fresh"></div>
+</nav>
+<main id="main"><div class="empty">Loading…</div></main>
+<div class="tip" id="tip"></div>
+<script>
+"use strict";
+var D=null, S={page:"overview",day:null,flagKind:"intake",flagStore:"ALL",trend:"sold_rev",lib:{},q:""};
+var PAGES=[["overview","Overview"],["daily","Daily"],["weekly","Scoreboard"],["marketing","Marketing"],["leadership","Leadership"],["all","All reports"]];
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var EMO={first_place_medal:"🥇",second_place_medal:"🥈",third_place_medal:"🥉",white_check_mark:"✅",rotating_light:"🚨",warning:"⚠️",no_entry:"⛔",
+label:"🏷️",shopping_trolley:"🛒",clipboard:"📋",moneybag:"💰",dollar:"💵",coin:"🪙",chart_with_downwards_trend:"📉",chart_with_upwards_trend:"📈",
+bar_chart:"📊",date:"📅",calendar:"📅",paperclip:"📎",triangular_flag_on_post:"🚩",gun:"🔫","package":"📦",heavy_check_mark:"✔",x:"❌",
+camera:"📷",trophy:"🏆",star:"⭐",fire:"🔥",tada:"🎉",dart:"🎯",mag:"🔍",wrench:"🔧",bell:"🔔",email:"✉️",envelope:"✉️",phone:"📞",telephone_receiver:"📞",
+speech_balloon:"💬",musical_note:"🎵",notes:"🎶",speaker:"🔊",red_circle:"🔴",large_green_circle:"🟢",large_yellow_circle:"🟡",green_circle:"🟢",yellow_circle:"🟡",
+large_orange_circle:"🟠",white_circle:"⚪",black_circle:"⚫",arrow_up:"⬆️",arrow_down:"⬇️",arrow_right:"➡️",small_red_triangle:"🔺",small_red_triangle_down:"🔻",
+point_down:"👇",point_right:"👉",eyes:"👀",ring:"💍",gem:"💎",house:"🏠",pushpin:"📌",memo:"📝",hourglass:"⌛",clock3:"🕒",alarm_clock:"⏰",
+money_with_wings:"💸",handshake:"🤝",rocket:"🚀",bulb:"💡",lock:"🔒",key:"🔑",tools:"🛠️",hammer_and_wrench:"🛠️",shopping_bags:"🛍️",credit_card:"💳",
+bank:"🏦",scales:"⚖️",newspaper:"📰",globe_with_meridians:"🌐",computer:"💻",iphone:"📱",crown:"👑",medal:"🏅",sports_medal:"🏅",100:"💯",
+thumbsup:"👍","+1":"👍",thumbsdown:"👎",question:"❓",exclamation:"❗",heavy_minus_sign:"➖",heavy_plus_sign:"➕",white_small_square:"▫️",black_small_square:"▪️",
+large_blue_circle:"🔵",blue_circle:"🔵",sparkles:"✨",zap:"⚡",checkered_flag:"🏁",stopwatch:"⏱️",man_dancing:"🕺",necktie:"👔",shirt:"👕",birthday:"🎂",gift:"🎁",
+truck:"🚚",inbox_tray:"📥",outbox_tray:"📤",file_folder:"📁",page_facing_up:"📄",link:"🔗",recycle:"♻️",broom:"🧹",receipt:"🧾",label2:"🏷️",video_camera:"📹",
+clapper:"🎬",movie_camera:"🎥",camera_with_flash:"📸",loudspeaker:"📢",mega:"📣",seedling:"🌱",sunny:"☀️",snowflake:"❄️",watch:"⌚",guitar:"🎸",dvd:"📀",
+video_game:"🎮",tv:"📺",headphones:"🎧",hammer:"🔨",gear:"⚙️",robot_face:"🤖",brain:"🧠",busts_in_silhouette:"👥",bust_in_silhouette:"👤",family:"👪",
+office:"🏢",department_store:"🏬",convenience_store:"🏪",world_map:"🗺️",round_pushpin:"📍",spiral_calendar_pad:"🗓️",spiral_note_pad:"🗒️",bookmark_tabs:"📑",
+large_red_square:"🟥",large_green_square:"🟩",large_yellow_square:"🟨",white_large_square:"⬜",black_large_square:"⬛",small_blue_diamond:"🔹",small_orange_diamond:"🔸",
+no_entry_sign:"🚫",octagonal_sign:"🛑",construction:"🚧",sos:"🆘",new:"🆕",information_source:"ℹ️",arrows_counterclockwise:"🔄",repeat:"🔁",soon:"🔜",
+up:"🆙",top:"🔝",ok:"🆗",cool:"🆒",free:"🆓",hash:"#️⃣",one:"1️⃣",two:"2️⃣",three:"3️⃣",four:"4️⃣",five:"5️⃣"};
+
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function $(n){return "$"+Math.round(n||0).toLocaleString("en-US")}
+function $k(n){n=n||0;return Math.abs(n)>=10000?"$"+(n/1000).toFixed(Math.abs(n)>=100000?0:1)+"K":$(n)}
+function pct(x,d){return x==null||isNaN(x)?"—":(x*100).toFixed(d||0)+"%"}
+function num(n){return n==null?"—":Math.round(n).toLocaleString("en-US")}
+function chg(a,b){if(a==null||!b)return '<span class="faint">—</span>';var c=(a-b)/Math.abs(b);
+  return '<span class="'+(c>=0?"up":"down")+'">'+(c>=0?"▲ ":"▼ ")+Math.abs(c*100).toFixed(1)+"%</span>"}
+function dot(s){return '<span class="dot" style="background:var(--s-'+s+')"></span>'}
+function monLabel(m){return MON[+m.slice(5)-1]+" "+m.slice(0,4)}
+function dayLabel(d,long){var t=new Date(d+"T12:00:00");return t.toLocaleDateString("en-US",long?{weekday:"long",month:"long",day:"numeric"}:{weekday:"short",month:"short",day:"numeric"})}
+function tsLabel(ts){return new Date(ts*1000).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}
+function sum(a){var t=0;for(var i=0;i<a.length;i++)t+=a[i]||0;return t}
+function addMonths(m,k){var y=+m.slice(0,4),mo=+m.slice(5)-1+k;y+=Math.floor(mo/12);mo=((mo%12)+12)%12;return y+"-"+("0"+(mo+1)).slice(-2)}
+function daysIn(m){return new Date(+m.slice(0,4),+m.slice(5),0).getDate()}
+
+/* ───────── chart: lines by store, one axis, hover crosshair, direct end labels */
+function lineChart(el,labels,series,fmt,opts){
+  opts=opts||{};var W=el.clientWidth||900,H=opts.h||260,L=54,R=96,T=12,B=26;
+  var all=[];series.forEach(function(s){s.v.forEach(function(x){if(x!=null)all.push(x)})});
+  if(!all.length){el.innerHTML='<div class="empty">No data yet</div>';return}
+  var mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);if(opts.zero||mn>0&&mn<mx*0.35)mn=Math.min(mn,0);if(mx===mn)mx=mn+1;
+  var pad=(mx-mn)*0.08;mx+=pad;if(mn!==0)mn-=pad;
+  var n=labels.length,X=function(i){return L+(n<2?0:i*(W-L-R)/(n-1))},Y=function(v){return T+(mx-v)*(H-T-B)/(mx-mn)};
+  var s='<svg width="'+W+'" height="'+H+'" role="img">';
+  for(var g=0;g<=4;g++){var gv=mn+(mx-mn)*g/4,gy=Y(gv);
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+gy+'" y2="'+gy+'" stroke="var(--grid)"/><text x="'+(L-8)+'" y="'+(gy+4)+'" text-anchor="end">'+fmt(gv)+'</text>'}
+  var step=Math.max(1,Math.ceil(n/9));
+  for(var i=0;i<n;i+=step)s+='<text x="'+X(i)+'" y="'+(H-7)+'" text-anchor="middle">'+esc(labels[i])+'</text>';
+  var ends=[];
+  series.forEach(function(se){var d="",pen=false,last=null;
+    se.v.forEach(function(v,i){if(v==null){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1);pen=true;last=i});
+    s+='<path d="'+d+'" fill="none" stroke="'+se.c+'" stroke-width="'+(se.w||2)+'" stroke-linejoin="round" stroke-linecap="round"/>';
+    if(last!=null){s+='<circle cx="'+X(last)+'" cy="'+Y(se.v[last])+'" r="3.5" fill="'+se.c+'" stroke="var(--panel)" stroke-width="2"/>';
+      if(last===n-1)ends.push({y:Y(se.v[last]),name:se.name,c:se.c})}});
+  ends.sort(function(a,b){return a.y-b.y});for(var k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<13)ends[k].y=ends[k-1].y+13;
+  ends.forEach(function(e){s+='<text x="'+(W-R+9)+'" y="'+(e.y+4)+'" style="fill:var(--text)">'+esc(e.name)+'</text>'});
+  s+='<line id="x" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--faint)" stroke-dasharray="3 3" style="display:none"/>';
+  s+='<rect x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'" fill="transparent"/></svg>';
+  el.innerHTML=s;var svg=el.firstChild,xh=svg.querySelector("#x"),tip=document.getElementById("tip");
+  svg.addEventListener("mousemove",function(ev){var r=svg.getBoundingClientRect(),px=ev.clientX-r.left;
+    var i=Math.max(0,Math.min(n-1,Math.round((px-L)/((W-L-R)/Math.max(1,n-1)))));
+    xh.setAttribute("x1",X(i));xh.setAttribute("x2",X(i));xh.style.display="";
+    var rows=series.map(function(se){return{n:se.name,c:se.c,v:se.v[i]}}).filter(function(x){return x.v!=null}).sort(function(a,b){return b.v-a.v});
+    tip.innerHTML="<b>"+esc((opts.full||labels)[i])+"</b>"+rows.map(function(x){return '<span class="dot" style="background:'+x.c+'"></span>'+esc(x.n)+" &nbsp; <b style='display:inline'>"+fmt(x.v)+"</b>"}).join("<br>");
+    tip.style.display="block";var tw=tip.offsetWidth;tip.style.left=Math.min(window.innerWidth-tw-10,ev.clientX+14)+"px";tip.style.top=(ev.clientY+14)+"px"});
+  svg.addEventListener("mouseleave",function(){xh.style.display="none";tip.style.display="none"});
+}
+function legend(){return '<div class="legend">'+D.stores.map(function(s){return "<span>"+dot(s)+D.names[s]+"</span>"}).join("")+"</div>"}
+
+/* ───────── Overview */
+function overview(){
+  var M=D.money.months||{},ms=Object.keys(M).sort();if(!ms.length)return '<div class="empty">No monthly figures yet.</div>';
+  var cur=ms[ms.length-1],C=M[cur],prev=addMonths(cur,-1),ly=addMonths(cur,-12);
+  var st=D.stores.filter(function(s){return C[s]});
+  var through=st.map(function(s){return C[s].through}).sort()[0],full=st.every(function(s){return C[s].full});
+  var dnum=+through.slice(8),dim=daysIn(cur),pf=full?1:dim/dnum;
+  function tot(m,k){var o=M[m];if(!o)return null;var t=0,any=false;D.stores.forEach(function(s){if(o[s]&&o[s][k]!=null){t+=o[s][k];any=true}});return any?t:null}
+  var net=tot(cur,"net"),pace=net*pf,pNet=tot(prev,"net"),lNet=tot(ly,"net");
+  var h='<h1>'+monLabel(cur)+(full?"":" — month to date")+'</h1><p class="lead">'+(full?"Full month.":"Through "+dayLabel(through,true)+" ("+dnum+" of "+dim+" days). Pace = today's rate carried to month end.")+'</p>';
+  h+='<div class="tiles"><div class="tile hero"><div class="k">Net revenue'+(full?"":" so far")+'</div><div class="v">'+$(net)+'</div><div class="d">Sales profit + pawn service charges</div></div>';
+  if(!full)h+='<div class="tile hero"><div class="k">On pace for</div><div class="v">'+$(pace)+'</div><div class="d">'+chg(pace,pNet)+" vs "+monLabel(prev).slice(0,3)+" &nbsp; "+chg(pace,lNet)+" vs "+monLabel(ly)+'</div></div>';
+  else h+='<div class="tile hero"><div class="k">Change</div><div class="v" style="font-size:22px;padding-top:9px">'+chg(net,pNet)+'</div><div class="d">vs '+monLabel(prev)+" &nbsp; "+chg(net,lNet)+" vs "+monLabel(ly)+'</div></div>';
+  h+=tile("Sales",tot(cur,"sales"))+tile("Sales profit",tot(cur,"sales_profit"))+tile("Pawn service charges",tot(cur,"pawn_income"))+tile("New loans written",tot(cur,"new_loans"),num(tot(cur,"new_loans_n"))+" loans")+tile("Bought from public",tot(cur,"buys"),num(tot(cur,"buys_n"))+" buys")+tile("Loans outstanding",tot(cur,"loan_bal"),"as of "+dayLabel(through));
+  var inv=D.money.inventory||{};if(inv.stores){var ic=0,ii=0;D.stores.forEach(function(s){if(inv.stores[s]){ic+=inv.stores[s].cost;ii+=inv.stores[s].items}});h+=tile("Inventory at cost",ic,num(ii)+" items · "+dayLabel(inv.as_of))}
+  h+='</div>';
+  var rk=st.slice().sort(function(a,b){return C[b].net-C[a].net}),mxn=C[rk[0]].net;
+  h+='<div class="panel"><h2>Stores, ranked by net revenue</h2><table><tr><th>Store</th><th>Net revenue</th><th class="l" style="width:16%"></th>'+(full?"":"<th>Pace</th>")+'<th>vs '+monLabel(prev).slice(0,3)+'</th><th>vs '+monLabel(ly)+'</th><th>Sales profit</th><th>Pawn charges</th><th>New loans</th><th>Loans out</th></tr>';
+  rk.forEach(function(s,i){var c=C[s],p=(M[prev]||{})[s],l=(M[ly]||{})[s];
+    h+='<tr><td>'+(i+1)+". "+dot(s)+D.names[s]+'</td><td><b>'+$(c.net)+'</b></td><td class="l"><div class="bar"><i style="width:'+(100*c.net/mxn).toFixed(0)+'%;background:var(--s-'+s+')"></i></div></td>'+(full?"":"<td>"+$(c.net*pf)+"</td>")+'<td>'+chg(c.net*pf,p&&p.net)+'</td><td>'+chg(c.net*pf,l&&l.net)+'</td><td>'+$(c.sales_profit)+'</td><td>'+$(c.pawn_income)+'</td><td>'+$(c.new_loans)+'</td><td>'+$(c.loan_bal)+'</td></tr>'});
+  h+='<tr class="total"><td>Company</td><td>'+$(net)+'</td><td></td>'+(full?"":"<td>"+$(pace)+"</td>")+'<td>'+chg(pace,pNet)+'</td><td>'+chg(pace,lNet)+'</td><td>'+$(tot(cur,"sales_profit"))+'</td><td>'+$(tot(cur,"pawn_income"))+'</td><td>'+$(tot(cur,"new_loans"))+'</td><td>'+$(tot(cur,"loan_bal"))+'</td></tr></table></div>';
+  h+='<div class="panel"><h2>Net revenue by month, by store</h2>'+legend()+'<div id="c1"></div><p class="muted" style="margin:6px 0 0;font-size:12.5px">Full months only. A gap means that month\'s end-of-month report is not on file yet.</p></div>';
+  h+='<div class="panel"><h2>Company net revenue by month</h2><div id="c2"></div></div>';
+  return h;
+  function tile(k,v,d){return '<div class="tile"><div class="k">'+k+'</div><div class="v">'+(v==null?"—":$k(v))+'</div>'+(d?'<div class="d">'+d+"</div>":"")+"</div>"}
+}
+function overviewCharts(){
+  var M=D.money.months||{},ms=Object.keys(M).sort();if(!ms.length)return;
+  var first=ms[0],last=ms[ms.length-1],axis=[];for(var m=addMonths(last,-17)<first?first:addMonths(last,-17);m<=last;m=addMonths(m,1))axis.push(m);
+  var fullM=function(m,s){var o=(M[m]||{})[s];return o&&o.full?o.net:null};
+  while(axis.length>1&&!D.stores.some(function(s){return fullM(axis[axis.length-1],s)!=null}))axis.pop();
+  lineChart(document.getElementById("c1"),axis.map(function(m){return MON[+m.slice(5)-1]}),D.stores.map(function(s){return{name:D.names[s],c:"var(--s-"+s+")",v:axis.map(function(m){return fullM(m,s)})}}),$k,{full:axis.map(monLabel),h:280});
+  lineChart(document.getElementById("c2"),axis.map(function(m){return MON[+m.slice(5)-1]}),[{name:"Company",c:"var(--accent)",w:2.5,v:axis.map(function(m){var t=0;for(var i=0;i<D.stores.length;i++){var x=fullM(m,D.stores[i]);if(x==null)return null;t+=x}return t})}],$k,{full:axis.map(monLabel),h:220,zero:true});
+}
+
+/* ───────── Daily */
+var TR={sold_rev:["Item sales $","sold","rev",$k],sold_margin:["Sold margin","sold","margin",function(v){return pct(v)}],disc_pct:["Avg discount","discount","pct",function(v){return pct(v)}],
+  intake_margin:["Intake margin","intake","margin",function(v){return pct(v)}],intake_flags:["Overpay flags","intake","flags",function(v){return v.toFixed(1)}]};
+function daily(){
+  var days=Object.keys(D.days||{}).sort();if(!days.length)return '<div class="empty">No daily reviews yet.</div>';
+  if(!S.day||!D.days[S.day])S.day=days[days.length-1];var i=days.indexOf(S.day),x=D.days[S.day];
+  var h='<h1>'+dayLabel(S.day,true)+'</h1><p class="lead">What each store sold, discounted and took in that day.</p>';
+  h+='<div class="ctl"><button data-a="day" data-v="'+(days[i-1]||"")+'" '+(i>0?"":"disabled")+'>‹ Earlier</button><select data-a="daysel">'+days.slice().reverse().map(function(d){return '<option value="'+d+'"'+(d===S.day?" selected":"")+">"+dayLabel(d)+"</option>"}).join("")+'</select><button data-a="day" data-v="'+(days[i+1]||"")+'" '+(i<days.length-1?"":"disabled")+'>Later ›</button></div>';
+  h+='<div class="grid3">'+card("Sold","sold",[["Items","items",num],["Sales","rev",$],["Profit","profit",$],["Margin","margin",pct,1],["Flags","flags",flagp]],"margin",-1)
+    +card("Discounts","discount",[["Items","items",num],["Avg off","pct",pct,1],["$ off","off",$],["Flags","flags",flagp]],"pct",1)
+    +card("Intake (buys and loans)","intake",[["Items","items",num],["Margin","margin",pct,1],["Overpay flags","flags",flagp]],"margin",-1)+'</div>';
+  var kinds=[["intake","Intake overpays"],["sold","Sold too cheap"],["discount","Heavy discounts"]];
+  var rows=((x[S.flagKind]||{}).flag_rows);
+  h+='<div class="panel"><h2>Flagged items</h2><div class="ctl flagtabs">'+kinds.map(function(k){var n=((x[k[0]]||{}).flag_rows||[]).length;return '<button data-a="fk" data-v="'+k[0]+'" class="'+(S.flagKind===k[0]?"on":"")+'">'+k[1]+'<span class="n">'+n+"</span></button>"}).join("")
+    +'<span style="flex:1"></span>'+["ALL"].concat(D.stores).map(function(s){return '<button data-a="fs" data-v="'+s+'" class="'+(S.flagStore===s?"on":"")+'">'+(s==="ALL"?"All stores":D.names[s])+"</button>"}).join("")+'</div>';
+  if(rows==null)h+='<div class="empty">Item detail is kept for the last three weeks. The totals above are still right.</div>';
+  else{rows=rows.filter(function(r){return S.flagStore==="ALL"||r.store===S.flagStore});
+    if(!rows.length)h+='<div class="empty">Nothing flagged.</div>';
+    else if(S.flagKind==="intake"){rows.sort(function(a,b){return (a.margin||0)-(b.margin||0)});h+='<table><tr><th>Store</th><th class="l">Item</th><th class="l">By</th><th>Paid</th><th>Est. value</th><th>Margin</th><th>Over by</th></tr>'+rows.map(function(r){return "<tr><td>"+dot(r.store)+r.store+'</td><td class="l"><b>'+esc(r.cat)+'</b><br><span class="muted">'+esc(r.desc)+'</span></td><td class="l">'+esc(r.who||"")+"</td><td>"+$(r.paid)+"</td><td>"+$(r.value)+'</td><td><span class="pill bad">'+pct(r.margin)+"</span></td><td>"+(r.over?$(r.over):"—")+"</td></tr>"}).join("")+"</table>"}
+    else if(S.flagKind==="sold"){rows.sort(function(a,b){return (a.margin||0)-(b.margin||0)});h+='<table><tr><th>Store</th><th class="l">Item</th><th>Cost</th><th>Sold for</th><th>Margin</th><th>Days on shelf</th></tr>'+rows.map(function(r){return "<tr><td>"+dot(r.store)+r.store+'</td><td class="l"><b>'+esc(r.desc)+'</b><br><span class="muted">'+esc(r.cat)+" · "+esc(r.no||"")+"</span></td><td>"+$(r.cost)+"</td><td>"+$(r.sale)+'</td><td><span class="pill bad">'+pct(r.margin)+(r.crit?" · below cost":"")+"</span></td><td>"+(r.days==null?"—":r.days)+"</td></tr>"}).join("")+"</table>"}
+    else{rows.sort(function(a,b){return (b.off||0)-(a.off||0)});h+='<table><tr><th>Store</th><th class="l">Item</th><th>Ticket</th><th>Sold for</th><th>Off</th><th>$ off</th></tr>'+rows.map(function(r){return "<tr><td>"+dot(r.store)+r.store+'</td><td class="l"><b>'+esc(r.desc)+'</b><br><span class="muted">'+esc(r.cat)+" · "+esc(r.no||"")+"</span></td><td>"+$(r.ticket)+"</td><td>"+$(r.sale)+'</td><td><span class="pill bad">'+pct(r.pct)+(r.loss?" · at a loss":"")+"</span></td><td>"+$(r.off)+"</td></tr>"}).join("")+"</table>"}}
+  h+='</div><div class="panel"><h2>Trend, last 60 days <span class="muted" style="font-weight:400">(7-day average)</span></h2><div class="ctl">'+Object.keys(TR).map(function(k){return '<button data-a="tr" data-v="'+k+'" class="'+(S.trend===k?"on":"")+'">'+TR[k][0]+"</button>"}).join("")+"</div>"+legend()+'<div id="c3"></div></div>';
+  return h;
+  function flagp(v){return v?'<span class="pill bad">'+v+"</span>":'<span class="pill ok">0</span>'}
+  function card(title,kind,cols,rankKey,dir){var b=x[kind];if(!b)return '<div class="panel"><h2>'+title+'</h2><div class="empty">No report for this day.</div></div>';
+    var st=D.stores.filter(function(s){return b.stores[s]}).sort(function(a,c){return dir*((b.stores[a][rankKey]||0)-(b.stores[c][rankKey]||0))});
+    var t='<div class="panel"><h2>'+title+'</h2><table><tr><th>Store</th>'+cols.map(function(c){return "<th>"+c[0]+"</th>"}).join("")+"</tr>";
+    st.forEach(function(s,i){t+="<tr><td>"+(i+1)+". "+dot(s)+s+"</td>"+cols.map(function(c){return "<td>"+c[2](b.stores[s][c[1]],c[3])+"</td>"}).join("")+"</tr>"});
+    t+='<tr class="total"><td>Company</td>'+cols.map(function(c){var k=c[1],vals=st.map(function(s){return b.stores[s]});
+      if(k==="margin"&&kind==="sold"){var rv=sum(vals.map(function(v){return v.rev})),pr=sum(vals.map(function(v){return v.profit}));return "<td>"+(rv?pct(pr/rv,1):"—")+"</td>"}
+      if(k==="margin"||k==="pct"){var w=sum(vals.map(function(v){return v.items||0}));return "<td>"+(w?pct(sum(vals.map(function(v){return (v[k]||0)*(v.items||0)}))/w,1):"—")+"</td>"}
+      var tt=sum(vals.map(function(v){return v[k]}));return "<td>"+(k==="flags"?tt:c[2](tt))+"</td>"}).join("")+"</tr></table>";
+    if(kind==="discount"&&b.ytd_total)t+='<p class="muted" style="margin:10px 0 0;font-size:12.5px">Discounted so far this year: <b>'+$(b.ytd_total)+"</b></p>";
+    if(kind==="sold")t+='<p class="muted" style="margin:10px 0 0;font-size:12.5px">Company margin is profit ÷ sales; store margin is the average across items.</p>';
+    return t+"</div>"}
+}
+function dailyChart(){
+  var days=Object.keys(D.days||{}).sort(),t=TR[S.trend],win=days.slice(-60);if(!win.length)return;
+  var ser=D.stores.map(function(s){return{name:D.names[s],c:"var(--s-"+s+")",v:win.map(function(d){var k=days.indexOf(d),a=[];
+    for(var j=Math.max(0,k-6);j<=k;j++){var b=D.days[days[j]][t[1]];if(b&&b.stores[s]&&b.stores[s][t[2]]!=null)a.push(b.stores[s][t[2]])}
+    return a.length>=3?sum(a)/a.length:null})}});
+  lineChart(document.getElementById("c3"),win.map(function(d){return MON[+d.slice(5,7)-1]+" "+(+d.slice(8))}),ser,t[3],{full:win.map(function(d){return dayLabel(d)}),h:280});
+}
+
+/* ───────── Report library */
+function mrk(text){
+  var lines=String(text).split("\n"),out=[],inList=false,inPre=false;
+  function inl(s){s=esc(s);
+    s=s.replace(/&lt;(https?:[^|&]+)\|([^&]+?)&gt;/g,'<a href="$1" target="_blank" rel="noopener">$2</a>').replace(/&lt;(https?:[^&]+?)&gt;/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')
+     .replace(/&lt;[@#!][^&]*?\|([^&]+?)&gt;/g,"$1").replace(/&lt;[@#!][^&]*?&gt;/g,"")
+     .replace(/&amp;(amp|lt|gt);/g,"&$1;")
+     .replace(/`([^`]+)`/g,"<code>$1</code>").replace(/(^|[\s(>])\*([^*\n]+)\*(?=$|[\s.,;:!?)<])/g,"$1<b>$2</b>").replace(/(^|[\s(>])_([^_\n]+)_(?=$|[\s.,;:!?)<])/g,"$1<i>$2</i>").replace(/(^|[\s(>])~([^~\n]+)~(?=$|[\s.,;:!?)<])/g,"$1<s>$2</s>")
+     .replace(/:([a-z0-9_+\-]+):/g,function(m,k){return EMO[k]!==undefined?EMO[k]:(/^\d+$/.test(k)?m:"")});
+    return s}
+  lines.forEach(function(l){
+    if(/^```/.test(l.trim())){if(inList){out.push("</ul>");inList=false}out.push(inPre?"</pre>":"<pre>");inPre=!inPre;return}
+    if(inPre){out.push(esc(l)+"\n");return}
+    var b=l.match(/^\s*(?:[•◦▪·]|- |\* )\s*(.*)$/);
+    if(b){if(!inList){out.push("<ul>");inList=true}out.push("<li>"+inl(b[1])+"</li>");return}
+    if(inList){out.push("</ul>");inList=false}
+    if(/^[\s━─—=_-]{6,}$/.test(l)&&l.trim()){out.push("<hr>");return}
+    if(/^\s*(&gt;|>)/.test(l)){out.push("<blockquote>"+inl(l.replace(/^\s*(&gt;|>)\s?/,""))+"</blockquote>");return}
+    out.push("<p>"+inl(l)+"</p>")});
+  if(inList)out.push("</ul>");if(inPre)out.push("</pre>");return out.join("")
+}
+function libPage(area){
+  var L=D.library||{},q=S.q.trim().toLowerCase(),groups=[];
+  D.areas.forEach(function(a){if(area!=="all"&&a[0]!==area)return;var items=[];
+    Object.keys(L).sort().forEach(function(ch){if(L[ch].area!==a[0])return;var by={};
+      L[ch].posts.forEach(function(p){if(q&&(p.title+" "+p.text).toLowerCase().indexOf(q)<0)return;(by[p.series]=by[p.series]||[]).push(p)});
+      Object.keys(by).forEach(function(k){items.push({id:ch+"|"+k,ch:ch,name:k,posts:by[k]})})});
+    items.sort(function(x,y){return y.posts[0].ts-x.posts[0].ts});if(items.length)groups.push([a[1],items])});
+  var title=area==="all"?"All reports":(D.areas.filter(function(a){return a[0]===area})[0]||[0,area])[1];
+  var h='<h1>'+title+'</h1><p class="lead">Every report, newest first, with its history.</p><div class="ctl"><input type="search" placeholder="Search reports…" value="'+esc(S.q)+'" data-a="q"></div>';
+  var flat=[];groups.forEach(function(g){flat=flat.concat(g[1])});
+  if(!flat.length)return h+'<div class="panel empty">'+(q?"Nothing matches that search.":"No reports here yet. They appear after the next refresh.")+"</div>";
+  var sel=S.lib[area],cur=flat.filter(function(i){return i.id===(sel&&sel.id)})[0]||flat[0];
+  var pi=Math.min(cur.posts.length-1,Math.max(0,cur.posts.map(function(p){return p.ts}).indexOf(sel&&sel.ts)));if(pi<0)pi=0;var p=cur.posts[pi];
+  h+='<div class="lib"><div class="list">'+groups.map(function(g){return (area==="all"?"<h3>"+g[0]+"</h3>":"")+g[1].map(function(i){return '<button data-a="lib" data-v="'+esc(i.id)+'" class="'+(i===cur?"on":"")+'"><span class="t">'+esc(i.name)+'</span><span class="m">'+tsLabel(i.posts[0].ts)+" · "+i.posts.length+(i.posts.length>1?" reports":" report")+"</span></button>"}).join("")}).join("")+"</div>";
+  h+='<div class="post"><div class="ctl"><button data-a="lp" data-v="'+(pi+1)+'" '+(pi<cur.posts.length-1?"":"disabled")+'>‹ Earlier</button><select data-a="lsel">'+cur.posts.map(function(x,k){return '<option value="'+k+'"'+(k===pi?" selected":"")+">"+tsLabel(x.ts)+"</option>"}).join("")+'</select><button data-a="lp" data-v="'+(pi-1)+'" '+(pi>0?"":"disabled")+'>Later ›</button><span class="muted" style="margin-left:6px">'+esc(cur.name)+'</span></div><div class="body">'+mrk(p.text)+"</div></div></div>";
+  S.lib[area]={id:cur.id,ts:p.ts,_cur:cur};return h;
+}
+
+/* ───────── shell */
+function render(keepScroll){
+  var main=document.getElementById("main"),sc=main.scrollTop;
+  document.getElementById("nav").innerHTML=PAGES.map(function(p){return '<button data-a="page" data-v="'+p[0]+'" class="'+(S.page===p[0]?"on":"")+'">'+p[1]+"</button>"}).join("");
+  var b=new Date(D.built),M=D.money.months||{},ms=Object.keys(M).sort(),days=Object.keys(D.days||{}).sort();
+  var thr=ms.length?D.stores.map(function(s){return (M[ms[ms.length-1]][s]||{}).through}).filter(Boolean).sort()[0]:null;
+  document.getElementById("fresh").innerHTML="Updated "+b.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})+", "+b.toLocaleDateString("en-US",{month:"short",day:"numeric"})+(thr?"<br>Monthly figures through "+dayLabel(thr):"")+(days.length?"<br>Daily reviews through "+dayLabel(days[days.length-1]):"");
+  var focusQ=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.a==="q",pos=focusQ?document.activeElement.selectionStart:0;
+  main.innerHTML=S.page==="overview"?overview():S.page==="daily"?daily():libPage(S.page);
+  if(S.page==="overview")overviewCharts();if(S.page==="daily")dailyChart();
+  main.scrollTop=keepScroll?sc:0;
+  if(focusQ){var q=main.querySelector('[data-a="q"]');if(q){q.focus();q.setSelectionRange(pos,pos)}}
+}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-a]");if(!t||t.tagName==="SELECT"||t.tagName==="INPUT")return;var a=t.dataset.a,v=t.dataset.v,keep=true;
+  if(a==="page"){S.page=v;keep=false}else if(a==="day"){if(v)S.day=v}else if(a==="fk")S.flagKind=v;else if(a==="fs")S.flagStore=v;else if(a==="tr")S.trend=v;
+  else if(a==="lib"){S.lib[S.page]={id:v,ts:null}}else if(a==="lp"){var c=S.lib[S.page]._cur;S.lib[S.page].ts=c.posts[+v].ts}
+  render(keep)});
+document.addEventListener("change",function(e){var a=e.target.dataset.a;if(a==="daysel"){S.day=e.target.value;render(true)}
+  else if(a==="lsel"){var c=S.lib[S.page]._cur;S.lib[S.page].ts=c.posts[+e.target.value].ts;render(true)}});
+document.addEventListener("input",function(e){if(e.target.dataset.a==="q"){S.q=e.target.value;render(true)}});
+var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(D)render(true)},150)});
+function load(first){var s=document.createElement("script");s.src="data.js?"+Date.now();
+  s.onload=function(){if(window.VPD&&(!D||window.VPD.built!==D.built)){D=window.VPD;render(!first)}s.remove()};
+  s.onerror=function(){if(first)document.getElementById("main").innerHTML='<div class="empty">The dashboard data is not ready yet. It fills in within a few minutes.</div>';s.remove()};
+  document.head.appendChild(s)}
+load(true);setInterval(function(){load(false)},5*60*1000);
+</script>
+</body>
+</html>

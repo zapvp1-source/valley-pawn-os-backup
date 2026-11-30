@@ -36,6 +36,12 @@ if [ "$1" != "--no-pull" ]; then
     done
   done
 fi
+# 11/29: phones of every customer seen in the last 120 days (cell reminder-phones, own file name), so a brand-new customer's
+# app invitation does not wait for the weekly contact lists. Read only. A failed pull only means older phone lists are used.
+if [ "$1" != "--no-pull" ]; then
+  W=""; for ST in CUL HAR LEX ROA WAY; do [ -s "$BRAVO/output/${D}_${ST}_reminder-phones.csv" ] || W="$W,$ST"; done
+  [ -n "$W" ] && bash "$BIN/bravo_pull.sh" reminder-phones "$(date -j -v-119d -f %Y-%m-%d "$D" +%Y-%m-%d)..$D" "${W#,}" "reminder-phones-$D$( [ "$CATCHUP" = 1 ] && echo c )" >> "$VLOG/$AGENT.log" 2>&1
+fi
 [ "$CATCHUP" = 1 ] || "$PY" "$BIN/chekkit_optouts_sync.py" --days 3 >> "$VLOG/$AGENT.log" 2>&1
 "$PY" "$LR/loan_reminders_plan.py" --pull-date "$D" >> "$VLOG/$AGENT.log" 2>&1
 vlog "end: plan rc=$?"

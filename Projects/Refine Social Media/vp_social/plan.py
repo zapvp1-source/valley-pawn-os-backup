@@ -73,8 +73,8 @@ CHANNEL_RULES = {
                  "store hours, never a phone number, never a price.",
 }
 HARD_RULES = ("Never mention firearms/guns/ammo. Never 'Dixie Pawn'. Never 'Full Circle Finance'. "
-              "Never 'fast cash'/'instant cash'/'no credit check'. Hours: Culpeper, Roanoke & Waynesboro Mon-Fri 10-6, Sat 10-5, closed Sun (Waynesboro open Wednesdays from 10/14); "
-              "Harrisonburg & Lexington Mon/Tue/Thu/Fri/Sat 10-6, closed Wed & Sun; only Culpeper, Roanoke & Waynesboro (the 6-day stores) close at 5, and only on Saturday. Every caption needs one concrete real "
+              "Never 'fast cash'/'instant cash'/'no credit check'. Hours: Culpeper, Roanoke, Waynesboro & Harrisonburg Mon-Fri 10-6, Sat 10-5, closed Sun (all four open Wednesdays); "
+              "Lexington Mon/Tue/Thu/Fri/Sat 10-6, closed Wed & Sun; only the 6-day stores (Culpeper, Roanoke, Waynesboro, Harrisonburg) close at 5, and only on Saturday. Every caption needs one concrete real "
               "detail (price + item, real employee + tenure, named landmark, dated fact). Community posts: no Valley Pawn "
               "CTA, no product, no price. Humor never mocks customers or money troubles.")
 

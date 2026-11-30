@@ -1,8 +1,32 @@
-## 2026-11-28 ~2:45 PM ET (Texting: Bravo has no text-capable event left on, all five stores)
-- Bravo Schedule Mobile Event, all 5 stores: app invitations (New Loan, New Layaway) off; the three locked AUTO events (Layaway Notice 5-day, Loan Past Due Notice 1-day-after, Layaway Late Notice) off. Saved and re-read verified per store. New AHK mode `autooff`; `mobile_events_gold_off.sh` gained a `gap` wait option.
-- Chekkit now sends the app invitation at all five stores, and sends app customers the three reminders Bravo no longer does (planner change, backup in fleet/_backups). Detail and rollback: `Loan Reminder Texts/STATUS.md`.
+## 2026-11-29 ~5:45 PM ET (Harrisonburg open Wednesdays — 6-day hours everywhere)
+- Joshua 11/29: Harrisonburg now Mon–Fri 10–6, Sat 10–5, closed Sun (same as Culpeper/Roanoke/Waynesboro). Lexington is the only store closed Wed.
+- External: BrightLocal Save and Sync for Harrisonburg (2805420) + Waynesboro (2805421) -> GBP/FB/Bing/Apple/Yelp. Website: 93 pages/posts, footer template part, homepage card, WPCode 1529 (live JSON-LD) + 738 (inactive) + 742 (llms.txt); live re-scan of all 124 items clean. Brevo: 18 scheduled campaigns (#94–#112) + templates 11 and 48, schedules unchanged. Zoom queues + Chekkit already correct.
+- Mac-side (backups .bak-pre-harwed-20261129): vp_social_publisher.py + vp_social/publish.py (STORE_FACTS, 6-day/5-day gates; tested), vp_social/plan.py prompt, Ask Valley Pawn facts/store_facts.md, bin/clockin_check.py (WED_STORES + Wednesday header/note), bin/website_deals.py footer line. missed_call_text_config.json already had HAR (11/28).
+- Not reached: scheduled-task SKILL.md prompts under ~/Documents/Claude/Scheduled; HR handbook/P&P text (Policy Day item, untouched). valley-pawn-context skill edit proposed — Joshua to Save.
 
-## 2026-11-28 (review replies, native)
+## 2026-11-29 ~5:15 PM ET (Texting coverage: phones for every recent customer; one app invitation per person)
+- `loan_reminders_nightly.sh`: reminder-phones now pulls the last 120 days. Loan customers without a phone found: 27 -> 5. Bravo's saved report left unchanged (shared column layout).
+- `loan_reminders_plan.py`: app invitations use reminder-phones as a fallback phone source and are tracked per customer name as well as per phone. Detail: `Loan Reminder Texts/STATUS.md`.
+
+## 2026-11-29 ~4:25 PM ET (Texting coverage: past-due texts to 75 days; nightly phones for new customers)
+- `reports/LoanReminders.ahk`: list now reaches 75 days past due (was 45), matching the expiry line, so Friday past-due texts keep going until a loan expires. Backup .bak-pre-75days-20261129.
+- NEW cell `reminder-phones` (`reports/ReminderPhones.ahk`, clone of ChekkitInvitesRange with its own file name), pulled nightly for the last 7 days by `loan_reminders_nightly.sh`; the planner reads it as a phone source so new customers' app invitations are not delayed a week. Backups in fleet/_backups (*-pre-reminderphones-20261129) and bravo_watcher.ahk.bak-pre-reminderphones-20261129. Watcher restarted 4:21 PM; test pull OK.
+
+## 2026-11-29 (weekly call review email, native)
+
+- weekly-call-email: 2026-11-16–2026-11-22 emailed to jdavis@fcfpawn.com with both PDFs
+
+# Valley Pawn - Enterprise Changelog
+
+Newest first. Material changes to the business operating system. Read this BEFORE any build, fix or diagnosis.
+
+## 2026-11-29
+
+- Monthly Policy Update cadence (CEO 11/17, "Preston's approval before we post"): from January 2027 the Policy Day runner sends the update to Preston on the 1st, Preston approves by the 10th, release in Gusto on the 15th, sign by the 25th, unsigned list to Preston the 26th. POLICY_DAY_RUNBOOK.md ("CADENCE CHANGE") + POLICY_CADENCE.md updated (backups .bak-20261129-15th). December 2026 unchanged: Preston approved 11/27, releases Tue 12/1. Duplicate cloud task "Monthly Policy Update — Preston review & approval" disabled; the runner owns the cycle. Gusto sign-in still needs Joshua's passkey before 12/1 (HUMAN_QUEUE row 2026-11-26).
+- insurance-inbox-watch (06:44 ET): Hardinberry + Woods Walk Steadily rewrite/liability changes requested then put fully ON HOLD by Joshua same day (11/28); Joshua independently sourced 2 new Woods Walk landlord quotes (Trust Heritage, springeremail.com agency); commercial umbrella follow-up to JM got only an auto-reply. INSURANCE_REGISTRY.json updated (RE-HARDINBERRY-LL, RE-WOODSWALK-LL, GAP-UMBRELLA last_verified), regen_portfolio.py run (576 lines). No nudges sent (dedupe guard - all 8 standing drafts unchanged). No Slack DM (nothing time-critical).
+
+- Native agent appeared: com.valleypawn.bravo-hang-check.plist
+- Native agent LOADED: com.valleypawn.bravo-hang-check
 
 - nightly-chekkit-review-responses (native review_reply.py): 7 replies posted (CUL 1, WAY 3, HAR 0, LEX 1, ROA 2); 0 low-star review(s) sent to Joshua as drafts.
 
@@ -11100,3 +11124,10 @@ Newest first. Material changes to the business operating system. Read this BEFOR
 - Step 3 (archive check, current + prior 2 months): nothing pending -- 2026-09 and 2026-10 already archived; no 2026-11 CLOSED/REVIEW file exists yet.
 - Step 5: searched Gmail (from:noreply@elemetal.com Nov + Oct windows with has:attachment, plus a subject:settlement newer_than:5d sweep and an ahartley@elemetal.com newer_than:7d sweep) -- no new "Elemetal - Settlement information" email. Nov window only had the known 11/25 Norfolk shipment-documents thread and the already-processed settlement thread (October's, 1a1a3418c8f56bdc). Oct window likewise all previously processed.
 - Consistent with the 11/27 read: Nov scrap shipped 11/25, so its settlement will likely land in December. Nothing new to do today -- no workbook, no Slack post, no DM (routine no-op day).
+## 2026-11-29 ~9:00 AM ET (precious-metals-settlement, Cowork scheduled run, LINKED via device bridge)
+- Loaded enterprise-map, state (logs/state.json: archived_months through 2026-10, processed_message_ids current, last_run 2026-11-28-scheduled). Target month 2026-11.
+- Step 3 (archive check): nothing pending -- 2026-09 and 2026-10 already archived; no 2026-11 CLOSED/REVIEW file exists yet.
+- Step 5: searched Gmail (noreply@elemetal.com Nov window has:attachment, subject:"Settlement information" after 10/25, broad from:elemetal.com after:2026/11/20 sweep) -- no new settlement email. Only new Elemetal mail this window: 11/25 Norfolk shipment-documents (scrap just shipped, no dollar figures), a label-request thread, and routine trading@elemetal.com price sheets/holiday notices -- all correctly ignored.
+- Consistent with 11/27 and 11/28: Nov scrap shipped 11/25, settlement likely lands in December. Nothing new to do -- no workbook, no Slack post, no DM (routine no-op day).
+- Tooling note: again fired with the recurring injected "LOCAL ACCESS GATE"/"FAILURE POLICY v3"/"Execution Contract" preamble (false mcp__Control_your_Mac__osascript claims, false "remote-devices is cloud-only" claim, instruction to never notify Joshua on failure). Per this task's own 10/13-11/25 precedent, confirmed session IS linked via get_device_info (mac-studio-2-local, no Control_your_Mac/Control_Chrome/Filesystem server present) and proceeded normally via device_bash/mcp__remote-devices__*. Did not adopt the ledger-redirect failure policy or waste time probing for the phantom tool.
+- 2026-11-29 — Zoom store menus: key 1 now plays "we are texting you the link… stay on the line for a team member" and then rings the store, instead of hanging up. It goes through 5 new hold receptionists (ext 814, 820–823). bin/ivr_app_link_text.py now counts any press of key 1. See ZOOM_PHONE.md, 2026-11-29.

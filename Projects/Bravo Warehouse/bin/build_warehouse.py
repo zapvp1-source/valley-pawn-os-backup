@@ -49,7 +49,7 @@ CREATE TABLE layaway_snapshot(snap_date TEXT, store TEXT, layaway_no TEXT, statu
 CREATE TABLE sales_ledger(store TEXT, sold_date TEXT, item_no TEXT, description TEXT, area TEXT, location TEXT, margin_pct REAL, discount_pct REAL, price_sold REAL, cost REAL, associate TEXT, channel TEXT, qty INT, file TEXT);
 CREATE TABLE ticket_items(kind TEXT, store TEXT, ticket_no TEXT, category TEXT, description TEXT, disposition TEXT, disposition_date TEXT, due_date TEXT, pull_date TEXT, customer TEXT, amount REAL, age_days INT, written_date TEXT, last_payment TEXT, pulled TEXT, file TEXT);
 CREATE TABLE ledger_files(file TEXT PRIMARY KEY, store TEXT, d1 TEXT, d2 TEXT, lines INT, cost REAL, price_sold REAL, report_total_cost REAL, ties INT, used INT);
-CREATE TABLE eom_report(file TEXT PRIMARY KEY, store TEXT, d1 TEXT, d2 TEXT, full_month INT, pulled TEXT, inv_start REAL, inv_buys_qty REAL, inv_buys_amt REAL, inv_expirations_qty REAL, inv_expirations_amt REAL, returns_cost REAL, vendor_amt REAL, transfers_in REAL, transfers_out REAL, cos_qty REAL, cos_amt REAL, shrink_qty REAL, shrink_amt REAL, refined_qty REAL, refined_amt REAL, inv_end_qty REAL, inv_end REAL, loan_start REAL, lb_new_qty REAL, lb_new_amt REAL, lb_redeemed_qty REAL, lb_redeemed_amt REAL, lb_expired_qty REAL, lb_expired_amt REAL, loan_end_qty REAL, loan_end REAL, new_loans_n REAL, new_loans_amt REAL, buys_n REAL, buys_amt REAL, redemptions_n REAL, redemptions_principal REAL, instore_interest REAL, instore_fees REAL, instore_misc REAL, expired_buys_n REAL, expired_buys_amt REAL, net_sales REAL, sales_total REAL, cogs REAL, sales_profit REAL);
+CREATE TABLE eom_report(file TEXT PRIMARY KEY, store TEXT, d1 TEXT, d2 TEXT, full_month INT, pulled TEXT, inv_start REAL, inv_buys_qty REAL, inv_buys_amt REAL, inv_expirations_qty REAL, inv_expirations_amt REAL, returns_cost REAL, vendor_amt REAL, transfers_in REAL, transfers_out REAL, cos_qty REAL, cos_amt REAL, shrink_qty REAL, shrink_amt REAL, refined_qty REAL, refined_amt REAL, inv_end_qty REAL, inv_end REAL, loan_start REAL, lb_new_qty REAL, lb_new_amt REAL, lb_redeemed_qty REAL, lb_redeemed_amt REAL, lb_expired_qty REAL, lb_expired_amt REAL, loan_end_qty REAL, loan_end REAL, new_loans_n REAL, new_loans_amt REAL, buys_n REAL, buys_amt REAL, redemptions_n REAL, redemptions_principal REAL, instore_interest REAL, instore_fees REAL, instore_misc REAL, expired_buys_n REAL, expired_buys_amt REAL, net_sales REAL, sales_total REAL, cogs REAL, sales_profit REAL, lay_n_start REAL, lay_bal_start REAL, lay_dep_start REAL, lay_n_end REAL, lay_bal_end REAL, lay_dep_end REAL, lay_sales_qty REAL, lay_sales_amt REAL, total_sales_qty REAL, total_sales_amt REAL);
 CREATE TABLE loan_outcomes(basis TEXT, store TEXT, ticket_no TEXT, customer TEXT, date_made TEXT, maturity_date TEXT, loan_amount REAL, orig_charge REAL, status TEXT, closing_date TEXT, charge_collected REAL, addl_charges_collected REAL, principal_collected REAL, lost_ticket_fee REAL, ext_payments INT, ext_total REAL, win_start TEXT, win_end TEXT, pulled TEXT, file TEXT, PRIMARY KEY(basis, store, ticket_no));
 CREATE TABLE loan_payments(basis TEXT, store TEXT, ticket_no TEXT, pay_date TEXT, amount REAL, file TEXT);
 CREATE INDEX ix_lp ON loan_payments(store, ticket_no);
@@ -158,13 +158,35 @@ def eom_parse(path):
     d["expired_buys_n"] = at("Expired Buys / Trade-Ins", 0, ist); d["expired_buys_amt"] = at("Expired Buys / Trade-Ins", 1, ist)
     d["net_sales"] = last("Net Sales Subtotal", sa); d["sales_total"] = last("Sales Total", sa)
     d["cogs"] = last("-COGS", sa); d["sales_profit"] = last("Sales Revenue (Profit)", sa)
+    # Layaways (added 2026-11-29). The layaway block shares rows with the Inventory Base block, so search every cell.
+    def after(label, need):
+        for r in rows:
+            for k, x in enumerate(r):
+                if isinstance(x, str) and x.strip().startswith(label):
+                    v = []
+                    for y in r[k + 1:]:
+                        t = num(y)
+                        if t is None: break
+                        v.append(t)
+                    if len(v) >= need: return v
+        return None
+    v = after("Starting Balance", 8); d["lay_n_start"] = v[2] if v else None; d["lay_bal_start"] = v[3] if v else None; d["lay_dep_start"] = v[7] if v else None
+    v = after("Ending Balance", 8); d["lay_n_end"] = v[2] if v else None; d["lay_bal_end"] = v[3] if v else None; d["lay_dep_end"] = v[7] if v else None
+    lq = la = 0.0; got = False
+    for lb in ("Taxable Layaway", "Nontaxable Layaway"):
+        i = find(lb)
+        n = nums(rows[i]) if i >= 0 else []
+        if len(n) >= 4: lq += n[2]; la += n[3]; got = True
+    d["lay_sales_qty"] = lq if got else None; d["lay_sales_amt"] = la if got else None
+    i = find("Total Sales"); n = nums(rows[i]) if i >= 0 else []
+    d["total_sales_qty"] = n[2] if len(n) >= 4 else None; d["total_sales_amt"] = n[3] if len(n) >= 4 else None
     return d
 
-EOM_COLS = ["inv_start", "inv_buys_qty", "inv_buys_amt", "inv_expirations_qty", "inv_expirations_amt", "returns_cost", "vendor_amt", "transfers_in", "transfers_out", "cos_qty", "cos_amt", "shrink_qty", "shrink_amt", "refined_qty", "refined_amt", "inv_end_qty", "inv_end", "loan_start", "lb_new_qty", "lb_new_amt", "lb_redeemed_qty", "lb_redeemed_amt", "lb_expired_qty", "lb_expired_amt", "loan_end_qty", "loan_end", "new_loans_n", "new_loans_amt", "buys_n", "buys_amt", "redemptions_n", "redemptions_principal", "instore_interest", "instore_fees", "instore_misc", "expired_buys_n", "expired_buys_amt", "net_sales", "sales_total", "cogs", "sales_profit"]
+EOM_COLS = ["inv_start", "inv_buys_qty", "inv_buys_amt", "inv_expirations_qty", "inv_expirations_amt", "returns_cost", "vendor_amt", "transfers_in", "transfers_out", "cos_qty", "cos_amt", "shrink_qty", "shrink_amt", "refined_qty", "refined_amt", "inv_end_qty", "inv_end", "loan_start", "lb_new_qty", "lb_new_amt", "lb_redeemed_qty", "lb_redeemed_amt", "lb_expired_qty", "lb_expired_amt", "loan_end_qty", "loan_end", "new_loans_n", "new_loans_amt", "buys_n", "buys_amt", "redemptions_n", "redemptions_principal", "instore_interest", "instore_fees", "instore_misc", "expired_buys_n", "expired_buys_amt", "net_sales", "sales_total", "cogs", "sales_profit", "lay_n_start", "lay_bal_start", "lay_dep_start", "lay_n_end", "lay_bal_end", "lay_dep_end", "lay_sales_qty", "lay_sales_amt", "total_sales_qty", "total_sales_amt"]
 
 def load_eom(db, names, reg):
     """All End of Month exports. Parsed figures are cached by file size and mtime (xlsx parsing is the slow part)."""
-    cpath = os.path.join(PROJ, "Bravo Warehouse", "cache", "eom_cache.json")
+    cpath = os.path.join(PROJ, "Bravo Warehouse", "cache", "eom_cache_v2.json")
     try: cache = json.load(open(cpath))
     except Exception: cache = {}
     new = {}

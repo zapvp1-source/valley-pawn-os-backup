@@ -12,7 +12,7 @@
 - Culpeper — 571 James Madison Highway, Culpeper, VA 22701 — (540) 445-5510 — Mon–Fri 10–6, Sat 10–5, closed Sun.
 - Roanoke — 2362 Peters Creek Road, Suite C, Roanoke, VA 24017 — (540) 562-0776 — Mon–Fri 10–6, Sat 10–5, closed Sun. (Store occupies C and D; "2362-D" on ATF records is correct — never "fix" it.)
 - Waynesboro — 1321 West Broad Street, Waynesboro, VA 22980 — (540) 221-6346 — Mon–Fri 10–6, Sat 10–5, closed Sun.
-- Harrisonburg — 1790 East Market Street, Suite 22, Harrisonburg, VA 22801 — (540) 574-4500 — Mon, Tue, Thu, Fri, Sat 10–6; closed Wed & Sun.
+- Harrisonburg — 1790 East Market Street, Suite 22, Harrisonburg, VA 22801 — (540) 574-4500 — Mon–Fri 10–6, Sat 10–5; closed Sun. (Open Wednesdays from 2026-11-29, Joshua.)
 - Lexington — 125 Walker Street, Lexington, VA 24450 — (540) 461-8349 — Mon, Tue, Thu, Fri, Sat 10–6; closed Wed & Sun.
 - Website https://thevalleypawn.com · Brand "Valley Pawn" only (never Dixie Pawn, Gold-N-Pawn, Full Circle Finance publicly) · Primary category Pawn Shop.
 - No store exists in Staunton (817 Richmond Ave, now FirstCash/Smart Pawn) or Salem (1617 W Main St), or at 439 E Nelson St / 640 N Lee Hwy, Lexington.

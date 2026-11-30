@@ -84,3 +84,11 @@
 - christmas-2026 EMAIL: PASS — #94 scheduled Dec 15 10:00 AM
 - christmas-2026 BANNER: PASS — homepage banner set for Dec 8 to Dec 19
 - christmas-2026 BRIEFS: PASS — social brief present
+
+## 2026-11-29 (native check)
+- black-friday-2026 EMAIL: PASS — #93 sent
+- black-friday-2026 PAGE: PASS — /black-friday/ live
+- black-friday-2026 BRIEFS: PASS — social brief present
+- christmas-2026 EMAIL: PASS — #94 scheduled Dec 15 10:00 AM
+- christmas-2026 BANNER: PASS — homepage banner set for Dec 8 to Dec 19
+- christmas-2026 BRIEFS: PASS — social brief present

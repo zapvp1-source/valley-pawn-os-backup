@@ -35,6 +35,7 @@ Persistent
 #Include reports\ChekkitInvites.ahk
 #Include reports\ChekkitGridOnly.ahk
 #Include reports\ChekkitInvitesRange.ahk
+#Include reports\ReminderPhones.ahk
 #Include reports\Loans75DaysPastDue.ahk
 #Include reports\Layaways.ahk
 #Include reports\LayawayDetail.ahk   ; ADDED 2026-10-21 full row-level layaway pull
@@ -172,6 +173,7 @@ Main() {
     REPORT_HANDLERS["chekkit-invites"]         := PullChekkitInvites
     REPORT_HANDLERS["chekkit-gridonly"]       := PullChekkitGridOnly
     REPORT_HANDLERS["chekkit-invites-range"]  := PullChekkitInvitesRange
+    REPORT_HANDLERS["reminder-phones"]        := PullReminderPhones
     REPORT_HANDLERS["loans-75-days-past-due"]   := PullLoans75DaysPastDue
     REPORT_HANDLERS["loans75-gridread"]         := PullLoans75GridRead
     REPORT_HANDLERS["layaways"]                 := PullLayaways
