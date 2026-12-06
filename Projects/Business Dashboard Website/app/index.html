@@ -82,6 +82,23 @@ svg text{font:11.5px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill
 .post a{color:var(--accent)}
 .empty{color:var(--muted);padding:26px;text-align:center}
 .flagtabs button .n{opacity:.75;margin-left:4px}
+.sgrid{display:grid;grid-template-columns:minmax(340px,1fr) minmax(380px,1.15fr);gap:16px;margin:14px 0 16px}
+.sgrid .panel{margin:0}
+.panel>.k{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;margin-bottom:6px}
+.goal .big{font-size:52px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.goal .of{font-size:17px;font-weight:500;color:var(--muted)}
+.gbar{position:relative;height:16px;border-radius:8px;background:var(--hover);margin:14px 0 6px}
+.gbar i{display:block;height:16px;border-radius:8px}
+.gbar b{position:absolute;top:-5px;width:3px;height:26px;border-radius:2px;background:var(--text)}
+.grow{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.verdict{font-size:19px;font-weight:650;margin:12px 0 2px}
+table.stand td{padding:11px 8px;font-size:15px}
+table.stand td:first-child{white-space:normal;color:var(--muted)}
+.todo{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.todo:last-child{border-bottom:0}
+.todo .cnt{flex:none;min-width:42px;height:42px;border-radius:10px;background:color-mix(in srgb,var(--bad) 13%,transparent);color:var(--bad);font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;padding:0 8px}
+.todo ul{margin:5px 0 0;padding-left:18px;color:var(--text)}
+.todo li{margin:2px 0}
 </style>
 </head>
 <body>
@@ -95,8 +112,8 @@ svg text{font:11.5px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill
 <div class="tip" id="tip"></div>
 <script>
 "use strict";
-var D=null, S={page:"overview",day:null,flagKind:"intake",flagStore:"ALL",trend:"sold_rev",lib:{},q:""};
-var PAGES=[["overview","Overview"],["daily","Daily"],["weekly","Scoreboard"],["marketing","Marketing"],["leadership","Leadership"],["all","All reports"]];
+var D=null, S={store:"CUL",page:"store",day:null,flagKind:"intake",flagStore:"ALL",trend:"sold_rev",lib:{},q:""};
+var PAGES=[["store","My store"],["overview","Company"],["daily","Daily"],["weekly","Scoreboard"],["marketing","Marketing"],["leadership","Leadership"],["all","All reports"]];
 var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 var EMO={first_place_medal:"🥇",second_place_medal:"🥈",third_place_medal:"🥉",white_check_mark:"✅",rotating_light:"🚨",warning:"⚠️",no_entry:"⛔",
 label:"🏷️",shopping_trolley:"🛒",clipboard:"📋",moneybag:"💰",dollar:"💵",coin:"🪙",chart_with_downwards_trend:"📉",chart_with_upwards_trend:"📈",
@@ -201,6 +218,58 @@ function overviewCharts(){
   lineChart(document.getElementById("c2"),axis.map(function(m){return MON[+m.slice(5)-1]}),[{name:"Company",c:"var(--accent)",w:2.5,v:axis.map(function(m){var t=0;for(var i=0;i<D.stores.length;i++){var x=fullM(m,D.stores[i]);if(x==null)return null;t+=x}return t})}],$k,{full:axis.map(monLabel),h:220,zero:true});
 }
 
+/* ───────── My store: one screen — goal, where we stand, what to act on */
+function storePage(){
+  var s=S.store,M=D.money.months||{},ms=Object.keys(M).sort(),X=D.store||{};
+  var h='<div class="ctl" style="margin-bottom:18px">'+D.stores.map(function(c){return '<button data-a="st" data-v="'+c+'" class="'+(c===s?"on":"")+'">'+D.names[c]+"</button>"}).join("")+"</div>";
+  if(!ms.length)return h+'<div class="empty">No figures yet.</div>';
+  var cur=ms[ms.length-1],c=(M[cur]||{})[s];if(!c)return h+'<div class="empty">No figures for this store yet.</div>';
+  var dim=daysIn(cur),dnum=c.full?dim:+c.through.slice(8),el=dnum/dim,pace=c.net/el,left=dim-dnum;
+  var prev=(M[addMonths(cur,-1)]||{})[s],ly=(M[addMonths(cur,-12)]||{})[s],goal=((X.targets||{})[cur]||{})[s];
+  var rk=D.stores.filter(function(k){return M[cur][k]}).sort(function(a,b){return M[cur][b].net/((X.targets||{})[cur]||{})[b]-M[cur][a].net/((X.targets||{})[cur]||{})[a]});
+  h+='<h1>'+D.names[s]+' <span class="muted" style="font-weight:400;font-size:15px">· '+monLabel(cur)+', through '+dayLabel(c.through)+"</span></h1>";
+  h+='<div class="sgrid">';
+  if(goal){var p=c.net/goal,ahead=c.net-goal*el,need=Math.max(0,goal-c.net);
+    h+='<div class="panel goal"><div class="k">Bonus goal</div><div class="big">'+pct(p)+' <span class="of">of '+$(goal)+'</span></div>'
+      +'<div class="gbar"><i style="width:'+Math.min(100,p*100).toFixed(1)+'%;background:var(--'+(ahead>=0?"good":"bad")+')"></i><b style="left:'+(el*100).toFixed(1)+'%" title="Where the month is"></b></div>'
+      +'<div class="grow"><span>'+$(c.net)+' so far</span><span>'+pct(el)+' of the month gone</span></div>'
+      +'<div class="verdict '+(ahead>=0?"up":"down")+'">'+(need<=0?"Goal reached ✓":(ahead>=0?"Ahead of pace by "+$(ahead):"Behind pace by "+$(-ahead)))+"</div>"
+      +(need>0?'<div class="muted">'+(left>0?"Need "+$(need)+" more — about "+$(need/left)+" a day for "+left+" day"+(left>1?"s":""):"Short by "+$(need))+"</div>":"")
+      +(goal&&rk.length?'<div class="muted" style="margin-top:6px">'+ord(rk.indexOf(s)+1)+" of "+rk.length+" stores on percent of goal</div>":"")+"</div>"}
+  var T=((X.trail||{}).stores||{})[s],tm=(X.trail||{}).month;
+  h+='<div class="panel"><div class="k">Where we stand</div><table class="stand">'
+    +row("This month, at this pace",$(pace),"")
+    +row("vs last month ("+MON[+addMonths(cur,-1).slice(5)-1]+")",prev?$(prev.net):"—",chg(pace,prev&&prev.net))
+    +row("vs "+monLabel(addMonths(cur,-12)),ly?$(ly.net):"—",chg(pace,ly&&ly.net))
+    +(T?row("Year to date, through "+MON[+tm.slice(5)-1],$(T["ytd-current"]),chg(T["ytd-current"],T["ytd-prior"])+' <span class="faint">vs last year</span>')
+       +row("Last 12 months",$(T["t12m-current"]),chg(T["t12m-current"],T["t12m-prior"])+' <span class="faint">vs prior 12</span>'):"")
+    +"</table></div></div>";
+  // act on
+  var days=Object.keys(D.days||{}).sort(),ld=days[days.length-1],x=ld?D.days[ld]:{},A=[];
+  function fr(kind){return (((x[kind]||{}).flag_rows)||[]).filter(function(r){return r.store===s})}
+  var a=fr("intake").sort(function(p,q){return (p.margin||0)-(q.margin||0)});
+  if(a.length)A.push([a.length,"Paid too much on intake","Check these before the next one like it comes in.",a.slice(0,4).map(function(r){return esc(r.cat)+" — "+esc((r.desc||"").slice(0,48))+": paid "+$(r.paid)+", worth about "+$(r.value)+(r.who?" ("+esc(r.who)+")":"")})]);
+  a=fr("sold").sort(function(p,q){return (p.margin||0)-(q.margin||0)});
+  if(a.length)A.push([a.length,"Sold too cheap","",a.slice(0,4).map(function(r){return esc((r.desc||"").slice(0,48))+": sold "+$(r.sale)+(r.crit?" — below what we paid":"")})]);
+  a=fr("discount").sort(function(p,q){return (q.off||0)-(p.off||0)});
+  if(a.length)A.push([a.length,"Discounted more than the item's age allows","",a.slice(0,4).map(function(r){return esc((r.desc||"").slice(0,48))+": "+$(r.ticket)+" → "+$(r.sale)+" ("+pct(r.pct)+" off)"})]);
+  var up=(((X.todo||{}).unpriced||{}).stores||{})[s];if(up&&up.n)A.push([up.n,"Items waiting for a price tag","They cannot sell until they are priced.",[]]);
+  var ly2=(((X.todo||{}).layaway||{}).stores||{})[s];if(ly2&&ly2.n)A.push([ly2.n,"Layaways behind on a payment","Call or text these customers.",ly2.late.filter(function(r,i,a){return a.findIndex(function(q){return q.who===r.who})===i}).map(function(r){return esc(r.who)+" — was due "+dayLabel(r.due)})]);
+  h+='<div class="panel"><h2>Act on today'+(ld?' <span class="muted" style="font-weight:400">· from '+dayLabel(ld,true)+"</span>":"")+"</h2>";
+  if(!A.length)h+='<div class="empty">Nothing needs attention. ✓</div>';
+  else h+=A.map(function(t){return '<div class="todo"><span class="cnt">'+t[0]+'</span><div><b>'+t[1]+"</b>"+(t[2]?' <span class="muted">'+t[2]+"</span>":"")+(t[3].length?"<ul>"+t[3].map(function(l){return "<li>"+l+"</li>"}).join("")+(t[0]>t[3].length?'<li class="muted">and '+(t[0]-t[3].length)+" more</li>":"")+"</ul>":"")+"</div></div>"}).join("");
+  h+='</div><div class="panel"><h2>This year against last year</h2><div class="legend"><span>'+dot(s)+'This year</span><span><span class="dot" style="background:var(--faint)"></span>Last year</span></div><div id="c4"></div></div>';
+  return h;
+  function row(k,v,d){return '<tr><td class="l">'+k+"</td><td><b>"+v+"</b></td><td>"+d+"</td></tr>"}
+  function ord(n){return n+(["th","st","nd","rd"][n%10>3||Math.floor(n%100/10)===1?0:n%10])}
+}
+function storeChart(){
+  var s=S.store,M=D.money.months||{},ms=Object.keys(M).sort();if(!ms.length||!document.getElementById("c4"))return;
+  var y=ms[ms.length-1].slice(0,4),lab=MON.slice(),ty=[],lyv=[];
+  for(var i=1;i<=12;i++){var m=("0"+i).slice(-2),a=(M[y+"-"+m]||{})[s],b=(M[(y-1)+"-"+m]||{})[s];ty.push(a&&a.full?a.net:null);lyv.push(b&&b.full?b.net:null)}
+  lineChart(document.getElementById("c4"),lab,[{name:String(y-1),c:"var(--faint)",v:lyv},{name:y,c:"var(--s-"+s+")",w:2.5,v:ty}],$k,{h:230,full:lab});
+}
+
 /* ───────── Daily */
 var TR={sold_rev:["Item sales $","sold","rev",$k],sold_margin:["Sold margin","sold","margin",function(v){return pct(v)}],disc_pct:["Avg discount","discount","pct",function(v){return pct(v)}],
   intake_margin:["Intake margin","intake","margin",function(v){return pct(v)}],intake_flags:["Overpay flags","intake","flags",function(v){return v.toFixed(1)}]};
@@ -292,13 +361,13 @@ function render(keepScroll){
   var thr=ms.length?D.stores.map(function(s){return (M[ms[ms.length-1]][s]||{}).through}).filter(Boolean).sort()[0]:null;
   document.getElementById("fresh").innerHTML="Updated "+b.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})+", "+b.toLocaleDateString("en-US",{month:"short",day:"numeric"})+(thr?"<br>Monthly figures through "+dayLabel(thr):"")+(days.length?"<br>Daily reviews through "+dayLabel(days[days.length-1]):"");
   var focusQ=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.a==="q",pos=focusQ?document.activeElement.selectionStart:0;
-  main.innerHTML=S.page==="overview"?overview():S.page==="daily"?daily():libPage(S.page);
-  if(S.page==="overview")overviewCharts();if(S.page==="daily")dailyChart();
+  main.innerHTML=S.page==="store"?storePage():S.page==="overview"?overview():S.page==="daily"?daily():libPage(S.page);
+  if(S.page==="store")storeChart();if(S.page==="overview")overviewCharts();if(S.page==="daily")dailyChart();
   main.scrollTop=keepScroll?sc:0;
   if(focusQ){var q=main.querySelector('[data-a="q"]');if(q){q.focus();q.setSelectionRange(pos,pos)}}
 }
 document.addEventListener("click",function(e){var t=e.target.closest("[data-a]");if(!t||t.tagName==="SELECT"||t.tagName==="INPUT")return;var a=t.dataset.a,v=t.dataset.v,keep=true;
-  if(a==="page"){S.page=v;keep=false}else if(a==="day"){if(v)S.day=v}else if(a==="fk")S.flagKind=v;else if(a==="fs")S.flagStore=v;else if(a==="tr")S.trend=v;
+  if(a==="page"){S.page=v;keep=false}else if(a==="st"){S.store=v}else if(a==="day"){if(v)S.day=v}else if(a==="fk")S.flagKind=v;else if(a==="fs")S.flagStore=v;else if(a==="tr")S.trend=v;
   else if(a==="lib"){S.lib[S.page]={id:v,ts:null}}else if(a==="lp"){var c=S.lib[S.page]._cur;S.lib[S.page].ts=c.posts[+v].ts}
   render(keep)});
 document.addEventListener("change",function(e){var a=e.target.dataset.a;if(a==="daysel"){S.day=e.target.value;render(true)}
@@ -306,10 +375,10 @@ document.addEventListener("change",function(e){var a=e.target.dataset.a;if(a==="
 document.addEventListener("input",function(e){if(e.target.dataset.a==="q"){S.q=e.target.value;render(true)}});
 var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){if(D)render(true)},150)});
 function load(first){var s=document.createElement("script");s.src="data.js?"+Date.now();
-  s.onload=function(){if(window.VPD&&(!D||window.VPD.built!==D.built)){D=window.VPD;render(!first)}s.remove()};
+  s.onload=function(){var V=window.VPD;if(V&&D&&V.ui&&D.ui&&V.ui!==D.ui){location.reload();return}if(V&&(!D||V.built!==D.built)){D=V;render(!first)}s.remove()};
   s.onerror=function(){if(first)document.getElementById("main").innerHTML='<div class="empty">The dashboard data is not ready yet. It fills in within a few minutes.</div>';s.remove()};
   document.head.appendChild(s)}
-load(true);setInterval(function(){load(false)},5*60*1000);
+load(true);setInterval(function(){load(false)},2*60*1000);
 </script>
 </body>
 </html>

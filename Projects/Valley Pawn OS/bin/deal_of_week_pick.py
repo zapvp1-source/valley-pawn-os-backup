@@ -206,6 +206,43 @@ def replace_placeholder(html, new):
     return html[:start] + new + html[j:]
 
 
+def vortex_deals(monday):
+    """2026-12-03: stores can also submit the Deal of the Week in Vortex (photo + item + price + pitch, signed with a
+    PIN). Those count exactly like a Slack submission; when a store did both, the Vortex one wins."""
+    sec = subprocess.run(["security", "find-generic-password", "-s", "vp-vortex-ingest", "-w"], capture_output=True, text=True).stdout.strip()
+    if not sec:
+        return {}
+    r = subprocess.run(["/usr/bin/curl", "-sS", "--fail", "-m", "60", "-K", "-", "https://vortex-wq2.pages.dev/api/export?since=%s" % monday.isoformat()],
+                       input='header = "Authorization: Bearer %s"\n' % sec, capture_output=True, text=True)
+    if r.returncode != 0:
+        print("vortex read failed:", r.stderr[:200]); return {}
+    out = {}
+    for e in sorted(json.loads(r.stdout).get("entries", []), key=lambda e: e.get("updated_at") or ""):
+        D = e.get("data") or {}
+        if e.get("kind") != "deal" or e.get("date") != monday.isoformat() or e.get("store") not in ORDER or e.get("status") == "cancelled":
+            continue
+        price = str(D.get("price") or "").replace(",", "").lstrip("$")
+        if not (D.get("photos") and price and D.get("item")):
+            continue
+        out[e["store"]] = {"store": e["store"], "manager": D.get("employee") or "", "item": D["item"].strip(), "price": price,
+                           "pitch": (D.get("pitch") or "").strip(), "vx_photo": D["photos"][0], "vx_secret": sec, "msg": {}}
+    return out
+
+
+def vortex_photo(d):
+    tmp = tempfile.mkdtemp(prefix="dowvx-")
+    src, dst = os.path.join(tmp, "src.jpg"), os.path.join(tmp, "deal.jpg")
+    r = subprocess.run(["/usr/bin/curl", "-sS", "--fail", "-m", "60", "-o", src, "-K", "-", "https://vortex-wq2.pages.dev/api/files/" + d["vx_photo"]],
+                       input='header = "Authorization: Bearer %s"\n' % d["vx_secret"], capture_output=True, text=True)
+    if r.returncode != 0:
+        return None
+    subprocess.run(["sips", "-Z", "1200", "-s", "format", "jpeg", src, "--out", dst], capture_output=True, timeout=60)
+    if not os.path.exists(dst) or os.path.getsize(dst) < 2000:
+        return None
+    url = wp_upload(dst)
+    return url if url and public_ok(url) else None
+
+
 def main():
     render = "--render" in sys.argv
     now = dt.datetime.now(ET)
@@ -241,6 +278,10 @@ def main():
                 skipped.append(d["store"])
                 continue
             deals[d["store"]] = d          # later message for the same store wins (msgs are time-ordered)
+    try:
+        deals.update(vortex_deals(monday))
+    except Exception as e:
+        print("vortex deals failed:", e)
     skipped = sorted(set(skipped) - set(deals), key=ORDER.index)
     final = []
     for s in ORDER:
@@ -248,10 +289,10 @@ def main():
             continue
         d = deals[s]
         if render:
-            d["img"] = "(would upload %s)" % ((d["msg"].get("files") or [{}])[0].get("name"))
+            d["img"] = "(would upload %s)" % (("vortex photo " + d["vx_photo"]) if d.get("vx_photo") else (d["msg"].get("files") or [{}])[0].get("name"))
         else:
             try:
-                d["img"] = photo_url(d["msg"])
+                d["img"] = vortex_photo(d) if d.get("vx_photo") else photo_url(d["msg"])
             except Exception as e:
                 print("photo failed for", s, e)
                 d["img"] = None

@@ -130,3 +130,20 @@ Newest first.
 - Company 326 dwt; stores with nothing posted: Culpeper, Waynesboro
 - Trend workbook rewritten (scrap_trend_sheet.py)
 - Slack ts 1793552867.191689
+
+## 2026-12-03 19:59 ET — HELD (2026-11, native)
+
+- no 2026-11 bucket and the pull did not succeed for CUL, WAY
+- pulls: 2026_HAR_scrap-refining-gold.csv: 48 rows on disk -> 52 after union with backups; 2026_LEX_scrap-refining-gold.csv: 43 rows on disk -> 45 after union with backups; 2026_ROA_scrap-refining-gold.csv: 24 rows on disk -> 26 after union with backups; backup _backups_20261203 (10 files); CUL pull FAILED twice (scrap-monthly-b-1796347098-CUL); HAR pull ok (scrap-monthly-b-1796350103-HAR); LEX pull FAILED twice (scrap-monthly-b-1796354680-LEX); ROA pull FAILED twice (scrap-monthly-b-1796359618-ROA); WAY pull FAILED twice (scrap-monthly-b-1796364424-WAY)
+
+## 2026-12-04 11:59 ET — POSTED (2026-11, native agent)
+
+- Window 2026-10..2026-11, one trigger per store: 2026_HAR_scrap-refining-gold.csv: 52 rows on disk -> 52 after union with backups; 2026_LEX_scrap-refining-gold.csv: 47 rows on disk -> 45 after union with backups; 2026_ROA_scrap-refining-gold.csv: 30 rows on disk -> 32 after union with backups; backup _backups_20261204 (10 files); CUL pull ok (scrap-monthly-a-1796403562-CUL); HAR pull ok (scrap-monthly-a-1796403790-HAR); LEX pull FAILED twice (scrap-monthly-b-1796406213-LEX); ROA pull FAILED twice (scrap-monthly-b-1796409084-ROA); WAY pull ok (scrap-monthly-b-1796412433-WAY)
+- Company 273 dwt; stores with nothing posted: Culpeper, Waynesboro
+- Trend workbook rewritten (scrap_trend_sheet.py)
+- Slack ts 1796412856.883369
+
+## 2026-12-05 17:40 ET — HELD (2026-11, native)
+
+- no 2026-11 bucket and the pull did not succeed for WAY
+- pulls: 2026_CUL_scrap-refining-gold.csv: 29 rows on disk -> 31 after union with backups; 2026_HAR_scrap-refining-gold.csv: 55 rows on disk -> 55 after union with backups; backup _backups_20261205 (10 files); CUL pull ok (scrap-monthly-a-1796510442-CUL); HAR pull ok (scrap-monthly-a-1796510635-HAR); LEX pull ok (scrap-monthly-a-1796511511-LEX); ROA pull ok (scrap-monthly-a-1796512557-ROA); WAY pull FAILED twice (scrap-monthly-b-1796513666-WAY)

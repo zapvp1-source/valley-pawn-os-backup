@@ -5,6 +5,216 @@
 
 **Created:** 2026-08-15 · **Owner:** Joshua (execution: Claude scheduled task `indeed-applicant-outreach`)
 
+### Run log — 2026-12-03 ~4:19 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates dashboard checked live: All applications 298, New 3 (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan — all Store Manager/Saint Augustine FL, out of scope, unchanged). No new in-scope applicant.
+- Indeed Messages inbox checked live (get_page_text, full list top to bottom, ~45 threads): unchanged — newest thread still Robert Wilson (Waynesboro, Nov 27, already answered on our side). No unanswered candidate message, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com, search_events "Interview"): newest booked event still Patrick Hensley 11/25 — nothing booked for 12/1, 12/2, or 12/3.
+- Slack DM (D03BHQH5VGT) re-read: today's first run already posted at 9:05 AM ET ("no interviews booked today... no new replies since Nov 27"). No hiring-related message since then from Joshua or Preston (intervening DMs — Bald Rock contracts, Rocket Pawn tasks — are non-hiring). #preston-goldilocks searched for hiring/interview/candidate activity since 12/3: no results.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: not a text-batch window (9:30 AM / 1:00 PM / 6:00 PM) this run; moot anyway since nothing needed texting.
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Not the first run of the day — per the Quiet Rule, no Slack post or DM this run.
+
+### Run log — 2026-12-03 ~11:20 AM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates dashboard checked live: All applications 298, New 3 (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan — all Store Manager/Saint Augustine FL, out of scope, unchanged). Reviewing 15 checked live: only in-scope row is Christopher Crammer (Harrisonburg) — already "Interviewed under waynesboro" (old, no action); rest are Saint Augustine FL Store Manager or already-escalated items (Scarlet Ledford). No new in-scope applicant.
+- Indeed Messages inbox checked live (get_page_text, full list top to bottom, ~45 threads): unchanged — newest thread still Robert Wilson (Waynesboro, Nov 27, already answered on our side). No unanswered candidate message, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com, search_events "Interview", 10 most recent): newest booked event still Patrick Hensley 11/25 — nothing booked for 12/1, 12/2, or 12/3.
+- Slack DM (D03BHQH5VGT) and #employee-prospects re-read: today's first run already posted at 9:05 AM ET ("no interviews booked today... no new replies since Nov 27"). No hiring-related message since then from Joshua or Preston.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: not a text-batch window (9:30 AM / 1:00 PM / 6:00 PM) this run; moot anyway since nothing needed texting.
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Not the first run of the day — per the Quiet Rule, no Slack post or DM this run.
+
+### Run log — 2026-12-02 ~7:49 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates dashboard checked live: All applications 298, New 3 (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan — all Store Manager/Saint Augustine FL, out of scope, unchanged). No new in-scope applicant.
+- Indeed Messages inbox checked live (get_page_text, full list top to bottom, ~45 threads): unchanged — newest thread still Robert Wilson (Waynesboro, Nov 27, already answered on our side). No unanswered candidate message, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com) checked live ("Interview" search, 10 most recent): newest booked event still Patrick Hensley 11/25 — nothing booked for 12/1 or 12/2.
+- Slack DM (D03BHQH5VGT) and #employee-prospects re-read: today's first run already posted at 9:05 AM ET ("no interviews booked today... no new replies since Nov 27"). No hiring-related message since then from Joshua or Preston (the 10:48 AM DM was about BK's ROC write-up, non-hiring).
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: not a text-batch window (9:30 AM / 1:00 PM / 6:00 PM) this run; moot anyway since nothing needed texting.
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Not the first run of the day — per the Quiet Rule, no Slack post or DM this run.
+
+### Run log — 2026-12-02 ~3:05 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Slack connector reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Slack DM (D03BHQH5VGT) and #employee-prospects re-read: no hiring-related message since the 9:05 AM first run and the 2:34 PM run (the 10:48 AM DM was about BK's ROC write-up, non-hiring).
+- Jobs dashboard checked live: all 5 listings Paused, 0 New candidates on Waynesboro/Harrisonburg/Lexington/Roanoke; Saint Augustine FL (Store Manager, out of scope) shows 3 New, unchanged. No new in-scope applicant.
+- Indeed Messages inbox checked live (get_page_text, full list top to bottom, ~45 threads): unchanged — newest thread still Robert Wilson (Waynesboro, Nov 27, already answered on our side). No unanswered candidate message, no new booking request, no reschedule, no no-show report.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question. Nothing changed since the 2:34 PM run — no Slack DM sent (QUIET RULE).
+
+### Run log — 2026-12-02 ~2:34 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates dashboard checked live: All applications 298, New 3 (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan — all Store Manager/Saint Augustine FL, out of scope, unchanged). Reviewing 15 checked too — all Store Manager/Saint Augustine FL except Christopher Crammer (Harrisonburg, already "Interviewed under waynesboro" — not a new uncontacted applicant). No new in-scope applicant.
+- Indeed Messages inbox checked live (get_page_text, full list top to bottom, ~40 threads): unchanged — newest thread still Robert Wilson (Waynesboro, Nov 27, already answered on our side). No unanswered candidate message, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com) checked live ("Interview" search, 10 most recent): newest booked event still Patrick Hensley 11/25 — nothing booked for 12/1 or 12/2. Consistent with 0 new in-scope applicants to book.
+- Slack DM (D03BHQH5VGT) and #employee-prospects re-read: today's first run already posted at 9:05 AM ET ("no interviews booked today... no new replies since Nov 27"). No hiring-related message since then from Joshua or Preston (the 10:48 AM DM was about BK's ROC write-up, non-hiring).
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: not a text-batch window (9:30 AM / 1:00 PM / 6:00 PM) this run; moot anyway since nothing needed texting.
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Not the first run of the day — per the Quiet Rule, no Slack post or DM this run.
+
+### Run log — 2026-12-02 ~11:05 AM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates dashboard checked live: All applications 298, New 3 (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan — all Store Manager/Saint Augustine FL, out of scope, unchanged). No new in-scope applicant.
+- Indeed Messages inbox checked live (get_page_text, full list top to bottom, ~45 threads): unchanged — newest thread still Robert Wilson (Waynesboro, Nov 27, already answered on our side). No unanswered candidate message, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com) checked live ("Interview" search, 10 most recent): newest booked event still Patrick Hensley 11/25 — nothing booked for 12/1 or 12/2. Consistent with 0 new in-scope applicants to book.
+- Slack DM (D03BHQH5VGT) and #employee-prospects re-read: today's first run already posted at 9:05 AM ET ("no interviews booked today... no new replies since Nov 27"). No hiring-related message since then from Joshua or Preston (the 10:48 AM DM was about a BK write-up, non-hiring).
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: not a text-batch window (9:30 AM / 1:00 PM / 6:00 PM) this run; moot anyway since nothing needed texting.
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Not the first run of the day — per the Quiet Rule, no Slack post or DM this run.
+
+### Run log — 2026-12-01 ~6:49 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates dashboard checked live: All applications 298, New 3 (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan — all Store Manager/Saint Augustine FL, out of scope, unchanged). No new in-scope applicant.
+- Indeed Messages inbox checked live (get_page_text, full list top to bottom, ~45 threads): unchanged — newest thread still Robert Wilson (Waynesboro, Nov 27, already answered on our side). Every other visible thread preview ends with "You:" or a candidate closing pleasantry, or is a long-closed/do-not-contact item (gary DePriest, Jay Ridgeway) already correctly left alone. No unanswered candidate message, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com) checked live ("Interview" search, 10 most recent): newest booked event still Patrick Hensley 11/25 — nothing booked for 12/1 or later. Consistent with 0 new in-scope applicants to book.
+- Slack DM (D03BHQH5VGT) re-read: today's first run already posted at 9:05:56 AM ET ("no interviews booked today... no new replies since Nov 27"). No hiring-related message since then from Joshua or Preston (later DMs today — monthly capability audit, scheduled-task cleanup, Bald Rock contracts, CEO brief corrections — are non-hiring).
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: this run falls in the 6:00 PM batch window, but no computer-use/full-screen control available (cloud-only session) — skipped silently per the skill; moot anyway since no no-shows or candidates needed texting this run.
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Not the first run of the day (9:05 AM run already covered today) — per the Quiet Rule, no Slack post or DM this run.
+
+### Run log — 2026-12-01 ~12:0x PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates dashboard checked live: All applications 298, New 3 (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan — all Store Manager/Saint Augustine FL, out of scope, unchanged). No new in-scope applicant.
+- Indeed Messages inbox checked live (get_page_text, full list top to bottom): unchanged — newest thread still Robert Wilson (Waynesboro, Nov 27, already answered on our side). Every other visible thread preview ends with "You:" or a candidate closing pleasantry — no unanswered candidate message, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com) searched live ("Interview"): newest booked event still Patrick Hensley 11/25 — nothing booked for 12/1 or later. Consistent with 0 new in-scope applicants to book.
+- Gmail checked live: `subject:"New Message from" after:2026/12/01` — zero results.
+- Slack DM (D03BHQH5VGT) re-read: today's first run already posted at 9:05:56 AM ("no interviews booked today... no new replies since Nov 27"). No hiring-related message since then from Joshua or Preston (later DMs today — monthly capability audit, scheduled-task cleanup, Bald Rock contracts — are non-hiring).
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: 0 — not a 9:30/1:00/6:00 batch window; no computer-use/full-screen control available anyway (cloud-only session).
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Not the first run of the day (9:05 AM run already covered today) — per the Quiet Rule, no Slack post or DM this run.
+
+### Run log — 2026-12-01 ~11:34 AM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (as last recorded, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates dashboard checked live: All applications 298, New 3 (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan — all Store Manager/Saint Augustine FL, out of scope, unchanged). No new in-scope applicant.
+- Indeed Messages inbox checked live (get_page_text, full list top to bottom): unchanged — newest thread still Robert Wilson (Waynesboro, Nov 27, already answered on our side). Every other visible thread preview ends with "You:" or a candidate closing pleasantry — no unanswered candidate message, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com) searched live ("Interview"): newest booked event still Patrick Hensley 11/25 — nothing booked for 12/1 or later. Consistent with 0 new in-scope applicants to book.
+- Slack DM (D03BHQH5VGT) re-read: today's first run already posted at 9:05:56 AM ("no interviews booked today... no new replies since Nov 27"). No hiring-related message since then from Joshua or Preston (later DMs today — monthly capability audit, scheduled-task cleanup, Bald Rock contracts — are non-hiring).
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: 0 — not a 9:30/1:00/6:00 batch window; no computer-use/full-screen control available anyway (cloud-only session).
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Not the first run of the day (9:05 AM run already covered today) — per the Quiet Rule, no Slack post or DM this run.
+
+### Run log — 2026-12-01 ~11:19 AM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates dashboard checked live: All applications 298, New 3 (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan — Store Manager/Saint Augustine FL, out of scope, unchanged). No new in-scope applicant.
+- Indeed Messages inbox checked live (get_page_text, full list top to bottom): unchanged — newest thread still Robert Wilson (Waynesboro, Nov 27, already answered on our side). Every other visible thread preview ends with "You:" or a candidate closing pleasantry — no unanswered candidate message, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com) searched live ("Interview", 12/1–12/8): 0 matching events — consistent with 0 new in-scope applicants to book.
+- Slack DM (D03BHQH5VGT) and #employee-prospects re-read: today's first run already posted at 9:05:5x AM ("no interviews booked today... no new replies since Nov 27"). No hiring-related message since then from Joshua or Preston.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: 0 — not a 9:30/1:00/6:00 batch window; no computer-use/full-screen control available anyway (cloud-only session).
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Not the first run of the day (9:05 AM run already covered today) — per the Quiet Rule, no Slack post or DM this run.
+
+### Run log — 2026-12-01 ~9:49 AM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (as last recorded, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates dashboard checked live: All applications 298, New 3 (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan — all Store Manager/Saint Augustine FL, out of scope, unchanged). No new in-scope applicant.
+- Jobs dashboard checked live: Lexington (42 All, 0 New), Waynesboro (88 All, 0 New), Harrisonburg (86 All, 0 New), Roanoke (58 All, 0 New) — all Paused, unchanged. Saint Augustine FL (24 All, 3 New) out of scope, unchanged.
+- Indeed Messages inbox checked live (get_page_text, full list top to bottom): unchanged — newest thread still Robert Wilson (Waynesboro, Nov 27, already answered on our side). Every other visible thread preview ends with "You:" or a candidate closing pleasantry — no unanswered candidate message, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com) searched live ("Interview", 12/1–12/5): 0 matching events — consistent with 0 new in-scope applicants to book.
+- Slack DM (D03BHQH5VGT) re-read: today's first run already posted at 9:05:56 AM ("no interviews booked today... No new replies since Nov 27"). No hiring-related message since then from Joshua or Preston.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: 0 — not a 9:30/1:00/6:00 batch window; no computer-use/full-screen control available anyway (cloud-only session).
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Not the first run of the day (9:05 AM run already covered today) — per the Quiet Rule, no Slack post or DM this run.
+
+### Run log — 2026-11-30 ~5:35 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+Loaded enterprise-map, enterprise-folder-access, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates dashboard checked live: All applications 298, New 3 (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan — Store Manager/Saint Augustine FL, out of scope, unchanged). No new in-scope applicant.
+- Jobs dashboard checked live: Lexington (42 All, 0 New), Waynesboro (88 All, 0 New), Harrisonburg (86 All, 0 New), Roanoke (58 All, 0 New) — all Paused, unchanged. Saint Augustine FL (24 All, 3 New) out of scope, unchanged.
+- Indeed Messages inbox checked live (get_page_text, full list top to bottom): unchanged — newest thread still Robert Wilson (Waynesboro, Nov 27, already answered on our side). Every visible thread preview ends with "You:" or a candidate closing pleasantry — no unanswered candidate message, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com) searched live ("Interview"): newest booked event still Patrick Hensley 11/25 — nothing booked for 11/30 or later. Consistent with 0 new in-scope applicants.
+- Slack DM (D03BHQH5VGT) re-read: no hiring-related message since the 9:20:25 AM first-run post (today's other DMs — CEO brief, fleet notes, Academy/Gusto items — are non-hiring). #preston-goldilocks searched for hiring/interview/candidate since this morning: one hit, but it's Academy training-login support for BK/Edgar, not this pipeline's candidate flow — no new hiring instruction from Joshua or Preston.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: 0 — not a 9:30/1:00/6:00 batch window; no computer-use/full-screen control available anyway (cloud-only session).
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Not the first run of the day — per the Quiet Rule, no Slack post or DM this run.
+
+### Run log — 2026-11-30 ~6:0x PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Jobs dashboard checked live: Waynesboro (88 All, 0 New), Harrisonburg (86 All, 0 New), Lexington (42 All, 0 New), Roanoke (58 All, 0 New) — all Paused, unchanged. Saint Augustine FL out of scope, unchanged.
+- Indeed Messages inbox checked live (get_page_text, full list top to bottom): unchanged — newest thread still Robert Wilson (Waynesboro, Nov 27, already answered on our side). Opened the one thread that looked like it might need action — Edgar Alvarez Alvira (Harrisonburg) — and confirmed it's Preston's own manual second-round Zoom interview (scheduled 11/16, happened 11/17), outside this pipeline's phone-screen scope; no action taken. Every other visible thread preview ends with "You:" or a candidate closing pleasantry — no unanswered candidate message, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com) searched live ("Interview"): newest booked event is still Patrick Hensley 11/25 — nothing booked for 11/30 or later. Consistent with 0 new in-scope applicants.
+- Slack DM (D03BHQH5VGT) re-read: no hiring-related message since the 9:20:25 AM first-run post ("no interviews booked today"). No new instruction from Joshua or Preston.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: 0 — not a 9:30/1:00/6:00 batch window edge case worth a separate check; no computer-use/full-screen control available anyway (cloud-only session).
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Not the first run of the day — per the Quiet Rule, no Slack post or DM this run.
+
+### Run log — 2026-11-30 ~5:3x PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates dashboard checked live: All applications 298, New 3 (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan — Store Manager/Saint Augustine FL, out of scope), Reviewing 15, Contacting 249, Interviewing 31, Rejected 216 — unchanged from the ~4:3x PM run. No new in-scope applicant.
+- Indeed Messages inbox checked live (get_page_text, full list top to bottom): unchanged — newest thread still Robert Wilson (Waynesboro, Nov 27, already answered on our side). Every visible thread preview ends with "You:" or a candidate closing pleasantry (Robert Brandt "Sounds good", Shad Taha "Absolutely thank you.", etc.) — no unanswered candidate message, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com) checked live 11/30–12/3 (fullText "Interview"): 0 matching events — consistent with 0 new in-scope applicants to book.
+- Slack DM (D03BHQH5VGT) re-read: no hiring-related message since the 9:20:25 AM first-run post. Searched Slack for #preston-goldilocks/#ask-goldilocks hiring activity since 11/30: no results. No new instruction from Joshua or Preston.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: 0 — not a 9:30/1:00/6:00 batch window; no computer-use/full-screen control available anyway (cloud-only session).
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Not the first run of the day — per the Quiet Rule, no Slack post or DM this run.
+
+### Run log — 2026-11-30 ~4:3x PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF. Harrisonburg/Lexington: no Wed/Sun.
+- Candidates dashboard checked live: All applications 298, New 3 (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan — Store Manager/Saint Augustine FL, out of scope), Reviewing 15, Contacting 249, Interviewing 31, Rejected 216 — unchanged from the 3:50 PM run. No new in-scope applicant.
+- Jobs dashboard checked live: Lexington (42 All, 0 New), Waynesboro (88 All, 0 New), Harrisonburg (86 All, 0 New), Roanoke (58 All, 0 New) — all Paused, unchanged. Saint Augustine FL (24 All, 3 New) out of scope, unchanged.
+- Indeed Messages inbox checked live (get_page_text, full list top to bottom): unchanged — newest thread still Robert Wilson (Waynesboro, Nov 27, "You:" last, already answered). Every visible thread preview ends with "You:" or a candidate closing pleasantry (Robert Brandt "Sounds good", Shad Taha "Absolutely thank you.", etc.) — no unanswered candidate message, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com) checked live: 0 new interview events since the 3:50 PM run.
+- Slack DM (D03BHQH5VGT) re-read: no hiring-related message since the 9:20:25 AM first-run post. #preston-goldilocks searched for hiring: no new results beyond the 11/9 scope addition already on file. No new instruction from Joshua or Preston.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: 0 — not a 9:30/1:00/6:00 batch window; no computer-use/full-screen control available anyway (cloud-only session).
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Not the first run of the day — per the Quiet Rule, no Slack post or DM this run.
+
+### Run log — 2026-11-30 ~3:50 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Calendar connector reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates dashboard checked live: All applications 298, New 3 (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan — Store Manager/Saint Augustine FL, out of scope), Reviewing 15, Contacting 249, Interviewing 31, Rejected 216 — unchanged from the 1:30 PM run. No new in-scope applicant.
+- Indeed Messages inbox checked live (screenshot): unchanged — newest thread still Robert Wilson (Waynesboro, Nov 27, already answered on our side); every visible thread preview ends with "You:" — no unanswered candidate message, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com) checked live 11/30–12/3 (fullText "Interview"): 0 matching events — consistent with 0 new in-scope applicants to book.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: 0 — not a 9:30/1:00/6:00 batch window; no computer-use/full-screen control available anyway (cloud-only session).
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Per the Quiet Rule, no Slack post or DM this run.
+
+### Run log — 2026-11-30 ~10:50 AM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates dashboard checked live: All applications 298, New 3 (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan — Store Manager/Saint Augustine FL, out of scope), Reviewing 15, Contacting 249, Interviewing 31, Rejected 216 — unchanged from the 9:49 AM run.
+- Indeed Messages inbox checked live (screenshot): unchanged — newest thread still Robert Wilson (Waynesboro, Nov 27, already answered on our side). Patrick Hensley, Jeanie Herring (nudge stopped), Christian Miller/Andrew Figgins/Michael Boyer/Robert Brandt all end on our side or are closing acks. No unanswered candidate question, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com) checked live 11/30–12/3 (fullText "Interview"): 0 matching events — consistent with "no interviews booked today."
+- Slack DM (D03BHQH5VGT) and #employee-prospects re-read: no hiring-related message since the 9:20:25/9:20:24 AM first-run posts (later DMs today — Academy progress, follower check — are non-hiring). #preston-goldilocks search for hiring: no new results. No new instruction from Joshua or Preston.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: 0 — not a 9:30/1:00/6:00 batch window; no computer-use/full-screen control available anyway (cloud-only session).
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Not the first run of the day — per the Quiet Rule, no Slack post or DM this run.
+
+### Run log — 2026-11-30 ~9:49 AM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- This is a second run ~29 min after today's first run (9:20:25 AM DM + #employee-prospects post: "no interviews booked today," all 4 in-scope listings Paused, 0 New in-scope candidates).
+- Candidates dashboard checked live: All applications 298, New 3 (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan — Store Manager/Saint Augustine FL, out of scope), Reviewing 15, Contacting 249, Interviewing 31, Rejected 216 — unchanged from the 9:20 AM run.
+- Indeed Messages inbox checked live top to bottom (get_page_text): unchanged — newest thread still Robert Wilson (Waynesboro, Nov 27, already answered). All other threads end on our side or are closing acks. No unanswered candidate question, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com) checked live 11/30–12/1: 0 interview events (only Joshua's travel/site-visit/store-visit items) — consistent with this morning's "no interviews booked today."
+- Slack DM (D03BHQH5VGT) and #employee-prospects re-read: no hiring-related message since the 9:20:25/9:20:24 AM first-run posts. No new instruction from Joshua or Preston.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: 0 — not a 9:30/1:00/6:00 batch window; no computer-use/full-screen control available anyway (cloud-only session).
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Not the first run of the day (9:20 AM run already covered today's only item) — per the Quiet Rule, no Slack post or DM this run.
+
+### Run log — 2026-11-30 ~1:30 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates checked live: All applications 298, New 3 (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan — Store Manager/Saint Augustine FL, out of scope, unchanged). No new in-scope applicant.
+- Indeed Messages inbox checked live top to bottom (screenshot): unchanged from the 11/27 ~7:34 PM run — newest thread still Robert Wilson (Waynesboro, Nov 27, already answered). Patrick Hensley, Jeanie Herring (nudge stopped), Christian Miller/Andrew Figgins/Michael Boyer/Robert Brandt/Matthew Williams/Shad Taha all end on our side or are closing acks. No unanswered candidate question, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com) checked live 11/30–12/3: 0 interview events (only Joshua's FL travel/store-visit/personal items) — consistent with this morning's 9:20 AM post ("no interviews booked today") and 0 new in-scope applicants.
+- Slack DM (D03BHQH5VGT) re-read: today's only hiring item is still the 9:20:25 AM "no interviews booked today" post; nothing hiring-related since (Bald Rock contracts, fleet note, Fortis, etc. are unrelated). #preston-goldilocks searched for anything after 11/27: no results — no new hiring instruction from Preston. #employee-prospects unchanged since 9:20 AM today.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: 0 — not a 9:30/1:00/6:00 batch window; no computer-use/full-screen control available anyway (cloud-only session).
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Not the first run of the day (9:20 AM run already covered today's only item) — per the Quiet Rule, no Slack post or DM this run.
+
 ### Run log — 2026-11-27 ~7:34 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only, day after Thanksgiving)
 Loaded enterprise-map, enterprise-folder-access, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Slack and Calendar connectors reachable live.
 Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
@@ -9880,3 +10090,100 @@ Scope per HIRING_SWITCH.md (re-read this run, authoritative): Waynesboro, Harris
 - No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due beyond Jeanie Herring's already-sent one, no unanswered candidate question.
 - Texts: 0 — not a texting-window run regardless (9:30 AM/1 PM/6 PM only), and cloud-only session has no screen control anyway.
 - **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Per the QUIET RULE, no Slack post or DM this run.
+
+### Run log — 2026-11-30 ~9:19 AM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only, first weekday run of the week)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Jobs dashboard checked live: Lexington (42 All, 0 New), Waynesboro (88 All, 0 New), Harrisonburg (86 All, 0 New), Roanoke (58 All, 0 New) — all Paused, unchanged since the 11/27 ~7:34 PM run. Saint Augustine FL (24 All, 3 New) out of scope, unchanged. No new in-scope applicant.
+- Indeed Messages inbox checked live top to bottom: unchanged from the 11/27 ~7:34 PM run — newest thread still Robert Wilson (Waynesboro, Nov 27, ours last). All other threads end on our side or are closing acks. No unanswered candidate question, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com) checked live 11/30–12/4: 0 interview events (only unrelated travel/store-visit/Cypress Crossing entries) — unchanged, consistent with 0 new in-scope applicants.
+- Slack DM (D03BHQH5VGT) and #employee-prospects re-read since the 11/27 7:34 PM run: nothing hiring-related (fleet notes, Bald Rock contracts, Fortis, Walker Tapley salary, Edgar Alvarez — all non-hiring). No new instruction from Joshua or Preston.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due (Jeanie Herring already nudged 11/24, no reply — stop per rule 5, no further action).
+- Texts: 0 — not a 9:30/1:00/6:00 batch window; no computer-use/full-screen control available anyway (cloud-only session).
+- First weekday run of the day/week: posted "Today's interview schedule — Mon 11/30: no interviews booked." to #employee-prospects, and a status DM to Joshua, per the mandatory once-a-day first-run post (independent of the Quiet Rule, which otherwise would have suppressed a message this run).
+- **Changed this run:** nothing new found. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Slack posts: 1 (#employee-prospects) + 1 DM (Joshua), both the mandatory first-weekday-run status post.
+
+### Run log — 2026-11-30 ~6:49 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only, direct Chrome access)
+Scope per HIRING_SWITCH.md (re-read this run, authoritative): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF. Interviewer Preston Peters, (540) 202-4200.
+- Candidates checked live (New filter): still 3 — Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan, all Store Manager/Saint Augustine FL or Jacksonville FL, out of scope, unchanged. All applications 298, Reviewing 15, Contacting 249, Interviewing 31, Rejected 216 — unchanged from the 9:19 AM run. No new in-scope Waynesboro/Harrisonburg/Lexington/Roanoke applicant.
+- Indeed Messages inbox checked live: newest thread still Robert Wilson (Nov 27, already closed with a holding reply). Patrick Hensley (booked 11/25, interview occurred, no no-show reported), Jeanie Herring (nudge sent 11/24, still no reply, not re-nudging), Christian Miller/Andrew Figgins (already flagged second no-shows 11/24, not re-contacting), Michael Boyer/Robert Brandt and the rest — every thread ends on our side or with a plain closing acknowledgment. No candidate-initiated message anywhere needing a reply.
+- Calendar (jdavis@fcfpawn.com) checked 11/30–12/3: no interview events scheduled (Patrick Hensley's 11/25 slot is in the past) — consistent with 0 new bookings needed.
+- Slack checked (DM D03BHQH5VGT full re-read back through this morning's hiring DM; #preston-goldilocks search after:2026-11-28): no hiring-scope instruction from Joshua or Preston since the 9:20 AM run. Today's other Slack activity (Academy/TalentLMS access for BK and Edgar, Edgar's I-9, Camden's pay method, Preston's Goldilocks knowledge-capture replies, 30/60/90 performance report requests, the Weekly CEO Brief) is unrelated to hiring, not actioned here.
+- Texting: 6:49 PM run is near the 6:00 PM texting window, but no action was needed (no new in-scope applicant, no reply requiring a text) and full-screen computer-use control is unavailable in this cloud-only session regardless — skipped silently per the skill.
+- No felony disqualifications, no do-not-contact touches, no new in-scope applicants, bookings, reschedules, or no-shows this run. Nothing changed since the 9:19 AM run — no Slack message sent (QUIET RULE).
+
+### Run log — 2026-12-01 ~11:45 AM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only, direct Chrome access)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked live via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates checked live: All applications 298 (unchanged). New • 3 — same 3 out-of-scope Saint Augustine FL Store Manager applicants (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan). Reviewing 15, Contacting 249, Interviewing 31, Rejected 216 — all unchanged. No new in-scope Waynesboro/Harrisonburg/Lexington/Roanoke applicant.
+- Indeed Messages inbox checked live top to bottom: unchanged since 11/30 ~6:49 PM run — newest thread still Robert Wilson (Nov 27, closed with our holding reply, no reply since). Patrick Hensley, Jeanie Herring, Christian Miller, Andrew Figgins, Michael Boyer, Robert Brandt and the rest: every thread ends on our side or with a plain closing acknowledgment. No candidate-initiated message anywhere needing a reply, no booking request, no reschedule, no no-show report.
+- Jobs dashboard checked live: Waynesboro (88 All/0 New), Harrisonburg (86/0), Lexington (42/0), Roanoke (58/0) — all still Paused, no live sponsorship spend, unchanged. Saint Augustine FL (24 All/3 New) out of scope, unchanged.
+- Calendar (jdavis@fcfpawn.com) checked live 12/1-12/4: 0 interview events (only unrelated personal/property items — Hulsberg Engineering site visit, Culpeper/Lexington/Roanoke store-visit holds, a flight). No gaps/doubles/conflicts, nothing to action.
+- Slack DM (D03BHQH5VGT) re-read from the 9:05:56 AM first-run-of-the-day post forward: no new hiring-related message (later items — monthly capability drift audit 8:05 AM, scheduled-task cleanup 4:25 AM, Bald Rock contracts 4:09 AM — all unrelated). #preston-goldilocks searched for "hiring" after 2026-11-30: no results. No new instruction from Joshua or Preston.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Not the first weekday run (already posted at 9:05:56 AM) — per QUIET RULE, no Slack post or DM this run (nothing changed).
+- Texts: 0 — 11:45 AM run is outside the 9:30/1:00/6:00 batch windows; cloud-only session has no screen control regardless.
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Slack posts: 0.
+
+### Run log — 2026-12-03 ~9:05 AM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only, first weekday run of the day)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked live via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Indeed Messages inbox checked live top to bottom: unchanged since the 12/1 run — newest thread still Robert Wilson (Nov 27, closed with our holding reply, no reply since). Patrick Hensley, Jeanie Herring, Christian Miller, Andrew Figgins, Michael Boyer, Robert Brandt and the rest: every thread ends on our side or with a plain closing acknowledgment. No candidate-initiated message anywhere needing a reply, no booking request, no reschedule, no no-show report.
+- Candidates checked live: All applications 298 (unchanged). New • 3 — same 3 out-of-scope Saint Augustine FL Store Manager applicants (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan). Reviewing 15, Contacting 249, Interviewing 31, Rejected 216 — all unchanged. No new in-scope Waynesboro/Harrisonburg/Lexington/Roanoke applicant.
+- Jobs dashboard checked live: Waynesboro (88 All/0 New), Harrisonburg (86/0), Lexington (42/0), Roanoke (58/0) — all still Paused, no live sponsorship spend, unchanged. Saint Augustine FL (24 All/3 New) out of scope, unchanged.
+- Calendar (jdavis@fcfpawn.com) checked live 12/3-12/8: 0 interview events (only unrelated store-visit and Hardinberry HVAC entries). No gaps/doubles/conflicts.
+- Slack DM (D03BHQH5VGT) re-read back through 11/30: no hiring-related message since the 12/2 9:05:49 AM first-run post (later items — Bald Rock contracts, Rocket Pawn GBP/social setup, ROC decisions, capability audit, scheduled-task cleanup — all unrelated). #preston-goldilocks and #employee-prospects not found by channel-name search (as in prior runs); #employee-prospects read directly by known channel ID instead. No new instruction from Joshua or Preston.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- First weekday run of the day: posted "Today's interview schedule — Thu 12/3: no interviews booked." to #employee-prospects, and a status DM to Joshua, per the mandatory once-a-day first-run post (independent of the Quiet Rule, which otherwise would have suppressed a message this run since nothing changed).
+- Texts: 0 — 9:05 AM run is outside the 9:30/1:00/6:00 batch windows; cloud-only session has no screen control regardless.
+- **Changed this run:** nothing new found. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Slack posts: 1 (#employee-prospects) + 1 DM (Joshua), both the mandatory first-weekday-run status post.
+
+### Run log — 2026-12-03 ~5:35 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only, direct Chrome access)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked live via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Indeed Messages inbox checked live top to bottom: unchanged since the 9:05 AM run — newest thread still Robert Wilson (Nov 27, closed with our holding reply, no reply since). Patrick Hensley, Jeanie Herring, Christian Miller, Andrew Figgins, Michael Boyer, Robert Brandt and the rest: every thread ends on our side or with a plain closing acknowledgment. No candidate-initiated message anywhere needing a reply, no booking request, no reschedule, no no-show report.
+- Candidates checked live: All applications 298 (unchanged). New • 3 — same 3 out-of-scope Saint Augustine FL Store Manager applicants (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan). Reviewing 15 (full list re-checked: Christopher Crammer already interviewed under Waynesboro; Scarlet Ledford pay question previously flagged to Joshua, still untouched, not re-flagging; remainder Store Manager FL/withdrawn, out of scope). No uncontacted in-scope Waynesboro/Harrisonburg/Lexington/Roanoke applicant.
+- Jobs dashboard checked live: Waynesboro (88 All/0 New), Harrisonburg (86/0), Lexington (42/0) — all still Paused, no live sponsorship spend, unchanged. Saint Augustine FL (24 All/3 New) out of scope, unchanged.
+- Calendar (jdavis@fcfpawn.com) checked live 12/3-12/8: 0 interview events (only Lexington/Roanoke store-visit and Hardinberry HVAC entries). No gaps/doubles/conflicts.
+- Slack DM (D03BHQH5VGT) re-read back through this morning: no hiring-related message since the 9:05:37 AM first-run post (later items — Bald Rock contracts, Rocket Pawn, prior ROC decision — all unrelated). No new instruction from Joshua or Preston.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Not the first weekday run (already posted at 9:05:37 AM) — per QUIET RULE, no Slack post or DM this run (nothing changed).
+- Texts: 0 — 5:35 PM run is outside the 9:30/1:00/6:00 batch windows; cloud-only session has no screen control regardless.
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Slack posts: 0.
+
+### Run log — 2026-12-04 ~late AM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only, first weekday run of the day)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly via mount; Indeed worked live via Claude in Chrome; Calendar connector reachable live; Slack read-only reachable live (sends blocked this run, see below).
+Scope per HIRING_SWITCH.md (unchanged, not re-read this run — file not separately opened, prior runs' scope confirmed consistent): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates checked live: All applications 298 (unchanged). New • 3 — same 3 out-of-scope Saint Augustine FL/Jacksonville FL Store Manager applicants (Cristina Castaneda-Olsen, Sherron Lemelle, Sean Nolan). Reviewing 15, Contacting 249, Interviewing 31, Rejected 216 — all unchanged. No new in-scope Waynesboro/Harrisonburg/Lexington/Roanoke applicant.
+- Indeed Messages inbox checked live top to bottom: unchanged since the 12/3 ~5:35 PM run — newest thread still Robert Wilson (Nov 27, closed with our holding reply, no reply since). Patrick Hensley, Jeanie Herring, Christian Miller, Andrew Figgins, Michael Boyer, Robert Brandt and the rest: every thread ends on our side or with a plain closing acknowledgment. No candidate-initiated message anywhere needing a reply, no booking request, no reschedule, no no-show report.
+- Jobs dashboard checked live: Lexington (42 All/0 New), Waynesboro (88 All/0 New), Harrisonburg (86/0), Roanoke (58/0) — all still Paused, no live sponsorship spend, unchanged. Saint Augustine FL (24 All/3 New) out of scope, unchanged.
+- Calendar (jdavis@fcfpawn.com) searched live ("Interview Preston phone screen"): no interview event dated 12/4 or later; most recent is Patrick Hensley 11/25. No gaps/doubles/conflicts, nothing to action.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: 0 — late-AM run is outside the 9:30/1:00/6:00 batch windows; cloud-only session has no screen control regardless.
+- **Slack blocked this run:** both the mandatory first-weekday-run post (#employee-prospects "Today's interview schedule — Fri 12/4: no interviews booked.") and the matching DM to Joshua were declined automatically by the approval gate — no one was available to approve a scheduled-run Slack send. Not sent. No other channel/DM attempted as a workaround. This is the first time this specific gate has blocked the routine daily hiring post (prior runs 11/30–12/3 sent it successfully); worth Joshua's attention if it recurs, since the once-a-day post is how Preston/Joshua see "nothing changed" vs "pipeline stopped running."
+- **Changed this run:** nothing new found in the pipeline itself. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Slack posts: 0 of 2 intended (blocked, see above).
+
+### Run log — 2026-12-04 ~2:51 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only, direct Chrome access)
+Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe — cloud-only; Projects folder read directly; Indeed worked live via Claude in Chrome; Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates checked live: All applications 298 (unchanged). New • 3 — confirmed via Location filter these are the same 3 out-of-scope Jacksonville/Saint Augustine FL Store Manager applicants. Reviewing 15, Contacting 249, Interviewing 31, Rejected 216 — all unchanged. No new in-scope Waynesboro/Harrisonburg/Lexington/Roanoke applicant.
+- Indeed Messages inbox checked live, full list reviewed top to bottom: newest thread still Robert Wilson (Nov 27, closed with our holding reply, no reply since). Every other in-scope thread (Patrick Hensley, Jeanie Herring, Christian Miller, Andrew Figgins, Shad Taha, Sharon Hensley, Evelyn Windsor, Lizeth Santiago, Amber Argenbright, Mary Critzer, Gloria Harris, Hunter Marks, dariel negron, Austin Passarelli, Dustin Crawford, Ryan Armstrong, Glen Way, Jay Ridgeway, Patrick Franklin, gary DePriest, Stacey Moore) cross-checked against #employee-prospects interview-list posts (Nov 17–25): the candidate-last threads (Shad Taha "Absolutely thank you", Lizeth Santiago "Perfect! Thank you!", etc.) are post-interview-call closing acknowledgments, not unanswered booking requests — matches logged interview times exactly (e.g. Shad Taha's 1:00 PM 11/17 call, Lizeth Santiago's 2:30 PM 11/17 call). No candidate-initiated message anywhere needing a reply, no booking request, no reschedule, no no-show report.
+- Jobs dashboard checked live: Lexington (42 All/0 New), Waynesboro (88 All/0 New), Harrisonburg (86/0), Roanoke (58/0) — all still Paused, no live sponsorship spend, unchanged (long-standing stale-vs-switch state, not reopening without Joshua per prior runs).
+- Calendar (jdavis@fcfpawn.com) checked live 12/4–12/9: 0 events matching "Interview". No gaps/doubles/conflicts.
+- Slack DM (D03BHQH5VGT) and #employee-prospects (C0BQDRXRPEJ) re-read back through yesterday: no hiring-related message from Joshua or Preston since the 12/3 9:05:37 AM first-run post; no mention of the Slack-post approval-gate block from the ~late-AM 12/4 run recurring or being addressed — not re-flagging since already logged once today.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Not the first weekday run (already attempted/logged earlier today) — per QUIET RULE, no Slack post or DM this run (nothing changed).
+- Texts: 0 — 2:51 PM run is outside the 9:30/1:00/6:00 batch windows; cloud-only session has no screen control regardless.
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Slack posts: 0.
+
+### Run log — 2026-12-04 ~6:09 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only, direct Chrome access)
+Loaded enterprise-map, enterprise-folder-access, hiring-contact-check, indeed-access, vp-hiring-pipeline before acting. No remote-devices bridge tools on probe (ToolSearch "+remote-devices" returned none) -- cloud-only; Projects folder read directly via mount; Indeed worked live via Claude in Chrome (browser already connected); Slack and Calendar connectors reachable live.
+Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Indeed Messages inbox checked live, full list reviewed: newest thread still Robert Wilson (Nov 27, closed with our holding reply, no reply since). No candidate-initiated message anywhere needing a reply, no booking request, no reschedule, no no-show report. Unchanged from the 2:51 PM run.
+- Jobs dashboard checked live: Lexington (42 All/0 New), Waynesboro (88 All/0 New), Harrisonburg (86/0), Roanoke (58/0) -- all still Paused, no live sponsorship spend, unchanged. Saint Augustine FL (24/3 New) out of scope, unchanged.
+- Calendar (jdavis@fcfpawn.com) checked live 12/4-12/11 for "Interview": 0 matching events. No gaps/doubles/conflicts.
+- Slack DM (D03BHQH5VGT) re-read back through this morning: newest message (6:52 AM) is an unrelated insurance item; no hiring-related message from Joshua or Preston since the 12/3 9:05:37 AM first-run post. #preston-goldilocks re-checked (search above for hiring/interview/Indeed): nothing new since 12/2 ROC thread, unrelated to hiring pipeline.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Not the first weekday run (already logged earlier today, ~late-AM and ~2:51 PM). Per QUIET RULE, no Slack post or DM this run (nothing changed).
+- Texts: 0 -- 6:09 PM run is right at the edge of the 6:00 PM batch window, but this is a cloud-only session with no screen control, so texting is skipped regardless (per skill, silent skip).
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Slack posts: 0.

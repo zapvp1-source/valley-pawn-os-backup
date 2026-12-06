@@ -184,3 +184,7 @@ When a filing is made, add it to a "Filed" line with the date, confirmation/trac
 amount — the TN qualification above is the model. When a deadline is verified against the source
 of record (SCC CIS, TN SOS), say so and date it. Never replace a verified date with a remembered
 one. Log anything drafted or submitted in `OPEN_ITEMS_REGISTER.md` per Rule 14.
+
+
+## Native check log
+- 2026-11-12 (found by the native monthly check 2026-12-01): Farming Infinity Florida LLC (FL) — Articles filed with Sunbiz (principal address and RA 844 Cypress Crossing; AMBR Joshua C Davis). EIN 43-2948102 issued same day. Buyer entity for the 208 Fifteenth St purchase, with close targeted for 12/11/2026., $130.00 (Amex), confirmation Sunbiz ref 000485664830 (per the open items register); EIN 43-2948102

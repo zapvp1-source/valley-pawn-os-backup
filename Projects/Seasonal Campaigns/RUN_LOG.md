@@ -92,3 +92,59 @@
 - christmas-2026 EMAIL: PASS — #94 scheduled Dec 15 10:00 AM
 - christmas-2026 BANNER: PASS — homepage banner set for Dec 8 to Dec 19
 - christmas-2026 BRIEFS: PASS — social brief present
+
+## 2026-11-30 (native check)
+- black-friday-2026 EMAIL: PASS — #93 sent
+- black-friday-2026 PAGE: PASS — /black-friday/ live
+- black-friday-2026 BRIEFS: PASS — social brief present
+- christmas-2026 EMAIL: PASS — #94 scheduled Dec 15 10:00 AM
+- christmas-2026 BANNER: PASS — homepage banner set for Dec 8 to Dec 19
+- christmas-2026 BRIEFS: PASS — social brief present
+
+## 2026-12-01 (native check)
+- black-friday-2026 EMAIL: PASS — #93 sent
+- black-friday-2026 PAGE: PASS — /black-friday/ live
+- black-friday-2026 BRIEFS: PASS — social brief present
+- christmas-2026 EMAIL: PASS — #94 scheduled Dec 15 10:00 AM
+- christmas-2026 BANNER: PASS — homepage banner set for Dec 8 to Dec 19
+- christmas-2026 BRIEFS: PASS — social brief present
+
+## 2026-12-02 (native check)
+- black-friday-2026 EMAIL: PASS — #93 sent
+- black-friday-2026 PAGE: PASS — /black-friday/ live
+- black-friday-2026 BRIEFS: PASS — social brief present
+- christmas-2026 EMAIL: PASS — #94 scheduled Dec 15 10:00 AM
+- christmas-2026 BANNER: PASS — homepage banner set for Dec 8 to Dec 19
+- christmas-2026 BRIEFS: PASS — social brief present
+
+## 2026-12-03 (native check)
+- black-friday-2026 EMAIL: PASS — #93 sent
+- black-friday-2026 PAGE: FAIL — could not read website page /black-friday/ ([Errno 11] Resource deadlock avoided)
+- black-friday-2026 BRIEFS: PASS — social brief present
+- christmas-2026 EMAIL: PASS — #94 scheduled Dec 15 10:00 AM
+- christmas-2026 BANNER: FAIL — could not read the homepage ([Errno 11] Resource deadlock avoided)
+- christmas-2026 BRIEFS: PASS — social brief present
+
+## 2026-12-03 (native check)
+- black-friday-2026 EMAIL: PASS — #93 sent
+- black-friday-2026 PAGE: PASS — /black-friday/ live
+- black-friday-2026 BRIEFS: PASS — social brief present
+- christmas-2026 EMAIL: PASS — #94 scheduled Dec 15 10:00 AM
+- christmas-2026 BANNER: PASS — homepage banner set for Dec 8 to Dec 19
+- christmas-2026 BRIEFS: PASS — social brief present
+
+## 2026-12-04 (native check)
+- black-friday-2026 EMAIL: PASS — #93 sent
+- black-friday-2026 PAGE: PASS — /black-friday/ live
+- black-friday-2026 BRIEFS: PASS — social brief present
+- christmas-2026 EMAIL: PASS — #94 scheduled Dec 15 10:00 AM
+- christmas-2026 BANNER: PASS — homepage banner set for Dec 8 to Dec 19
+- christmas-2026 BRIEFS: PASS — social brief present
+
+## 2026-12-05 (native check)
+- black-friday-2026 EMAIL: PASS — #93 sent
+- black-friday-2026 PAGE: PASS — /black-friday/ live
+- black-friday-2026 BRIEFS: PASS — social brief present
+- christmas-2026 EMAIL: PASS — #94 scheduled Dec 15 10:00 AM
+- christmas-2026 BANNER: PASS — homepage banner set for Dec 8 to Dec 19
+- christmas-2026 BRIEFS: PASS — social brief present

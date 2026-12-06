@@ -1,23 +1,23 @@
 # ASK-HANDBOOK SOURCES — Full Circle Finance Inc DBA Valley Pawn
 
-AUTO-GENERATED 2026-10-25 16:05 by build_sources.py. Do not hand-edit — edits are overwritten.
+AUTO-GENERATED 2026-12-01 10:54 by build_sources.py. Do not hand-edit — edits are overwritten.
 
 This file is the ONLY thing the #ask-handbook responder may answer employees from.
 If a policy is not in here, the correct answer is 'not covered — ask your Manager',
 never a guess and never an answer from general knowledge.
 
 ================================================================================
-SOURCE: VALLEY PAWN POLICIES & PROCEDURES MANUAL — v2026.9 (document last modified 2026-10-25)
+SOURCE: VALLEY PAWN POLICIES & PROCEDURES MANUAL — v2026.10 (document last modified 2026-12-01)
 Operational policy — how the stores run.
-CITE ANSWERS FROM THIS DOCUMENT AS: P&P Manual v2026.9, <section number and name>
+CITE ANSWERS FROM THIS DOCUMENT AS: P&P Manual v2026.10, <section number and name>
 ================================================================================
 FULL CIRCLE FINANCE INC
 d/b/a VALLEY PAWN
 POLICIES & PROCEDURES MANUAL
-Version 2026.9 — FINAL
+Version 2026.10 — FINAL
 Locations: Culpeper · Waynesboro · Harrisonburg · Lexington · Roanoke — each a federally licensed (Type 02 Pawnbroker FFL) location
-Version 2026.9 FINAL — supersedes all prior versions of this manual and all standalone Slack and Gusto policy documents consolidated into it. There are no open or unconfirmed items in this version.
-Prepared: July 8, 2026  ·  Updated: October 25, 2026 (v2026.9)  ·  Effective November 4, 2026
+Version 2026.10 FINAL — issued on the December 1, 2026 Policy Day. Supersedes all prior versions of this manual and all standalone Slack and Gusto policy documents consolidated into it. Items held pending answers are unchanged from v2026.9.
+Prepared: July 8, 2026  ·  Updated: November 28, 2026 (v2026.10)  ·  Effective December 1, 2026
 Approved by: CEO · Market Manager
 This manual consolidates the legacy Valley Pawn Policies & Procedures manual with every operational policy issued since, so that there is one document. Where a policy was also issued as a separately signed one-page document through Gusto, this manual states the same rule and the two are read together; where they differ, this manual controls.
 
@@ -29,11 +29,23 @@ This manual consolidates the legacy Valley Pawn Policies & Procedures manual wit
 
 ## Changelog
 
+#### What's New in Version 2026.10 (December 1, 2026) — aligned to the CEO's final Valley Pawn Academy rulings of November 21, 2026
+Cash (02.02–02.07, 02.13, 03.15, 10.04) — one shared till per store (Culpeper satellite till $250–$1,000, counted morning and end of day); the till opens with the prior day's close (the $275 float and $2,000 drawer limit are removed); $5,000 store limit, anything over goes to the bank; cash stays in the till at close; a deposit only when over $5,000 or told to deposit down (till → safe → bank, during bank hours); Bravo counting tool and printed report, no calculator tape; one safe combination, given after 90 days; no spare keys.
+Loans (05.0, 05.01, 06.01, glossary) — 5-day grace period; late fee of 5% of principal from the 6th day past due; 10 more days, then the loan expires at the end of the 15-day legal hold; the day-31 pull and day-61 PFI standards are removed.
+Pawn paperwork (05.00A, 05.01, 05.02, 05.07) — loans paid out in cash only, no checks; the statement of ownership is part of the signed ticket; photograph the ID, not the person (military ID excepted); no fingerprints.
+Refinances and redemptions (05.04, 05.01) — extension and renewal are separate options; a reloan needs a new worksheet; renewals show the correct loan date in Bravo; no redemption ticket; no third-party firearm redemption; reloans are checked like a new loan and, if anything is missing or damaged, re-valued at the store without a Market Manager call (Store Manager told of any problem).
+Buys (05.02) — only precious metals are held, 15 days, before pricing or sale; everything else is priced immediately.
+Firearms (03.08, 03.09, 04.02, 05.02, 08.02, 12.05) — under-21 buyer wanting a rifle with a detachable magazine or pistol grip: call the Market Manager before any paperwork; a firearm on a loan may be discussed by phone once the account is fully verified; gun locks with handguns only; corrections on the original until the transaction is complete, then on a photocopy only; A&D book in Bravo; multiple-sale forms filed with their 4473.
+Returns (05.08) — firearms follow the standard return policy (7-day money back, up to 30 days store credit); no warranty after 30 days.
+Employee purchases (05.10) — 30 days on the floor. Pricing (06.02) — price at the higher average sold price. Competitors (07.04) — never refer a customer to a competitor. Social media (07.01) — no guns, ever.
+Personal phones (03.06) — used for work, eBay listing photos especially. Managers' meeting (12.01) — weekly, 9:30 AM, Slack huddle. Gun Safety Certificate (10.06) — the employee pays and is reimbursed as a till paid-out; the certificate goes to the Market Manager for filing in Gusto.
+Because this revision changes existing rules, a new signed Employee Handbook & P&P Acknowledgment (HR-2026-04) is issued with this version.
+
 #### What's New in Version 2026.9 (October 21, 2026) — aligned to the Valley Pawn Academy final review
 Store hours (01.01, 12.02) — Culpeper, Roanoke and Waynesboro are open Monday–Saturday and close at 5:00 PM on Saturday; Harrisonburg and Lexington stay closed Wednesday; the sentence "No Valley Pawn store ever closes at 5:00 PM" is removed.
 Default timeline (06.01) — Day 1 past due is the day after the due date; a first-payment default is marked expired at once, but nothing is pulled, priced or sold before the 15-day legal hold (Va. Code § 54.1-4005) ends (day 45 of the loan). The late fee applies on the 6th day past due. Customers hear: "Your loan is due on its due date."
 Customer ID (05.00A) — for a Form 4473 the second address document must be government-issued (27 CFR 478.124(c)(3)(i)); a utility bill or lease does not qualify; a customer photo is taken on every intake.
-Account details (08.02) — adopts the account-holder-only rule: account details go only to the verified account holder (full name, date of birth and the phone number on file — all three) or to someone with a signed power of attorney on file; no spouse, relative, friend or attorney exception; a firearm is never confirmed by phone (also 03.09).
+Account details (08.02) — adopts the account-holder-only rule: account details go only to the verified account holder (full name and date of birth, both matching) or to someone with a signed power of attorney on file; no spouse, relative, friend or attorney exception; once fully verified, a firearm on a loan is discussed like any other loan item; nothing about a firearm is confirmed to an unverified caller (also 03.09).
 Multiple handguns and straw purchases (05.02, 03.08) — the Manager files Form 3310.4 the same day and copies the CEO; the 3310.4 log line now says handguns and business days; the genuine-gift rule is added to the straw-purchase text.
 Under-21 (05.02, 12.05) — the rule rests on federal law (18 U.S.C. § 922(b)(1)) and Va. Code § 18.2-308.7(C) (HB 1525), which is in force and separate from the enjoined HB 217 / SB 749 ban.
 Customer service (07.04) — greeting is "Welcome to Valley Pawn! Have you ever been here before?"; first-timers hear the three things; every customer hears the four things, including clearance, before leaving.
@@ -49,7 +61,7 @@ Because this revision changes existing rules, a new signed Employee Handbook & P
 
 #### Revised October 25, 2026 (CEO decisions) — effective November 4, 2026 with the November Policy Update
 Loans (05.0, 05.01, 06.01, glossary) — the late fee applies on the 6th day past due; the statutory window is called the 15-day legal hold (Va. Code § 54.1-4005); customers hear "Your loan is due on its due date."
-Account details (03.09, 08.02) — full name, date of birth and phone number on file (all three), or a signed power of attorney on file; never confirm a firearm by phone.
+Account details (03.09, 08.02) — full name and date of birth (both matching), or a signed power of attorney on file; once verified, a firearm on a loan is discussed like any other loan item; never confirm a firearm to an unverified caller.
 Payments (05.04) — the minimum payment is the refinance (extension); a customer may pay more, in the store, and the extra goes toward principal; a payment smaller than the refinance is not accepted; the app takes extensions only.
 Discounts (05.03) — the age ladder is policy, combined with the 30% / 31–50% Manager / 50% cap bands.
 Returns (05.08) — a return needs an account with an email on file; no email, no return.
@@ -355,19 +367,19 @@ Employees are responsible for understanding and complying with this policy. Ques
 Company funds are not to be used for personal or unauthorized purposes. Company funds include petty cash, change fund, customer payments, and check stock. All cash disbursements must be properly documented and within company guidelines. Personal or unauthorized use of company funds is grounds for immediate termination.
 
 ### 02.02 Safe Policies
-The store safe holds the day's operating cash, jewelry inventory and firearms when they are not on the floor. The safe is opened only by the Manager or a designated employee, is kept closed and locked between uses, and is never opened in view of a customer. Combinations and keys are never shared outside the Manager and the Market Manager.
+The store safe holds the day's operating cash, jewelry inventory and firearms when they are not on the floor. The safe has one combination. An employee is given the combination after 90 days of employment; until then the safe is opened by the Manager or an employee who has the combination. The safe is kept closed and locked between uses and is never opened in view of a customer. There are no spare keys.
 
 ### 02.03 Bank Withdrawals
-Each morning the Manager requests any necessary funds from the Company's bank. Before leaving the bank, manually verify the money at the teller's window and confirm the teller has properly validated the withdrawal slip with the correct business date, account number and amount.
-Upon returning to the office, enter the full amount of cash into Bravo. Place enough cash in the cash drawers to start the day (approximately $275.00 per drawer to make change for customers); secure the remainder in an envelope elsewhere in the office.
+There is no routine morning withdrawal: the till opens with the prior day's closing cash (Section 02.13). When the store does need cash from the bank, it is requested as set out below. Before leaving the bank, manually verify the money at the teller's window and confirm the teller has properly validated the withdrawal slip with the correct business date, account number and amount.
+Upon returning to the office, enter the full amount of cash into Bravo. Move to the till only what the till needs and keep the rest in the safe; there is no set opening amount. Store cash never exceeds $5,000 (Section 02.06).
 Opening the till: select "Open Till," mouse over "Main Drawer," select "Remove/Add Cash," then "Add" to add cash, enter the amount, and select "add cash from bank account."
 High-volume days may require additional withdrawals; contact your Market Manager, who will make the request to the CEO. On days when the bank is closed but the office is open (federal holidays, Saturdays), requests for funds should be made in advance.
 
 ### 02.04 Cash Drawers
-Each employee in an office is assigned a separate, locking cash drawer and is solely responsible for its contents. Cash drawers are to be kept locked whenever out of the employee's line of sight. Under no circumstances is an employee to work from another employee's cash drawer.
-Each employee is responsible for his or her own key and must report a lost key to the Manager immediately so the lock can be changed promptly. The cost of re-keying is borne by the Company. The Company does not deduct the cost of lost keys, lock changes, damaged property or business losses from any employee's pay. Repeated loss is addressed through the normal corrective-action process.
-Spare keys for the cash drawer, night drop, and office front door must be kept in a sealed, signed, and dated envelope in a secured filing cabinet in the 'A-Z' Files. These envelopes may be opened only on instruction of the Market Manager, with at least two employees present.
-Since employees are responsible for the contents of their cash drawers, all software passwords must be kept confidential. There is never a reason to conduct transactions under another employee's login; passwords should be changed whenever an employee feels it necessary.
+Each store runs ONE shared (global) till; employees do not have personal cash drawers. Every employee works the till under their own Bravo login. The till is kept locked whenever it is out of the employee's line of sight. CULPEPER SATELLITE TILL: Culpeper also runs one satellite till holding $250 to $1,000, counted every morning and at end of day.
+Each employee who holds a till key is responsible for it and must report a lost key to the Manager immediately so the lock can be changed promptly. The cost of re-keying is borne by the Company. The Company does not deduct the cost of lost keys, lock changes, damaged property or business losses from any employee's pay. Repeated loss is addressed through the normal corrective-action process.
+There are no spare keys and no spare-key envelope. A lost key is reported to the Manager immediately (above).
+Because the till is shared, each employee's own Bravo login is the record of who did each transaction, so all software passwords must be kept confidential. There is never a reason to conduct transactions under another employee's login; passwords should be changed whenever an employee feels it necessary.
 "Cash Drawer Policy: Cash drawers must remain locked at all times when not actively in use. Keys may not be left in the lock of any cash drawer under any circumstances. All employees are responsible for the security of the drawer during the shift. Any loss, discrepancy, or security issue must be reported to management immediately. We have new cash drawers that we will be installing that have keys and an 'auto open' feature that will be connected to the primary workstation which will open the drawer when a transaction is completed." — the Market Manager, Slack #policy-announcements, 2/24/2026
 - Cash drawers must remain locked at all times when not actively in use.
 - Keys may never be left in the lock of any cash drawer, under any circumstances.
@@ -377,14 +389,14 @@ Since employees are responsible for the contents of their cash drawers, all soft
 COUNTERFEIT CHECK. Check every $50 and $100 with the UV light and watermark; the pen is a backup. A suspected counterfeit is never handed back to the customer — give it to the Manager, who calls the police.
 
 ### 02.05 Transferring Cash Between Drawers
-If one employee becomes low on funds, it may be necessary to transfer money between cash drawers. Both employees must count the money being transferred to ensure the correct amount changes hands. In Bravo, select "Transfer Tender," choose the "Source" drawer and the "Destination" drawer, select the bills/amount, and click "save."
+Each store runs one shared till (Section 02.04), so cash is not transferred between employees' drawers. When cash moves between the till and the safe, or between the Culpeper main till and satellite till, the money is counted (by both employees where two are on duty) to ensure the correct amount changes hands. In Bravo, select "Transfer Tender," choose the "Source" and the "Destination," select the bills/amount, and click "save."
 
 ### 02.06 Skimming Cash Drawers
-Cash drawers are to be skimmed throughout the business day. At no time should a single drawer hold more than $2,000.00. Excess funds should be stored in a secured location elsewhere in the office and/or deposited.
+There is no per-drawer cash limit. The store's cash limit is $5,000: anything over $5,000 goes to the bank (Section 03.15). Cash otherwise stays in the till, including at close (Section 02.13).
 
 ### 02.07 Balancing Cash Drawers
-Cash drawers are balanced a minimum of two (2) times per day. A receipt tape is run for each balance; each employee must initial, date and time-stamp the tape, and these tapes are filed each day with the end-of-day paperwork.
-The final drawer balance is conducted at the end of the day: follow the Bravo close in Section 02.13 — Close Till, count total funds, Close Store — and confirm the correct date is entered. If the drawer is over or short, Bravo will alert the user. This report must be printed; run a calculator tape against the balance, attach it to the report once balanced, and initial/date/time-stamp it.
+The till (and, at Culpeper, the satellite till) is balanced a minimum of two (2) times per day. Each balance is counted with Bravo's counting tool and the Bravo report is printed; the employee initials, dates and time-stamps the printed report, and the reports are filed each day with the end-of-day paperwork. There is no calculator tape.
+The final till balance is conducted at the end of the day: follow the Bravo close in Section 02.13 — Close Till, count total funds, Close Store — and confirm the correct date is entered. If the till is over or short, Bravo will alert the user. Count with Bravo's counting tool; the report must be printed and initialed, dated and time-stamped. No calculator tape is run.
 
 ### 02.08 Overages / Shortages
 If a cash drawer is out of balance, the responsible employee must first recount the drawer to confirm the ending balance was entered correctly, then research the discrepancy. Common causes include:
@@ -415,20 +427,21 @@ See Section 02.09 above, which covers the cash disbursement procedure in full as
 - Log into Bravo.
 - Select Open Store.
 - Select Open Till.
-- Select an open amount of $0.00 and click Save.
-- Select Transfer Tender.
-- On the transfer tender screen, select BANK Account as Source and SAFE Store Safe as Destination. Enter 3000.00 on the Cash heading and click Save (transfers $3,000 from the bank to the store safe).
-- Return to the Transfer Tender screen; select SAFE Store Safe as Source and TILL as Destination. Enter 3000.00 on the Cash heading and click Save (transfers $3,000 from the safe to the cash drawer). The store is now ready to conduct transactions.
-- The dollar figures in this procedure illustrate the Bravo entry sequence. The amount actually entered is the amount actually received from the bank and actually moved to the drawer. Each drawer opens with a change float of approximately $275 (Section 02.03) and never holds more than $2,000 at any time (Section 02.06) — skim to the safe as the day goes on. Cash on hand across the store above $3,000 goes to the bank (Section 10.04).
+- Open the till with the cash the store closed with the night before — there is no set opening amount. Click Save.
+- Transfer Tender is used only when cash actually arrives or moves — there is no daily bank-to-safe-to-till float.
+- Cash received from the bank: on the transfer tender screen, select BANK Account as Source and SAFE Store Safe as Destination, enter the amount actually received on the Cash heading, and click Save.
+- To move cash from the safe to the till: select SAFE Store Safe as Source and TILL as Destination, enter the amount actually moved on the Cash heading, and click Save. The store is now ready to conduct transactions.
+- The amount entered is always the amount actually received or moved. There is no set opening amount and no per-drawer limit. Store cash never exceeds $5,000; anything over $5,000 goes to the bank (Sections 02.06 and 03.15). At Culpeper, count the satellite till ($250–$1,000) at opening.
 
 #### Closing the Store
 - Select Close Till.
-- Count the cash drawer; enter all funds (cash, credit card, money orders, etc.) on the close screen, with cash entered correctly by denomination and credit-card transactions entered in the correct card-brand column (Visa, Mastercard, etc.). Click Next.
+- Count the till with Bravo's counting tool (at Culpeper, the satellite till as well); enter all funds (cash, credit card, money orders, etc.) on the close screen, with cash entered correctly by denomination and credit-card transactions entered in the correct card-brand column (Visa, Mastercard, etc.). Click Next.
 - Verify the entered numbers are correct (use Back to fix errors), then click Save.
-- Count total funds, including the amount transferred from the drawer to the store safe and all funds already in the safe, entered correctly by denomination. Click Save, then Close Store.
-- Enter total funds again (all cash, credit card, and other monetary instruments, including funds transferred from the cash drawer and those in the store safe). Click Next.
+- Count total funds, including any amount transferred from the till to the store safe and all funds already in the safe, entered correctly by denomination. Click Save, then Close Store.
+- Enter total funds again (all cash, credit card, and other monetary instruments, including funds transferred from the till and those in the store safe). Click Next.
 - Verify the entered numbers are correct (use Back to fix errors), then click Save. The store is now closed.
 If an overage or shortage is displayed during the count, immediately contact your Market Manager or the CEO (CEO) to discuss the error. No end-of-day process is complete with an unresolved cash error; this must be resolved with a supervisor prior to leaving for the day.
+CASH STAYS IN THE TILL AT CLOSE. The till is not emptied into a deposit at close. Print the Bravo count report (no calculator tape). A deposit is made only when store cash is over $5,000 or the store has been told to deposit down — see Section 03.15.
 
 ### 02.14 Daily Jewelry Count
 - Jewelry is counted every day at every store — once at open and once at close.
@@ -459,7 +472,7 @@ Applicable federal, state, and local licenses must be prominently displayed in t
 
 ### 03.06 Telephone Usage
 Office telephone equipment is limited to business purposes only. Personal calls must be limited; excessive personal phone usage will result in disciplinary action.
-PERSONAL PHONES. No personal phone scrolling, texting or social media on the sales floor during work hours. Personal phones are used on breaks, away from the counter. The only exception is a call to the Market Manager or the CEO about store business.
+PERSONAL PHONES. Employees use their personal phones for work — eBay listing photos especially. Personal scrolling, texting, calls and social media wait for breaks, away from the counter. A call to the Market Manager or the CEO about store business is always allowed.
 LANGUAGE AND PRESENCE. No cursing in the store — respectful language at all times, with customers and with co-workers. Stand up and greet every customer when they enter (see Section 04.01 and 07.04).
 
 ### 03.07 Computer / Internet Usage
@@ -467,8 +480,8 @@ Company computers and their components are to be used for business purposes only
 
 ### 03.08 Company Records
 RECORD RETENTION. Records are kept for the periods below. Two principles: firearms records are kept far longer than most people assume and must NEVER be destroyed on a calendar rule, while customer identity material is not kept forever, because holding it longer than required only increases the harm if it is ever exposed. Nothing is destroyed without the CEO's approval.
-FIREARMS RECORDS — KEEP UNTIL THE BUSINESS IS DISCONTINUED. ATF Form 4473 and the Acquisition and Disposition record (the bound book) are retained until the Company discontinues business or licensed activity, and are then surrendered to ATF (27 CFR 478.129). THE COMMONLY REPEATED '20 YEARS' FIGURE IS NOT A DESTRUCTION DATE — it is only the age at which paper forms may be moved into separate storage. Never destroy a 4473 or an A&D record.
-Multiple Handgun Sales records (ATF Form 3310.4 and the Company's MHG Acknowledgement Form): minimum five years, and in practice retained with the firearms records.
+FIREARMS RECORDS — KEEP UNTIL THE BUSINESS IS DISCONTINUED. ATF Form 4473 and the Acquisition and Disposition record (the A&D book, kept in Bravo) are retained until the Company discontinues business or licensed activity, and are then surrendered to ATF (27 CFR 478.129). THE COMMONLY REPEATED '20 YEARS' FIGURE IS NOT A DESTRUCTION DATE — it is only the age at which paper forms may be moved into separate storage. Never destroy a 4473 or an A&D record.
+Multiple Handgun Sales records (ATF Form 3310.4 and the Company's MHG Acknowledgement Form): minimum five years, and filed with their Form 4473, with the firearms records.
 Form 8300 cash-reporting filings and the related customer statements: five years.
 Pawn and purchase transaction records, including the identity record required by Section 05.00A: Virginia requires electronic records be retained at least one year (Va. Code § 54.1-4009(B)). The Company retains them for five years and then destroys them securely.
 Pawn licences, end-of-day reports, cash disbursement records, deposit and withdrawal slips and validations, and Company policy memoranda: seven years.
@@ -483,12 +496,12 @@ Each store maintains a series of binders to keep organized, accurate records reg
 - Daily Pawn Walks — Managers complete a Daily Pawn Walk each day, verifying and recording all purchases and pawns for that day.
 - Transfer Log — staff keep an inventory of transfers out of the store.
 - Firearm Transactions (4473) Log — used to track all firearm transactions and the 4473 forms customers complete upon purchase.
-- Multiple Gun Sales (3310.4) Log — used when two or more handguns are sold or transferred to the same customer within five consecutive business days (Section 05.02).
+- Multiple sales (ATF Form 3310.4 and the MHG Acknowledgement Form) — no separate log or binder: each multiple-sale form is filed with its Form 4473 (two or more handguns sold or transferred to the same customer within five consecutive business days, Section 05.02).
 - Collections Log — an electronic (Microsoft Excel) log used to track collection efforts for title-pawn customers, including vehicle, loan amount, payment amount, customer name, references, and history of collection efforts.
 
 ### 03.09 Confidentiality
 Due to the confidential nature of customer information, customer information may not be released to any person, business or entity EXCEPT as required by law or by this manual — the daily law-enforcement report (Section 03.15), examination by law enforcement and ATF (Section 01.06), and the transaction records required by Section 05.00A. All customer information, documents and disclosures must be filed at the time of the transaction to avoid exposure of confidential information.
-ACCOUNT DETAILS — VERIFIED ACCOUNT HOLDER ONLY. Account details (balance, payoff, items, due date, or whether a loan exists) go only to the verified account holder — full name, date of birth AND the phone number on file, all three matching Bravo — or to a person whose signed power of attorney for the customer is on file. There is no exception for a spouse, relative, friend or attorney without a power of attorney on file. Never confirm a firearm by phone — whether we have it, whether it is on a loan, or whose it is — even to a verified caller. See Section 08.02.
+ACCOUNT DETAILS — VERIFIED ACCOUNT HOLDER ONLY. Account details (balance, payoff, items, due date, or whether a loan exists) go only to the verified account holder — full name AND date of birth, both matching Bravo — or to a person whose signed power of attorney for the customer is on file. There is no exception for a spouse, relative, friend or attorney without a power of attorney on file. Once the account is fully verified, a firearm on a loan is discussed by phone like any other loan item. To a caller who is not fully verified, nothing about a firearm is confirmed — whether we have it, whether it is on a loan, or whose it is. See Section 08.02.
 DRUG AND ALCOHOL POLICY — SEE THE EMPLOYEE HANDBOOK. The Company's Drug-Free Workplace and Cannabis Testing policy is an employment policy and lives in the Employee Handbook, not in this manual. Questions about drug or alcohol testing, cannabis, or what happens after a positive test are directed to the Market Manager and are answered from the Handbook.
 IF CUSTOMER OR EMPLOYEE INFORMATION IS LOST, STOLEN OR EXPOSED — REPORT IT THE SAME HOUR.
 This covers more than a computer intrusion. It includes a lost or stolen laptop, phone or backup drive; paperwork or identity documents missing from the store; a store email or system account accessed by someone who should not have it; a password shared or compromised; or files sent to the wrong person. Store email accounts are the login identity for eBay, GunBroker, Chekkit and the Company's directory listings (Section 03.17), so a compromised store email is treated as a potential exposure of customer data.
@@ -514,7 +527,7 @@ At the end of each day, employees must conduct a credit card transaction reconci
 ### 03.15 End of Day Activities
 
 #### Bank Deposits
-To make a deposit, select "Tender Transfer," select the location as source and the store's bank account as destination, enter all bills/amounts, and click save.
+A deposit is made only when store cash is over $5,000 or the store is told to deposit down; otherwise cash stays in the till. Anything over $5,000 goes to the bank. In Bravo the deposit moves TILL → SAFE, then SAFE → the store's bank account: select "Tender Transfer," choose the source and destination for each step, enter all bills/amounts, and click save. Deposits go to the bank during bank hours.
 
 #### Police Reports
 Police reports must be conducted every evening and sent to the police department. Clicking the "Police Report" option on the Bravo home screen automatically sends all of that day's transactions to the appropriate police department.
@@ -558,7 +571,7 @@ For everyone's safety, every firearm should be examined and cleared of ammunitio
 ONE SEQUENCE, EVERY TIME. (1) Greet the customer away from the counter and ask whether the firearm is loaded. (2) Take control of the firearm from the customer, muzzle pointed at the floor — the customer does not demonstrate, unload or clear it. (3) Behind the workstation, the EMPLOYEE removes the magazine, opens the action and confirms the chamber is empty. (4) Determine whether the customer is pawning or selling (Section 04.01). (5) Inspect the firearm and accessories and determine condition. A customer redeeming a pawned firearm completes Form 4473 and the Virginia State Police check before the firearm is released (Section 05.01).
 
 #### Broken / Non-Functioning Firearm Storage Protocol
-- All broken/non-functioning firearms must be logged in Bravo and the bound book identically to functioning firearms — no exceptions.
+- All broken/non-functioning firearms must be logged in Bravo and its A&D book identically to functioning firearms — no exceptions.
 - Physical storage: non-functioning firearms must be stored separately and labeled "NON-FUNCTIONING — DO NOT SELL AS-IS."
 - Repair or disposition (parts sale, whole-unit transfer, or destruction) requires manager pre-approval.
 - If transferred to an FFL gunsmith for repair, the applicable ATF form must be completed and retained.
@@ -569,9 +582,9 @@ ONE SEQUENCE, EVERY TIME. (1) Greet the customer away from the counter and ask w
 - Once the Virginia gate is satisfied, the FEDERAL reporting steps below apply. Two or more pistols or revolvers sold or transferred to the same unlicensed customer within five consecutive BUSINESS days triggers the ATF multiple-sale report (Form 3310.4), filed no later than close of business on the day of the multiple sale. The Manager is notified immediately when a second handgun sale to the same customer is identified.
 - The Manager must be notified immediately when a second handgun sale to the same customer is identified.
 - The ATF form must be completed and submitted within the required regulatory timeframe.
-- Documentation is retained in the store compliance file for a minimum of five years.
+- Documentation is filed with the Form 4473 and kept for a minimum of five years.
 - Employees may not structure sales to avoid reporting thresholds — doing so is a federal violation and a terminable offense.
-- A Multiple Handgun Sales (MHG) Acknowledgement Form is signed by the customer at the time of the second handgun purchase, documenting their acknowledgement of the reporting requirement. It is retained with the transaction records for a minimum of five years and is in addition to — never a replacement for — the Virginia gate above and ATF Form 3310.4. Customer refusal to sign is noted and the Manager notified.
+- A Multiple Handgun Sales (MHG) Acknowledgement Form is signed by the customer at the time of the second handgun purchase, documenting their acknowledgement of the reporting requirement. It is filed with the Form 4473 for a minimum of five years and is in addition to — never a replacement for — the Virginia gate above and ATF Form 3310.4. Customer refusal to sign is noted and the Manager notified.
 
 #### Person-to-Person Firearm Transfer — Clarification
 - Valley Pawn may facilitate person-to-person firearm transfers as an FFL holder; all transfers require a full ATF Form 4473 and NICS background check, with no exceptions.
@@ -646,7 +659,7 @@ After successfully screening and qualifying both the customer and their item, th
 
 #### 3. SERVICE FEE (Va. Code § 54.1-4009(C)(1)). Covers the daily law-enforcement reporting, the electronic record, and investigating title to the property. Capped at the LESSER of 5% or $3, computed on the amount loaned on the item or the amount the Company paid for it — so it applies to outright buys as well as loans.
 
-#### 4. LATE FEE (Va. Code § 54.1-4009(C)(2)). Up to 10% of the amount loaned on the item. The late fee applies on the 6TH DAY PAST DUE (day 1 past due is the day after the due date). This fee is lawful ONLY if the customer was notified of it on the pawn ticket. Confirm the fee appears on the printed ticket before it is charged.
+#### 4. LATE FEE (Va. Code § 54.1-4009(C)(2)). The Company's late fee is 5% of the loan principal (the statute allows up to 10% of the amount loaned on the item). Days 1–5 past due are a 5-day grace period with no late fee; the late fee applies on the 6TH DAY PAST DUE (day 1 past due is the day after the due date). This fee is lawful ONLY if the customer was notified of it on the pawn ticket. Confirm the fee appears on the printed ticket before it is charged.
 
 #### LOST TICKET FEE (Va. Code § 54.1-4004). A lost or stolen pawn ticket carries a $5.00 fee, and this fee is lawful only if the customer was notified of it on the ticket. (This replaces the $2.00 figure in earlier editions of this manual.)
 
@@ -662,17 +675,17 @@ After successfully screening and qualifying both the customer and their item, th
 
 #### Bravo captures these fields. NO TRANSACTION IS COMPLETED WITH A REQUIRED FIELD LEFT BLANK — not for a long-time customer, not when the store is busy, not ever. If Bravo will not accept an entry, stop and call the Market Manager rather than working around it.
 
-#### ABOUT THE ITEM: a description of the item, its serial number, and a STATEMENT OF OWNERSHIP from the customer.
+#### ABOUT THE ITEM: a description of the item, its serial number, and a STATEMENT OF OWNERSHIP from the customer, which is part of the signed pawn ticket — not a separate form.
 
 #### ABOUT THE TRANSACTION: the time, date and place; the amount loaned or the purchase price paid; the rate of interest on the loan; EACH FEE CHARGED, ITEMISED SEPARATELY (see Section 05.0); and the full terms and conditions of the loan, including the period of the loan.
 
 #### ABOUT THE PERSON: full name, residence address, telephone number, and driver's license number or other identification; plus a particular physical description — height, weight, date of birth, race, gender, hair colour, eye colour, and any other identifying marks.
 
-#### IDENTIFICATION: verify identity from an UNEXPIRED government-issued photo ID bearing the customer's current legal address. If the ID does not show the current address, the customer must also present other documentation verifying it. Record the type of identification, the issuing agency and the number. For a firearm transfer (Form 4473), the supplemental document must be government-issued — e.g. vehicle registration, tax bill, voter card (27 CFR 478.124(c)(3)(i)). A utility bill or lease does not qualify. Capture a digital image of the identification. A customer photo is taken on every intake.
+#### IDENTIFICATION: verify identity from an UNEXPIRED government-issued photo ID bearing the customer's current legal address. If the ID does not show the current address, the customer must also present other documentation verifying it. Record the type of identification, the issuing agency and the number. For a firearm transfer (Form 4473), the supplemental document must be government-issued — e.g. vehicle registration, tax bill, voter card (27 CFR 478.124(c)(3)(i)). A utility bill or lease does not qualify. Capture a digital image of the identification — photograph the ID, not the person. No customer photo is taken (the one exception is military ID, below).
 
-#### MILITARY ID — SPECIAL RULE. Federal law (18 U.S.C. § 701) restricts copying United States military identification. If a customer presents military ID, either obtain an alternate government-issued photo ID to image, or photograph the customer instead. Do not image the military ID.
+#### MILITARY ID — SPECIAL RULE. Federal law (18 U.S.C. § 701) restricts copying United States military identification. If a customer presents military ID, either obtain an alternate government-issued photo ID to image, or photograph the customer instead. Do not image the military ID. This is the only case in which the customer is photographed.
 
-#### STATEMENT OF OWNERSHIP — WHY IT IS NOT OPTIONAL. Beyond the record requirement, Va. Code § 54.1-4005 prohibits selling ANY pawned item until a statement of ownership has been obtained. An item taken in without one cannot be lawfully sold when the loan defaults, no matter how much time has passed. Capture it at the time of the transaction, every time.
+#### STATEMENT OF OWNERSHIP — WHY IT IS NOT OPTIONAL. Beyond the record requirement, Va. Code § 54.1-4005 prohibits selling ANY pawned item until a statement of ownership has been obtained. An item taken in without one cannot be lawfully sold when the loan defaults, no matter how much time has passed. It is part of the signed ticket, so it is captured at the time of the transaction, every time.
 
 #### ALTERED SERIAL NUMBERS. Va. Code § 54.1-4009(D) prohibits taking any item in pawn, on purchase, or as collateral if its original serial number has been removed, defaced or altered. See also Section 04.05.
 
@@ -681,32 +694,32 @@ After successfully screening and qualifying both the customer and their item, th
 #### RECORD RETENTION. See Section 03.08 for how long each category of record is kept.
 
 ### 05.01 Pawn Transactions
-After selecting "Transactions" and finding the customer, search for the item by manufacturer/model or UPC code. The next screen asks item-specific questions used to determine the proper loan amount. Add the item, edit as needed, then click "next." Choose cash or check payment and click "save" to print the pawn ticket contract.
+After selecting "Transactions" and finding the customer, search for the item by manufacturer/model or UPC code. The next screen asks item-specific questions used to determine the proper loan amount. Add the item, edit as needed, then click "next." Loans are paid out in cash only — never by check. Choose cash and click "save" to print the pawn ticket contract.
 Jewelry Pawn: select the "Jewelry" option, enter weight/karat/color/category and any gem information (plus brand/photo tabs), choose "To Buy" or "To Pawn," and proceed as above.
 Title Pawn: select "Transactions," search for the vehicle (or add via "General Merchandise" > "Add Item - New Model" if new to Bravo), enter the additional information Bravo requires to calculate the loan amount, then proceed as above.
-All pawn transactions are thirty (30) day loans. Explain the loan length, the due date, and the customer's options — pay to redeem, or pay the finance charge and enter a new 30-day loan. If the customer does not pay the finance fee, the item enters the 15-day legal hold (Va. Code § 54.1-4005) before it may be placed for sale. Charges for redeeming during the 15-day legal hold are computed by Bravo under the caps in Section 05.0; the flat 12.5% figure used in earlier editions is withdrawn. If a customer asks how long the Company will hold the item, the answer is: "Your loan is due on its due date." (Section 06.01).
-The 15-day legal hold is the STATUTORY FLOOR (Va. Code § 54.1-4005): the law does not permit a pawned item to be sold before the loan term plus 15 days has run. Company practice is more conservative — no item is pulled from loan status until it is 31 days past due, on the single timeline in Section 06.01. Staff never pull on day 16.
-Each item on pawn may only have one loan on it at a time. A lost or stolen pawn ticket carries a $5 fee, disclosed on the ticket (Section 05.0). Whoever holds the ticket may redeem the item, subject to the third-party limits in Section 05.04. A late fee of up to 10% of the amount loaned applies on the 6th day past due, and only where that fee was disclosed on the ticket. The contract must be initialled (confirming it was explained to the customer), signed, dated and fingerprinted.
+All pawn transactions are thirty (30) day loans. Explain the loan length, the due date, and the customer's options — pay to redeem, or pay the finance charge and enter a new 30-day loan. If the customer does not pay, the loan runs the timeline in Section 06.01: a 5-day grace period, the late fee from the 6th day past due, then 10 more days, after which the loan expires at the end of the 15-day legal hold (Va. Code § 54.1-4005). Charges for redeeming during the 15-day legal hold are computed by Bravo under the caps in Section 05.0; the flat 12.5% figure used in earlier editions is withdrawn. If a customer asks how long the Company will hold the item, the answer is: "Your loan is due on its due date." (Section 06.01).
+The 15-day legal hold is the STATUTORY FLOOR (Va. Code § 54.1-4005): the law does not permit a pawned item to be sold before the loan term plus 15 days has run. The Company's timeline in Section 06.01 ends with it: the loan expires at the end of day 15 past due (day 45 of a 30-day loan), and nothing is pulled, priced or sold before then.
+Each item on pawn may only have one loan on it at a time. A lost or stolen pawn ticket carries a $5 fee, disclosed on the ticket (Section 05.0). Whoever holds the ticket may redeem the item, subject to the third-party limits in Section 05.04. A late fee of 5% of the principal applies on the 6th day past due, after the 5-day grace period, and only where that fee was disclosed on the ticket. The contract must be initialled (confirming it was explained to the customer), signed and dated; the signed ticket includes the customer's statement of ownership. No fingerprints are taken.
 PAWNED FIREARMS — REDEMPTION IS A TRANSFER. Redeeming a pawned firearm is a transfer to a non-licensee and is handled exactly like a sale: the customer completes ATF Form 4473 AND the Virginia State Police consent form, and the store obtains a Virginia State Police background check BEFORE the firearm is handed back. There is NO permit that exempts anyone from this check in Virginia — a Virginia concealed handgun permit does NOT waive it. Virginia is a point-of-contact state: the check goes to the Virginia State Police Firearms Transaction Center (VCheck), NOT to ATF and NOT directly to FBI NICS. Record the VSP approval/reference number on the paperwork.
-If the State Police respond 'delayed', the firearm is held. Under Va. Code § 18.2-308.2:2(B)(2), if the State Police tell the dealer a response will not be available by the end of the dealer's FIFTH BUSINESS DAY, the transfer may then be completed — count business days from the request and note December 25 does not count. If the response is 'denied', the firearm is NOT released to that person, in any circumstance, and the denial is noted on the loan. Tell the customer they may contest the denial with the State Police within 30 days; do not speculate about the reason. Any firearm redeemed must be supplied with a gun lock.
-IF THE PLEDGOR IS DENIED. The loan continues on its normal terms — a denial does not cancel the loan. The pledgor may not receive the firearm. The pledgor may, in writing, designate another person to redeem the firearm on their behalf; that person must complete their own Form 4473 and Virginia State Police check and pay the loan in full, and the transfer is recorded as a transfer to that person. This is the ONE exception to the rule in Section 05.04 that a third party may never redeem a firearm, and it requires the Market Manager approval on each occasion. If no lawful transferee redeems the firearm, the loan runs to default under Section 06.01 and the firearm becomes Company inventory.
+If the State Police respond 'delayed', the firearm is held. Under Va. Code § 18.2-308.2:2(B)(2), if the State Police tell the dealer a response will not be available by the end of the dealer's FIFTH BUSINESS DAY, the transfer may then be completed — count business days from the request and note December 25 does not count. If the response is 'denied', the firearm is NOT released to that person, in any circumstance, and the denial is noted on the loan. Tell the customer they may contest the denial with the State Police within 30 days; do not speculate about the reason. A gun lock is offered and provided with a redeemed handgun (Section 05.02).
+IF THE PLEDGOR IS DENIED. The loan continues on its normal terms — a denial does not cancel the loan. The pledgor may not receive the firearm, and no one else redeems it for them: Valley Pawn does not do third-party firearm redemptions, in any circumstance (Section 05.04). If the pledgor cannot lawfully redeem, the loan runs to default under Section 06.01 and the firearm becomes Company inventory.
 
 #### Care of Items in Pawn
 All items taken in on pawn must be well cared for and protected during storage. Items should be wrapped in shrink wrap with all accessories present, helping keep multiple pieces together and preventing scuffs and dings.
 
 ### 05.02 Buy Transactions
-After buying an item from a customer, the customer receives the same pawn ticket contract as a pawn transaction and must sign, date, and fingerprint it. The item is held for thirty (30) days before it may be sold.
+After buying an item from a customer, the customer receives the same pawn ticket contract as a pawn transaction and must sign and date it; the signed ticket includes the statement of ownership. No fingerprints are taken. BUY HOLDS — PRECIOUS METALS ONLY. Precious metals (gold, silver, platinum) bought outright are held for fifteen (15) days before they are priced or sold. Everything else bought outright may be priced immediately.
 
 #### Firearms Sales/Buys — Federal Form Requirements
-Form 4473 (current revision) is completed whenever a firearm is sold, traded, transferred to a non-licensee, or a pawned firearm is returned to the customer. The CUSTOMER completes Section B (and Section D where recertification applies); STORE STAFF complete Sections A, C and E, on the form itself — never on a separate attachment. If an error is made, photocopy the page, correct the error on the photocopy only (never alter the original), and file the photocopy with the unaltered original.
+Form 4473 (current revision) is completed whenever a firearm is sold, traded, transferred to a non-licensee, or a pawned firearm is returned to the customer. The CUSTOMER completes Section B (and Section D where recertification applies); STORE STAFF complete Sections A, C and E, on the form itself — never on a separate attachment. CORRECTIONS. Until the transaction is complete, a mistake is corrected on the original form. Once the transaction is complete, the original is never changed: any correction is made on a photocopy only, and the photocopy is filed with the original.
 Prohibited purchasers include (non-exhaustive): persons under 18 (21 for handguns/handgun ammunition); straw purchasers; persons under indictment; persons convicted of a crime punishable by more than one year's imprisonment; fugitives from justice; unlawful drug users/addicts; adjudicated mental defectives or persons involuntarily committed; persons dishonorably discharged from the military; persons subject to a current restraining order; persons convicted of a misdemeanor crime of domestic violence; persons who have renounced U.S. citizenship; and aliens illegally/unlawfully in the U.S. or present only on a temporary basis.
 STRAW PURCHASES AND GIFTS. The person who completes Form 4473 must be the actual buyer. A genuine gift paid for with the buyer's own money is lawful — the buyer is the actual transferee. If someone else chose it, is paying, or will reimburse the buyer, stop.
 AGE — 21 IS THE FLOOR FOR HANDGUNS IN VIRGINIA, AND THAT HAS NOT CHANGED.
 In September 2026 the U.S. Department of Justice issued a legal opinion concluding that the federal provisions barring licensed dealers from selling handguns to 18-to-20 year olds should not be criminally enforced. STAFF MUST NOT ACT ON NEWS COVERAGE OF THAT OPINION. Nothing about Valley Pawn's practice changes.
 The reasons: a Department of Justice opinion binds federal prosecutors, not the courts, and does not repeal the statute (18 U.S.C. § 922(b)(1)), which remains in the U.S. Code. Separately and independently, Virginia law (Va. Code § 18.2-308.7(C), HB 1525 of 2026, signed April 22, 2026) makes it unlawful for any person younger than 21 to knowingly and intentionally purchase a handgun or an "assault firearm" anywhere in the Commonwealth — a Class 1 misdemeanor — and that state prohibition is unaffected. It is in force: it is being challenged in Boyer v. Katz (Lynchburg Circuit Court, filed October 6, 2026), with no injunction as of this writing. It is a separate law from the 2026 assault-firearm sales ban (HB 217 / SB 749), which is enjoined and is not treated as law. All five stores are in Virginia. ATF Form 4473 also still asks the question, so the Company's own record would document any such sale.
-Accordingly: no handgun or handgun ammunition is sold or transferred to anyone under 21, no assault firearm to anyone under 21 (Section 12.05), and no long gun to anyone under 18. Not sure if something counts as an assault firearm? Ask the Market Manager (Section 12.06). If a customer raises the news coverage, tell them federal and Virginia law set the age at 21 and refer any further questions to the Market Manager. This position is reviewed only if Virginia law changes.
-ATF Form 3310.4 (Multiple Sales) is completed when two or more pistols or revolvers are sold or transferred to the same unlicensed customer within five consecutive BUSINESS days, reported no later than close of business the day the multiple sale occurs. It is not required for a customer redeeming multiple pawned firearms — sales and transfers only (27 CFR 478.126a(a)). The Manager files it the same day and copies the CEO. Remember that the Virginia one-handgun-per-30-days gate in Section 04.02 must be satisfied BEFORE the second sale is made at all.
-The Acquisition and Disposition Record (the bound book) has two deadlines and both are federal law: every ACQUISITION — a firearm taken in pawn, bought, traded in, transferred in, or returned — is entered no later than the close of the NEXT BUSINESS DAY after receipt (27 CFR 478.125). Every DISPOSITION — a sale, transfer, redemption or return to a customer — is entered within SEVEN days. Firearms taken in pawn are the store's most common acquisition; log them the day they come in. IRS Form 8300 must be filed whenever more than $10,000 in cash is received from a customer in a lump sum, in a series of payments within 24 hours, or in related payments within 12 months; Bravo generates the form, which is filed within 15 days, and the customer receives a written statement by January 31 of the following year. Any firearm sold to a customer must be supplied with a gun lock.
+Accordingly: no handgun or handgun ammunition is sold or transferred to anyone under 21, no assault firearm to anyone under 21 (Section 12.05), and no long gun to anyone under 18. Not sure if something counts as an assault firearm? Ask the Market Manager (Section 12.06). If a customer raises the news coverage, tell them federal and Virginia law set the age at 21 and refer any further questions to the Market Manager. This position is reviewed only if Virginia law changes. UNDER-21 BUYER AND A RIFLE WITH A DETACHABLE MAGAZINE OR A PISTOL GRIP: call the Market Manager BEFORE starting any paperwork, to confirm current law.
+ATF Form 3310.4 (Multiple Sales) is completed when two or more pistols or revolvers are sold or transferred to the same unlicensed customer within five consecutive BUSINESS days, reported no later than close of business the day the multiple sale occurs. It is not required for a customer redeeming multiple pawned firearms — sales and transfers only (27 CFR 478.126a(a)). The Manager files it the same day and copies the CEO. Multiple-sale forms (Form 3310.4 and the MHG Acknowledgement Form) are filed with their Form 4473. Remember that the Virginia one-handgun-per-30-days gate in Section 04.02 must be satisfied BEFORE the second sale is made at all.
+The Acquisition and Disposition Record (the A&D book, kept in Bravo) has two deadlines and both are federal law: every ACQUISITION — a firearm taken in pawn, bought, traded in, transferred in, or returned — is entered no later than the close of the NEXT BUSINESS DAY after receipt (27 CFR 478.125). Every DISPOSITION — a sale, transfer, redemption or return to a customer — is entered within SEVEN days. Firearms taken in pawn are the store's most common acquisition; log them the day they come in. IRS Form 8300 must be filed whenever more than $10,000 in cash is received from a customer in a lump sum, in a series of payments within 24 hours, or in related payments within 12 months; Bravo generates the form, which is filed within 15 days, and the customer receives a written statement by January 31 of the following year. Gun locks are offered with handguns only: every handgun sold, transferred or redeemed goes out with a gun lock offered and provided (18 U.S.C. § 922(z)(1)); gun locks are not offered with long guns.
 
 ### 05.03 Sell Transactions
 Items purchased from customers or pulled from inventory (PFI) are sold in-store or online (see Section 5A, Online Sales). DISCOUNTS — ONE RULE, BY THE ITEM'S AGE AND YOUR ROLE. The most any item may be discounted is set by its age in Bravo: up to 30 days old, 10%; 31–60 days, 15%; 61–90 days, 20%; 91–180 days, 30%; 181 days to one year, 40%; over one year, 50%. Within that ladder, a Sales and Loan Associate or Sales and Loan Representative may give up to 30% (10% is the normal give). A discount of 31% to 50% needs the Manager's approval on the ticket. No item is ever sold at more than a 50% discount. A discount deeper than the ladder allows for the item's age needs the Manager's approval and the reason on the ticket, and it is reviewed on the daily discount review. Add-on selling (suggesting complementary accessories) is every employee's responsibility.
@@ -716,10 +729,12 @@ To process: select "Transactions," search by inventory number, select "Sale," ad
 
 #### Refinance
 Locate the account, select "Renewal," find the item on the Current Loans screen, edit or note a lost ticket as needed, select the items being renewed, choose the payment method, and "save" to print all necessary receipts/tickets. A third party may refinance with proper documentation (valid photo ID and the pawn ticket).
+EXTENSION, RENEWAL AND RELOAN. An extension and a renewal are two different options and are never treated as the same thing. Writing a new loan on the same item is a reloan, and a reloan needs a new worksheet; a renewal does not. Every renewal must show the correct loan date in Bravo.
+RELOAN CONDITION CHECK. Every reloan is checked like a brand-new loan: test that the item works and that every piece on the ticket is there, and re-check today's value before the new loan is written. If anything is missing, damaged or worth less, re-value the item as it is today — without the missing parts or damage — and make the loan decision at the store; no call to the Market Manager is needed. Tell the Store Manager if there is a problem.
 
 #### Redemption
-Locate the account, select "Redemption," find the item, edit/note a lost ticket as needed, select items, choose payment, and "save." Two redemption tickets print — one to the customer, one filed in the redemption ticket box. All redeemed items must be scanned before the customer leaves the shop. A third party may redeem with a valid photo ID and the pawn ticket, EXCEPT that a third party may never redeem a firearm or a vehicle title.
-Firearm redemption requires a 4473 (see Section 05.01 for the full ATF-clearance procedure); a gun lock must accompany any redeemed firearm. Employees should always offer the refinance option so the customer knows they can pay only the current charges rather than the full redemption amount if they cannot comfortably afford it.
+Locate the account, select "Redemption," find the item, edit/note a lost ticket as needed, select items, choose payment, and "save." There is no redemption ticket and no redemption ticket box. All redeemed items must be scanned before the customer leaves the shop. A third party may redeem with a valid photo ID and the pawn ticket, EXCEPT that a third party may never redeem a firearm or a vehicle title — Valley Pawn does not do third-party firearm redemptions.
+Firearm redemption requires a 4473 (see Section 05.01 for the full ATF-clearance procedure); a gun lock is offered and provided with a redeemed handgun (Section 05.02); long guns do not get one. Employees should always offer the refinance option so the customer knows they can pay only the current charges rather than the full redemption amount if they cannot comfortably afford it.
 PAYMENTS AND PRINCIPAL. The minimum payment on a loan is the refinance (the extension): the current charges, which start a new 30-day term. A customer may pay more than the refinance amount; the extra is applied to principal, which lowers the loan amount and the next month's charges. Payments toward principal are taken in the store, and the new balance is quoted only once Bravo shows it. A payment smaller than the refinance amount is not accepted. Redemption (the payoff) pays the loan in full and the item goes home with the customer. The MobilePawn app takes refinance (extension) payments only, by debit card ($1.99 per payment); payoffs and payments toward principal are taken in the store. A card number is never taken by phone.
 
 ### 05.05 Layaway Transactions
@@ -756,17 +771,17 @@ If a customer misses a payment inside the term, call them — see Section 8 (Col
 'Bump loan' is legacy terminology for increasing the amount advanced on an item already in pawn. Valley Pawn does not operate a separate bump-loan product. Where a customer wants a larger advance on an item already pawned, the existing loan is redeemed and a new loan written, subject to the normal qualifying, advance limits and — at $1,000 or above — the Large Loan/Buy Worksheet. Interest and storage fees from a previous loan may never be rolled into a new loan on the same item (Va. Code § 54.1-4008).
 
 ### 05.07 Closing the Transaction
-Closing a transaction consists of the signature, fingerprint, and ticket-printing steps described throughout this section for each transaction type (pawn, buy, sell, refinance, redemption, and layaway). Ensure the customer receives their copy of all applicable receipts/tickets and that the store's copy is filed in the daily transactions folder.
+Closing a transaction consists of the signature and ticket-printing steps (no fingerprints are taken) described throughout this section for each transaction type (pawn, buy, sell, refinance, redemption, and layaway). Ensure the customer receives their copy of all applicable receipts/tickets and that the store's copy is filed in the daily transactions folder.
 
 ### 05.08 Refunds
 
 #### Return Policy (RESOLVED 2026-07-14 by the Market Manager, and confirmed by ongoing #weekly-returns-summary enforcement)
-- 30-day return window from date of purchase for most retail items: a return needs a customer account with an email address on file (the warranty sign-up), the receipt, and the item in original condition. No email on file means the customer is not signed up, and there is no return. No returns on firearms, ammunition, or consumables.
+- 30-day return window from date of purchase for most retail items: a return needs a customer account with an email address on file (the warranty sign-up), the receipt, and the item in original condition. No email on file means the customer is not signed up, and there is no return. No returns on ammunition or consumables. Firearms follow this same return policy.
 - 30-day warranty: everything we sell carries a 30-day warranty except firearms, ammunition and consumables. The warranty needs a customer account with an email address on file — no email, no warranty and no return.
-- Firearms: no returns. A firearm that stops working within 30 days of purchase comes in, and the Manager and the Market Manager decide what happens.
+- Firearms: the same return policy as every other item — money back within 7 days of purchase, store credit up to 30 days. A returned firearm is entered in the A&D book as an acquisition (Section 05.02).
 - Returns within 7 days of purchase: refund in the original form of payment, including cash.
 - Returns 8-30 days from purchase: store credit or gift card only — cash refunds are not permitted in this window.
-- Returns beyond 30 days from purchase: no automatic refund; requires manager review and approval on a case-by-case basis.
+- Returns beyond 30 days from purchase: none. There is no warranty after 30 days.
 - Items must be returned in original condition with all accompanying accessories. Cash refunds of any amount over $50 require manager approval regardless of days held. Exchange for an equal-or-greater-value item is permitted within 14 days with manager approval. Defective electronics are eligible for exchange within 30 days upon demonstration of the defect, independent of the cash/credit refund tiers above.
 
 ### 05.09 Credit Card Payments
@@ -784,7 +799,7 @@ All employee purchases must be requested and approved in advance using the Emplo
 
 #### 3. Eligibility Requirements
 To be eligible for employee purchase consideration, all of the following must be met:
-- The item must have been on the sales floor for a minimum of ninety (90) consecutive days.
+- The item must have been on the sales floor for a minimum of thirty (30) days.
 - A completed Employee Purchase Request Form must be submitted.
 - The employee may not price, approve, or ring their own purchase.
 - Final pricing must be approved by both the Market Manager and the CEO (CEO).
@@ -806,7 +821,7 @@ Employee purchase pricing is determined exclusively by the Market Manager and CE
 
 #### 7. Firearms-Specific Rules
 Due to regulatory, audit, and optics considerations, firearm purchases are subject to additional controls:
-- Firearms must meet the 90-day sales floor requirement.
+- Firearms must meet the 30-day sales floor requirement.
 - All firearm purchases require Market Manager and CEO approval.
 - Another employee must complete the 4473.
 - Employees may not place holds or reserve firearms prior to approval.
@@ -864,9 +879,9 @@ The signed one-page eBay Listing-Age Standard employees received in July 2026 ca
 ## Section 6: Merchandising
 
 ### 06.01 Pull for Inventory
-DEFAULT AND PULL — THE CONTROLLING TIMELINE. This section states the Company's single timeline; Sections 05.01 and 08.03 cross-reference it and do not restate it. Day 1 past due is the day after the loan due date. The late fee (Section 05.0) applies on the 6th day past due.
+DEFAULT AND PULL — THE CONTROLLING TIMELINE. This section states the Company's single timeline; Sections 05.01 and 08.03 cross-reference it and do not restate it. Day 1 past due is the day after the loan due date. Days 1–5 past due are a 5-day grace period. The late fee (Section 05.0) — 5% of the principal — applies on the 6th day past due. After 10 more days (days 6–15 past due) the loan expires.
 Legal floor first: Va. Code § 54.1-4005 prohibits selling a pawned item until (i) it has been in the Company's possession for the minimum term stated on the ticket, never less than 30 days, PLUS a 15-day legal hold, and (ii) a statement of ownership has been obtained. The earliest a pawned item may lawfully be sold is therefore day 45 from the start of the loan.
-Company practice is more conservative than the floor. Through day 30 past the due date the item is held and collection contact continues under Section 08.03. On day 31 past the due date the item is eligible for Pull From Inventory (PFI). PFI is completed by day 61 of delinquency. Holding an item beyond day 61 requires the CEO's approval.
+Company practice follows the legal floor. The loan expires at the end of day 15 past due — the end of the 15-day legal hold, day 45 of a 30-day loan — and only then is the item eligible for Pull From Inventory (PFI), subject to the ownership-statement gate below. The former day-31 pull and day-61 PFI standards are withdrawn. Holding an expired item out of PFI requires the CEO's approval.
 CHANGE EFFECTIVE OCTOBER 1, 2026. Until then, the weekly past-due review measured loans past 75 days against a cap of 5% of the store's loan balance, and in practice items could sit to 75 days. From October 1 the 75-day tolerance ends (CEO decision, August 13, 2026): every defaulted loan is pulled on the timeline in this section and nothing is held past it without CEO approval. First-payment defaults — loans on which the customer never made a single payment — are marked expired in Bravo at once, at any amount, but nothing is pulled, priced or sold before the 15-day legal hold ends (day 45 of the loan; Va. Code § 54.1-4005).
 WHAT CUSTOMERS HEAR. This timeline is for staff only and is always read from Bravo. When a customer asks how long the Company will hold an item or how much time they have, the answer is: "Your loan is due on its due date." Never describe the 15-day legal hold or the pull timeline to a customer, never promise a hold, and never give a date or a fee that was not read from Bravo.
 THE OWNERSHIP-STATEMENT GATE. No item moves from loan status into sellable inventory unless a statement of ownership is on file for it, whatever the day count says. If one is missing, the item is held and the Market Manager is notified the same day — it is not pulled, not priced and not placed on the floor.
@@ -876,7 +891,7 @@ Bravo compiles items past their hold period via Loan Management > Loans to Expir
 Once pulled from inventory, items must be merchandised on the floor:
 - Clean — remove stains, dust, and dirt (a fine-tipped paintbrush works well for dust); use caution with chemicals so as not to damage items; remove parts that could harm customers (saw blades, ammunition) to the back room.
 - Test — all items must be tested to confirm they work for their intended purpose before being placed on the floor.
-- Label / Price — items awaiting pricing/labels appear in Bravo under "Items Waiting to be Priced."
+- Label / Price — items awaiting pricing/labels appear in Bravo under "Items Waiting to be Priced." Price at the higher average sold price — you can always come down, you can't go up.
 - Display — group similar product types together (e.g., firearms, ammunition, and accessories in the same area); arrange by a good/better/best value-and-brand system; tag every item with both a SKU and price tag; store non-displayable accessories (e.g., power cords) labeled in a designated, accessible area.
 - Outdoor display — items displayable outside should be tagged, secured, brought out each morning and back in each evening (except during inclement weather that could cause damage).
 - Rotation — all merchandise should rotate to a different area of the store each quarter, except jewelry and firearms, which are not rotated.
@@ -894,6 +909,7 @@ An Aged Inventory Management policy establishes a markdown schedule to keep inve
 
 ### 07.01 General Practices
 If a potential customer takes the time to contact our office, assume they will also take the time to contact competitors — the phone call is often the customer's first impression of the business. The telephone should always be answered professionally: clearly, with enthusiasm, and without mumbling.
+SOCIAL MEDIA — NO GUNS. No handgun, and no gun of any kind, is ever posted on social media — Instagram, Facebook or any other platform.
 
 ### 07.02 Customer Demographics
 Telemarketing and outreach efforts are focused on the store's own customer base (see Section 07.06), particularly inactive customers, in line with do-not-call compliance considerations.
@@ -914,7 +930,7 @@ The most important marketing activity is providing outstanding customer service.
 First impressions form at the first point of contact — the telephone and the first branch visit. Storefronts should always be clean, neat, and professional: signage properly displayed and maintained, floors vacuumed/swept, windows and partitions clean, displays neat (no handwritten signs), countertops clutter-free, and all lights working.
 Greeting standards: in uniform, name visible, acknowledge every customer entering, walk around the counter to greet them, introduce yourself, and ask how you can help. The greeting is: 'Welcome to Valley Pawn! Have you ever been here before?' A first-time customer hears the three things that set Valley Pawn apart: the 30-day warranty on everything we sell (firearms, ammunition and consumables excluded — Section 05.08), free layaway, and the mobile app to pay loans and shop from anywhere. Before any customer leaves, they have also heard what's on clearance — together, "the four things." Every customer, every visit.
 When presenting products and services, explain that the Company offers both buying an item outright and pawn loans using the item as collateral; explain how a pawn loan works, and highlight the benefits — confidentiality, competitive pricing, no credit check, no effect on the customer's credit, and the ability to redeem the item.
-When handling objections ('I want to think about it,' 'I can get cheaper rates elsewhere,' 'I'm just curious what you do here'), stay positive and answer questions fully. Rates and fees are set in Bravo under Section 05.0 and are never computed or negotiated by hand at the counter; if a below-standard rate is ever to be offered to keep a customer, only the Market Manager can approve it and it is entered in Bravo, not written on the ticket. General tips: be confident, give the customer your undivided attention, don't rush, and let genuine enthusiasm show.
+When handling objections ('I want to think about it,' 'I can get cheaper rates elsewhere,' 'I'm just curious what you do here'), stay positive and answer questions fully. Rates and fees are set in Bravo under Section 05.0 and are never computed or negotiated by hand at the counter; if a below-standard rate is ever to be offered to keep a customer, only the Market Manager can approve it and it is entered in Bravo, not written on the ticket. Never refer a customer to a competitor — tell them what Valley Pawn can do instead. General tips: be confident, give the customer your undivided attention, don't rush, and let genuine enthusiasm show.
 
 ### 07.05 Referral Program
 Referrals are one of the most important sources of new customers and are effectively free marketing. The foundation of a strong referral program is excellent customer service.
@@ -957,7 +973,7 @@ Debtors may only be contacted Monday through Saturday, and not before 8:00 AM or
 Do not discuss a debtor's account in front of anyone other than the verified account holder. When mailing collection letters, do not indicate on the envelope that a debt is owed — use the plain office stamp (address only, no company name/phone number).
 
 #### Disinterested Third Parties & Employers
-Account details go only to the verified account holder — the customer gives their full name, date of birth AND the phone number on file, and all three must match Bravo — or to a person whose signed power of attorney for the customer is on file. A ticket number or the last four of a phone is not enough. Anyone else — a spouse, relative, friend or attorney without a power of attorney on file — is a disinterested third party: never divulge account details or request payment from such a party. If a caller can't verify, say: "I can't go over account details on the phone, but come in with your ID and we'll take care of it." Never confirm a firearm by phone — whether we have it, whether it is on a loan, or whose it is — even to a verified caller. Do not communicate or threaten to communicate with a debtor's employer in a way that discloses the debt; honor any request (from the debtor or employer) for no workplace calls. Routine employment verification is not prohibited.
+Account details go only to the verified account holder — the customer gives their full name AND date of birth, and both must match Bravo — or to a person whose signed power of attorney for the customer is on file. A ticket number or the last four of a phone is not enough. Anyone else — a spouse, relative, friend or attorney without a power of attorney on file — is a disinterested third party: never divulge account details or request payment from such a party. If a caller can't verify, say: "I can't go over account details on the phone, but come in with your ID and we'll take care of it." Once the account is fully verified, a firearm on a loan is discussed by phone like any other loan item. To a caller who is not fully verified, nothing about a firearm is confirmed — whether we have it, whether it is on a loan, or whose it is. Do not communicate or threaten to communicate with a debtor's employer in a way that discloses the debt; honor any request (from the debtor or employer) for no workplace calls. Routine employment verification is not prohibited.
 
 #### Prohibited Conduct
 - Harassment — profane/obscene language, anonymous or collect calls, cash-on-delivery letters, repeated ringing believed to avoid the debtor, or any activity that abuses, ridicules, or degrades the consumer, or calls to the workplace against instruction.
@@ -1060,11 +1076,11 @@ Personal safety — yours and the customer's — is paramount if a robbery occur
 #### Robbery Prevention
 - Be aware of traffic and pedestrians on the property; observe customer patterns, visitors, or unusual activity.
 - Greet everyone who enters — customers appreciate it, robbers don't.
-- Skim the drawer frequently per company policy; the cash drawer must be locked when unattended.
-- Never count money or skim the drawer in view of customers or passers-by.
+- The till must be locked when unattended.
+- Never count money in view of customers or passers-by.
 - Never leave the store or front counter unattended.
 - Lock the front door before beginning end-of-day balancing and deposit procedures.
-- Make daily deposits and go to the bank when cash on hand exceeds $3,000.
+- Keep store cash at or under $5,000 — anything over $5,000 goes to the bank, during bank hours (Section 03.15).
 
 #### During a Robbery
 An armed robber is a desperate and irrational person: listen and obey exact instructions; cooperate fully and never create conflict with the robber's requests; concentrate on and observe the robber and weapon to recall as much detail as possible; ask customers/witnesses to help document descriptions and, if possible, to wait for police (if they cannot wait, get contact information for the authorities to follow up); complete an Incident Report and send it to the CEO within 72 hours.
@@ -1087,9 +1103,9 @@ No handgun or long gun should ever be loaded with ammunition at any time; custom
 
 #### Mandatory Firearms Safety Training
 MANDATORY FIREARMS SAFETY TRAINING. Every employee must complete the Basic Gun Safety 101 online course and hold a current Certificate of Completion. Training is completed DURING NORMAL WORK HOURS and is paid time; it may be completed across multiple sessions.
-THE COMPANY PAYS — NO EMPLOYEE OUT-OF-POCKET COST. The provider is GunSafety.co (the former gunsafetytrainingpro.com now redirects there). As of September 2026 the roughly 40-minute course itself is FREE, and the $25 charge buys only the separately purchased Certificate of Completion. The Company pays the $25 certificate fee, either directly or by reimbursing the employee on submission of the certificate (HR-2026-05 Section 4); it is never deducted from pay. Earlier instructions to 'select the $25 version of the course' are withdrawn — that product no longer exists.
-VERIFICATION. Certificates are unique per student and verifiable on the provider's verification page. The Market Manager verifies each certificate at gunsafety.co/verify rather than accepting a printout and records the holder's name, certificate number and completion date; the verified certificate is kept in the employee's Gusto Documents and personnel file.
-GUN SAFETY CERTIFICATE REQUIREMENT — A CONDITION OF EMPLOYMENT (Firearm Safety Certification policy HR-2026-05). Every employee (1) completes the free Basic Gun Safety 101 online class at GunSafety.co, (2) obtains the $25 Certificate of Completion, and (3) submits the certificate PDF by uploading it to Gusto under Documents and telling their Manager the same day. A new hire finishes all three steps by the end of their THIRD CALENDAR DAY of employment (the first day worked is day one); an employee who has not finished by then has their employment end at that point. Every employee recertifies once each calendar year, by January 31. The class and certificate are completed at the store during scheduled working hours and are paid at the employee's regular rate. The Company pays the $25 certificate fee, either directly or by reimbursing the employee on submission of the certificate; it is never deducted from pay. The only extension is one the CEO grants in writing, and only where the Company caused the delay (no working device, no internet access at the store, or no paid time scheduled for the class); no manager may extend the deadline. Employees under 18 may not handle firearms or work the sales floor and are excluded while that remains true.
+THE EMPLOYEE PAYS AND IS REIMBURSED FROM THE TILL. The provider is GunSafety.co (the former gunsafetytrainingpro.com now redirects there). As of September 2026 the roughly 40-minute course itself is FREE, and the $25 charge buys only the separately purchased Certificate of Completion. The employee pays the $25 certificate fee and is reimbursed in full as a paid-out from the store till (Section 02.09), with the receipt attached; it is never deducted from pay. Earlier instructions to 'select the $25 version of the course' are withdrawn — that product no longer exists.
+VERIFICATION. Certificates are unique per student and verifiable on the provider's verification page. The Market Manager verifies each certificate at gunsafety.co/verify rather than accepting a printout and records the holder's name, certificate number and completion date; the Market Manager files the verified certificate in the employee's Gusto Documents and personnel file.
+GUN SAFETY CERTIFICATE REQUIREMENT — A CONDITION OF EMPLOYMENT (Firearm Safety Certification policy HR-2026-05). Every employee (1) completes the free Basic Gun Safety 101 online class at GunSafety.co, (2) obtains the $25 Certificate of Completion, and (3) sends the certificate to the Market Manager, who files it in Gusto, and tells their Manager the same day. A new hire finishes all three steps by the end of their THIRD CALENDAR DAY of employment (the first day worked is day one); an employee who has not finished by then has their employment end at that point. Every employee recertifies once each calendar year, by January 31. The class and certificate are completed at the store during scheduled working hours and are paid at the employee's regular rate. The employee pays the $25 certificate fee and is reimbursed as a paid-out from the store till; it is never deducted from pay. The only extension is one the CEO grants in writing, and only where the Company caused the delay (no working device, no internet access at the store, or no paid time scheduled for the class); no manager may extend the deadline. Employees under 18 may not handle firearms or work the sales floor and are excluded while that remains true.
 WHO MAY HANDLE OR TRANSFER FIREARMS — A CONDITION OF EMPLOYMENT. No employee who is a prohibited person under federal law (18 U.S.C. § 922(g) — including anyone convicted of a felony, subject to a qualifying protective order, convicted of misdemeanor domestic violence, or an unlawful user of a controlled substance including marijuana) may possess, handle or transfer firearms or ammunition at any Valley Pawn store, and every store-level role involves handling firearms. Separately, Virginia law (Va. Code § 18.2-308.2:3) requires that an employee of a firearms dealer who transfers firearms pass a Virginia State Police criminal background check before doing so. Firearms-handling eligibility is therefore confirmed at hire and any change in an employee's status that would make them a prohibited person must be reported to the Market Manager immediately. An applicant or employee who is, or becomes, a prohibited person cannot work the sales floor.
 The ATF Compliance Guide and the Valley Pawn Firearm Safety Acknowledgment Form (each employee prints, signs, and returns a copy) are maintained as separate signed documents in each employee's personnel file, and are referenced here rather than reproduced in full.
 The ATF Compliance Guide and the Valley Pawn Firearm Safety Acknowledgment Form are on file, signed, in every employee's personnel file.
@@ -1106,7 +1122,7 @@ The monthly gun audit form and checklist are issued by the Market Manager. Each 
 ### 11.01 Glossary of Terms
 - Buy Transaction: A transaction in which the customer's item is bought, rather than used as collateral for a pawn loan.
 - Finance Fee: The amount of funds charged to the customer for loaning money on their item; the cost of borrowing.
-- 15-Day Legal Hold (Va. Code § 54.1-4005): the 15 days after a loan's term during which, by law, the item may not be sold. It is never described to customers — a loan is due on its due date. Company practice holds items longer — see Section 06.01.
+- 15-Day Legal Hold (Va. Code § 54.1-4005): the 15 days after a loan's term during which, by law, the item may not be sold. It is never described to customers — a loan is due on its due date. The Company's timeline ends with it: the loan expires at the end of the 15-day legal hold — see Section 06.01.
 - Gun Lock: An important tool used to prevent a firearm from being discharged while the device is in place.
 - Karat: The measure of the purity of gold.
 - Layaway: A customer pays a deposit to secure an item for later purchase.
@@ -1128,6 +1144,7 @@ The monthly gun audit form and checklist are issued by the Market Manager. Each 
 
 ### 12.01 Team Meetings
 The team huddle is held in Slack every week, on Mondays, in the #monday-meetings channel. Every employee reads it and takes part during their shift; huddle time is paid working time. The Market Manager posts any change to the schedule in Slack.
+MANAGERS' MEETING. The managers' meeting is held weekly at 9:30 AM by Slack huddle.
 
 ### 12.02 Closing Time
 Stores close at the time in Section 01.01 — 6:00 PM, or 5:00 PM on Saturday at the six-day stores (Culpeper, Roanoke and Waynesboro). Staff do not stay more than 30 minutes past closing unless they are still helping customers. If customers keep you past closing, post it in Slack so the Market Manager knows. To finish on time, do the cleaning, straightening and counts during the last 15 minutes before close wherever possible, so the store is ready to lock up at closing. All time worked after close is recorded and paid (see 01.04).
@@ -1139,7 +1156,7 @@ At close every night, all jewelry and all handguns are locked in the safe — no
 The end-of-day close follows Section 02.13 and the jewelry count follows Section 02.14. Counts are recorded on the Company's standard count sheet (the PDF template issued by the Market Manager), not on improvised paper. The completed count sheet is initialed, dated and filed with that day's end-of-day paperwork. Any overage, shortage or count discrepancy is reported to the Market Manager before leaving, as Sections 02.13 and 02.14 require.
 
 ### 12.05 Assault Firearms — Under-21 Rule
-Federal law (18 U.S.C. § 922(b)(1)) and Virginia law (Va. Code § 18.2-308.7(C), HB 1525 of 2026, signed April 22, 2026) bar anyone under 21 from buying a handgun, and Virginia law also bars anyone under 21 from buying an "assault firearm." No store sells or transfers a handgun or an assault firearm to any person under 21. The Virginia rule is in force — it is being challenged in Boyer v. Katz (Lynchburg Circuit Court, filed October 6, 2026), with no injunction as of this writing. It is not part of the separate 2026 assault-firearm sales ban (HB 217 / SB 749), which is enjoined; do not treat that ban as law. Not sure if something counts? Ask the Market Manager. Until an item has been confirmed under Section 12.06 not to be an assault firearm, treat anything other than a standard hunting rifle or shotgun as covered.
+Federal law (18 U.S.C. § 922(b)(1)) and Virginia law (Va. Code § 18.2-308.7(C), HB 1525 of 2026, signed April 22, 2026) bar anyone under 21 from buying a handgun, and Virginia law also bars anyone under 21 from buying an "assault firearm." No store sells or transfers a handgun or an assault firearm to any person under 21. The Virginia rule is in force — it is being challenged in Boyer v. Katz (Lynchburg Circuit Court, filed October 6, 2026), with no injunction as of this writing. It is not part of the separate 2026 assault-firearm sales ban (HB 217 / SB 749), which is enjoined; do not treat that ban as law. Not sure if something counts? Ask the Market Manager. An under-21 buyer who wants a rifle with a detachable magazine or a pistol grip: call the Market Manager BEFORE starting any paperwork. Until an item has been confirmed under Section 12.06 not to be an assault firearm, treat anything other than a standard hunting rifle or shotgun as covered.
 Pawn redemptions: when a pledgor under 21 comes to redeem a firearm that may be an assault firearm, stop and call the Market Manager before completing the transaction. Virginia State Police guidance given to the CEO on April 27, 2026 was that a pledgor may redeem; the Market Manager confirms current guidance before any such redemption is completed. Every redemption still requires Form 4473 and a Virginia State Police check (Section 05.01).
 Online purchases shipped to the store for transfer: an assault firearm purchased online by a person under 21 cannot be transferred. The buyer contacts the seller to arrange a return; the store does not transfer it.
 
@@ -1147,12 +1164,16 @@ Online purchases shipped to the store for transfer: an assault firearm purchased
 Whether a firearm is an "assault firearm" is decided using the Company's Assault Firearm Classification Quick Reference (current version issued July 3, 2026 in #compliance; it replaces the April 27, 2026 cheat sheet). Key points from that reference: stripped receivers are not covered and may be transferred; rimfire firearms are not covered; threaded-barrel pistols are addressed specifically in the reference. When an item is not clearly covered by the reference, treat it as an assault firearm and ask the Market Manager before transferring it. Employees under 21 do not handle assault firearms until the Market Manager confirms they may lawfully do so. The 2026 Virginia assault-firearm and magazine sales ban is blocked by a court order and is not in force; do not tell customers it applies. The under-21 rule (§12.05) is separate and is in force. Any question about whether a product is restricted goes to the Market Manager.
 
 ================================================================================
-SOURCE: VALLEY PAWN EMPLOYEE HANDBOOK — v2026.8 (document last modified 2026-10-25)
+SOURCE: VALLEY PAWN EMPLOYEE HANDBOOK — v2026.9 (document last modified 2026-12-01)
 HR / employment policy — pay, leave, conduct, benefits.
-CITE ANSWERS FROM THIS DOCUMENT AS: Employee Handbook v2026.8, <section number and name>
+CITE ANSWERS FROM THIS DOCUMENT AS: Employee Handbook v2026.9, <section number and name>
 ================================================================================
 Valley Pawn Employee Handbook
-Version 2026.8 FINAL — Full Circle Finance Inc DBA Valley Pawn — Effective November 4, 2026
+Version 2026.9 — Full Circle Finance Inc DBA Valley Pawn — Effective December 1, 2026
+
+### What's New in Version 2026.9 (November 23, 2026) — CEO rulings of November 21, 2026; issued with the December 2026 Policy Update
+Personal phones — your own phone may be used on the sales floor for work, such as eBay listing photos; personal scrolling, texting, calls and social media wait for breaks (matches P&P 03.06).
+Bank deposits — cash stays in the till at close; a deposit is made only when store cash is over $5,000 or the store is told to deposit down, during bank hours (matches P&P 02.13 and 03.15).
 
 ### What's New in Version 2026.8 (October 21, 2026) — aligned to the Valley Pawn Academy final review
 Hours of Business — Culpeper, Roanoke and Waynesboro are open Monday–Saturday and close at 5:00 p.m. on Saturday; Harrisonburg and Lexington stay closed Wednesday.
@@ -1418,7 +1439,7 @@ Indecent conduct on company property.
 Conducting a lottery or gambling on company premises.
 Sleeping or loitering during working hours.
 Loitering of non-employees, including family and personal friends, in work areas.
-Personal phone use on the sales floor, and misuse of company telephones for personal calls (see Policies & Procedures Manual 03.06). Cursing in the store. Use of company computers or Internet for personal reasons. Installation of unlicensed or unapproved software on company computers.
+Personal (non-work) phone use on the sales floor — scrolling, texting, personal calls or social media — and misuse of company telephones for personal calls. Using your own phone for work, such as eBay listing photos, is allowed (see Policies & Procedures Manual 03.06). Cursing in the store. Use of company computers or Internet for personal reasons. Installation of unlicensed or unapproved software on company computers.
 Smoking or vaping in restricted areas or at non-designated times. All stores are non-smoking and non-vaping inside.
 Posting, removing, or altering notices on any company bulletin board without prior permission. (Company bulletin boards are reserved for company business notices. If a store designates a general-use board, employees may post on it consistent with this handbook.)
 Selling merchandise or collecting funds for any reason during working time at a time and/or place that interferes with the work of another employee, without prior supervisor approval.
@@ -1602,7 +1623,7 @@ While traveling in an automobile, obey all traffic laws and wear a safety belt a
 Keep your cell phone with you at all times.
 Before getting out of your vehicle, survey the area for people loitering and other hazards.
 If a customer or anyone else becomes angry, threatening, or violent, leave the area and report the incident to your supervisor immediately.
-Bank deposits should be made as soon as the store closes for the day. Conceal the bank bag in a plain bag or folder; never carry it where it is visible.
+Cash stays in the till at close. A bank deposit is made only when store cash is over $5,000 or the store has been told to deposit down, and it goes to the bank during bank hours (Policies & Procedures Manual 03.15). Conceal the bank bag in a plain bag or folder; never carry it where it is visible.
 Do not accumulate large sums of cash before making a deposit. If necessary, make more than one deposit during the day.
 Keep all cash drawers skimmed according to company policy and procedure throughout the workday.
 

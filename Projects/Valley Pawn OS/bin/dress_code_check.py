@@ -14,7 +14,7 @@ its own automation window):
     on some Google surfaces and may not paint <video>); DC_HEADLESS=1 forces headless for experiments.
     - Google sign-in page instead of the home -> ONE ledger row a day
       ("Google Home needs a one-time sign-in in the automation browser"), nothing posted, stop.
-  2 For each open store (bin/vp_lib.sh open_stores: Sun none, Wed CUL+ROA+WAY, else all 5): the store's
+  2 For each open store (bin/vp_lib.sh open_stores: Sun none, Wed all but LEX (HAR open Wed from 11/29), else all 5): the store's
     Google Home camera page (home ids = the HOMES dict shared with cloudcover_check.py), waits for the live
     tiles to start, screenshots the grid + every camera tile -> fleet/state/dress_code/<date>/<store>.png
     (and <store>-cam<N>.png). Offline / "camera off" / no tile at all is recorded as NOT SEEN.

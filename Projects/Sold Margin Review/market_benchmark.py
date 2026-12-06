@@ -109,6 +109,29 @@ STOP = frozenset(
 )
 
 
+# Accessory/device split (2026-11-30) — see item_class.py.
+try:
+    from item_class import cls_prefix
+except Exception:   # never let a helper import take the report down
+    def cls_prefix(desc, category="", extra=""):
+        return ""
+
+# Brand+category pools that are small AND widely spread are different products sharing a
+# brand, not a typical price (2026-11-30: a used Matco TFS5DBL sold at $85 was flagged against
+# a 4-sale Matco 'Misc Automotive Tool' pool running $104-$280). Such a pool may still be
+# shown, but it cannot flag on its own.
+# Console names inside game/accessory titles ('SONY PS5 P5R PERSONA 5 ROYAL') make the bare
+# console token a useless model key — it pools $18 games with $450 consoles. Same rule as
+# fair_value.AMBIGUOUS_RE (kept as a copy here to avoid a circular import): for these
+# descriptions the model tier is skipped and brand+category decides.
+CONSOLE_AMBIGUOUS_RE = re.compile(
+    r'\b(NINTENDO\s+SWITCH|XBOX|PLAY\s*STATION|PS[2345]\b|WII\b|GAME\s*CUBE|'
+    r'GAMING\s+CONSOLE)\b', re.I)
+
+THIN_BRANDCAT_N      = 8      # pools smaller than this...
+THIN_BRANDCAT_SPREAD = 2.0    # ...whose max/min is at least this are low confidence
+
+
 def money(x) -> float | None:
     """Parse '$1,234.56' -> 1234.56. Returns None for blanks/junk rather than raising."""
     s = str(x or "").replace("$", "").replace(",", "").strip()
@@ -212,8 +235,9 @@ class BenchmarkEngine:
                         if PM_RE.search(desc):
                             continue
                         cat = (r.get("Category") or "").strip().upper()
+                        pre = cls_prefix(desc, cat)   # 'ACC|' accessories, '' devices
                         for k in model_keys(desc):
-                            self.index.setdefault(k, []).append(price)
+                            self.index.setdefault(pre + k, []).append(price)
                         # Brand + category, and category alone. Bravo's Category values are
                         # unusually specific ('Chainsaw', 'Handbag', 'Digital Camera'), which
                         # makes them a usable fallback for the ~70% of descriptions carrying
@@ -221,8 +245,8 @@ class BenchmarkEngine:
                         b = brand_of(desc)
                         if cat:
                             if b:
-                                self.brand_cat.setdefault((b, cat), []).append(price)
-                            self.cat.setdefault(cat, []).append(price)
+                                self.brand_cat.setdefault((b, pre + cat), []).append(price)
+                            self.cat.setdefault(pre + cat, []).append(price)
                         rows += 1
             except Exception as e:
                 if self.verbose:
@@ -243,7 +267,7 @@ class BenchmarkEngine:
             self._ext = None
 
     # ── Benchmarks ────────────────────────────────────────────────────────────
-    def internal(self, desc: str, category: str = "") -> tuple[float | None, int, str]:
+    def internal(self, desc: str, category: str = "", extra: str = "") -> tuple[float | None, int, str]:
         """
         Median of our own realized prices, using the most specific match available.
         Returns (value, n, tier) where tier is 'model' | 'brand-cat' | 'category' | ''.
@@ -255,8 +279,9 @@ class BenchmarkEngine:
         much wider bar (CATEGORY_FLOOR_RATIO).
         """
         best, best_n = None, 0
-        for k in model_keys(desc):
-            prices = self.index.get(k)
+        pre = cls_prefix(desc, category, extra)   # accessories only compare with accessories
+        for k in ([] if CONSOLE_AMBIGUOUS_RE.search(desc or "") else model_keys(desc)):
+            prices = self.index.get(pre + k)
             if not prices or len(prices) < MIN_INTERNAL_N_USE:
                 continue
             if len(prices) > best_n:
@@ -267,12 +292,18 @@ class BenchmarkEngine:
         cat = (category or "").strip().upper()
         b   = brand_of(desc)
         if cat and b:
-            prices = self.brand_cat.get((b, cat))
+            prices = self.brand_cat.get((b, pre + cat))
             if prices and len(prices) >= MIN_INTERNAL_N_USE:
-                return statistics.median(prices), len(prices), "brand-cat"
+                thin = (len(prices) < THIN_BRANDCAT_N and min(prices) > 0 and
+                        max(prices) / min(prices) >= THIN_BRANDCAT_SPREAD)
+                return statistics.median(prices), len(prices), ("brand-cat-thin" if thin else "brand-cat")
 
-        if cat:
-            prices = self.cat.get(cat)
+        # Video-game categories hold both $15 games and $300 consoles (staff file games under the
+        # console category), so a bare-category floor there is meaningless — brand+category or a
+        # model match must decide. Live false flags this removes: 'RED DEAD REDEMPTION II PS4'
+        # and 'ANIMAL' (Animal Crossing) graded against console prices.
+        if cat and not CONSOLE_AMBIGUOUS_RE.search(f"{desc or ''} {cat}"):
+            prices = self.cat.get(pre + cat)
             if prices and len(prices) >= MIN_CATEGORY_N:
                 # Bottom-quartile floor, not the median — see CATEGORY_PCTL rationale.
                 s = sorted(prices)
@@ -352,7 +383,7 @@ class BenchmarkEngine:
         return uniq
 
     def benchmark(self, desc: str, category: str, sale_price: float | None,
-                  cost: float | None = None) -> dict:
+                  cost: float | None = None, extra: str = "") -> dict:
         """
         Blended 'what should this have sold for'.
         Returns value=None / confidence='none' whenever we genuinely don't know — the
@@ -366,7 +397,7 @@ class BenchmarkEngine:
             out["note"] = "precious metal — priced by melt, not resale comps"
             return out
 
-        iv, n, tier = self.internal(desc, category)
+        iv, n, tier = self.internal(desc, category, extra)
         # ALWAYS consult external — the Terapeak path inside external() is a free local
         # cache read. `use_external` gates only the legacy Browse API (live network calls);
         # gating the whole method would have silently discarded real sold comps we already
@@ -403,6 +434,8 @@ class BenchmarkEngine:
             out["value"] = round(iv, 2)
             if tier == "model":
                 out["confidence"] = "high" if n >= MIN_INTERNAL_N_HIGH else "low"
+            elif tier == "brand-cat-thin":
+                out["confidence"] = "low"   # small, widely spread pool — shown, never flags
             else:  # brand-cat — same brand, same category, no model number
                 out["confidence"] = "medium" if n >= MIN_INTERNAL_N_HIGH else "low"
             out["source"] = f"internal {tier} n={n}"
@@ -418,9 +451,10 @@ class BenchmarkEngine:
         return out
 
     def evaluate(self, desc: str, category: str, sale_price: float | None,
-                 cost: float | None = None) -> dict:
-        """benchmark() + the actual flag decision. Only medium/high confidence can flag."""
-        b = self.benchmark(desc, category, sale_price, cost)
+                 cost: float | None = None, extra: str = "") -> dict:
+        """benchmark() + the actual flag decision. Only medium/high confidence can flag.
+        extra: Bravo Model/Manufacturer text when known (used only to spot accessories)."""
+        b = self.benchmark(desc, category, sale_price, cost, extra)
         b["sold_too_cheap"] = False
         b["pct_of_benchmark"] = None
         b["gap_dollars"] = None

@@ -26,7 +26,7 @@
 # ~/Library/Logs/valleypawn/chrome-extension-watchdog.log
 #
 # Canonical copy: ~/Documents/Claude/Projects/Valley Pawn OS/bin/chrome_extension_watchdog.sh
-# Runtime copy (launchd executes this one — TCC blocks launchd exec under ~/Documents):
+# Runtime copy (until 2026-12-04; launchd now runs the canonical copy through ~/bin/vp-runner):
 #   ~/Library/Application Support/valleypawn/bin/chrome_extension_watchdog.sh
 # Keep both in sync when editing.
 
@@ -61,6 +61,13 @@ state() {
 S=$(state)
 [ -n "$FORCE_HEAL" ] && S=BAD && log "FORCE_HEAL set — exercising heal path for test"
 [ "$S" != "BAD" ] && exit 0
+
+# 2026-12-04 PM (Joshua: windows/tabs jumping while he works): the heal opens tabs in his own Chrome window, so only
+# heal when the Mac has been idle 5+ min, and after a failed heal wait 2 h before trying again.
+IDLE=$(ioreg -c IOHIDSystem 2>/dev/null | awk '/HIDIdleTime/ {print int($NF/1000000000); exit}')
+[ "${IDLE:-0}" -lt 300 ] && [ -z "$FORCE_HEAL" ] && exit 0
+BACKOFF="$HOME/Library/Logs/valleypawn/chrome-extension-watchdog.backoff"
+if [ -f "$BACKOFF" ] && [ $(( $(date +%s) - $(stat -f %m "$BACKOFF") )) -lt 7200 ] && [ -z "$FORCE_HEAL" ]; then exit 0; fi
 
 # ---- 4. Heal tier 1: start the extension's service worker by opening one of its pages --
 open_ext_page() {   # $1 = page (options.html | pairing.html)   prints tab-open result
@@ -113,5 +120,5 @@ end tell
 AS
 sleep 15
 S=$(state)
-if [ "$S" = "GOOD" ]; then log "RECOVERED — extension reconnected after tier 2 (re-pair)"; else log "FAILED — still not on bridge after tier 1+2 (check extension sign-in at chrome-extension://$EXT_ID/options.html, or Chrome 'Allow JavaScript from Apple Events')"; fi
+if [ "$S" = "GOOD" ]; then log "RECOVERED — extension reconnected after tier 2 (re-pair)"; else touch "$BACKOFF"; log "FAILED — still not on bridge after tier 1+2 (check extension sign-in at chrome-extension://$EXT_ID/options.html, or Chrome 'Allow JavaScript from Apple Events')"; fi
 exit 0

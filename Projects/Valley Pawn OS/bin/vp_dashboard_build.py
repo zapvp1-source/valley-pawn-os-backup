@@ -36,6 +36,7 @@ JOSHUA = "U03BB52MDSA"
 DAYS_DAILY = 150      # days of daily history in the page
 DAYS_FLAGS = 21       # days of item-level flags in the page
 DAYS_LIBRARY = 120    # days of report history in the page
+DAYS_ITEMS = 14       # days of every sold / taken-in item (Vortex drill-down to the counter)
 
 # report channel -> page area. Anything not listed lands in "More".
 AREAS = [
@@ -113,6 +114,8 @@ def money():
             "new_loans": r2(g("new_loans_amt")), "new_loans_n": int(g("new_loans_n")),
             "buys": r2(g("buys_amt")), "buys_n": int(g("buys_n")),
             "redeemed": r2(g("redemptions_principal")), "loan_bal": r2(g("loan_end")), "inv_cost": r2(g("inv_end")),
+            "inv_start": r2(g("inv_start")), "cogs": r2(abs(g("cos_amt"))), "lay_bal": r2(g("lay_bal_end")), "lay_n": int(g("lay_n_end")),
+            "refined_n": int(abs(g("refined_qty"))), "refined_amt": r2(abs(g("refined_amt"))),
         }
     inv = {}
     try:
@@ -138,7 +141,10 @@ def money():
             have = months.get(m, {}).get(s)
             stale_partial = have is not None and not have["full"] and m < dt.date.today().strftime("%Y-%m")
             if v.get("net_revenue") is not None and (have is None or stale_partial) and re.match(r"^\d{4}-\d{2}$", m):
-                months.setdefault(m, {})[s] = {"through": m + "-28", "full": True, "net": r2(v["net_revenue"]), "net_only": True}
+                keep = dict(have or {})      # a near-complete partial keeps its loan / inventory / volume figures
+                keep.update({"through": (have or {}).get("through") or m + "-28", "full": True,
+                             "net": r2(v["net_revenue"]), "net_only": True, "partial_detail": bool(have)})
+                months.setdefault(m, {})[s] = keep
     for m in sorted(hist)[-3:]:
         for s in STORES:
             a = ((hist.get(m) or {}).get(s) or {}).get("net_revenue")
@@ -146,6 +152,532 @@ def money():
             if a is not None and b is not None and months[m][s]["full"] and not months[m][s].get("net_only"):
                 check.append({"month": m, "store": s, "published": r2(a), "dashboard": b, "ok": abs(a - b) < 1.0})
     return {"months": months, "inventory": inv, "warehouse_built": built, "check": check}
+
+
+def roster():
+    """Active store employees by store, for close-out / return sign-offs in Vortex (Gusto roster;
+    corporate and marketing staff are not store sign-offs)."""
+    d = jload(os.path.join(OS_DIR, "hr/ROSTER.json"), {}) or {}
+    by_name = {v: k for k, v in NAMES.items()}
+    out = {s: [] for s in STORES}
+    for e in d.get("employees") or []:
+        s = by_name.get(e.get("department"))
+        if not s or e.get("terminated"):
+            continue
+        parts = (e.get("name") or "").split()
+        first = (e.get("preferred") or (parts[0] if parts else "")).strip()
+        out[s].append(" ".join([first] + parts[1:]).strip())
+    return {s: sorted(v) for s, v in out.items()}
+
+
+def staff():
+    """Store staff with title and hire date (training tracker in Vortex). Hire dates: Gusto pull kept in
+    fleet/state/vortex/hire_dates.json, then the bonus program's monthly rosters."""
+    d = jload(os.path.join(OS_DIR, "hr/ROSTER.json"), {}) or {}
+    hire = {}
+    for m in sorted(glob.glob(os.path.join(PROJ, "Bonus Program/data/*/roster.json"))):
+        for e in jload(m, []) or []:
+            if e.get("uuid") and e.get("hire_date"):
+                hire[e["uuid"]] = e["hire_date"]
+    hire.update({k: v for k, v in (jload(os.path.join(STATE, "../vortex/hire_dates.json"), {}) or {}).items() if not k.startswith("_")})
+    by_name = {v: k for k, v in NAMES.items()}
+    out = []
+    for e in d.get("employees") or []:
+        s = by_name.get(e.get("department"))
+        if not s or e.get("terminated"):
+            continue
+        parts = (e.get("name") or "").split()
+        first = (e.get("preferred") or (parts[0] if parts else "")).strip()
+        out.append({"name": " ".join([first] + parts[1:]).strip(), "store": s, "title": e.get("title") or "",
+                    "hire_date": hire.get(e.get("gusto_uuid"))})
+    return sorted(out, key=lambda x: (x["store"], x["name"]))
+
+
+def ops():
+    """Store to-do lists Vortex shows on Home and in Tasks & audits: items to price (daily pull),
+    loans 75+ days past due (weekly pull), company gold settlements. Newest file per store; a file the
+    cloud drive evicted is downloaded and retried, else the last good copy is kept."""
+    import csv, subprocess
+    out_dir = os.path.join(PROJ, "Bravo Data Extraction/output")
+    cache_p = os.path.join(STATE, "ops_cache.json")
+    cache = jload(cache_p, {}) or {}
+
+    def _rows(q):
+        for k in range(6):
+            try:
+                with open(q, newline="", encoding="utf-8-sig", errors="replace") as f:
+                    return list(csv.DictReader(f, delimiter="\t" if q.endswith(".tsv") else ","))
+            except OSError:
+                if k == 0 and os.path.exists("/usr/bin/brctl"):
+                    subprocess.run(["/usr/bin/brctl", "download", q], capture_output=True, timeout=30)
+                time.sleep(4)
+        raise OSError("could not read " + os.path.basename(q))
+
+    def _m(x):
+        try:
+            return float((x or "").replace("$", "").replace(",", "").strip() or 0)
+        except ValueError:
+            return 0.0
+
+    def newest(pattern):
+        fs = glob.glob(os.path.join(out_dir, pattern))
+        return max(fs, key=lambda q: (os.path.basename(q)[:10], os.path.getmtime(q))) if fs else None
+
+    for s in STORES:
+        q = newest("????-??-??_%s_items-to-price.csv" % s)
+        key = "price_" + s
+        if q and (cache.get(key) or {}).get("file") != os.path.basename(q):
+            try:
+                rows = _rows(q)
+                items = []
+                for r in rows:
+                    try:
+                        d0 = dt.datetime.strptime((r.get("Date") or "").strip(), "%m/%d/%Y").date().isoformat()
+                    except ValueError:
+                        d0 = None
+                    items.append({"no": (r.get("Number") or "").strip(), "cat": r.get("Category"), "desc": r.get("Description"),
+                                  "type": r.get("Type"), "cost": r2(_m(r.get("Cost"))), "date": d0})
+                items.sort(key=lambda r: r["date"] or "")
+                cache[key] = {"file": os.path.basename(q), "as_of": os.path.basename(q)[:10], "items": items}
+            except Exception as e:
+                note("items to price %s" % s, e)
+        q = newest("????-??-??_%s_loans-75-days-past-due.csv" % s)
+        key = "l75_" + s
+        if q and (cache.get(key) or {}).get("file") != os.path.basename(q):
+            try:
+                rows = _rows(q)
+                r0 = rows[0] if rows else {}
+                cache[key] = {"file": os.path.basename(q), "as_of": os.path.basename(q)[:10],
+                              "n": int(_m(r0.get("count"))), "amt": r2(_m(r0.get("dollar_sum")))}
+            except Exception as e:
+                note("loans 75 %s" % s, e)
+    jdump(cache_p, cache)
+    res = {"price": {}, "loans75": {}}
+    for s in STORES:
+        if cache.get("price_" + s):
+            c = cache["price_" + s]
+            res["price"][s] = {"as_of": c["as_of"], "items": c["items"]}
+        if cache.get("l75_" + s):
+            c = cache["l75_" + s]
+            res["loans75"][s] = {"as_of": c["as_of"], "n": c["n"], "amt": c["amt"]}
+    gold = {}
+    for m in sorted(glob.glob(os.path.join(PROJ, "Bonus Program/data/*/gold_settlements.json")))[-13:]:
+        g = jload(m, {}) or {}
+        mo = os.path.basename(os.path.dirname(m))
+        gold[mo] = {"usd": r2(g.get("total_gold_usd") or 0), "dwt": r2(sum((x.get("pre_melt_dwt") or 0) for x in g.get("settlements") or []))}
+    res["gold"] = gold
+    return res
+
+
+def ops3():
+    """Vortex round 3 (Joshua 12/2): count reconciliation against Bravo (jewelry + guns), scrap-tagged inventory,
+    layaways with no payment in 30 days, and each salesperson's retail profit month to date (bonus potential)."""
+    import csv, subprocess
+    if os.path.join(OS_DIR, "bin") not in sys.path:
+        sys.path.insert(0, os.path.join(OS_DIR, "bin"))
+    out_dir = os.path.join(PROJ, "Bravo Data Extraction/output")
+    cache_p = os.path.join(STATE, "ops3_cache.json")
+    cache = jload(cache_p, {}) or {}
+
+    def _read(q, delim=None):
+        for k in range(6):
+            try:
+                with open(q, newline="", encoding="utf-8-sig", errors="replace") as f:
+                    txt = f.read()
+                return txt
+            except OSError:
+                if k == 0 and os.path.exists("/usr/bin/brctl"):
+                    subprocess.run(["/usr/bin/brctl", "download", q], capture_output=True, timeout=30)
+                time.sleep(4)
+        raise OSError("could not read " + os.path.basename(q))
+
+    def _m(x):
+        try:
+            return float((x or "").replace("$", "").replace(",", "").strip() or 0)
+        except ValueError:
+            return 0.0
+
+    def _tsv(q):
+        return list(csv.DictReader(_read(q).splitlines(), delimiter="\t"))
+
+    def _instock(d, st):
+        for kind in ("instock-detail", "instock-all"):
+            q = os.path.join(out_dir, "%s_%s_%s.tsv" % (d, st, kind))
+            if os.path.exists(q) and os.path.getsize(q) > 200:
+                return q
+        return None
+
+    HG = re.compile(r"pistol|revolver|derringer", re.I)
+    LG = re.compile(r"^(rifle|shotgun)$|receiver|frame", re.I)
+    res = {"recon": {}, "scrap": {}, "layaway": {}, "assoc": {}}
+    today = dt.date.today()
+    # 1. Bravo's own count at close, per day, for the last 10 days
+    try:
+        import importlib
+        jn = importlib.import_module("jewelry_nightly")
+    except Exception as e:
+        jn = None
+        note("recon import", e)
+    for back in range(1, 11):
+        d = today - dt.timedelta(days=back)
+        ds = d.isoformat()
+        for st in STORES:
+            key = "rc_%s_%s" % (ds, st)
+            c = cache.get(key) or {}
+            if c.get("done"):
+                res["recon"].setdefault(ds, {})[st] = c["v"]
+                continue
+            v = {}
+            if jn:
+                try:
+                    exp, why = jn.expected(d, st)
+                    if exp:
+                        v["jewelry"] = exp
+                except Exception as e:
+                    note("recon jewelry %s %s" % (st, ds), e)
+            q = _instock(ds, st)
+            if q:
+                try:
+                    hg = lg = 0
+                    for r in _tsv(q):
+                        if (r.get("Status") or "").strip().upper() != "INVENTORY":
+                            continue
+                        cat = (r.get("Category") or "").strip()
+                        if HG.search(cat):
+                            hg += 1
+                        elif LG.search(cat):
+                            lg += 1
+                    v["guns"] = {"hg": hg, "lg": lg}
+                except Exception as e:
+                    note("recon guns %s %s" % (st, ds), e)
+            if v:
+                res["recon"].setdefault(ds, {})[st] = v
+            cache[key] = {"done": "jewelry" in v and "guns" in v and back > 1, "v": v}
+    for k in [k for k in cache if k.startswith("rc_") and k[3:13] < (today - dt.timedelta(days=12)).isoformat()]:
+        cache.pop(k, None)
+    # 2. scrap-tagged inventory on hand (newest on-shelf list) and 3. layaways with no payment in 30 days
+    for st in STORES:
+        fs = sorted(glob.glob(os.path.join(out_dir, "????-??-??_%s_instock-*.tsv" % st)), reverse=True)
+        fs = [q for q in fs if os.path.getsize(q) > 200]
+        if fs:
+            q = fs[0]
+            if (cache.get("scrap_" + st) or {}).get("file") != os.path.basename(q):
+                try:
+                    cats = {}
+                    for r in _tsv(q):
+                        cat = (r.get("Category") or "").strip()
+                        if (r.get("Status") or "").strip().upper() == "INVENTORY" and re.search(r"\bscrap\b", cat, re.I):
+                            c = cats.setdefault(cat, {"n": 0, "cost": 0.0})
+                            c["n"] += 1
+                            c["cost"] = r2(c["cost"] + _m(r.get("Cost")))
+                    cache["scrap_" + st] = {"file": os.path.basename(q), "as_of": os.path.basename(q)[:10],
+                                            "n": sum(c["n"] for c in cats.values()), "cost": r2(sum(c["cost"] for c in cats.values())), "cats": cats}
+                except Exception as e:
+                    note("scrap %s" % st, e)
+        if cache.get("scrap_" + st):
+            c = cache["scrap_" + st]
+            res["scrap"][st] = {k: c[k] for k in ("as_of", "n", "cost", "cats")}
+        fs = sorted(glob.glob(os.path.join(out_dir, "????-??-??_%s_layaway-detail-all-active.tsv" % st)), reverse=True)
+        if fs:
+            q = fs[0]
+            if (cache.get("lay_" + st) or {}).get("file") != os.path.basename(q):
+                try:
+                    asof = dt.date.fromisoformat(os.path.basename(q)[:10])
+                    late, seen, n_all = [], set(), 0
+                    for r in _tsv(q):
+                        no = re.sub(r"-\d+$", "", (r.get("Layaway Number") or "").strip())
+                        if not no or no in seen:
+                            continue
+                        seen.add(no)
+                        n_all += 1
+                        lp = (r.get("Last Payment") or "").strip()
+                        try:
+                            lpd = dt.datetime.strptime(lp, "%m/%d/%Y").date()
+                        except ValueError:
+                            lpd = None
+                        age = int(_m(r.get("Age")))
+                        days = (asof - lpd).days if lpd else age
+                        if days > 30:
+                            late.append({"no": no, "who": (r.get("Customer") or "").strip(), "last": lpd.isoformat() if lpd else None,
+                                         "days": days, "amt": r2(_m(r.get("Layaway Amount")))})
+                    late.sort(key=lambda x: -x["days"])
+                    cache["lay_" + st] = {"file": os.path.basename(q), "as_of": asof.isoformat(), "active": n_all,
+                                          "n": len(late), "amt": r2(sum(x["amt"] for x in late)), "late": late}
+                except Exception as e:
+                    note("layaway %s" % st, e)
+        if cache.get("lay_" + st):
+            c = cache["lay_" + st]
+            res["layaway"][st] = {k: c[k] for k in ("as_of", "active", "n", "amt", "late")}
+    # 4. salespeople: retail sales and retail gross profit this month (Bravo Employee Activity, month to date)
+    try:
+        import vp_people
+        rules = jload(os.path.join(PROJ, "Bonus Program/bonus_rules.json"), {}) or {}
+        ignore = set(rules.get("bravo_ignore_codes") or [])
+        mo = today.replace(day=1) if today.day > 1 else (today.replace(day=1) - dt.timedelta(days=1)).replace(day=1)
+        for st in STORES:
+            fs = sorted(glob.glob(os.path.join(out_dir, "%s-??_%s_employee-activity-range.csv" % (mo.strftime("%Y-%m"), st))), reverse=True)
+            for q in fs:
+                txt = _read(q)
+                m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})\s*-\s*(\d{1,2})/(\d{1,2})/(\d{4})", txt)
+                if not m or int(m.group(2)) != 1 or int(m.group(1)) != mo.month:
+                    continue
+                thru = dt.date(int(m.group(6)), int(m.group(4)), int(m.group(5))).isoformat()
+                rows = list(csv.reader(txt.splitlines()))
+                hi = next((i for i, r in enumerate(rows) if r and r[0].strip() == "Employee"), None)
+                if hi is None:
+                    continue
+                H = [h.strip() for h in rows[hi]]
+                ppl = []
+                for r in rows[hi + 1:]:
+                    if not r or " - " not in (r[0] or ""):
+                        continue
+                    code, name = [x.strip() for x in r[0].split(" - ", 1)]
+                    if code in ignore or code in ("SYSTEM", "FREE1"):
+                        continue
+                    if vp_people.is_davis(name):
+                        continue
+                    try:
+                        who = vp_people.resolve(name, st)
+                    except Exception:
+                        who = None
+                    if not isinstance(who, dict):      # not on the current roster (left, or not an employee)
+                        continue
+                    R = dict(zip(H, r))
+                    gp, sales = _m(R.get("Retail Gross Profit")), _m(R.get("Retail Sales Excluding Fees"))
+                    ppl.append({"name": vp_people.display_name(name, st), "title": who.get("title") or "", "sales": r2(sales), "gp": r2(gp),
+                                "loans": r2(_m(R.get("New Loans"))), "buys": r2(_m(R.get("New Buys + Bought Loans"))), "psc": r2(_m(R.get("Pawn Service Charges"))),
+                                "layaways": r2(_m(R.get("New Layaways"))), "total": r2(_m(R.get("Total Productivity")))})
+                ppl.sort(key=lambda x: -x["gp"])
+                res["assoc"][st] = {"month": mo.strftime("%Y-%m"), "through": thru, "people": ppl}
+                break
+    except Exception as e:
+        note("assoc", e)
+    jdump(cache_p, cache)
+    return res
+
+
+def ops4():
+    """Vortex round 4 (Joshua 12/3): spot prices for Ask Goldilocks / melt calculator, each store's call list
+    (loans about to forfeit + layaways with no payment in 30 days, with the customer's phone), and the People page
+    (clock-ins, dress code, phone grades, employee activity). Files only; no Bravo contact, nothing posted."""
+    import csv, subprocess
+    out_dir = os.path.join(PROJ, "Bravo Data Extraction/output")
+
+    def _read(q):
+        for k in range(6):
+            try:
+                with open(q, newline="", encoding="utf-8-sig", errors="replace") as f:
+                    return f.read()
+            except OSError:
+                if k == 0 and os.path.exists("/usr/bin/brctl"):
+                    subprocess.run(["/usr/bin/brctl", "download", q], capture_output=True, timeout=30)
+                time.sleep(4)
+        raise OSError("could not read " + os.path.basename(q))
+
+    def _m(x):
+        try:
+            return float((x or "").replace("$", "").replace(",", "").strip() or 0)
+        except ValueError:
+            return 0.0
+
+    def _d(x):
+        try:
+            return dt.datetime.strptime((x or "").strip(), "%m/%d/%Y").date()
+        except ValueError:
+            return None
+    res = {}
+    try:
+        sp = json.loads(_read(os.path.join(OS_DIR, "spot_prices.json")))
+        res["spot"] = {k: sp.get(k) for k in ("gold_usd_per_ozt", "silver_usd_per_ozt", "platinum_usd_per_ozt", "updated_at") if k in sp}
+    except Exception as e:
+        note("spot", e)
+    today = dt.date.today()
+    calls = {}
+    for st in STORES:
+        phones = {}
+        fs2 = sorted(glob.glob(os.path.join(out_dir, "????-??-??_%s_forfeiture-winback-comparison-contacts.csv" % st)), reverse=True)
+        if fs2:
+            try:
+                for r in csv.DictReader(_read(fs2[0]).splitlines()):
+                    nm = re.sub(r"\s+", " ", (r.get("Name") or "").strip().upper())
+                    if nm and (r.get("Phone") or "").strip():
+                        phones[nm] = r["Phone"].strip()
+            except Exception as e:
+                note("contacts %s" % st, e)
+        fs = sorted(glob.glob(os.path.join(out_dir, "????-??-??_%s_reminder-phones.csv" % st)), reverse=True)
+        if fs:
+            try:
+                for r in csv.DictReader(_read(fs[0]).splitlines()):
+                    nm = re.sub(r"\s+", " ", ((r.get("first_name") or "") + " " + (r.get("last_name") or "")).strip().upper())
+                    if nm and r.get("phone") and not (r.get("dnt") or "").strip():
+                        phones[nm] = r["phone"].strip()          # newer list wins
+            except Exception as e:
+                note("phones %s" % st, e)
+        items = []
+        fs = sorted(glob.glob(os.path.join(out_dir, "????-??-??_%s_loan-reminders.csv" % st)), reverse=True)
+        fs = [q for q in fs if os.path.getsize(q) > 100]
+        if fs:
+            try:
+                asof = dt.date.fromisoformat(os.path.basename(fs[0])[:10])
+                seen = set()
+                for r in csv.DictReader(_read(fs[0]).splitlines()):
+                    if (r.get("Disposition") or "").strip().upper() != "ON LOAN":
+                        continue
+                    pull, due = _d(r.get("Pull Date")), _d(r.get("Due Date"))
+                    if not pull or not due or due >= today or not (0 <= (pull - today).days <= 7):
+                        continue
+                    tk = (r.get("Ticket Number") or "").strip()
+                    if tk in seen:
+                        continue
+                    seen.add(tk)
+                    cust = re.sub(r"\s+", " ", (r.get("Customer") or "").strip().upper())
+                    items.append({"kind": "loan", "key": tk, "who": cust.title(), "phone": phones.get(cust), "amt": r2(_m(r.get("Loan Amount"))),
+                                  "what": (r.get("Full Description") or r.get("Category") or "")[:80], "due": due.isoformat(), "pull": pull.isoformat(),
+                                  "last": _d(r.get("Last Payment")).isoformat() if _d(r.get("Last Payment")) else None, "asof": asof.isoformat()})
+            except Exception as e:
+                note("forfeit list %s" % st, e)
+        lay = (jload(os.path.join(STATE, "ops3_cache.json"), {}) or {}).get("lay_" + st) or {}
+        for x in lay.get("late") or []:
+            cust = re.sub(r"\s+", " ", (x.get("who") or "").upper())
+            items.append({"kind": "layaway", "key": x["no"], "who": cust.title(), "phone": phones.get(cust), "amt": x.get("amt"),
+                          "last": x.get("last"), "days": x.get("days"), "asof": lay.get("as_of")})
+        items.sort(key=lambda i: (0 if i["kind"] == "loan" else 1, i.get("pull") or "", -(i.get("amt") or 0)))
+        calls[st] = items
+    res["calls"] = calls
+    # People: clock-ins (Gusto, 10:15 check), dress code (cameras, 10:30), phone grades (weekly call review), activity
+    ppl = {"clockin": None, "dress": [], "phone": None}
+    try:
+        ck = jload(os.path.join(OS_DIR, "fleet/state/clockin/last_run.json"), {}) or {}
+        roster = (jload(os.path.join(OS_DIR, "fleet/state/clockin/roster.json"), {}) or {}).get("people") or {}
+        by = {v: k for k, v in NAMES.items()}
+        rows = ck.get("rows") or {}
+        ppl["clockin"] = {"checked": ck.get("checked"),
+                          "in": [{"name": n, "time": t, "store": by.get(roster.get(n))} for n, t, _r in rows.get("in") or []],
+                          "out": [{"name": n, "store": by.get(roster.get(n))} for n in rows.get("out") or []]}
+    except Exception as e:
+        note("clockin", e)
+    try:
+        by = {v: k for k, v in NAMES.items()}
+        for p in sorted(glob.glob(os.path.join(OS_DIR, "fleet/state/dress_code/20??-??-??/assessment.json")))[-14:]:
+            a = jload(p, {}) or {}
+            day = os.path.basename(os.path.dirname(p))
+            for store, v in (a.get("assessments") or {}).items():
+                ppl["dress"].append({"date": day, "store": by.get(store), "seen": v.get("employees_visible"), "violation": bool(v.get("violation")),
+                                     "text": v.get("violation_text") or "", "feed": bool(v.get("feed_visible"))})
+    except Exception as e:
+        note("dress", e)
+    try:
+        weeks = sorted(glob.glob(os.path.join(PROJ, "Call Analysis/week_20??-??-??/review_native.json")))
+        if weeks:
+            wk = os.path.basename(os.path.dirname(weeks[-1]))[5:]
+            calls_ = json.loads(_read(weeks[-1]))
+            stats = json.loads(_read(os.path.join(os.path.dirname(weeks[-1]), "stats_native.json")))
+            per = {}
+            for c in calls_:
+                if c.get("store") not in STORES or not c.get("staff_name") or c.get("type") in ("employee_internal",):
+                    continue
+                k = (c["store"], c["staff_name"])
+                d = per.setdefault(k, {"store": c["store"], "name": c["staff_name"], "calls": 0, "rated": 0, "score": 0.0, "qq": 0, "qq_n": 0, "flags": 0})
+                d["calls"] += 1
+                if isinstance(c.get("service_rating"), (int, float)):
+                    d["rated"] += 1; d["score"] += c["service_rating"]
+                if c.get("qualifying_questions") is not None:
+                    d["qq_n"] += 1; d["qq"] += 1 if c["qualifying_questions"] else 0
+                d["flags"] += len([f for f in (c.get("flags") or []) if f])
+            # names in transcripts are first names as heard on the call: keep only ones that match a current
+            # employee of that store (first or preferred name), merged under the roster name
+            team = {}
+            for e in staff():
+                fn = e["name"].split()[0].lower()
+                team.setdefault(e["store"], []).append((fn, e["name"]))
+            merged = {}
+            for d in per.values():
+                nm = d["name"].strip().lower()
+                hit = [full for fn, full in team.get(d["store"], []) if nm == fn or (len(nm) >= 3 and (fn.startswith(nm) or nm.startswith(fn))) or len(os.path.commonprefix([nm, fn])) >= 4]
+                if len(hit) != 1 or not vp_people_ok(hit[0]):
+                    continue
+                m = merged.setdefault((d["store"], hit[0]), {"store": d["store"], "name": hit[0], "calls": 0, "rated": 0, "score": 0.0, "qq": 0, "qq_n": 0, "flags": 0})
+                for k in ("calls", "rated", "score", "qq", "qq_n", "flags"):
+                    m[k] += d[k]
+            staff_ = []
+            for d in merged.values():
+                staff_.append({"store": d["store"], "name": d["name"], "calls": d["calls"], "rating": round(d["score"] / d["rated"], 1) if d["rated"] else None,
+                               "qq_pct": round(d["qq"] / d["qq_n"], 2) if d["qq_n"] else None, "flags": d["flags"]})
+            st_ = {s: {k: (stats.get(s) or {}).get(k) for k in ("in", "ans", "miss_open", "never", "median_cb_min")} for s in STORES}
+            ppl["phone"] = {"week": wk, "staff": sorted(staff_, key=lambda x: (x["store"], -(x["rating"] or 0))), "stores": st_}
+    except Exception as e:
+        note("phone grades", e)
+    res["people"] = ppl
+    return res
+
+
+def vp_people_ok(name):
+    try:
+        if os.path.join(OS_DIR, "bin") not in sys.path:
+            sys.path.insert(0, os.path.join(OS_DIR, "bin"))
+        import vp_people
+        return not vp_people.is_davis(name) and "preston" not in name.lower()
+    except Exception:
+        return "davis" not in name.lower()
+
+
+def items():
+    """Every item in stock (newest in-stock pull per store) with Bravo detail from the item master,
+    so the Vortex eBay desk fills a listing from just the Bravo item number."""
+    import csv, subprocess
+    out_dir = os.path.join(PROJ, "Bravo Data Extraction/output")
+    cache_p = os.path.join(STATE, "items_cache.json")
+    cache = jload(cache_p, {}) or {}
+
+    def _m(x):
+        try:
+            return float((x or "").replace("$", "").replace(",", "").strip() or 0)
+        except ValueError:
+            return 0.0
+    for s in STORES:
+        fs = glob.glob(os.path.join(out_dir, "????-??-??_%s_instock-all.tsv" % s))
+        if not fs:
+            continue
+        q = max(fs, key=lambda x: (os.path.basename(x)[:10], os.path.getmtime(x)))
+        if (cache.get(s) or {}).get("file") == os.path.basename(q):
+            continue
+        rows = None
+        for k in range(6):
+            try:
+                with open(q, newline="", encoding="utf-8-sig", errors="replace") as f:
+                    rows = list(csv.DictReader(f, delimiter="\t"))
+                break
+            except OSError:
+                if k == 0 and os.path.exists("/usr/bin/brctl"):
+                    subprocess.run(["/usr/bin/brctl", "download", q], capture_output=True, timeout=30)
+                time.sleep(4)
+        if rows is None:
+            note("items %s" % s, "could not read " + os.path.basename(q))
+            continue
+        cache[s] = {"file": os.path.basename(q), "rows": [[(r.get("Number") or "").strip(), r.get("Category") or "", r.get("Description") or "",
+                                                            r2(_m(r.get("Cost"))), r2(_m(r.get("Price"))), r.get("Date") or ""] for r in rows if (r.get("Status") or "").strip().upper() == "INVENTORY"]}
+    jdump(cache_p, cache)
+    master = {}
+    try:
+        con = sqlite3.connect("file:%s?mode=ro&immutable=1" % WH.replace(" ", "%20"), uri=True)
+        for st, no, man, model, mt, mp, mw, jw, q2, sku, loc in con.execute(
+                "select store,item_no,manufacturer,model,metal_type,metal_purity,metal_weight,jewelry_weight,quality,sku,location from item_master"):
+            master[(st, no)] = [man or "", model or "", mt or "", mp or "", mw or "", jw or "", q2 or "", sku or "", loc or ""]
+        con.close()
+    except Exception as e:
+        note("item master", e)
+    out = []
+    for s in STORES:
+        for no, cat, desc, cost, price, d0 in (cache.get(s) or {}).get("rows") or []:
+            m = master.get((s, no)) or [""] * 9
+            out.append([s, no, cat, desc, cost, price, d0] + m)
+    return {"cols": ["store", "no", "cat", "desc", "cost", "price", "date", "brand", "model", "metal", "purity", "metal_wt", "jewelry_wt", "quality", "sku", "location"],
+            "rows": out}
+
+
+def academy():
+    p = os.path.join(STATE, "../vortex/academy_catalog.json")
+    return jload(p, []) or []
 
 
 # ───────────────────────────────────────────────────────────── 2. daily reviews
@@ -186,6 +718,7 @@ def daily():
     cache = jload(cache_p, {}) or {}
     cutoff = (dt.date.today() - dt.timedelta(days=DAYS_DAILY)).isoformat()
     flag_cut = (dt.date.today() - dt.timedelta(days=DAYS_FLAGS)).isoformat()
+    item_cut = (dt.date.today() - dt.timedelta(days=DAYS_ITEMS)).isoformat()
     kinds = [("sold", "Sold Margin Review/daily", "_sold_review"),
              ("discount", "Discount Outlier Review/daily", "_discount_review"),
              ("intake", "Pawn Walks/daily", "_intake_margin")]
@@ -203,8 +736,8 @@ def daily():
             ck = "%s|%s" % (kind, day)
             ent = cache.get(ck)
             mt = os.path.getmtime(xp) if os.path.exists(xp) else 0
-            if (not ent or ent.get("mt") != mt) and mt:
-                ent = {"mt": mt, "flags": [], "money": {}}
+            if (not ent or ent.get("mt") != mt or (kind != "discount" and "items" not in ent)) and mt:
+                ent = {"mt": mt, "flags": [], "money": {}, "items": []}
                 try:
                     if kind == "sold":
                         for r in _xlsx_rows(xp, "Items"):
@@ -214,6 +747,9 @@ def daily():
                             m = ent["money"].setdefault(r["Store"], {"rev": 0.0, "profit": 0.0})
                             m["rev"] += p
                             m["profit"] += p - (c or 0.0)
+                            ent["items"].append({"store": r["Store"], "no": r.get("Ticket/Inv #"), "cat": r.get("Category"),
+                                                 "desc": r.get("Description"), "cost": c, "sale": p,
+                                                 "margin": _f(r.get("Margin")), "days": r.get("Days On Shelf")})
                         for r in _xlsx_rows(xp, "Flags"):
                             ent["flags"].append({"store": r["Store"], "no": r.get("Ticket/Inv #"), "cat": r.get("Category"),
                                                  "desc": r.get("Description"), "cost": _f(r.get("Cost")),
@@ -226,6 +762,11 @@ def daily():
                                                  "sale": _f(r.get("Sale")), "pct": _f(r.get("Discount %")),
                                                  "off": _f(r.get("Discount $")), "loss": bool(r.get("Into a Loss?"))})
                     else:
+                        for r in _xlsx_rows(xp, "Items"):
+                            ent["items"].append({"store": r["Store"], "no": r.get("Ticket"), "cat": r.get("Category"),
+                                                 "desc": r.get("Description"), "who": r.get("Associate"),
+                                                 "kind": r.get("Kind"), "paid": _f(r.get("Cost Paid")),
+                                                 "value": _f(r.get("Est Value")), "margin": _f(r.get("Margin"))})
                         for r in _xlsx_rows(xp, "Flags"):
                             ent["flags"].append({"store": r["Store"], "no": r.get("Ticket"), "cat": r.get("Category"),
                                                  "desc": r.get("Description"), "who": r.get("Associate"),
@@ -258,10 +799,133 @@ def daily():
                 blk["ytd_total"] = s.get("ytd_total_discount_dollars")
             if day >= flag_cut and ent:
                 blk["flag_rows"] = ent.get("flags") or []
+            if day >= item_cut and ent and kind != "discount" and "items" in ent:
+                blk["items"] = ent["items"]
             d[kind] = blk
     cache = {k: v for k, v in cache.items() if k in used}
     jdump(cache_p, cache)
     return days
+
+
+# ───────────────────────────────────────────────────────────── 2b. store view extras (goal, trailing 12, to-dos)
+def store_extras():
+    out = {"targets": {}, "trail": {}, "todo": {}}
+    for p in glob.glob(os.path.join(PROJ, "Bonus Program/data/*/targets.json")):
+        m = os.path.basename(os.path.dirname(p))
+        t = (jload(p, {}) or {}).get("targets")
+        if re.match(r"^\d{4}-\d{2}$", m) and isinstance(t, dict):
+            out["targets"][m] = {s: float(t[s]) for s in STORES if t.get(s) is not None}
+    # trailing 12 months and year to date, this year vs last, as of the last closed month (same files the CEO scorecard uses)
+    try:
+        cache_p = os.path.join(STATE, "trail_cache.json")
+        cache = jload(cache_p, {}) or {}
+        root = os.path.join(PROJ, "Bravo Data Extraction/output/monthly-analytics")
+        for folder in sorted((d for d in os.listdir(root) if re.match(r"^\d{4}-\d{2}$", d)), reverse=True):
+            kinds = ("t12m-current", "t12m-prior", "ytd-current", "ytd-prior")
+            files = {(k, s): os.path.join(root, folder, "%s_%s.xlsx" % (k, s)) for k in kinds for s in STORES}
+            if not all(os.path.exists(f) for f in files.values()):
+                continue
+            sig = "%s|%d" % (folder, int(max(os.path.getmtime(f) for f in files.values())))
+            if cache.get("sig") != sig:
+                sys.path.insert(0, os.path.join(PROJ, "Bonus Program/bin"))
+                import bonus_engine as be
+                vals = {}
+                for (k, s), f in files.items():
+                    vals.setdefault(s, {})[k] = be.parse_eom(f)["net_revenue"]
+                cache = {"sig": sig, "month": folder, "stores": vals}
+                jdump(cache_p, cache)
+            out["trail"] = {"month": cache["month"], "stores": cache["stores"]}
+            break
+    except Exception as e:
+        note("trail", e)
+    try:
+        con = sqlite3.connect("file:%s?mode=ro&immutable=1" % WH.replace(" ", "%20"), uri=True)
+        ud = con.execute("select max(snap_date) from unpriced_snapshot").fetchone()[0]
+        up = {s: {"n": 0, "cost": 0.0} for s in STORES}
+        for s, n, c in con.execute("select store,count(*),sum(cost) from unpriced_snapshot where snap_date=? group by 1", (ud,)):
+            if s in up:
+                up[s] = {"n": n, "cost": r2(c)}
+        ld = con.execute("select max(snap_date) from layaway_snapshot").fetchone()[0]
+        lay = {s: {"n": 0, "late": []} for s in STORES}
+        for s, no, cust, due in con.execute("select store,layaway_no,customer,next_due from layaway_snapshot where snap_date=? "
+                                            "and next_due is not null and next_due<>'' and next_due<? order by next_due", (ld, ld)):
+            base = re.sub(r"-\d+$", "", no or "")
+            if s in lay and base not in lay[s].setdefault("_seen", set()):
+                lay[s]["_seen"].add(base)
+                lay[s]["n"] += 1
+                if len(lay[s]["late"]) < 5:
+                    lay[s]["late"].append({"no": base, "who": cust, "due": due})
+        con.close()
+        for v in lay.values():
+            v.pop("_seen", None)
+        out["todo"] = {"unpriced": {"as_of": ud, "stores": up}, "layaway": {"as_of": ld, "stores": lay}}
+    except Exception as e:
+        note("todo", e)
+    try:      # markdown list per store (same rule as the weekly Markdown check: in stock a year+, no sale price)
+        import csv, subprocess
+        mdir = os.path.join(PROJ, "Bravo Data Extraction/output")
+        cache_p = os.path.join(STATE, "markdown_cache.json")
+        cache = jload(cache_p, {}) or {}
+
+        def _read(q):
+            # files the cloud drive has evicted fail with "Resource deadlock avoided" until downloaded again
+            for k in range(8):
+                try:
+                    with open(q, newline="", encoding="utf-8-sig", errors="replace") as f:
+                        return list(csv.DictReader(f))
+                except OSError:
+                    if k == 0 and os.path.exists("/usr/bin/brctl"):
+                        subprocess.run(["/usr/bin/brctl", "download", q], capture_output=True, timeout=30)
+                    time.sleep(4)
+            raise OSError("could not read " + os.path.basename(q))
+
+        def _m(x):
+            try:
+                return float((x or "").replace("$", "").replace(",", "").strip() or 0)
+            except ValueError:
+                return 0.0
+        md, stamps = {}, {}
+        for s in STORES:
+            fs = sorted(glob.glob(os.path.join(mdir, "*_%s_markdown-verification.csv" % s)),
+                        key=lambda q: (os.path.basename(q)[:10], os.path.getmtime(q)), reverse=True)
+            for q in fs[:1]:
+                as_of = os.path.basename(q)[:10]
+                if (cache.get(s) or {}).get("as_of") == as_of:
+                    break
+                try:
+                    rows = _read(q)
+                except Exception as e:
+                    note("markdown %s" % s, e)
+                    break
+                ref = dt.date.fromisoformat(as_of)
+                items = []
+                for row in rows:
+                    if (row.get("Status") or "").strip().upper() != "INVENTORY" or _m(row.get("Sale Price")) != 0.0:
+                        continue
+                    try:
+                        d0 = dt.datetime.strptime((row.get("Date") or "").strip(), "%m/%d/%Y").date()
+                    except ValueError:
+                        continue
+                    if (ref - d0).days < 365:
+                        continue
+                    items.append({"no": (row.get("Number") or "").strip(), "cat": row.get("Category"),
+                                  "desc": row.get("Description"), "price": r2(_m(row.get("Price"))), "date": d0.isoformat()})
+                items.sort(key=lambda r: -r["price"])
+                cache[s] = {"as_of": as_of, "n": len(items), "items": items}
+            if cache.get(s):
+                md[s] = cache[s]
+                stamps[s] = cache[s]["as_of"]
+        jdump(cache_p, cache)
+        if md:
+            out["todo"]["markdown"] = {"as_of": max(stamps.values()), "stores": md}
+    except Exception as e:
+        note("markdown", e)
+    if "markdown" not in out["todo"]:      # keep the last good list rather than blanking the store's screen
+        prev_md = ((jload(os.path.join(STATE, "last_data.json"), {}) or {}).get("store", {}).get("todo", {}) or {}).get("markdown")
+        if prev_md:
+            out["todo"]["markdown"] = prev_md
+    return out
+
 
 
 # ───────────────────────────────────────────────────────────── 3. report library
@@ -430,7 +1094,7 @@ def _series(title):
     for p in parts:
         c = _clean(p)
         if len(c) >= 4:
-            return (c[:1].upper() + c[1:])[:60]
+            return (c if c[:1].isupper() or c[1:2].isupper() else c[:1].upper() + c[1:])[:60]
     return title[:60]
 
 
@@ -475,12 +1139,27 @@ def main():
     prev = jload(os.path.join(STATE, "last_data.json"), {}) or {}
     data = {"built": dt.datetime.now().strftime("%Y-%m-%dT%H:%M:%S"), "stores": STORES, "names": NAMES,
             "areas": [[k, l] for k, l, _n in AREAS] + [["more", "More"]]}
-    for key, fn in (("money", money), ("days", daily)):
+    try:      # lets an open window pick up a new page layout by itself
+        data["ui"] = int(os.path.getmtime(os.path.join(out_dir, "index.html")))
+    except Exception:
+        pass
+    for key, fn in (("money", money), ("days", daily), ("store", store_extras), ("roster", roster), ("staff", staff), ("academy", academy), ("ops", ops), ("items", items)):
         try:
             data[key] = fn()
         except Exception as e:
             note(key, e)
             data[key] = prev.get(key) or {}
+    try:
+        data["ops"].update(ops4())
+    except Exception as e:
+        note("ops4", e)
+    try:
+        data["ops"].update(ops3())
+    except Exception as e:
+        note("ops3", e)
+        for k in ("recon", "scrap", "layaway", "assoc"):
+            if k in (prev.get("ops") or {}):
+                data["ops"][k] = prev["ops"][k]
     arch_state = {}
     if "--no-archive" not in a:
         try:
@@ -494,7 +1173,7 @@ def main():
     except Exception as e:
         note("library", e)
         data["library"] = prev.get("library") or {}
-    jdump(os.path.join(STATE, "last_data.json"), {k: data[k] for k in ("money", "days")})
+    jdump(os.path.join(STATE, "last_data.json"), {k: data[k] for k in ("money", "days", "store", "roster", "staff", "academy", "ops")})
     tmp = os.path.join(out_dir, "data.js.tmp")
     with open(tmp, "w", encoding="utf-8") as f:
         f.write("window.VPD=")

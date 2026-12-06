@@ -17,3 +17,13 @@ Every question asked and how it was handled. NOT-FOUND rows are the interview li
 | 2026-10-09 08:22 | Joshua | Corporate Support | I have a pokeman card.  How do i evaluate | ANSWERED ind:pawn_industry_baseline:6 |
 | 2026-10-09 10:35 | Joshua | Corporate Support | how do authenticate a gucci bag that just came in? | ANSWERED ac:L8-06 |
 | 2026-11-13 10:54 | Preston | Corporate Support | missed clockout protocol | ANSWERED pp:01.04 |
+| 2026-12-01 10:54 | Martin | Waynesboro | monthly bonus goal requirements | ANSWERED pp:01.08,hb:bonus-pay |
+| 2026-12-01 10:54 | Martin | Waynesboro | what are the standard kpi | ANSWERED pp:01.08,hb:bonus-pay (follow-up) |
+| 2026-12-01 10:55 | Martin | Waynesboro | What is the monthly store compliance checklist | NOT-FOUND (routed) (follow-up) |
+| 2026-12-01 10:56 | Martin | Waynesboro | Chadd doesn’t know | NOT-FOUND (routed) (follow-up) |
+| 2026-12-01 10:57 | Martin | Waynesboro | for drawer balance and monthly gun audit is it any errors and we lose bonus ? | ANSWERED pp:01.08,pp:02.08,pp:10.06/monthly-gun-audit (follow-up) |
+| 2026-12-01 10:59 | Martin | Waynesboro | are there only five kpi? | ANSWERED pp:01.08,hb:bonus-pay (follow-up) |
+| 2026-12-01 10:59 | Martin | Waynesboro | What are all of the kpi’s? | ANSWERED pp:01.08,hb:bonus-pay (follow-up) |
+| 2026-12-03 11:20 | System test | Culpeper | what is the melt value of 5 dwt of 14k gold | vortex:answer |
+| 2026-12-04 11:29 | Chadd | Waynesboro | Process ebay return through bravo | ANSWERED ac:L7-06 |
+| 2026-12-05 15:26 | Walker | Harrisonburg | What are our Christmas hours? | ANSWERED hb:holidays |

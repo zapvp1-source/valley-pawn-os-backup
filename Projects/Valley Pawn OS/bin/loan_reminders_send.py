@@ -82,7 +82,14 @@ def main():
                     bad += 1
                     if "opted out" in (err or "").lower():   # Chekkit is the do-not-text source: remember it
                         op = os.path.join(os.path.dirname(HERE), "fleet", "state", "chekkit_optouts", code + ".tsv")
-                        with open(op, "a") as of: of.write("%s\t%s\tChekkit refused: opted out\n" % (r["phone"], dt.datetime.now().isoformat(timespec="seconds")))
+                        line = "%s\t%s\tChekkit refused: opted out\n" % (r["phone"], dt.datetime.now().isoformat(timespec="seconds"))
+                        for _try in range(3):   # 2026-12-03: an iCloud file lock here killed the whole batch; never again
+                            try:
+                                with open(op, "a") as of: of.write(line)
+                                break
+                            except OSError as e:
+                                if _try == 2: print("%s: could not record opt-out %s (%s) - continuing" % (code, r["phone"], e))
+                                else: time.sleep(2)
                 time.sleep(1.1)
         print("%s: sent %d, rejected %d of %d planned" % (code, n, bad, len(rows)))
     return 0

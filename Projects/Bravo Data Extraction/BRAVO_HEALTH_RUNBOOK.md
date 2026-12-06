@@ -235,3 +235,94 @@ list had accumulated 37 dead/debris tasks nobody had cleaned up.
   message per Rule 16 — this file is the technical record. The one blocked delete was left out
   of that DM per the FAILURE POLICY v3 override (routed to FAILURE_LEDGER.md instead, for
   fleet-guardian to pick up).
+
+- **2026-12-01 — monthly sweep.** 364 scheduled tasks total: 70 enabled/live (untouched, no
+  matter what else was true about them), 294 disabled (235 of those disabled <30 days — not
+  candidates, not listed).
+  - 0 AUTO-DELETE CANDIDATES. The auto-delete tier requires both 60+ days stale AND a clear
+    throwaway marker in the name. The single most-stale disabled task on the whole account is
+    only 54 days old, so the 60-day floor was never crossed this cycle regardless of markers.
+    No `delete_trigger` calls were made.
+  - 59 REVIEW CANDIDATES (disabled 30-59 days, none carrying an obvious throwaway marker) —
+    not deleted, listed below for confirmation before any future sweep acts on them. A
+    sub-cluster of ~24 shares disable timestamps clustered on 2026-10-07/08/09, 10-13/14/15,
+    and 10-21 — consistent with the known Cowork-to-native-launchd migration (disabling the
+    cloud copy once a Mac Studio launchd agent took over), most likely intentional rather than
+    abandoned, but each still needs its native replacement confirmed before deletion. Marked
+    "(migration-cluster)" below.
+  - Two standouts called out to Joshua as likely safe to remove now even though under the
+    60-day bar: `⭐ RUN NOW ONCE — Monday Bravo cell gap-fill` (trig_01MoiwXW76pFej73eT1G2zPV,
+    42 days stale — name itself signals a completed one-off) and `Nov 4 meeting – Hotel
+    Madison contract watch` (trig_0136egPwYTN937NwRiXBP18T, 39 days stale — the watched event
+    has already passed).
+  - One ambiguous item, left alone, not auto-classified either way: `Follow up: July TPA +
+    Guideline docs` (trig_01HMFwYTwRssvcP7yqtFyR3H) — past-due one-shot (run_once_at
+    2026-10-08), disabled, but with no last_run record and an empty ended_reason, so it's
+    unclear whether it ever fired, was cancelled, or is simply broken. Needs a human check on
+    whether the TPA/Guideline documents it was chasing were ever actually resolved.
+
+  Full review-candidate list (id | days stale | name | guess):
+  1. trig_019hXx7ZqvgVMEBnnnuUV3Uy | 54 | Chekkit instant answers — daily success/friction check | might still be wanted dormant
+  2. trig_01TkmNGjoAY1bk9uoS7vtFNq | 54 | Chekkit unanswered eod followup | might still be wanted dormant
+  3. trig_01A1RaJ978tg6rAawAVq5xDS | 53 | Vp deal of week monday reminder | (migration-cluster)
+  4. trig_01DnPExs2fxYo5nrXh2WfKMq | 53 | Vp deal of week monday prompt | (migration-cluster)
+  5. trig_0153NrUPEY4Ks41yNjzgEFjT | 53 | NRF RISE Up approval watch | might still be wanted dormant (note: Academy task says Brilliance/RISE Up no longer used — likely safe, confirm)
+  6. trig_013pZSiLfkYW3MjrJbWhBtha | 53 | Daily Store Audit digest (cash, intake, sales) | core ops report; might still be wanted dormant
+  7. trig_011jrCeDwbE8RcbFP8p45Gas | 53 | Vp thursday email watchdog | might still be wanted dormant
+  8. trig_01KAJ8yYRM2see7NB3UJQhRy | 53 | Hiring inbox watch | might still be wanted dormant — active hiring pipeline dependency
+  9. trig_01KpsKHMBUSfTZ4hzZSyNJB9 | 53 | Northwest registered agent daily check | compliance-adjacent; might still be wanted dormant
+  10. trig_01Dmc694iuSNDUdb5UKpw98s | 53 | Vp website shop nightly | might still be wanted dormant
+  11. trig_01JmQFpapytm2YBzm4L4odXv | 53 | Monday bravo postcheck | (migration-cluster)
+  12. trig_01LaNukN5az4k7ZdQ3xWcE2f | 53 | Monday bravo combined run | (migration-cluster)
+  13. trig_01B9QqCVv6Dc9G8xnVfDhzaE | 53 | Daily dress code check | might still be wanted dormant — HR/ops check
+  14. trig_014exmyAWq1GgZNRHU1HonXD | 53 | Chekkit new review alert | customer-facing monitor; might still be wanted dormant
+  15. trig_019VgDDaBme57uZmh3jrKz6z | 52 | Marketing ceo briefing weekly | might still be wanted dormant
+  16. trig_01WuT7dJKNpnr6n6ThSFdwiT | 52 | Vp publer analytics friday | might still be wanted dormant
+  17. trig_01T87bLf7WsfTEAWo9ipkbke | 51 | Bonus — qualifiers + payout close (10th) | payroll-adjacent; confirm bonus workflow isn't silently broken
+  18. trig_01EDyLrJ31mUQuyouHrrAUnW | 50 | Health — weekly digest | might still be wanted dormant
+  19. trig_01FUHLjsYan5MHnE2ti3Daiw | 49 | Scheduled task model audit weekly | might still be wanted dormant
+  20. trig_01F5614Aq5yHzFQ1tePJxwQA | 49 | Vp gusto signature chase | payroll signature compliance; might still be wanted dormant
+  21. trig_01VgL8fskbK6owr7XbFUF74V | 49 | Weekly analytics summary | might still be wanted dormant
+  22. trig_01XiuHftN4rqVWz3RWQPpk1b | 49 | Weekly website health audit | might still be wanted dormant
+  23. trig_01SK1GpYNeXBW4K1VDhgtRM4 | 49 | Ebay weekly channel audit | might still be wanted dormant
+  24. trig_01DLBZetJVk3SbdWkjvAdeB2 | 49 | Vp website shop weekly report | might still be wanted dormant
+  25. trig_01AyoSGD1m7jNp5a7kNZQems | 48 | Gusto session keeper (every 2h) | infra heartbeat; confirm native-migrated or a real gap
+  26. trig_01Rqc9ubJWhXhmQDboLJ4NUu | 48 | Vp staff video prompt | might still be wanted dormant
+  27. trig_011ctgLsqBgbMtS9fKsC3f3p | 47 | Gusto signature check (daily) | payroll-adjacent; might still be wanted dormant
+  28. trig_01EYXSLfRchsXNh3oWDTNzsP | 47 | Vp website trend daily refresh | might still be wanted dormant
+  29. trig_017ef3AnQBKcnqSdKUztYWLA | 47 | Daily cloudcover check | might still be wanted dormant
+  30. trig_016fRstAx3ySdNen1QUGaNr3 | 47 | Chekkit unanswered alert | customer-facing monitor; might still be wanted dormant
+  31. trig_013aQGcjJYLdEHMMuarXD8HC | 46 | Jewelry onhand catchup | might still be wanted dormant
+  32. trig_01VvvttPGf7VTqK6thQhf36m | 46 | Daily Jewelry Counts | compliance-adjacent (inventory); might still be wanted dormant
+  33. trig_0185QmePGw5CdydjPMpjjqSr | 45 | Monthly gun audit report | compliance (firearms); verify before touching
+  34. trig_01MoiwXW76pFej73eT1G2zPV | 42 | RUN NOW ONCE — Monday Bravo cell gap-fill | looks done/safe — flagged to Joshua as a standout
+  35. trig_018He1SGinYgMjvop7i5wc4j | 42 | Monday bravo combined compile | (migration-cluster)
+  36. trig_0175s4aamgZUBvpajaR947AE | 41 | MobilePawn app post — schedule next month | might still be wanted dormant
+  37. trig_01VhiNbw1SKDAvNYL1ZK5eJT | 41 | Tuesday supply summary | might still be wanted dormant
+  38. trig_0144mJb4gXUFpvSpsy8Sc66y | 41 | Daily supply order | check nothing is silently failing to reorder
+  39. trig_01HnBYSP9KX7UUGezN5jEK96 | 40 | Monthly Bravo logins vs Gusto roster check (3rd) | (migration-cluster)
+  40. trig_019Vz39EpCXyGdydss6cwDiX | 40 | Monthly Loan & Layaway Outcomes | (migration-cluster)
+  41. trig_01VX8BfF4x6er3yh2X4Lk5PC | 40 | Entity compliance check (monthly) | compliance; confirm launchd before deletion
+  42. trig_016V513wSgD6rxsRZGCF55a1 | 40 | CEO Monthly Scorecard (3rd of the month) | (migration-cluster)
+  43. trig_01TPBvdRwk2XPWo7QmtWJvmh | 40 | Bonus — month-close pull + targets draft (1st) | (migration-cluster)
+  44. trig_0135CnkAXzKmou87gBG3aKZC | 40 | Month in Review — analytics + marketing channels | (migration-cluster)
+  45. trig_019RbHiMJ3njWu5x2qXN4uQr | 40 | Monthly scrap rankings | (migration-cluster)
+  46. trig_01EpZ3kMuUcQn9ffYKAeUPcy | 40 | Monthly ebay ratings sweep | (migration-cluster)
+  47. trig_01JwaM7zURPB4Le4n2uWaFmb | 40 | Eom bravo gl export watchdog | (migration-cluster)
+  48. trig_01XLUh1S4jUpeFv52MWTx572 | 40 | Vp comms drift monthly check | (migration-cluster)
+  49. trig_018rDcAJT31gjVbfvtxD1Hm1 | 40 | Monthly new customer report | (migration-cluster)
+  50. trig_01ToCwimcusFyjgedcuzvdR2 | 40 | Sales tax monthly update | compliance; confirm launchd before deletion
+  51. trig_019k6oTX3YRLYA9LaD2zajH6 | 40 | Vp hr policy monthly sync | (migration-cluster)
+  52. trig_01316sgr61gDXPihZyMnWGyk | 40 | Monthly analytics watchdog | (migration-cluster)
+  53. trig_01ELsfGJH6ECmhomucX99hKf | 40 | Monthly analytics report | (migration-cluster)
+  54. trig_013eUiM3p32rqLmJsjN3Xsgo | 40 | Monthly employee sales rankings (FINAL) | (migration-cluster)
+  55. trig_01EpKGukgYQGjQtr9RbWi2Tm | 40 | Monthly MobilePawn participation by store | (migration-cluster)
+  56. trig_014PS7pZqihrdybSZZ8q6ZPP | 40 | Asset recovery daily refresh | might still be wanted dormant
+  57. trig_0136egPwYTN937NwRiXBP18T | 39 | Nov 4 meeting – Hotel Madison contract watch (hourly cron) | event already passed — flagged to Joshua as a standout
+  58. trig_01Xg3KxKu9Bxx9RxaYbL5Pbc | 38 | VSP gun-check fees — stage monthly payments | compliance/payments; might still be wanted dormant
+  59. trig_01HMFwYTwRssvcP7yqtFyR3H | 54 | Follow up: July TPA + Guideline docs | ambiguous — no last_run record, empty ended_reason; needs a human check, not auto-classified
+
+  `trig_01BLsDDu31e2Fu8aivFcXh42` "Task hygiene sweep" (this task, LIVE/monthly) was correctly
+  left untouched — its own last_run session matches this run.
+  Joshua notified via one plain-language Slack DM (D03BHQH5VGT); no jargon, no task IDs in that
+  message per Rule 16/Rule 17 — this file is the technical record of exact ids for next month.

@@ -52,6 +52,7 @@ EMAILS = {
 <li style="margin:0 0 6px;"><strong>Or just come browse</strong> \u2014 quality pre-owned gear, and everything we sell has a 30-day warranty.</li>
 </ul>
 <p style="margin:0 0 16px;">Same people, same fair deal, same open door. It's all good.</p>
+{{OFFER}}
 <p style="margin:0 0 4px;">See you soon,</p>
 <p style="margin:0;">Your Valley Pawn family</p>"""},
     2: {"subject": "The one loan that can't hurt your credit", "slug": "winback_protects_credit",
@@ -63,6 +64,7 @@ EMAILS = {
 <p style="margin:0 0 16px;">A pawn loan doesn't work like that. You bring in something of value, we give you a fair loan against it, and the item sits safe with us. Pay it back and it's yours again. If life takes a different turn, the loan simply ends — <strong>no credit hit, no collections, nothing chasing you.</strong></p>
 <p style="margin:0 0 16px;">That's not a loophole. That's the whole idea — borrowing that can't snowball on you. It's why folks across the Valley have trusted us for over a decade.</p>
 <p style="margin:0 0 16px;">If you ever need it again, we're right here. Same fair look, same open door.</p>
+{{OFFER}}
 <p style="margin:0;">— Your Valley Pawn family</p>"""},
 }
 
@@ -163,7 +165,18 @@ def build_html(n, run):
     if st != 200:
         raise SystemExit(f"cannot read master template {TEMPLATE_MASTER}: {st}")
     html = t["htmlContent"]
-    e = EMAILS[n]
+    e = dict(EMAILS[n])
+    # 2026-11-30 (Joshua): win-back offer = 15% off any purchase, show the email, good 14 days from the send.
+    from zoneinfo import ZoneInfo
+    slot = next_send_slot()
+    sent = dt.datetime.fromisoformat(slot).date() if slot else dt.datetime.now(ZoneInfo("America/New_York")).date()
+    until = sent + dt.timedelta(days=14)
+    until_s = "%s, %s %d" % (until.strftime("%A"), until.strftime("%B"), until.day)
+    offer = ('<div style="margin:8px 0 20px;padding:16px 18px;border:2px dashed #c97b3a;border-radius:8px;text-align:center;">'
+             '<p style="margin:0 0 6px;font-size:18px;"><strong>Come back and take 15%% off anything you buy.</strong></p>'
+             '<p style="margin:0;">Show this email at any of our five stores through <strong>%s</strong>. No minimum, no catch.</p></div>' % until_s)
+    e["body"] = e["body"].replace("{{OFFER}}", offer)
+    e["subline"] = "Come back and take 15%% off anything you buy through %s. Just show this email." % until_s
     fill = {"CAMPAIGN_SLUG": f"{e['slug']}_{run[:7]}", "HERO_EYEBROW": e["eyebrow"], "HERO_HEADLINE": e["headline"],
             "HERO_SUBLINE": e["subline"], "BODY_HTML": e["body"], "PRIMARY_CTA_LABEL": e["cta_label"],
             "PRIMARY_CTA_URL": e["cta_url"], "PRIMARY_CTA_SUB": e["cta_sub"], "SUBJECT_FALLBACK": e["subject"]}

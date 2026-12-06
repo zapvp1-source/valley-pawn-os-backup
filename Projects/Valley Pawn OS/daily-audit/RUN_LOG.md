@@ -56,3 +56,17 @@ One line per run. Technical detail lives here, never in Slack.
 - 2026-11-26 09:50 ET | date=2026-11-25 | complete=False | sent_to=U03BB52MDSA | path=native | note=re-ran after 10 min; 13 exceptions; Preston disabled per switch
 - 2026-11-27 09:50 ET | date=2026-11-26 | complete=False | sent_to=U03BB52MDSA | path=native | note=re-ran after 10 min; 0 exceptions; Preston disabled per switch
 - 2026-11-28 09:40 ET | date=2026-11-27 | complete=True | sent_to=U03BB52MDSA | path=native | note=15 exceptions; Preston disabled per switch
+- 2026-11-30 09:40 ET | date=2026-11-28 | complete=True | sent_to=U03BB52MDSA | path=native | note=14 exceptions; Preston disabled per switch
+- 2026-12-01 09:50 ET | date=2026-11-30 | complete=False | sent_to=U03BB52MDSA | path=native | note=on-hold line only; re-ran after 10 min; 0 exceptions; Preston disabled per switch
+- 2026-12-02 09:50 ET | date=2026-12-01 | complete=False | sent_to=U03BB52MDSA | path=native | note=re-ran after 10 min; 11 exceptions; Preston disabled per switch
+- 2026-12-03 09:40 ET | date=? | complete=? | sent_to=none | path=native | note=digest script failed both tries? rc=1 CRASH OSError: [Errno 11] Resource deadlock avoided
+- 2026-12-03 09:48 ET | date=? | complete=? | sent_to=none | path=native | note=digest script failed both tries? rc=1 CRASH OSError: [Errno 11] Resource deadlock avoided
+- 2026-12-03 10:04 ET | date=? | complete=? | sent_to=none | path=native | note=digest script failed both tries? rc=1 CRASH OSError: [Errno 11] Resource deadlock avoided
+- 2026-12-03 10:19 ET | date=? | complete=? | sent_to=none | path=native | note=digest script failed both tries? rc=1 CRASH OSError: [Errno 11] Resource deadlock avoided
+- 2026-12-03 10:34 ET | date=? | complete=? | sent_to=none | path=native | note=digest script failed both tries? rc=1 CRASH OSError: [Errno 11] Resource deadlock avoided
+- 2026-12-03 10:49 ET | date=? | complete=? | sent_to=none | path=native | note=digest script failed both tries? rc=1 CRASH OSError: [Errno 11] Resource deadlock avoided
+- 2026-12-03 11:04 ET | date=? | complete=? | sent_to=none | path=native | note=digest script failed both tries? rc=1 CRASH OSError: [Errno 11] Resource deadlock avoided
+- 2026-12-03 11:19 ET | date=? | complete=? | sent_to=none | path=native | note=digest script failed both tries? rc=1 CRASH OSError: [Errno 11] Resource deadlock avoided
+- 2026-12-03 11:34 ET | date=2026-12-02 | complete=True | sent_to=U03BB52MDSA | path=native | note=10 exceptions; Preston disabled per switch
+- 2026-12-04 09:50 ET | date=2026-12-03 | complete=False | sent_to=U03BB52MDSA | path=native | note=re-ran after 10 min; 12 exceptions; Preston disabled per switch
+- 2026-12-05 09:40 ET | date=2026-12-04 | complete=True | sent_to=U03BB52MDSA | path=native | note=11 exceptions; Preston disabled per switch

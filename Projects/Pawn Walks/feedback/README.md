@@ -20,6 +20,13 @@ What the note says drives what happens:
 | "quantity 2" / "qty 2" | lot | cleared, logged as QUANTITY |
 | "reloan", "optic", "battery", "charger" | reason tags | feed the calibration table |
 
+**2026-11-30 format (what Preston does now):** he pastes the whole walk and puts the note after
+the italic DETAIL line, e.g. `_Loan · paid $60 · … · Disc Grinder_ *- pre-owned selling for $120*`,
+or on its own `- note` line under it. Both are read. All-caps text after ` - ` on a flag line is
+description, not a note. "A little high" plus an acceptance ("acceptable", "okay", "quick sell")
+clears the item; approval words inside a question are ignored. A value after SELLING / PRE-OWNED /
+RESALE / USED wins over other numbers. Full rules: `../VALUATION_STANDARD.md` section 5.
+
 A plain sentence that quotes no flag line is kept as a note (verdict UNCLEAR) and shows in the
 spreadsheet's Feedback tab; it changes nothing by itself.
 

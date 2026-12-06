@@ -82,7 +82,12 @@ def model_key(desc: str) -> str | None:
 
 # ── verdict classification ────────────────────────────────────────────────────
 _POS = re.compile(r"\b(ALL GOOD|OK(AY)?( PAY)?|FINE|GOOD( PAY)?|NOT AN? OVER ?PAY|FAIR|CORRECT|LEGIT|HALF[ -]?BACK|PURCHASED FROM US|BOUGHT FROM US|WE SOLD|OUR (OWN )?ITEM)\b")
-_NEG = re.compile(r"\b(OVER ?PAY|OVER ?PAID|TOO MUCH|TOO HIGH|PAID TOO|\$?\d+ OVER|OVER BY)\b")
+_NEG = re.compile(r"\b(OVER ?PAY|OVER ?PAID|TOO MUCH|TOO HIGH|PAID TOO|\$?\d+ OVER|OVER BY|PAID MORE|MORE THAN WE SHOULD|COULD HAVE GONE LOWER|SHOULD HAVE (BEEN|GONE) (LOWER|LESS|AT)|(SEEMS|LOOKS|LITTLE|BIT|KIND OF|KINDA) (A )?(LITTLE |BIT )?HIGH)")
+# "a little high" is soft: when the same note also accepts the amount ("little high, acceptable",
+# "little high but they sell for 700+ and are a quick sell", "okay if resellable") it is NOT an overpay.
+_SOFT_NEG = re.compile(r"\b(SEEMS|LOOKS|LITTLE|BIT|KIND OF|KINDA) (A )?(LITTLE |BIT )?HIGH")
+_HARD_NEG = re.compile(r"\b(OVER ?PAY|OVER ?PAID|TOO MUCH|TOO HIGH|PAID TOO|\$?\d+ OVER|OVER BY|PAID MORE|MORE THAN WE SHOULD|COULD HAVE GONE LOWER|SHOULD HAVE (BEEN|GONE) (LOWER|LESS|AT))")
+_ACCEPT = re.compile(r"\b(ACCEPTABLE|ALL GOOD|OK(AY)?|FINE|QUICK SELL|SELLS? (QUICK|FAST)|MOVES? FAST)\b")
 _NOT_NEG = re.compile(r"\b(NOT|NO|ISN'?T|NOT AN?) (AN? )?OVER ?PAY")
 _REASONS = [
     ("HALF_BACK",     r"HALF[ -]?BACK|PURCHASED FROM US|BOUGHT FROM US|WE SOLD|OUR (OWN )?ITEM|SOLD (IT )?TO (HIM|HER|THEM)"),
@@ -90,19 +95,23 @@ _REASONS = [
     ("QUANTITY",      r"QUANTITY|\bQTY\b|\bX ?\d\b|\b\d+ (COINS|PIECES|PCS|UNITS|OUNCES|OZ)\b"),
     ("ACCESSORY",     r"OPTIC|SCOPE|BATTER|CHARGER|\bKIT\b|\bCASE\b|ATTACH|INCLUDES|COMES WITH|\bSET\b"),
     ("INTERNAL_COMP", r"BRAVO|USED SALE|WE SOLD (ONE|THESE)|SOLD HISTORY|LAST SOLD"),
-    ("MARKET_VALUE",  r"USED VALUE|WORTH|VALUE (IS|AROUND|ABOUT|~)|AROUND \$?\d|ABOUT \$?\d|~\s?\$?\d|RETAIL"),
+    ("MARKET_VALUE",  r"USED VALUE|WORTH|VALUE (IS|AROUND|ABOUT|~)|AROUND \$?\d|ABOUT \$?\d|~\s?\$?\d|RETAIL|PRE-? ?OWNED|SELLING|SELLS? FOR|RESALE"),
     ("DEPRECIATED",   r"DEPRECIAT|OLD(ER)? MODEL|OUTDATED|AGED"),
     ("FUNCTION",      r"BROKEN|DOESN'?T WORK|NOT WORKING|DAMAGE|CRACK|DEFECT|MISSING"),
 ]
-_VALUE = re.compile(r"(?:USED VALUE|VALUE|WORTH|SALE|SOLD|AROUND|ABOUT|~|IS|FOR|AT)[^$\d]{0,12}\$?\s*(\d{2,6}(?:,\d{3})*)(?![%\d])")
+_VALUE = re.compile(r"(?:USED VALUE|VALUE|WORTH|SALE|SOLD|SELLING|SELLS|SELL|RESALE|PRE-?OWNED|USED|AROUND|ABOUT|~|\bIS|\bFOR|\bAT)[^$\d]{0,16}\$?\s*(\d{2,6}(?:,\d{3})*)(?![%\d])")
 _OVER_BY = re.compile(r"\$?\s*(\d{1,5})\s*OVER\b|OVER BY\s*\$?\s*(\d{1,5})")
 _QTY = re.compile(r"(?:QUANTITY|QTY)\s*(?:OF|:)?\s*(\d{1,3})\b|\bX\s?(\d{1,3})\b|\b(\d{1,3})\s*(?:COINS|PIECES|PCS|UNITS|OUNCES|OZ)\b")
 
 def classify(note: str, paid: float) -> dict:
     n = norm_desc(note)
     neg = bool(_NEG.search(n)) and not _NOT_NEG.search(n)
-    pos = bool(_POS.search(n)) or bool(_NOT_NEG.search(n))
-    if neg:
+    # approval words inside a question ("can you send a GOOD photo?") are not approval
+    n_stmt = " ".join(x for x in re.split(r"(?<=[.?!])\s+", n) if not x.rstrip().endswith("?"))
+    pos = bool(_POS.search(n_stmt)) or bool(_NOT_NEG.search(n_stmt))
+    if neg and not _HARD_NEG.search(n) and _SOFT_NEG.search(n) and _ACCEPT.search(n) and "?" not in note:
+        verdict = "NOT_OVERPAY"                # soft "little high" but accepted
+    elif neg:
         verdict = "OVERPAY"
     elif pos:
         verdict = "NOT_OVERPAY"
@@ -114,13 +123,21 @@ def classify(note: str, paid: float) -> dict:
     if m:
         over_by = float(m.group(1) or m.group(2))
     value = None
+    cands = []
     for m in _VALUE.finditer(n):
         v = float(m.group(1).replace(",", ""))
         if re.match(r"\s*OVER\b", n[m.end():]):      # "$10 over" is an amount, not a value
             continue
         if v != paid and v >= 5:
-            value = v
-            break
+            cands.append(v)
+    if cands and len(set(cands)) > 1 and "?" in note:
+        value = None                           # a question with two prices is not a stated value
+    elif cands:
+        value = cands[0]
+        # "loaned okay, $125 is typical, sell for $249.99" -> the SELL figure is the value
+        sm = re.search(r"(?:SELL\w*|RESALE|PRE-?OWNED|USED VALUE)[^$\d]{0,14}\$?\s*(\d{2,6}(?:,\d{3})*)", n)
+        if sm:
+            value = float(sm.group(1).replace(",", ""))
     qty = None
     m = _QTY.search(n)
     if m:
@@ -134,8 +151,34 @@ def classify(note: str, paid: float) -> dict:
             "over_by": over_by, "qty": qty}
 
 # ── parse a message into annotated flag lines ─────────────────────────────────
+def _detail_note(line: str) -> str | None:
+    """Preston's 11/30 style: the note sits on the bot's DETAIL line, after the italic
+    closes (`_Loan · paid $60 · … · Disc Grinder_ *- pre-owned selling for $120*`), or on
+    its own line under it (` - *pre owned for $20*`). Returns the note or None."""
+    t = line.strip()
+    t = re.sub(r"(\s*<@[^>]+>)+\s*$", "", t)                 # trailing @mention of the store lead
+    t = re.sub(r"\*[_.\s]+$", "*", t)                         # stray "_._" after the bold note
+    m = re.search(r"\*\s*[-–—]?\s*([^*]{2,})\*\s*$", t)          # trailing *bold* segment
+    if m and ("_" in t[: m.start()] or t.startswith("*") or t[:1] in "-–—"):
+        note = m.group(1).strip(" -–—_")
+        if note:
+            return note
+    if t.count("_") >= 2:                                         # text after the italic closes
+        tail = t[t.rfind("_") + 1:].strip(" *-–—")
+        if len(tail) >= 2:
+            return tail
+    if t[:1] in "-–—" or t.startswith("*-") or t.startswith("* -"):
+        note = t.strip(" *-–—_")
+        return note or None
+    return None
+
+
+_DETAIL_RE = re.compile(r"^\s*_?\s*(Buy|Loan|Reloan)\b.*\bpaid\s*\$", re.I)
+
+
 def parse_message(text: str) -> list[dict]:
     out, store = [], None
+    pending = None                       # last flag line seen without a note
     text = (text or "").replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
     for raw in text.splitlines():
         line = raw.strip()
@@ -144,22 +187,36 @@ def parse_message(text: str) -> list[dict]:
         m = STORE_HDR.match(line)
         if m:
             store = m.group("store")
+            pending = None
             continue
         m = BOT_LINE.match(line)
         if not m:
+            # a detail line or a loose "- note" line under a flag line carries the note
+            if pending is not None and (_DETAIL_RE.match(line) or line[:1] in "-–—*"):
+                note = _detail_note(line)
+                if note:
+                    pending["note"] = note
+                    out.append(pending)
+                    pending = None
             continue
         rest = m.group("rest")
         note = None
         nm = NOTE_SPLIT.search(rest)
-        if nm:
+        # A plain " - xxx" tail is a note only if it is bold or written in normal case.
+        # Bravo descriptions are all caps, so "META MODEL QUEST 3 - 128GB" or
+        # "CONNECTICUT VALLEY ARMS - CVA MODEL SCOUT" are description, not a note (2026-11-30).
+        if nm and ("*" in rest[nm.start():] or re.search(r"[a-z]", nm.group("note"))):
             note = nm.group("note").strip()
             rest = rest[: nm.start()].strip()
         desc = rest.strip(" *_").replace("…", "").strip()
+        entry = {"store": store, "kind": m.group("kind"),
+                 "paid": float(m.group("paid").replace(",", "")),
+                 "margin": int(m.group("margin")), "desc_prefix": desc, "note": note}
         if not note:
-            continue                     # a re-posted line with no note carries no feedback
-        out.append({"store": store, "kind": m.group("kind"),
-                    "paid": float(m.group("paid").replace(",", "")),
-                    "margin": int(m.group("margin")), "desc_prefix": desc, "note": note})
+            pending = entry              # the note may follow on the detail line
+            continue
+        pending = None
+        out.append(entry)
     return out
 
 # ── match a line to the real intake row (store + paid + description prefix) ───

@@ -250,6 +250,34 @@ def ensure_startup_pref(p, profile=PROFILE):
 
 
 # ---------- launch ----------
+# 2026-12-04 HIDDEN WINDOWS: Chrome on macOS pulls a window placed at -2400,-2400 back onto a display, so the
+# "parked off-screen" automation windows were popping up on Joshua's screens all day (and coming back 20 s after he
+# closed them). Fix: the automation Chrome is now HIDDEN (Cmd-H style) the moment it starts. These flags keep pages
+# rendering normally while hidden. Only Chrome processes on PROFILE are ever touched, never Joshua's own Chrome.
+HIDE_ARGS = ["--disable-background-timer-throttling", "--disable-backgrounding-occluded-windows",
+             "--disable-renderer-backgrounding"]
+
+
+def hide_pids(pids):
+    """Hide these Chrome processes (macOS app-hide, same as Cmd-H). Best effort, never raises."""
+    n = 0
+    for pid in pids or []:
+        try:
+            r = subprocess.run(["osascript", "-e", 'tell application "System Events" to set visible of '
+                                '(every process whose unix id is %d) to false' % int(pid)],
+                               capture_output=True, text=True, timeout=10)
+            n += r.returncode == 0
+        except Exception:
+            pass
+    return n
+
+
+def hide_profile():
+    """Hide the automation Chrome on PROFILE (main process only)."""
+    pid = main_pid()
+    return hide_pids([pid] if pid else running_pids()[:1])
+
+
 def headless_from_env(*names):
     """True when any of the named env vars is "1" (per-script escape hatch, e.g. NW_HEADLESS)."""
     return any(os.environ.get(n) == "1" for n in names + ("VP_HEADLESS",))
@@ -280,9 +308,14 @@ def launch(p, headless=False, args=(), window_size=None, **kw):
     if window_size:
         a = [x for x in a if not x.startswith("--window-size=")] + ["--window-size=%d,%d" % tuple(window_size)]
     a += [x for x in args if x not in a]
+    if not headless:
+        a += [x for x in HIDE_ARGS if x not in a]
     try:
-        return p.chromium.launch_persistent_context(PROFILE, channel=CHANNEL, headless=headless,
-                                                   ignore_default_args=IGNORE_DEFAULT_ARGS, args=a, **kw)
+        ctx = p.chromium.launch_persistent_context(PROFILE, channel=CHANNEL, headless=headless,
+                                                  ignore_default_args=IGNORE_DEFAULT_ARGS, args=a, **kw)
+        if not headless:
+            hide_profile()
+        return ctx
     except Exception as e:
         # 2026-11-04: 10:28/10:30 launches timed out on 11/3 and 11/4 while a launch at 11:37 worked. Clear any Chrome
         # left holding this profile (never Joshua's own Chrome — matched on this --user-data-dir only), wait, retry once.
@@ -295,8 +328,11 @@ def launch(p, headless=False, args=(), window_size=None, **kw):
                 pass
         wait_closed(timeout=30)
         time.sleep(20)
-        return p.chromium.launch_persistent_context(PROFILE, channel=CHANNEL, headless=headless,
-                                                   ignore_default_args=IGNORE_DEFAULT_ARGS, args=a, **kw)
+        ctx = p.chromium.launch_persistent_context(PROFILE, channel=CHANNEL, headless=headless,
+                                                  ignore_default_args=IGNORE_DEFAULT_ARGS, args=a, **kw)
+        if not headless:
+            hide_profile()
+        return ctx
 
 
 def first_page(ctx):

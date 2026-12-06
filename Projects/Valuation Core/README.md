@@ -6,6 +6,7 @@ Read this before changing any value, age or discount logic in Pawn Walks, Sold M
 Discount Outlier Review.
 
 ## Modules
+- `our_sales.py` (2026-11-30): our realized sold price by model / model line / brand, and diamond-jewelry value by carat band, from the Bravo Warehouse (read-only). First trusted source in the pawn walk. See `Pawn Walks/VALUATION_STANDARD.md`.
 
 | File | What it does | Used by |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 <!-- LIVE-STATE:BEGIN - machine generated, do not hand-edit -->
 
-# LIVE STATE - auto-refreshed 2026-11-29
+# LIVE STATE - auto-refreshed 2026-12-05
 
 This block is regenerated daily from the machine itself. It is the ONLY
 section of this document guaranteed current. If a hand-written section
@@ -17,7 +17,7 @@ below disagrees with this block, THIS BLOCK WINS.
 | Enabled (will fire) | 2 |
 | Registered but disabled | 230 |
 | On disk but never registered | 4 |
-| Recorded skips, last 7d (3-slot queue wait, NOT a usage cap — see SCHEDULED_TASK_RELIABILITY_PLAN.md) | 0 |
+| Recorded skips, last 7d (3-slot queue wait, NOT a usage cap — see SCHEDULED_TASK_RELIABILITY_PLAN.md) | 561 |
 
 ### Enabled tasks
 
@@ -33,6 +33,7 @@ below disagrees with this block, THIS BLOCK WINS.
 |---|---|---|
 | `com.valleypawn.aged-canvas.plist` | installed | YES |
 | `com.valleypawn.ai-reply-audit.plist` | installed | YES |
+| `com.valleypawn.alarm-health-check.plist` | installed | YES |
 | `com.valleypawn.analytics-api-pull.plist` | installed | YES |
 | `com.valleypawn.ask-vp-capture.plist` | installed | YES |
 | `com.valleypawn.ask-vp-verify.plist` | installed | YES |
@@ -51,6 +52,7 @@ below disagrees with this block, THIS BLOCK WINS.
 | `com.valleypawn.bravo-map-oneshot.plist` | installed | YES |
 | `com.valleypawn.bravo-relaunch.plist` | installed | YES |
 | `com.valleypawn.bravo-user-audit.plist` | installed | YES |
+| `com.valleypawn.bravo-vm-window.plist` | installed | YES |
 | `com.valleypawn.brevo-attr-sync.plist` | installed | YES |
 | `com.valleypawn.brevo-draft-guard.plist` | installed | YES |
 | `com.valleypawn.brevo-engaged-v2.plist` | installed | YES |
@@ -116,6 +118,7 @@ below disagrees with this block, THIS BLOCK WINS.
 | `com.valleypawn.ebay-takedown-watch.plist` | installed | YES |
 | `com.valleypawn.ebay-weekly-rankings.plist` | installed | YES |
 | `com.valleypawn.email-analytics-weekly.plist` | installed | YES |
+| `com.valleypawn.email-reactivation-sweep.plist` | installed | YES |
 | `com.valleypawn.email-test-loop-apply.plist` | installed | YES |
 | `com.valleypawn.email-test-loop-grade.plist` | installed | YES |
 | `com.valleypawn.employee-canvas.plist` | installed | YES |
@@ -142,15 +145,18 @@ below disagrees with this block, THIS BLOCK WINS.
 | `com.valleypawn.gold-silver-monthly.plist` | installed | YES |
 | `com.valleypawn.guesty-pull.plist` | installed | YES |
 | `com.valleypawn.gun-audit-monthly.plist` | installed | YES |
+| `com.valleypawn.gusto-session-keeper.plist` | installed | YES |
 | `com.valleypawn.hae-ingest.plist` | installed | YES |
 | `com.valleypawn.health-episode.plist` | installed | YES |
 | `com.valleypawn.health-intake.plist` | installed | YES |
 | `com.valleypawn.health-weekly-digest.plist` | installed | YES |
 | `com.valleypawn.hiring-autopost.plist` | installed | YES |
 | `com.valleypawn.hr-policy-sync.plist` | installed | YES |
+| `com.valleypawn.icloud-keep-local.plist` | installed | YES |
 | `com.valleypawn.icloud-mail-mirror.plist` | installed | YES |
 | `com.valleypawn.instock-nightly.plist` | installed | YES |
 | `com.valleypawn.intake-backfill.plist` | installed | YES |
+| `com.valleypawn.integrations-registry.plist` | installed | YES |
 | `com.valleypawn.items-to-price.plist` | installed | YES |
 | `com.valleypawn.ivr-app-link-text.plist` | installed | YES |
 | `com.valleypawn.jewelry-catchup.plist` | installed | YES |
@@ -187,6 +193,7 @@ below disagrees with this block, THIS BLOCK WINS.
 | `com.valleypawn.nics-monthly.plist` | installed | YES |
 | `com.valleypawn.nics-weekly-mtd.plist` | installed | YES |
 | `com.valleypawn.northwest-check.plist` | installed | YES |
+| `com.valleypawn.oneclick-shadow.plist` | installed | YES |
 | `com.valleypawn.online-store-audit.plist` | installed | YES |
 | `com.valleypawn.open-items-groom.plist` | installed | YES |
 | `com.valleypawn.oura-import-check.plist` | installed | YES |
@@ -222,6 +229,7 @@ below disagrees with this block, THIS BLOCK WINS.
 | `com.valleypawn.storetraffic-nightly.plist` | installed | YES |
 | `com.valleypawn.storetraffic-roanoke.plist` | installed | YES |
 | `com.valleypawn.storetraffic-waynesboro.plist` | installed | YES |
+| `com.valleypawn.stuck-alert.plist` | installed | YES |
 | `com.valleypawn.supply-approvals.plist` | installed | YES |
 | `com.valleypawn.supply-deliveries.plist` | installed | YES |
 | `com.valleypawn.supply-firstweek.plist` | installed | YES |
@@ -233,11 +241,17 @@ below disagrees with this block, THIS BLOCK WINS.
 | `com.valleypawn.usearch-msgs.plist` | installed | YES |
 | `com.valleypawn.usearch-refresh.plist` | installed | YES |
 | `com.valleypawn.usearch-verify.plist` | installed | YES |
+| `com.valleypawn.vortex-daily.plist` | installed | YES |
+| `com.valleypawn.vortex-ebay.plist` | installed | YES |
+| `com.valleypawn.vortex-fleet.plist` | installed | YES |
+| `com.valleypawn.vortex-live.plist` | installed | YES |
+| `com.valleypawn.vp-dashboard.plist` | installed | YES |
 | `com.valleypawn.vsp-fee-pay.plist` | installed | YES |
 | `com.valleypawn.website-deals.plist` | installed | YES |
 | `com.valleypawn.website-health-audit.plist` | installed | YES |
 | `com.valleypawn.website-trend-refresh.plist` | installed | YES |
 | `com.valleypawn.weekly-analytics-summary.plist` | installed | YES |
+| `com.valleypawn.weekly-call-email.plist` | installed | YES |
 | `com.valleypawn.wh-backfill.plist` | installed | YES |
 | `com.valleypawn.winback-texts.plist` | installed | YES |
 | `com.valleypawn.zoom-missed-alert.plist` | installed | YES |
@@ -260,46 +274,46 @@ below disagrees with this block, THIS BLOCK WINS.
 
 | Last touched | Project | Status file |
 |---|---|---|
-| 2026-11-29 | Valley Pawn OS | - |
-| 2026-11-29 | Unified Search | - |
-| 2026-11-29 | Quickbooks Set UP | - |
-| 2026-11-29 | Loan Reminder Texts | STATUS.md |
-| 2026-11-29 | Life OS | - |
-| 2026-11-29 | Compliance | - |
-| 2026-11-29 | Business Dashboard Website | - |
-| 2026-11-29 | Business Continuity | - |
-| 2026-11-29 | Bravo Warehouse | STATUS.md |
-| 2026-11-29 | Bravo Data Extraction | STATUS.md |
-| 2026-11-28 | eBay | - |
-| 2026-11-28 | Zoom Call Pipeline | - |
-| 2026-11-28 | Website | - |
-| 2026-11-28 | Valuation Core | README.md |
-| 2026-11-28 | Training Program | STATUS.md |
-| 2026-11-28 | Store Conduct Watch | STATUS.md |
-| 2026-11-28 | Sold Margin Review | STATUS.md |
-| 2026-11-28 | Seasonal Campaigns | STATUS.md |
-| 2026-11-28 | Refine Social Media | - |
-| 2026-11-28 | Preston Knowledge Base | - |
-| 2026-11-28 | Precious Metals Settlements | - |
-| 2026-11-28 | Pawn Walks | STATUS.md |
-| 2026-11-28 | Listing Management | STATUS.md |
-| 2026-11-28 | Jewelry Count Reconciliation | STATUS.md |
-| 2026-11-28 | Human Resources | - |
-| 2026-11-28 | Health Optimization | STATUS.md |
-| 2026-11-28 | Discount Outlier Review | STATUS.md |
-| 2026-11-28 | Daily Funds Verification | - |
-| 2026-11-27 | Email Refinement | - |
-| 2026-11-27 | Ai Optimized Marketing | - |
-| 2026-11-25 | Valley Pawn Studios | STATUS.md |
-| 2026-11-24 | eBay Customer Campaign | - |
-| 2026-11-23 | New Store - St Augustine | STATUS.md |
-| 2026-11-23 | Gold and Silver Markeitng | - |
-| 2026-11-23 | Communcations | - |
-| 2026-11-23 | Call Analysis | - |
-| 2026-11-23 | Bonus Program | - |
-| 2026-11-23 | Ask Valley Pawn | STATUS.md |
-| 2026-11-22 | Knowledge Harvest | - |
-| 2026-11-21 | Short Term Rental Optimization | - |
+| 2026-12-05 | Valley Pawn OS | - |
+| 2026-12-05 | Unified Search | - |
+| 2026-12-05 | Quickbooks Set UP | - |
+| 2026-12-05 | Loan Reminder Texts | STATUS.md |
+| 2026-12-05 | Life OS | - |
+| 2026-12-05 | Bravo Warehouse | STATUS.md |
+| 2026-12-05 | Bravo Data Extraction | STATUS.md |
+| 2026-12-04 | eBay | - |
+| 2026-12-04 | Zoom Call Pipeline | - |
+| 2026-12-04 | Website | - |
+| 2026-12-04 | Valuation Core | README.md |
+| 2026-12-04 | Valley Pawn Studios | STATUS.md |
+| 2026-12-04 | Store Conduct Watch | STATUS.md |
+| 2026-12-04 | Sold Margin Review | STATUS.md |
+| 2026-12-04 | Seasonal Campaigns | STATUS.md |
+| 2026-12-04 | Refine Social Media | - |
+| 2026-12-04 | Preston Knowledge Base | - |
+| 2026-12-04 | Precious Metals Settlements | - |
+| 2026-12-04 | Pawn Walks | STATUS.md |
+| 2026-12-04 | Listing Management | STATUS.md |
+| 2026-12-04 | Jewelry Count Reconciliation | STATUS.md |
+| 2026-12-04 | Human Resources | - |
+| 2026-12-04 | Health Optimization | STATUS.md |
+| 2026-12-04 | Email Refinement | - |
+| 2026-12-04 | Discount Outlier Review | STATUS.md |
+| 2026-12-04 | Daily Funds Verification | - |
+| 2026-12-04 | Compliance | - |
+| 2026-12-04 | Communcations | - |
+| 2026-12-04 | Business Dashboard Website | - |
+| 2026-12-04 | Business Continuity | - |
+| 2026-12-04 | Ask Valley Pawn | STATUS.md |
+| 2026-12-03 | Short Term Rental Optimization | - |
+| 2026-12-03 | Sales Tax | STATUS.md |
+| 2026-12-03 | MobilePawn Participation | README.md |
+| 2026-12-03 | Claude outputs | - |
+| 2026-12-03 | Ai Optimized Marketing | - |
+| 2026-12-03 | 844 Cypress Mold Claim | - |
+| 2026-12-02 | Bonus Program | - |
+| 2026-11-30 | _scratch | - |
+| 2026-11-30 | Training Program | STATUS.md |
 
 <!-- LIVE-STATE:END -->
 
@@ -1122,6 +1136,7 @@ Current build order, subject to Joshua's redirects.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-12-01 | Monthly capability drift audit run (7th consecutive month). `list_skills` returned 97 skills (up from 80 on 2026-11-01) — no individually-new names identified beyond bundle-level tracking (Section 13 doesn't freeze per-skill names by design). `list_plugins` unchanged at 2 of 16 documented marketplaces (`slack-by-salesforce`, `cowork-plugin-management`) — same persistent visibility quirk, not treated as removal. 4 connector changes to Section 13.A: **Trivago** (new, connected), **PocketSmith Complete Access** (already in live use by `payment-verification`/the locality-tax monitor, just never tabled — added retroactively), **Zapier** (new, `connect_incomplete`), **HealthEx** (new, `connect_incomplete`, likely Domain 3). **BrightLocal** flipped from "confirmed live" (11-01) to `needs_reconnect`/`connected:false` — dated note added, row kept (Rule 4). Scheduled tasks: live `list_triggers` shows 365 total (125 recurring: 60 enabled/65 disabled; 240 one-shot: 11 enabled/229 disabled) vs the LIVE-STATE block's disk-scan count of 232 registered/2 enabled — the same generator blind spot flagged 2026-11-01, now visibly wider (not fixed — additive-only, Rule 4). Found 15 new recurring cloud triggers created 2026-11-02 through 2026-11-30 with no documentation anywhere (see 2026-12-01 addendum table) — registered additively. Also flagged, not fixed: a duplicate pair of "Scrap gold: create next month's buckets (15th)" triggers (one enabled, one disabled, created 90 seconds apart 2026-11-18) worth a dedup check; and a live/disk mismatch on `northwest-registered-agent-daily-check` (LIVE-STATE's disk scan shows it enabled, the cloud `list_triggers` copy named "Northwest registered agent daily check" shows `enabled:false`) — consistent with the known dual-system (cloud trigger vs native/disk) migration pattern, not treated as new drift. `#claude-notifications` reconfirmed not to exist (7th time, `slack_search_channels` zero results) — posted to Joshua's DM again. No skill delta staged. | Scheduled `monthly-capability-drift-audit`, autonomous run. |
 | 2026-11-01 | Monthly capability drift audit run (6th consecutive month). Live counts diverge sharply from 2026-10-01 (120 enabled cloud tasks -> 2) because of the already-planned, already-documented wave-3 native-migration switchover (`fleet/SWITCHOVER_2026-11.md`, pre-flighted 2026-10-22) — confirmed intentional via CHANGELOG + SWITCHOVER doc, not treated as drift or a failure. Found the LIVE-STATE block's "Enabled: 2" undercounts live reality: a direct `list_triggers` query found at least 3 more enabled *recurring* cloud triggers the generator doesn't see (`Social outbound engagement (daily)`, `Social campaign scorecard`, `MapQuest Dixie Pawn removal (weekly until gone)` — all created 2026-10-22/31 directly via API, no local SKILL.md folder) plus 10+ one-shot switchover-verification reminders; registered the 3 recurring ones additively (see 2026-11-01 addendum), flagged the generator blind spot for awareness (not fixed — out of scope, additive-only). `list_skills` returned real data for the first time in 5 runs (80 skills, all already covered by the existing Section 3/addendum bundle-level tracking — no new names). `list_plugins` still unconfirmed: showed only 2 of 16 documented marketplaces (down from 3 last month) — not treated as removal (Rule 4), same visibility quirk. 5 connector changes to Section 13.A: HeyGen (new), Apple Mail native MCP (new, distinct from the texting-and-icloud-mail skill), BrightLocal (confirmed live), Turo identity resolved (needs_reconnect, purpose still unclear), PubMed (new, likely Domain 3 bleed-through). No skill delta staged. Posted to Joshua's DM (`#claude-notifications` confirmed not to exist, 6th time). | Scheduled `monthly-capability-drift-audit`, autonomous run. |
 | 2026-10-01 | Monthly capability drift audit run. LIVE-STATE block (223 task folders / 220 registered / 120 enabled) is current as of today via `business-os-daily-refresh` — that automation now absorbs the task-count tracking. This audit's marginal find: 58 of the 123 currently-enabled scheduled tasks were not named anywhere in the document body outside the auto-generated block (see 2026-10-01 addendum table) — registered additively. `list_skills`/`list_plugins`/`list_connectors` returned empty a 4th consecutive month (now the established pattern for this session type); cross-checked against the session's own visible skill/plugin/connector catalog instead. 19 new individual skill names found (all covered at the `anthropic-skills` bundle level, no table edit needed) incl. a likely rename: `setup-cowork` → `setup-claude`. Plugin catalog this session showed only 3 of the 16 documented marketplaces — flagged as unconfirmed (same unresolved visibility quirk as prior months), nothing removed. One previously-undocumented connector surfaced (a vehicle-search MCP) — flagged, purpose unclear, not added to Section 13.A. No skill delta staged. Posted to Joshua's DM (`#claude-notifications` still doesn't exist, confirmed again). | Scheduled `monthly-capability-drift-audit`, autonomous run. |
 | 2026-09-06 | Root-caused the Monday per-store cell failures (stranded Bravo UI / login-screen drop, no per-cell retry existed) and shipped `monday-bravo-cell-gapfill` + `bin/monday_gapfill_runner.py`. Confirmed the Rule 16/18 side was already closed by Completeness Gate v2 (2026-08-31) — no compile edit made. | Joshua: "fix what you can fix" — partial weekly ops posts found during the publications audit. |
@@ -1484,9 +1499,13 @@ on 2026-06-10 and why `weekly-timekeeping-analysis` is a migration candidate —
 | **MCP Registry** | Discover + suggest new connectors | Use when a task implies an app we may not have yet |
 | **HeyGen** | AI avatar/video generation | **NEW 2026-11-01** — surfaced in live `mcp_connections` on 2 live scheduled triggers (`Social outbound engagement (daily)`, `Social campaign scorecard`); not referenced by any documented task/skill yet. Flagged for awareness, not built on. |
 | **Apple Mail** (native MCP) | Read/send via Apple Mail | **NEW 2026-11-01** — distinct from the `texting-and-icloud-mail` skill's desktop-bridge approach; now also surfaces as its own native MCP connector in live `mcp_connections`. Overlap with the skill not reconciled this run — flagged. |
-| **BrightLocal** | Local-SEO / listings API (locations, rankings) | **CONFIRMED LIVE 2026-11-01** — CHANGELOG previously noted a trial API key + a remote-MCP option ("the long-term route for Claude sessions"); now surfaces in live `mcp_connections`, so treated as connected. |
+| **BrightLocal** | Local-SEO / listings API (locations, rankings) | **CONFIRMED LIVE 2026-11-01** — CHANGELOG previously noted a trial API key + a remote-MCP option ("the long-term route for Claude sessions"); now surfaces in live `mcp_connections`, so treated as connected. **UPDATE 2026-12-01:** live `ListConnectors` now shows `installState: needs_reconnect`, `connected:false` (session lapsed again) — flagged, not removed; re-check next month. |
 | **Turo** | Car-rental search (`search_vehicles`) | Resolves the 2026-10-01 "vehicle-search MCP, purpose unclear" flag — identity confirmed via `SearchMcpRegistry` this run. `installState: needs_reconnect` (session expired), `connected:false`. Purpose for Valley Pawn / Bald Rock / personal still unclear — flagged, not reconnected or removed. |
 | **PubMed** | Biomedical literature search | **NEW 2026-11-01** — surfaced in live `mcp_connections`. No tie to Valley Pawn or Real Estate found; most likely Domain 3 (Personal / Health Optimization) tooling bleeding into the shared connector list. Flagged for awareness only. |
+| **Trivago** | Hotel/accommodation metasearch | **NEW 2026-12-01** — surfaced live (`installState: connected`, `enabledInChat: true`). No tie to any of the 3 domains found this run (possibly personal travel). Flagged for awareness only, not built on. |
+| **PocketSmith Complete Access** | Bank-feed transaction search/categorization, budgets, cashflow | **NEW TO SECTION 13.A 2026-12-01** — already in live use by the `payment-verification` skill and the `locality-tax-reply-monitor` trigger (Wells Fargo Business Checking ...2797), just never had a row here. Documenting retroactively, no behavior change. |
+| **Zapier** | Cross-app automation (9,000+ apps) | **NEW 2026-12-01** — surfaced live but `installState: connect_incomplete`, `connected:false`. Not usable yet. Flagged for awareness only. |
+| **HealthEx** | Health records connector | **NEW 2026-12-01** — surfaced live but `installState: connect_incomplete`, `connected:false`. Likely Domain 3 (Personal/Health) tooling, not Valley Pawn. Flagged for awareness only, not usable yet. |
 
 ### B. Local / desktop control MCPs
 **Control your Mac** (`osascript` — required for the Bravo pipeline folder, which is outside the
@@ -1939,5 +1958,57 @@ Also live: ~10+ one-shot persistent-session reminders (`Verify Nov 1/2/3 runs`, 
 ### `#claude-notifications` — confirmed (6th time) not to exist
 
 Re-checked via `slack_search_channels` (public + private, including archived) — zero results, same as every run since 2026-07-26. Posted this month's summary to Joshua's DM, same as the last 5 runs. Still recommend Joshua pick one: create the channel, or have a future session permanently repoint this task's `prompt`/destination to DM via `update_trigger`.
+
+**Skill delta staged:** No — nothing this run required an `enterprise-map` or `valley-pawn-context` patch.
+
+## 2026-12-01 ADDENDUM — Monthly Capability Drift Audit
+
+_Autonomous run of `monthly-capability-drift-audit` (7th consecutive month). Additive registration only — no existing rows modified or removed; BrightLocal got a dated note, not a deletion._
+
+### Skills, plugins — count drift only, no table edit needed
+
+`ListSkills` returned **97 real results** this run, up from 80 on 2026-11-01. Section 13 deliberately does not freeze individual skill names (too volatile — see Section 13.E), and all 97 names match this session's own live skill catalog, so no specific "new" name could be isolated against last month's un-itemized 80. Trend noted for awareness only. `ListPlugins` returned the same **2 of 16** documented marketplaces as last month (`slack-by-salesforce`, `cowork-plugin-management`) — unchanged, same long-standing visibility quirk (Rule 4: not evidence of removal).
+
+### Connectors — 4 additive rows to Section 13.A, 1 dated note
+
+- **Trivago** (NEW) — hotel/accommodation metasearch; live, connected, `enabledInChat:true`. No tie to any of the 3 domains found; flagged for awareness only.
+- **PocketSmith Complete Access** (NEW TO THE TABLE, not new in reality) — already actively used by the `payment-verification` skill and by the `Locality tax reply monitor (5 stores)` cloud trigger (Wells Fargo Business Checking ...2797) — it had simply never been given a Section 13.A row. Added retroactively; no behavior change.
+- **Zapier** (NEW) — `installState: connect_incomplete`, not usable yet. Flagged for awareness only.
+- **HealthEx** (NEW) — `installState: connect_incomplete`, likely Domain 3 (Personal/Health) tooling bleeding into the shared account-level connector list, same pattern as PubMed last month. Not usable yet.
+- **BrightLocal** (UPDATE) — flipped from "confirmed live" (2026-11-01) to `installState: needs_reconnect`, `connected:false`. Session lapsed again. Dated note added to the existing row; row itself kept per Rule 4.
+
+### Scheduled tasks — the live/disk gap is widening, and 15 new recurring triggers found undocumented
+
+**The LIVE-STATE generator blind spot, flagged 2026-11-01, is now visibly wider.** The disk-scan-based LIVE-STATE block (top of this document) reports 236 task folders / 232 registered / **2 enabled**. A direct `list_triggers` query against the account-level trigger API (paginated in full, `has_more:false` confirmed) shows **365 total scheduled tasks**: **125 recurring** (cron-driven: 60 enabled / 65 disabled) and **240 one-shot** (self-expiring reminders/follow-ups: 11 still enabled / 229 already fired or expired). That is **60 live-enabled recurring cloud tasks**, not 2 — the same root cause as last month (the generator only scans on-disk `Scheduled/<id>/SKILL.md` folders and never queries the account's own trigger API), just a larger gap now that more tasks are being created directly via `meta_mcp`/API without a local folder. Not fixed this run — `bin/refresh_live_state.py` is hardened infra and out of scope for a documentation-sync pass (Rule 4); flagged again for a future session's attention.
+
+**15 new recurring cloud triggers found live, created 2026-11-02 through 2026-11-30, with no mention anywhere in this document** (beyond the 3 already registered in the 2026-11-01 addendum — `Social outbound engagement (daily)`, `Social campaign scorecard`, `MapQuest Dixie Pawn removal (weekly until gone)` — which are NOT re-listed here). Registering additively:
+
+| Task | Cadence (ET) | Trigger ID | Created | Enabled |
+|---|---|---|---|---|
+| Academy training brief (Mondays) | Mon 9:47 AM | trig_01GkZ6QBudfdPwChEpnemoZj | 2026-11-30 | Yes |
+| Le Cache wine cabinet deal watch | Daily 8:13 AM, Nov 22–30 only (self-limiting, personal) | trig_01MJT2zGjJY7ViBUDVANF5BZ | 2026-11-21 | Yes |
+| Locality tax reply monitor (5 stores) | Weekdays 10:43/1:43/4:43 PM | trig_019WcfEtsFHLdYft7Cvkq5vU | 2026-11-19 | Yes |
+| Apple Maps insights loop (weekly) | Tue 2:41 PM | trig_01R8o8iHb1ikAdufeZ9pmrh9 | 2026-11-19 | Yes |
+| Bald Rock Facebook post queue | 1st & 15th, 2:43 PM | trig_01LXkazZy32SUjDV4TNNB9BV | 2026-11-19 | Yes |
+| Scrap gold: create next month's buckets (15th) | Monthly, 15th 6:12 PM | trig_01U4rmL43M6WKa8PPBdkm76Y | 2026-11-18 | Yes |
+| Scrap gold: create next month's buckets (15th) [duplicate name/cron, created ~90s earlier] | Monthly, 15th 6:12 PM | trig_019QXwRTTYyhoPkYDhiypK23 | 2026-11-18 | No (disabled) |
+| Listings fix loop (daily) | Mon–Sat 3:37 PM | trig_01T17QgG6C4C3mQ7wng4vb9B | 2026-11-17 | Yes |
+| Monthly Policy Update — Preston review & approval | 1st & 8th, 7:52 AM | trig_01WiASc2qGnnSeBM83KJXpqd | 2026-11-17 | No (disabled) |
+| Daily STR deal scan | Daily 7:17 AM | trig_01777ArCrd5jGbBji8cQryda | 2026-11-17 | Yes |
+| Bald Rock weekly pricing & marketing review | Mon 1:17 PM | trig_01VXKQHxNgkQdYqXqEC649ZU | 2026-11-12 | Yes |
+| STR rental-numbers reply tracker | Daily 1:23 PM & 7:23 PM | trig_01U4VTjnsJHbMZyyJuXpHoqF | 2026-11-12 | Yes |
+| Cloud task export (nightly) | Daily 2:37 AM | trig_01UC8wYz2cEbJ5WP2eRSpkjH | 2026-11-09 | Yes |
+| Bald Rock off-season pricing guard | Mon & Thu 8:54 AM | trig_011qxtUvomxsTLQkzJBUYywX | 2026-11-07 | No (disabled) |
+| Community queue reminder (daily) | Daily 1:23 PM | trig_01WxwtSxAk4vTdv3faMs7sMo | 2026-11-02 | Yes |
+
+Flagged, not acted on (out of scope for a doc-sync pass, Rule 4/Rule 17):
+- **Duplicate pair** — two identically-named "Scrap gold: create next month's buckets (15th)" triggers created ~90 seconds apart on 2026-11-18; the later one (enabled) likely superseded the first (now disabled), but both still exist. Worth a dedup check by a future session with write access to triggers.
+- **`northwest-registered-agent-daily-check` live/disk mismatch** — the LIVE-STATE block's disk scan lists it as one of only 2 "enabled (will fire)" tasks, while the cloud `list_triggers` copy ("Northwest registered agent daily check", trig_01KpsKHMBUSfTZ4hzZSyNJB9) shows `enabled:false`. Consistent with the same cloud-to-native migration pattern already documented elsewhere in this file (a task absent/disabled in one layer because it moved to the other) — not treated as new drift, just noted so a future session doesn't re-diagnose it as broken.
+
+One-shot reminders (240 total, 11 still active) are, by definition, self-expiring follow-ups tied to specific in-flight work (bookings, verification checks, one-time watches) — not individually tabled here, consistent with the 2026-11-01 precedent.
+
+### `#claude-notifications` — confirmed (7th time) not to exist
+
+Re-checked via `slack_search_channels` (public + private, including archived) — zero results, same as every run since 2026-07-26. Posted this month's summary to Joshua's DM, same as the last 6 runs.
 
 **Skill delta staged:** No — nothing this run required an `enterprise-map` or `valley-pawn-context` patch.

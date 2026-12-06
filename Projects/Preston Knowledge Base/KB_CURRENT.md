@@ -1,6 +1,6 @@
 # VALLEY PAWN OPS AGENT - KNOWLEDGE BASE (Preston Peters' operational knowledge)
 
-AUTO-GENERATED 2026-11-28 22:12 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
+AUTO-GENERATED 2026-12-04 22:11 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
 To change an entry, edit verified.json (status/correction) and rebuild.
 
 Full Circle Finance Inc DBA Valley Pawn - 5 Virginia stores (Culpeper, Waynesboro,
@@ -311,6 +311,12 @@ Anything jewelry that passes the magnet test you want to look at markings and so
 All coins and bullion need to be tested by magnet, weight, and sigma tester."
 SOURCE: #general (C03BETSS669) | 2024-05-17 | https://valleypawnworkspace.slack.com/archives/C03BETSS669/p1715975067236279
 id: testing-protocol-precious-me-6f888d88
+
+### [MEDIUM] acid-testing-rope-chains
+RULE: Rope chains are usually not a problem for acid testing because there is no fake core to worry about.
+PRESTON SAID: "Ropes like that are not usually a problem with acid testing. (No fake core to worry about)"
+SOURCE: #deal-questions (Preston Peters, Operations Manager) | 2026-11-30 | https://valleypawnworkspace.slack.com/archives/C03BWGT5F5X/p1796077596472009
+id: acid-testing-rope-chains-cadebe21
 
 ### [MEDIUM] coins-testing-required
 RULE: Gold coins must be tested with the tester even when the store "normally just goes off gold weight"; Preston pushes back on weight-only valuation of unfamiliar foreign gold coins.
@@ -715,6 +721,13 @@ SOURCE: #pepper-funds (C03BLHFJ3KN) | 2025-11-06 | https://valleypawnworkspace.s
 PRESTON'S CORRECTION (2026-11-09): Preston 11/9/26: quick-flipping to the coin shop is NOT a standard practice — it is done case by case, only with agreement from both Preston and Joshua.
 id: buyer-network-coin-shop-bf15f8d3
 
+### [VERIFIED] coins-bullion-category-and-tax
+RULE: Coins and bullion are written up in Bravo under General Merchandise (not jewelry) and entered by piece, because that makes them sales-tax exempt; writing them up as jewelry makes them all taxed. They do not go through the precious-metals weight-entry process that jewelry does.
+PRESTON SAID: "I don't think so. The system is setup to better take in that inventory by piece and they are tax exempt that way. If we do it by jewelry it is all taxed."
+SOURCE: DM Joshua<->Preston (D03C7RBGY56) | 2026-06-09 | https://valleypawnworkspace.slack.com/archives/D03C7RBGY56/p1781018514555629
+PRESTON'S CORRECTION (2026-11-30): qty medium men's (5 black, 5 Dark blue)
+id: coins-bullion-category-and-t-9ccc0234
+
 ### [HIGH] coins-bravo-skus
 RULE: Silver coins are taken in and priced under fixed bucket SKUs so prices don't have to be manually re-set as spot moves: 8003 dimes, 8005 quarters, 8006 peace dollars, 8007 Morgan dollars, 8008 half dollars.
 PRESTON SAID: "I have adjusted prices for the bucket skus for the silver coins. (Dimes, half dollar, quarters, Morgan and silver peace dollars) please make sure we are using these skus on the coins so we don't have to constantly reprice the silver as prices are rapidly changing. The skus are:
@@ -726,12 +739,6 @@ PRESTON SAID: "I have adjusted prices for the bucket skus for the silver coins. 
 8008 - half dollars"
 SOURCE: #general (C03BETSS669) | 2025-10-13 | https://valleypawnworkspace.slack.com/archives/C03BETSS669/p1760370534980789
 id: coins-bravo-skus-439f9e6d
-
-### [HIGH] coins-bullion-category-and-tax
-RULE: Coins and bullion are written up in Bravo under General Merchandise (not jewelry) and entered by piece, because that makes them sales-tax exempt; writing them up as jewelry makes them all taxed. They do not go through the precious-metals weight-entry process that jewelry does.
-PRESTON SAID: "I don't think so. The system is setup to better take in that inventory by piece and they are tax exempt that way. If we do it by jewelry it is all taxed."
-SOURCE: DM Joshua<->Preston (D03C7RBGY56) | 2026-06-09 | https://valleypawnworkspace.slack.com/archives/D03C7RBGY56/p1781018514555629
-id: coins-bullion-category-and-t-9ccc0234
 
 ### [HIGH] coins-bullion-category-and-tax
 RULE: Weights are entered on every precious-metals transaction — but coins and bullion are the exception and do not go through that.
@@ -1292,6 +1299,13 @@ SOURCE: #general | 2024-03-21 | https://valleypawnworkspace.slack.com/archives/C
 PRESTON'S CORRECTION (2026-11-09): Preston 11/9/26: yes — any return item should be processed right away and either put back on the sales floor for resale or placed in the Broken category for write-off.
 id: broken-returns-location-be0165a0
 
+### [VERIFIED] call-out-procedure
+RULE: Employees calling out must phone Preston directly at least 2 hours before their shift. If something prevents that, they must call as soon as they are able.
+PRESTON SAID: "Everyone, if you are calling out, you need to physically call me at <tel:540-202-4200|540-202-4200> and tell me you will be out at least 2 hours before you are expected to be at work. If there is a situation that prevents that then you need to call me as soon as you are able to."
+SOURCE: #preston-goldilocks (Preston Peters, Operations Manager) | 2026-11-23 | https://valleypawnworkspace.slack.com/archives/C0BGXSTT4TY/p1795463474632929?thread_ts=1795463474.632929&cid=C0BGXSTT4TY
+PRESTON'S CORRECTION (2026-11-30): qty 2xl men's (black)
+id: call-out-procedure-289787c3
+
 ### [HIGH] broken-location-unsellable-returns
 RULE: Returned items that cannot be sold go in the Bravo location "Broken," priced at cost. Stage them in a designated back area until inventory, then write them off and dispose of them.
 PRESTON SAID: "I have created a new location "Broken" for return items that cannot be sold. Please price these items at cost and designate an area for them in the back until we do inventory to write them off and dispose of them."
@@ -1303,12 +1317,6 @@ RULE: Never pay full value on a C-condition item even to build goodwill with a n
 PRESTON SAID: "Still can't pay full value on a C good item. Make a $10 offer and explain what we can pay more for. No other shop is going to make him an offer on it."
 SOURCE: #loans-and-buys | 2023-12-16 | https://valleypawnworkspace.slack.com/archives/C03GBDKSLRE/p1702738077350329
 id: c-grade-goods-ten-dollar-off-8065cb7e
-
-### [HIGH] call-out-procedure
-RULE: Employees calling out must phone Preston directly at least 2 hours before their shift. If something prevents that, they must call as soon as they are able.
-PRESTON SAID: "Everyone, if you are calling out, you need to physically call me at <tel:540-202-4200|540-202-4200> and tell me you will be out at least 2 hours before you are expected to be at work. If there is a situation that prevents that then you need to call me as soon as you are able to."
-SOURCE: #preston-goldilocks (Preston Peters, Operations Manager) | 2026-11-23 | https://valleypawnworkspace.slack.com/archives/C0BGXSTT4TY/p1795463474632929?thread_ts=1795463474.632929&cid=C0BGXSTT4TY
-id: call-out-procedure-289787c3
 
 ### [HIGH] cant-test-dont-take
 RULE: Hard policy — if we can't test an item, we don't take it. If you want the item, find a way to test it.
@@ -1414,6 +1422,12 @@ Key factors for loans that default
 • Contract closing (Closing a contract properly sets expectations and makes it real)"
 SOURCE: #loans-and-buys | 2023-11-10 | https://valleypawnworkspace.slack.com/archives/C03GBDKSLRE/p1699632000628529
 id: default-drivers-checklist-6ed5b920
+
+### [HIGH] discount-ask-why-sell-low
+RULE: Before discounting an item below its value, always ask why it needs to sell that low. Consider the item's condition when answering.
+PRESTON SAID: "the question you should always ask yourself is why do we need You need to sell it for that low if it's worth X."
+SOURCE: zoom-call:1aa009efa72d41b5a34b232f5c555941 | 2026-11-30 | UNK Walker Tapley
+id: discount-ask-why-sell-low-0efb587b
 
 ### [HIGH] dont-negotiate-with-yourself
 RULE: Never counter yourself. When a customer asks "what can you do," respond by asking where they want to be or what they were looking to get.
@@ -1857,6 +1871,20 @@ PRESTON SAID: "2. Refund policy is 30 days warranty - first 7 days cash back, af
 SOURCE: DM Joshua<->Preston | 2026-07-14 | https://valleypawnworkspace.slack.com/archives/D03C7RBGY56/p1784039155417799
 id: refund-and-warranty-policy-2e0df63d
 
+### [HIGH] retail-discount-guidelines-by-age
+RULE: Discount retail items by age: up to 30 days 10%, 31–60 days 15%, 61–90 days 20%, 91–180 days 30%, 181–365 days 40%, over a year 50%. Discounts over 30% need manager approval, and discounts over 40% need Preston's approval.
+PRESTON SAID: "Please follow discount guidelines on items by age. 
+
+• *Up to 30 days:* 10%
+• *31–60 days:* 15%
+• *61–90 days:* 20%
+• *91–180 days:* 30%
+• *181–365 days:* 40%
+• *Over a year:* 50%
+Anything over 30% needs manager approval, anything over 40% will need my approval."
+SOURCE: #general (Preston Peters, Operations Manager) | 2026-11-30 | https://valleypawnworkspace.slack.com/archives/C03BETSS669/p1796052149044309
+id: retail-discount-guidelines-b-b95386cf
+
 ### [HIGH] returns-broken-location
 RULE: Returned items that can't be sold go in the Bravo location "Broken", priced at cost. Keep them in a designated back area until inventory, then write them off and dispose of them.
 PRESTON SAID: "I have created a new location "Broken" for return items that cannot be sold. Please price these items at cost and designate an area for them in the back until we do inventory to write them off and dispose of them."
@@ -2057,6 +2085,12 @@ PRESTON SAID: "I need you to verbally say, you won't be in or calling out."
 SOURCE: zoom-call:aebe1af2b4a541ddbf5669fe7f782d67 | 2026-10-12 | UNK Walker Tapley
 id: call-out-verbal-notice-requi-e3db6993
 
+### [MEDIUM] camera-power-no-extension-cords
+RULE: Fire code does not allow an extension cord to power a camera. Use a long power strip or surge protector instead.
+PRESTON SAID: "Well, fire fire code can't be an extension cord. It has to be a long power strip."
+SOURCE: zoom-call:7ab2683640364b0bbe78c9cecd5c4c16 | 2026-11-30 | UNK Uriah Tiglao
+id: camera-power-no-extension-co-f88e61fd
+
 ### [MEDIUM] card-reader-errors-open-ticket
 RULE: Don't just push transactions through a faulty card reader. Treat it as a problem to fix by opening a support ticket, and capture the error details for it.
 PRESTON SAID: "But it sounds like we're just trying to push stuff through. That's not like fixing it rather. So we got a probably open a ticket or something."
@@ -2087,6 +2121,12 @@ PRESTON SAID: "now if you have a weird transaction you should be looking at that
 SOURCE: zoom-call:38fd73720bb342aeb12f016ed0618017 | 2026-10-12 | UNK Sandi Cole
 id: credit-card-reconciliation-15183478
 
+### [MEDIUM] cross-store-returns-buyback
+RULE: The system can't process a return at a store other than the one that made the sale. When a customer wants to return an item bought at another store, buy it back instead.
+PRESTON SAID: "There's no easy way to do that. Like the return in our system from there. So you just have to buy it back."
+SOURCE: zoom-call:2ac53c7b635242e78a8ba191820c57f2 | 2026-12-04 | UNK Walker Tapley
+id: cross-store-returns-buyback-17b06a57
+
 ### [MEDIUM] cross-training-staff-help-all-customers
 RULE: Any employee should be able to help any customer, so business doesn't depend on one person (Sandy) being in the store. Preston wants training focused on getting staff comfortable offering stronger values.
 PRESTON SAID: "Sandy's great and all but we want everybody to be able to help everybody."
@@ -2098,6 +2138,18 @@ RULE: If a known defect is disclosed to the buyer and the item is tested in stor
 PRESTON SAID: "We still had the product. We sold the product, disclosing all issues with it. You're okay with it."
 SOURCE: zoom-call:2026-08-29_HAR_store-to-Preston_14m42s.txt | 2026-08-29 | store<->Preston (transcribed 2026-10-01)
 id: disclosed-defect-sold-as-tes-beea03ff
+
+### [MEDIUM] discount-decision-accountability
+RULE: Managers and employees decide on discounts themselves, but must be able to explain the reasoning behind each decision.
+PRESTON SAID: "make a decision, but make sure you can explain why you made the decision."
+SOURCE: zoom-call:1aa009efa72d41b5a34b232f5c555941 | 2026-11-30 | UNK Walker Tapley
+id: discount-decision-accountabi-e1d02a38
+
+### [MEDIUM] discount-policy-guidelines
+RULE: The new discount levels are guidelines, not hard limits. Preston wants staff to stay within them when possible.
+PRESTON SAID: "The guidelines their guidelines. Okay, I mean ideally won't want to be in them"
+SOURCE: zoom-call:1aa009efa72d41b5a34b232f5c555941 | 2026-11-30 | UNK Walker Tapley
+id: discount-policy-guidelines-81f18ae2
 
 ### [MEDIUM] ebay-dispute-document-in-writing
 RULE: Handle eBay return disputes in writing through eBay's messaging and keep a record of everything.
@@ -2140,6 +2192,12 @@ RULE: A firearm entered under the wrong type (AR-15 logged as a pistol) or wrong
 PRESTON SAID: "Winchester Ranger 30-30 - $250 - No photo of item; Barrel length is listed as 12 inches which would make this illegal. Is this accurate?"
 SOURCE: #loans-and-buys | 2024-03-30 | https://valleypawnworkspace.slack.com/archives/C03GBDKSLRE/p1711805400000000
 id: firearm-classification-error-2b945000
+
+### [MEDIUM] firearm-denied-transaction-records-original
+RULE: When an officer asks for paperwork on a denied firearm transaction, Valley Pawn keeps the original and gives out only a copy. Preston confirmed this in answer to the question.
+PRESTON SAID: "Yeah, we have to keep the original."
+SOURCE: zoom-call:ff7aee3e788247cda8c80387a3fe51fa | 2026-12-03 | UNK Uriah Tiglao
+id: firearm-denied-transaction-r-4437d49d
 
 ### [MEDIUM] firearm-no-serial-send-receiver-photos
 RULE: If a firearm has no visible serial number, send Preston pictures of the receiver so he can verify. The loan can be written up and corrected afterward if needed.
@@ -2375,6 +2433,12 @@ PRESTON SAID: "The best thing to do is do the return, put it on a car to store c
 SOURCE: zoom-call:3291969ad65c47959d20e047c68cf3d8 | 2026-10-30 | UNK Walker Tapley
 id: return-to-store-credit-card--d86a5846
 
+### [MEDIUM] rolex-authentication-fake-tells
+RULE: Don't treat a box and paperwork as proof a Rolex is real. Warning signs on a fake include an off-quality box and pillow, a dial that doesn't rotate smoothly, and an incorrectly filled-out warranty card.
+PRESTON SAID: "Had a fake Rolex come in today in Harrisonburg. Was a pretty good fake. Quality of the box and pillow were off as well as how the dial rotated (didn't turn smoothly). Card that came with it was also not filled out correctly. Just because a watch had a box and paperwork doesn't mean it's legit."
+SOURCE: #general (Preston Peters, Operations Manager) | 2026-12-01 | https://valleypawnworkspace.slack.com/archives/C03BETSS669/p1796169240950939
+id: rolex-authentication-fake-te-083608c3
+
 ### [MEDIUM] sale-deals-collect-sales-tax
 RULE: During the storewide sale, all deals must collect sales tax. Out-the-door pricing is not allowed.
 PRESTON SAID: "All deals have to collect sales tax. No out the door pricing."
@@ -2398,6 +2462,12 @@ RULE: Training sales goals are measured over 30-day periods from the employee's 
 PRESTON SAID: "we're gonna look at this off your start date 30 days rather than like the month because it doesn't line up perfectly just to let you know."
 SOURCE: zoom-call:2026-10-08_1207_Preston-to-JacobCox_9m48s.txt | 2026-10-08 | store<->Preston (transcribed 2026-10-01)
 id: sales-goal-measurement-perio-44a94bf5
+
+### [MEDIUM] sales-philosophy-sell-item-not-price
+RULE: When selling, focus on selling the item rather than the price.
+PRESTON SAID: "Sell the item, not the price."
+SOURCE: #general (Preston Peters, Operations Manager) | 2026-11-30 | https://valleypawnworkspace.slack.com/archives/C03BETSS669/p1796052149044309
+id: sales-philosophy-sell-item-n-f166f6cd
 
 ### [MEDIUM] salesperson-price-ownership
 RULE: Salespeople should settle on a fair number and close the deal themselves, rather than going back to the manager on price. Handling pricing start to finish builds customer confidence.
@@ -2474,6 +2544,12 @@ PRESTON SAID: "So I wanted them to go over with you in person and then there's o
 SOURCE: zoom-call:2026-10-08_1225_Preston-to-JoshuaBurnett_8m57s.txt | 2026-10-08 | store<->Preston (transcribed 2026-10-01)
 id: 30-60-90-plan-acknowledgment-fdaeb780
 
+### [LOW] acid-test-14k-hold
+RULE: If a piece stamped 14k holds solidly against 14k acid, it is acceptable.
+PRESTON SAID: "If it holds to 14k nice and solid then I think it’s fine"
+SOURCE: #deal-questions (Preston Peters, Operations Manager) | 2026-11-30 | https://valleypawnworkspace.slack.com/archives/C03BWGT5F5X/p1796077562621129
+id: acid-test-14k-hold-c0ae445b
+
 ### [LOW] assault-firearms-july-clarification-superseded
 RULE: The ban covered by the 2026-07-03 clarification (receivers exempt, rimfire not included, capacity limits still apply) is no longer in effect, so do not rely on that clarification. The restriction on assault weapons for under-21 buyers is still in effect.
 PRESTON SAID: "this ban is no longer in effect, the assault weapons for under 21 however is."
@@ -2536,6 +2612,18 @@ PRESTON SAID: "We were having the a simular issue earlier. Restarted Bravo and s
 SOURCE: #general (Sandra Cole, Culpeper manager) | 2026-10-09 | https://valleypawnworkspace.slack.com/archives/C03BETSS669/p1791572618077869
 id: bravo-restart-troubleshootin-b2361800
 
+### [LOW] buyback-store-credit-for-returned-console
+RULE: In this case, the console return was handled as a buyback at the original purchase price, paid as store credit because the customer wanted to pick out other merchandise.
+PRESTON SAID: "He wants to get something from us. So just do it in store credit and take care of him."
+SOURCE: zoom-call:2ac53c7b635242e78a8ba191820c57f2 | 2026-12-04 | UNK Walker Tapley
+id: buyback-store-credit-for-ret-343634c6
+
+### [LOW] camera-offline-troubleshooting-wifi-extender
+RULE: If a camera such as the back gun room camera shows offline even though it is plugged in with a green light, power-cycle the Wi-Fi extender in the back, because the camera connects through it.
+PRESTON SAID: "The only other thing you can try is that Wi-Fi extender that's in the back because it's connected to that. You might have to unplug that and plug it back in."
+SOURCE: zoom-call:7ab2683640364b0bbe78c9cecd5c4c16 | 2026-11-30 | UNK Uriah Tiglao
+id: camera-offline-troubleshooti-0f61c6ca
+
 ### [LOW] card-machine-issue-escalation
 RULE: When a credit card machine problem can't be fixed locally, such as an update that freezes on install, message the details to Preston and Josh in the chat. They forward it to the tech for help.
 PRESTON SAID: "Key message to that information to me and Josh in the chat and we'll forward it to the tech and see if they can give us any info on that."
@@ -2589,6 +2677,18 @@ RULE: When Bravo errors out listing Pokemon/trading cards to eBay because the ca
 PRESTON SAID: "So the workaround that I did I think in Bravo, it was under like other anime, like merch. So this way it didn't ask for a condition. So then I was able to post it and then I went into eBay manually and I changed the category and everything in it that way. But it still went through Bravo that way."
 SOURCE: zoom-call:7b0fe1bd5c6d4048a3357c9c2ca9d4a4 | 2026-11-06 | UNK Uriah Tiglao
 id: ebay-bravo-pokemon-card-list-432f2598
+
+### [LOW] ebay-resale-fee-assumption
+RULE: When valuing an item that will be resold on eBay, assume at least 20% of the sale price goes to eBay fees. The store's fees run a little above the typical 15-20% range.
+PRESTON SAID: "Okay, so you're there at least going to charge you 20% of whatever you sell it for."
+SOURCE: zoom-call:2c2f9735079149e09a102a5eec2edaa4 | 2026-12-04 | CUL Walker Tapley
+id: ebay-resale-fee-assumption-5a62d092
+
+### [LOW] ebay-resale-offer-formula
+RULE: To set a buy price for an item that will sell on eBay, take the expected eBay sale price, subtract 20% for fees, and offer about half of what remains. Pay less if the seller will take less.
+PRESTON SAID: "So 600 minus 20% and then you want to be half of that."
+SOURCE: zoom-call:2c2f9735079149e09a102a5eec2edaa4 | 2026-12-04 | CUL Walker Tapley
+id: ebay-resale-offer-formula-96497a52
 
 ### [LOW] ebay-return-missing-box-valuation
 RULE: When an original box is missing from an eBay return, don't try to deduct for it, because it has no real value. Base the deduction on the replacement charger and cable.
@@ -2809,6 +2909,12 @@ PRESTON SAID: "They can't accept a copy. They need the originals with the raised
 SOURCE: #roanoke-funds (George Moore, Roanoke manager) | 2026-11-18 | https://valleypawnworkspace.slack.com/archives/C063K8E02TW/p1795039735994209
 id: notarized-originals-required-8860aeb9
 
+### [LOW] odd-color-gold-scratch-test-18k-acid
+RULE: For a gold piece with an unusual color that is stamped 14kt, put 18k acid on the scratch test.
+PRESTON SAID: "Put 18k acid on the scratch test."
+SOURCE: #deal-questions (Preston Peters, Operations Manager) | 2026-11-30 | https://valleypawnworkspace.slack.com/archives/C03BWGT5F5X/p1796077509297329
+id: odd-color-gold-scratch-test--e5c0a46b
+
 ### [LOW] out-of-policy-defective-buyback-offer
 RULE: When an item is outside the return policy and the store still wants to help, the fallback is to buy it back. Look up the market value of that item with the defect and make an offer, rather than refunding or swapping it.
 PRESTON SAID: "I mean, the very least we can do is look up what one that has that defect has and make an offer and purchase it back."
@@ -2826,6 +2932,12 @@ RULE: When a customer returns an item and the store agrees to sell it back at a 
 PRESTON SAID: "you can return part of it in cash. or credit and then put the other back on the card, maybe."
 SOURCE: zoom-call:977dbd23cc464aaebf05222ffcc6818f | 2026-10-07 | UNK Sandi Cole
 id: partial-refund-on-return-res-b6a103d4
+
+### [LOW] past-due-text-messages-bravo
+RULE: Past-due texts sent through Bravo are charged per message, roughly 3 to 7 cents (speaker was unsure of the exact figure). Customers already get an automatic past-due text every Friday, so call them instead of sending extra texts through Bravo.
+PRESTON SAID: "Yeah, we've already paid for those messages. So if you send it through Bravo, it charges, I can't remember, like three to seven cents per message you send. So it's just, you know, better to not send it through there."
+SOURCE: zoom-call:0f6311ec2a8649bbba59d263c82e725c | 2026-12-03 | UNK Benjie Moore
+id: past-due-text-messages-bravo-62601c49
 
 ### [LOW] platinum-magnetic-testing
 RULE: A magnetic reaction does not by itself rule out platinum. Some older platinum pieces were made with alloys that have some magnetism, so keep testing (weights, diamond test) before rejecting the item.
@@ -2868,6 +2980,18 @@ RULE: After using a company card to pay for a software update or purchase, remov
 PRESTON SAID: "Once you get all back in there, just go and make sure you take that card off the save cards."
 SOURCE: zoom-call:a924d1e996704819a0829ca5607d8cc8 | 2026-11-17 | UNK Uriah Tiglao
 id: remove-company-card-from-sav-eab41769
+
+### [LOW] resale-channel-broken-port-console
+RULE: A console with a broken HDMI port can probably be resold on eBay for more than the buyback cost.
+PRESTON SAID: "I think we can probably sell that console. with the bad port on eBay for more results than him for with everything going on."
+SOURCE: zoom-call:2ac53c7b635242e78a8ba191820c57f2 | 2026-12-04 | UNK Walker Tapley
+id: resale-channel-broken-port-c-c7d4bf7d
+
+### [LOW] resale-value-gaming-pc-4070ti-32gb
+RULE: A gaming PC with a 4060 Ti or 4070 Ti-class GPU, 32GB DDR5 and a 1TB SSD was judged to resell for at least $1,000 on the low end. This was a one-deal judgment on a $500 deal, and the speaker is not identified as Preston or a manager.
+PRESTON SAID: "Yeah, it's a solid resell of at least a grand on the low end."
+SOURCE: zoom-call:2f8d37bc8e1d4a82b07453b73921b198 | 2026-12-03 | UNK Walker Tapley
+id: resale-value-gaming-pc-4070t-f6ff892a
 
 ### [LOW] return-and-resell-partial-refund-method
 RULE: When a customer returns an item and the store resells it to them at a discounted price, the refund can be split. Part goes back as cash or store credit and the rest to the card, or as a gift card. The speaker hedged ("maybe"), so confirm with Preston before relying on it.
@@ -3035,5 +3159,5 @@ id: past-due-75-day-5-percent-ce-30eeab0b
 
 
 ==============================================================================
-COVERAGE: 429 entries - 31 verified by Preston, 162 high-confidence rules, 126 medium, 108 low, 2 superseded.
+COVERAGE: 448 entries - 33 verified by Preston, 162 high-confidence rules, 134 medium, 117 low, 2 superseded.
 ==============================================================================

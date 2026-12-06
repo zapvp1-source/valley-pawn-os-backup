@@ -64,7 +64,7 @@ POST_CUTOFF = (13, 25)
 # dashboard order (by CloudCover location username) — the order of every live post
 ALL5 = [("Harrisonburg", "Harrisonburg"), ("Lexington1", "Lexington"), ("Roanoke1", "Roanoke"),
         ("SandiPepper", "Culpeper"), ("Waynesboro1", "Waynesboro")]
-WED = [("SandiPepper", "Culpeper"), ("Roanoke1", "Roanoke"), ("Waynesboro1", "Waynesboro")]  # Wed: CUL, ROA + WAY (6-day week from 10/14, Joshua 10/14)
+WED = [("Harrisonburg", "Harrisonburg"), ("Roanoke1", "Roanoke"), ("SandiPepper", "Culpeper"), ("Waynesboro1", "Waynesboro")]  # Wed: all but Lexington (HAR open Wed from 11/29, Joshua; WAY from 10/14)
 HOMES = {
     "Harrisonburg": "1-a4ed529501c13a26764e6df9f4d6508e4fc88e0bb25ec02a61d87597442fbba2",
     "Lexington": "1-f6f4392e095ca9169d3e5c4e8dfaec55b7587a28744cbf0af20b30009648bd3d",
@@ -78,13 +78,16 @@ DOM_JS = """() => {
     const locEl = row.querySelector('.location-username'); if (!locEl) return null;
     const k = locEl.innerText.trim();
     const lines = row.innerText.trim().split('\\n').map(l => l.trim()).filter(l => l.length > 0);
-    const f = lines.filter(l => l !== k && l !== 'Zone 1' && !knownBrowsers.includes(l));
+    const f = lines.filter(l => l !== k && l !== 'Zone 1' && !knownBrowsers.includes(l) && !/^check_box/.test(l));  // 12/03: skip checkbox icon text
     return {location: k, streaming: !!row.querySelector('.text-success'), song: f[0] || null,
             artist: f[1] || null, playlist: f.slice(2).join(' ') || null};
   }).filter(Boolean);
 }"""
 
 RENDER = "--render" in sys.argv
+# --test-signedout (2026-12-03): runs the signed-out path in a throwaway, cookie-less browser context. Writes no
+# ledger/state, never posts to #basics, and sends the DM marked as a TEST so the alert path can be proven.
+TEST_SO = "--test-signedout" in sys.argv
 
 
 def arg(name, default=None):
@@ -96,7 +99,7 @@ def log(*a):
 
 
 def ledger(sentence, needs="no"):
-    if RENDER:
+    if RENDER or TEST_SO:
         log("[render] would write ledger row:", sentence, "| NEEDS_HUMAN:", needs)
         return
     with open(LEDGER, "a") as f:
@@ -107,7 +110,7 @@ def ledger(sentence, needs="no"):
 
 def once_per_day(key):
     """True the first time `key` is seen today (so a sign-in ask is one ledger row a day, not one per run)."""
-    if RENDER:
+    if RENDER or TEST_SO:
         return True
     os.makedirs(STATE, exist_ok=True)
     p = os.path.join(STATE, "%s-%s" % (key, dt.datetime.now(ET).date()))
@@ -255,6 +258,110 @@ def build_post(day, stores, zones, vols):
     return "%s\n\n%s\n\n%s" % (head, status, "\n".join(lines)), head
 
 
+# ---------- self-heal sign-in (added 2026-12-03 after an 11/24-12/03 silent outage) ----------
+# The CloudCover session in the automation profile expired on 11/24 and the check only wrote a ledger row a day
+# for 9 days. Chrome's password manager in that profile already holds the CloudCover login, so the check now signs
+# itself back in the same way northwest_check.py does: wait for Chrome to autofill, one neutral click (the user
+# gesture Chrome needs before it exposes the filled values), then press "Log in". The script never reads, logs or
+# types a credential: it only checks booleans (filled yes/no).
+FORM_JS = """() => {
+  const q = s => Array.from(document.querySelectorAll(s));
+  const user = q('input[type=email], input[type=text]')[0] || null;
+  const pass = q('input[type=password]')[0] || null;
+  const af = el => !!el && (el.matches(':-webkit-autofill') || el.matches(':autofill'));
+  const btn = q('button, input[type=submit]').find(b => /^log ?in$|^sign ?in$/i.test((b.innerText || b.value || '').trim())) || null;
+  return {user_filled: !!(user && user.value.length), pass_filled: !!(pass && pass.value.length),
+          pass_autofill: af(pass), button: !!btn, button_enabled: !!(btn && !btn.disabled)};
+}"""
+
+
+def signed_out(page):
+    try:
+        return "/login" in page.url or bool(page.query_selector("input[type=password]"))
+    except Exception:
+        return True
+
+
+def autofill_signin(page):
+    """Sign back in with Chrome's saved CloudCover login. Returns True when the zones dashboard loads."""
+    try:
+        page.wait_for_selector("input[type=password]", timeout=20000)
+        st = page.evaluate(FORM_JS)
+        for _ in range(15):
+            if st.get("pass_filled") or st.get("pass_autofill"):
+                break
+            page.wait_for_timeout(1000)
+            st = page.evaluate(FORM_JS)
+        try:
+            page.mouse.click(5, 5)          # the user gesture that lets the page see Chrome's filled values
+        except Exception:
+            pass
+        for _ in range(8):
+            page.wait_for_timeout(1000)
+            st = page.evaluate(FORM_JS)
+            if st.get("pass_filled") and st.get("user_filled"):
+                break
+        log("autofill:", json.dumps(st))
+        if not (st.get("pass_filled") and st.get("user_filled")):
+            return False
+        page.evaluate("""() => { for (const el of document.querySelectorAll('input')) {
+            el.dispatchEvent(new Event('input', {bubbles: true})); el.dispatchEvent(new Event('change', {bubbles: true})); } }""")
+        page.wait_for_timeout(800)
+        btn = page.query_selector("button:has-text('Log in')") or page.query_selector("button[type=submit]")
+        if not btn:
+            return False
+        btn.click(timeout=10000)
+        page.wait_for_timeout(6000)
+        if signed_out(page):
+            try:
+                page.goto(ZONES_URL, wait_until="domcontentloaded", timeout=60000)
+            except Exception:
+                pass
+        page.wait_for_selector("app-zones-table-row", timeout=45000)
+        log("self-heal: signed back in to CloudCover with Chrome's saved login")
+        return True
+    except Exception as e:
+        log("self-heal sign-in failed:", str(e)[:200])
+        return False
+
+
+def alert_joshua(text):
+    """ONE plain-language Slack DM to Joshua per outage (Joshua 2026-12-03: the check must never die silently again).
+    Cleared by clear_alert() on the next good post, so a new outage alerts again."""
+    if RENDER:
+        log("[render] would DM Joshua:", text)
+        return
+    if TEST_SO:
+        r = subprocess.run(["/usr/bin/python3", os.path.join(BIN, "vp_slack.py"), "dm",
+                            "TEST, please ignore (Claude is checking the alert works). This is what you'd get:\n\n" + text],
+                           capture_output=True, text=True, env=dict(os.environ, VP_TASK=AGENT))
+        log("TEST alert DM:", "sent " + r.stdout.strip() if r.returncode == 0 else "FAILED " + (r.stderr or r.stdout).strip()[:200])
+        return
+    os.makedirs(STATE, exist_ok=True)
+    flag = os.path.join(STATE, "alert-open")
+    if os.path.exists(flag):
+        return
+    r = subprocess.run(["/usr/bin/python3", os.path.join(BIN, "vp_slack.py"), "dm", text],
+                       capture_output=True, text=True, env=dict(os.environ, VP_TASK=AGENT))
+    if r.returncode == 0:
+        open(flag, "w").write(dt.datetime.now(ET).isoformat())
+        log("alerted Joshua by DM")
+    else:
+        log("alert DM failed:", (r.stderr or r.stdout).strip()[:200])
+
+
+def clear_alert():
+    try:
+        os.remove(os.path.join(STATE, "alert-open"))
+    except FileNotFoundError:
+        pass
+
+
+SIGNIN_ALERT = ("The Cloud Cover music check is signed out of Cloud Cover and could not sign itself back in, so today's "
+                "#basics post did not go out. It needs you to sign in to Cloud Cover once on the Mac Studio (about a minute). "
+                "Tell Claude \"sign in to Cloud Cover\" and it will open the window for you.")
+
+
 def read_live(day, stores):
     """Playwright pass over the dedicated profile. Returns (zones, vols, dom, notes) or raises SystemExit."""
     try:
@@ -273,9 +380,17 @@ def read_live(day, stores):
             sys.exit(3)
         try:
             page = vp_browser.first_page(ctx)
+            test_ctx = None
+            if TEST_SO:
+                test_ctx = ctx.browser.new_context()
+                page = test_ctx.new_page()
+                log("TEST: using a throwaway signed-out browser context")
             cap = ApiCapture()
             page.on("response", cap.on_response)
-            page.goto(ZONES_URL, wait_until="domcontentloaded", timeout=60000)
+            try:
+                page.goto(ZONES_URL, wait_until="domcontentloaded", timeout=60000)
+            except Exception as e:   # a signed-out session redirects to #/login and aborts this navigation
+                log("zones goto:", str(e).splitlines()[0][:160])
             try:
                 page.wait_for_selector("app-zones-table-row, input[type=password]", timeout=30000)
             except Exception:
@@ -289,7 +404,13 @@ def read_live(day, stores):
             if "--diag" in sys.argv:
                 log("diag pre-check url:", page.url.split("?")[0], "| pw field:", bool(page.query_selector("input[type=password]")),
                     "| cookie domains:", sorted({c["domain"] for c in ctx.cookies()})[:20])
-            if "/login" in page.url or page.query_selector("input[type=password]"):
+            if signed_out(page) and autofill_signin(page):
+                for _ in range(15):
+                    if cap.body(STREAMS_PATH) is not None and cap.body(STATE_PATH) is not None:
+                        break
+                    page.wait_for_timeout(1000)
+            if signed_out(page):
+                alert_joshua(SIGNIN_ALERT)
                 if once_per_day("signin-cloudcover"):
                     ledger("CloudCover needs a one-time sign-in in the automation browser",
                            "yes, run bin/vp_signin_front.sh and sign in to CloudCover once in that window, then quit it")
@@ -380,6 +501,11 @@ def read_live(day, stores):
                 ledger("The Cloud Cover music check posted without speaker volumes because Google Home needs a one-time sign-in in the automation browser",
                        "yes, run bin/vp_signin_front.sh and sign in to Google as fullcirclepawn@gmail.com once in that window, then quit it")
         finally:
+            if TEST_SO and test_ctx is not None:
+                try:
+                    test_ctx.close()
+                except Exception:
+                    pass
             vp_browser.close(ctx)
     return zones, vols, dom, notes
 
@@ -415,10 +541,21 @@ def main():
     else:
         if not RENDER and (now.hour, now.minute) > POST_CUTOFF and day == now.date():
             ledger("The Cloud Cover music check did not run until after %d:%02d, so the 10 AM post was skipped rather than sent late." % POST_CUTOFF)
+            alert_joshua("The Cloud Cover music check could not post to #basics this morning. Claude is looking into it; "
+                         "nothing is needed from you unless it asks.")
             return 0
         zones, vols, dom, notes = read_live(day, stores)
     for d in cross_check(dom, zones, stores):
         log("CROSS-CHECK:", d)
+    # 2026-12-03 guard: right after a sign-in the device-state call can be missing, so the API zone has no report at
+    # all (last_update None) and reads as NOT streaming while the dashboard shows it playing. That posted a false
+    # "5 NOT streaming" alarm on 12/03. A zone with no API report takes the dashboard's own reading instead.
+    dz = zones_from_dom(dom)
+    for key, _name in stores:
+        z = zones.get(key)
+        if z is not None and z.get("last_update") is None and z.get("state") != "dom" and key in dz:
+            log("no API report for %s — using the dashboard's reading (streaming=%s)" % (key, dz[key]["streaming"]))
+            zones[key] = dz[key]
     for n in notes:
         log("note:", n)
     post, head = build_post(day, stores, zones, vols)
@@ -445,6 +582,7 @@ def main():
         log("FAIL post:", (p.stderr or p.stdout).strip()[:200])
         return 1
     log("posted", p.stdout.strip())
+    clear_alert()
     return 0
 
 

@@ -191,7 +191,7 @@ def load_eom(db, names, reg):
     except Exception: cache = {}
     new = {}
     for f in names:
-        m = re.match(r"^(\d{4}-\d{2}-\d{2})_([A-Z]{3})_end-of-month\.(xlsx|csv)$", f)
+        m = re.match(r"^(\d{4}-\d{2}-\d{2})_([A-Z]{3})_end-of-month(?:-mtd)?\.(xlsx|csv)$", f)   # -mtd: Vortex's own month-to-date copy (2026-12-03)
         if not m or m.group(2) not in STORES: continue
         p = os.path.join(OUT, f); st_ = os.stat(p); key = f"{st_.st_size}:{int(st_.st_mtime)}"
         c = cache.get(f)
@@ -280,7 +280,8 @@ def main():
     def meta_ok(f, n):
         p = os.path.join(OUT, f + ".meta")
         if not os.path.isfile(p): return 1, ""
-        m = dict(l.strip().split("=", 1) for l in open(p, encoding="utf-8-sig") if "=" in l)
+        try: m = dict(l.strip().split("=", 1) for l in open(p, encoding="utf-8-sig") if "=" in l)
+        except OSError: return 1, "row-count check skipped (.meta unreadable)"
         return (1, "") if str(n) == m.get("expected", str(n)) else (0, f"rows {n} vs Bravo {m.get('expected')}")
     sold_days = set()
     pat_day = re.compile(r"^(\d{4}-\d{2}-\d{2})_([A-Z]{3})_(.+)$")

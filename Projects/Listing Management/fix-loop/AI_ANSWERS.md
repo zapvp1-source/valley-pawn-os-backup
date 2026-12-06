@@ -2,7 +2,48 @@
 
 AI assistants repeat listing data, so a wrong AI answer is a listing defect. Each week: 5 cities x 4 engines, 3 questions each ("best pawn shop in <city> VA", "is Valley Pawn <city> open on Wednesday", "what are Valley Pawn <city>'s hours and address"). Wrong facts become FIX_QUEUE rows (source "ai-answer") pointing at the page the AI took them from. Newest week on top; last 8 weeks kept in full, older weeks rolled into the summary at the bottom.
 
-Canonical facts: see RUNBOOK.md. Culpeper, Roanoke, Waynesboro open Wed (Mon–Fri 10–6, Sat 10–5). Harrisonburg, Lexington closed Wed & Sun (Mon, Tue, Thu, Fri, Sat 10–6).
+Canonical facts: see RUNBOOK.md. Culpeper, Roanoke, Waynesboro and Harrisonburg (from 2026-11-29) open Wed (Mon–Fri 10–6, Sat 10–5). Lexington closed Wed & Sun (Mon, Tue, Thu, Fri, Sat 10–6). Culpeper "Unit C" on gun/FFL directories is its ATF premises address, not a defect (like Roanoke 2362-D).
+
+---
+
+## Week of 2026-12-03 (Thu)
+
+**Named in 19 of 20 city/engine checks (first miss: Copilot, Roanoke). 5 wrong facts, all Harrisonburg's old hours (closed Wednesday / Saturday until 6) — the first week since the 11/29 change. Every engine had the right name, address (Suite C / Ste 22) and phone. No Dixie Pawn, Gold-N-Pawn, Salem or Staunton store in any answer.**
+
+Cell = named in "best pawn shop" answer (position) · wrong facts across the 3 answers.
+
+| City | Google (AI Overview / local) | Perplexity | ChatGPT | Copilot (Bing AI Mode) |
+|---|---|---|---|---|
+| Culpeper | Yes (#1, AIO) · 0 | Yes (#1) · 0 | Yes (#1) · 0 | Yes (#1) · 0 |
+| Waynesboro | Yes (#1, AIO) · 0 | Yes (#1) · 0 | Yes (#1) · 0 | Yes (#1) · 0 |
+| Harrisonburg | Yes (#1 local pack; AIO names us first) · **1** | Yes (#1) · **2** | Yes (#1) · **2** | Yes (#1) · 0 |
+| Lexington | Yes (#1, AIO) · 0 | Yes (#1) · 0 | Yes (#1) · 0 | Yes (#1) · 0 |
+| Roanoke | Yes (#2 local pack behind The PawnShop; AIO names The PawnShop first) · 0 | Yes (#1, alongside The PawnShop) · 0 | Yes (#2 behind The PawnShop - 9th St) · 0 | **No** (named only The PawnShop, Roanoke Pawn, Cash Converters) · 0 |
+
+Wednesday answers: 15 of 20 correct. Wrong: Harrisonburg on Google ("not completely clear"), Perplexity ("probably not") and ChatGPT ("No"); Copilot and every other city right.
+
+### Wrong facts → FIX_QUEUE
+1. **Google AIO, Harrisonburg Wednesday:** "conflicting info… their contact page and a recent Harrisonburg job post mention being closed on Wednesdays." Live /contact/ and /careers/ are correct (updated 11/29); Google is reading an old copy. → **LQ-051** (Search Console re-index requested for /contact/ and /sell-gold-harrisonburg/).
+2. **Perplexity, Harrisonburg Wednesday + hours:** "closed Wednesday and Sunday… Sat 10–6", citing "the store's own page about selling gold, updated Nov 19". Live /sell-gold-harrisonburg/ is correct (updated 11/29); Perplexity holds the 11/19 copy. Also cited Henry USA (LQ-041) and YellowPages. → **LQ-051** (Bing Webmaster re-submit of 7 Harrisonburg/contact URLs).
+3. **ChatGPT, Harrisonburg Wednesday + hours (2 answers):** "Wednesday CLOSED, Saturday 10–6", citing "Official Valley Pawn Harrisonburg hours" (stale index copy of /locations/harrisonburg/). → **LQ-051**.
+4. Source found while checking: **GunMade Harrisonburg** shows Wed Closed / Sat 10–6 (its Dixie name is now gone) → new **LQ-055** (correction sent via GunMade contact form).
+
+### Not named
+- **Copilot, Roanoke "best pawn shop":** Valley Pawn missing; answer built mostly from YellowPages, where our Roanoke listing is still "Gold-N-Pawn" → noted on **LQ-009** (Thryv case, re-check 12/7).
+
+### Not counted as wrong
+- Perplexity Culpeper "571 James Madison Hwy (Unit C)": matches Culpeper's ATF premises address (gunmade/Henry). Not a defect.
+- Copilot noted Bing Places omits Thursday (CUL, ROA) and Wednesday/Thursday (HAR) but filled them correctly from our site → still LQ-049/LQ-050 (Bing Places sign-in).
+- Google's Roanoke snippet still says "one of three Valley Pawn stores open Wednesday" (live page says four); clears on recrawl.
+
+### Sources the engines cited
+- Google AIO: thevalleypawn.com (location, contact, sell-silver/coins pages), Yelp, MapQuest, Facebook (old valleypawnharrisonburg page), CLOSO.
+- Perplexity: thevalleypawn.com on every answer; gunmade, henryusa, pawnstores, loc8nearme, YellowPages.
+- ChatGPT: thevalleypawn.com, pawnstores.net, "3 Shops, Hours & Reviews" directory.
+- Copilot (Bing AI Mode): thevalleypawn.com, Bing Places, Loc8NearMe, Yelp, Facebook, Yellow Pages.
+
+### Method notes
+- Same as last week: Google signed in (#rcnt text); Perplexity /search?q= in Joshua's session; ChatGPT guest (?q=…&hints=search); Copilot via bing.com/copilotsearch signed out (iframe contentDocument).
 
 ---
 

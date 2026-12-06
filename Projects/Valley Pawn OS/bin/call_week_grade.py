@@ -80,7 +80,7 @@ POLICY = """Policy context (Full Circle Finance Inc DBA Valley Pawn, 5 Virginia 
 - Want-list: Valley Pawn has NO want-list. For a request we cannot fill, staff take the caller's name and number and call them when one comes in (and may check the other four stores). Not taking a name and number on an unfilled request is "lost sale due to our process"; telling a customer they are "on our want-list" is not a flag by itself if a name and number were taken.
 - We do not take cell phones. Handguns 21+, long guns 18+. No firearm returns. 30-day warranty on retail. Layaway: deposit then a payment at least every 30 days.
 - Staff should ask qualifying questions on sell/pawn calls (brand, model, condition, what comes with it) and offer a loan as well as a buy. Phone price quotes without seeing the item are discouraged.
-- Hours: Culpeper/Roanoke/Waynesboro Mon-Fri 10-6, Sat 10-5; Harrisonburg/Lexington Mon Tue Thu Fri Sat 10-6 (closed Wed); all closed Sunday.
+- Hours: Culpeper/Roanoke/Waynesboro/Harrisonburg Mon-Fri 10-6, Sat 10-5; Lexington Mon Tue Thu Fri Sat 10-6 (closed Wed); all closed Sunday.
 - The free MobilePawn app (thevalleypawn.com/app) takes extensions only, by debit card, $1.99 per payment; payoffs and payments toward principal are in the store."""
 
 

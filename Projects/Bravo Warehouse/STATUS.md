@@ -139,3 +139,30 @@ The third Layaway Deposits export test left Bravo Not Responding from 11:07 AM. 
 - Today's Sunday runs: one long morning run (old queue order) loaded loan outcomes back to 2025-01 (2025-07 "made" failed once, will retry). The backfill was paused 3:01-4:28 PM by another session for a watcher restart (state file _PAUSED.removed-20261129-1628), so the 3:20 PM slot was skipped. Slots overlap-lock each other, so a Sunday yields about 12-18 windows, not 48.
 - Queue reordered again (backup backfill_queue.txt.bak-20261129a): item-master Jan-Sep 2026 first, then sold-inventory Jan-Sep 2026. The first study needs only item_master + loan_outcomes + eom_report.
 - Layaway data: Bravo's Layaway Deposits report is a per-day store summary, not per layaway (July single-window files on disk prove it; the Oct month export hangs Bravo on 2026.10). The same figures are in End of Month. eom_report now carries lay_n_start/end, lay_bal_start/end (layaway balance), lay_dep_start/end (customer deposits held), lay_sales_qty/amt, total_sales_qty/amt (cache file eom_cache_v2.json; backup build_warehouse.py.bak-pre-layaway-20261129). Oct 2026 deposits held at month end: CUL $16,888, HAR $11,468, LEX $3,623, ROA $11,019, WAY $6,298. No per-payment layaway pull is needed.
+
+## Update 2026-11-30 ~1:30 AM ET: first study delivered
+
+- Study 1 (days to sell and true profit, 2026) delivered as a Claude Doc: https://claude.ai/artifact/M8Nimro86NevfWFfwDaTQ5
+- Script: studies/study1_days_to_sell.py (--rate, --from, --json). Saved runs: studies/study1_2026_rate10.json, study1_2026_rate128.json.
+- 17,732 sold items, cost $875,702, sales $1,863,964, GP $988,262 (53.0%), median 35 days. Carry at 10% = $21,737; at 128.3% (loan book yield) = $278,884; 366+ day group nets -$24,770 at 128.3%. Break-even about one year.
+- Coverage check: item-level sold cost Jan-Oct $729,063 vs End of Month $801,292 = 91%.
+- VERIFIED: inventory_snapshot.since_date = Bravo status date (date the item last went to INVENTORY status), not first date to inventory. It matched item_master.status_date on 9,806 of 9,876 joined items. About 5% of items have since_date more than 30 days later than date_to_inventory (returned to shelf). For shelf age use min(item_master.date_to_inventory, since_date).
+- Shelf 11/28/2026 on that basis: $657,780 cost; over 180 days $292,719 (45%); over 365 days $115,085. ROA 60% over 180 days, LEX 50%, CUL 42%, HAR 40%, WAY 35%.
+- item_master loaded for all of Jan-Nov 2026, five stores. Still loading via backfill: sold-inventory Jan-Jul 2026, loans/buys written before Oct 2026, 2025-07..09 loan quarters remainder, history before 2026.
+- Open: split over-365 shelf stock into jewelry vs other; confirm what date Bravo records as sale date for layaway items; 3 expired-loan tickets ($130) LEX Oct vs EOM.
+
+## Update 2026-11-30 ~10:45 AM ET: retail scorecard added to study 1
+
+- Joshua asked for the standard retail view (turns, GMROI, aged percent) instead of charging inventory at loan rates. Section "Retail scorecard" added to the study doc.
+- eom_report.cogs INCLUDES refined (scrap) cost: cogs is about cos_amt + refined_amt - returns_cost (holds on 35 of 45 store-months within $1). Retail-only COGS = -cos_amt - returns_cost. Do not add refined to cogs again.
+- 2026 Jan-Oct (Aug missing), annualized: turns with scrap 2.18, retail-only 1.59, GMROI 2.59, avg inventory $673,463. By store turns with scrap: CUL 2.18, HAR 2.27, LEX 1.99, ROA 1.84, WAY 2.63.
+- Shelf 11/28 split: jewelry $413,193 cost (23.0% over 1 year), general merchandise $244,587 (8.2% over 1 year, $20,157). Jewelry = item_master.metal_type present or category matching gold/silver/diamond/ring/chain/bracelet/necklace/earring/pendant/jewel/platinum/charm/bullion/coin.
+- Benchmarks used: FirstCash US 2023 (2.8 turns, 43% margin, 1% aged over 1 year); EZCORP US FY2025 (2.2 turns, 37% margin, 2.2% aged general merchandise).
+- Next: GMROI and sell-through by category (needs average inventory by category from the daily snapshots).
+
+## Update 2026-11-30 ~11:15 AM ET: study 2, jewelry hold period (9 / 12 / 18 months)
+
+- Script studies/study2_jewelry_hold.py <sqlite> [spot]; output studies/study2_jewelry_hold.json. Added to the study doc as a section. Analysis only; the 18-month rule is unchanged and stays Joshua's call (Policy Day).
+- Gold jewelry only (metal_type Gold*, excluding coin/bullion/watch/scrap categories). Scrap value = 0.83 x spot ($3,619.95) x dwt x 0.05 x purity. Shelf pieces not in item_master (status date before 2026) have no weight: estimated at 1.89 x cost.
+- Result vs 18 months at 10% cost of money: scrap at 12 months = -$10,900/yr (gives up $26,800, releases $158K once); at 9 months = -$12,800/yr (gives up $39,300, releases $264K once). Break-even cost of money 17% and 15%. LEX is positive either way. Agrees with the 11/23 study (-$14,500).
+- item_master only holds items whose status changed inside a loaded window, so shelf items untouched since before 2026 are missing from it (about 2,450 on 11/28). Older item-master windows from the backfill will fill these in.

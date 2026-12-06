@@ -83,6 +83,18 @@ def tidy():
     return n
 
 
+SIGNIN_FLAG = os.path.join(vb.HOST_STATE_DIR, "signin_visible.json")
+SIGNIN_VISIBLE_SECONDS = 1800
+
+
+def signin_window_open():
+    """True for 30 min after `signin`: the host stays visible so Joshua can sign in."""
+    try:
+        return time.time() - os.path.getmtime(SIGNIN_FLAG) < SIGNIN_VISIBLE_SECONDS
+    except OSError:
+        return False
+
+
 def start():
     if vb.lease_active():
         return "LEASED"
@@ -93,12 +105,16 @@ def start():
         subprocess.run([sys.executable, vb.__file__, "set-startup"], timeout=180)
     if vb.lease_active() or vb.is_running():
         return "BUSY"
-    subprocess.run(["open", "-na", "Google Chrome", "--args", "--user-data-dir=" + vb.PROFILE,
+    # 2026-12-04: -j -g = launch HIDDEN and in the background (it used to pop up on Joshua's screens)
+    hidden = [] if signin_window_open() else ["-j", "-g"]
+    subprocess.run(["open", "-n"] + hidden + ["-a", "Google Chrome", "--args", "--user-data-dir=" + vb.PROFILE,
                     "--remote-debugging-port=%d" % vb.DEBUG_PORT] + vb.HOST_ARGS + ["about:blank"], timeout=60)
     for _ in range(45):
         if vb.host_alive():
             time.sleep(2)
             log("host started; closed %d restored tab(s)" % tidy())
+            if not signin_window_open():
+                vb.hide_pids(vb.host_pids())
             return "STARTED"
         time.sleep(1)
     return "NO_ANSWER"
@@ -156,6 +172,8 @@ def run():
             elif vb.host_pids():
                 if vb.host_alive():
                     st, fails = "UP", 0
+                    if not signin_window_open():
+                        vb.hide_pids(vb.host_pids())     # keep it hidden (a script may have raised a window)
                 else:
                     fails += 1
                     st = "NOT_ANSWERING"
@@ -177,6 +195,9 @@ def run():
 
 
 def signin(urls):
+    os.makedirs(vb.HOST_STATE_DIR, exist_ok=True)
+    with open(SIGNIN_FLAG, "w") as f:
+        json.dump({"at": time.strftime("%Y-%m-%d %H:%M:%S")}, f)
     r = ensure()
     if r != "UP":
         print("host not up:", r)
@@ -198,6 +219,8 @@ def signin(urls):
         s.send("Target.activateTarget", {"targetId": first["targetId"]})
         b.close()
     for pid in vb.host_pids():
+        subprocess.run(["osascript", "-e", 'tell application "System Events" to set visible of '
+                        '(first process whose unix id is %d) to true' % pid], capture_output=True)
         subprocess.run(["osascript", "-e", 'tell application "System Events" to set frontmost of '
                         '(first process whose unix id is %d) to true' % pid], capture_output=True)
     print("sign-in window open in the always-on automation browser (%d tab(s)). Sign in, then close that "

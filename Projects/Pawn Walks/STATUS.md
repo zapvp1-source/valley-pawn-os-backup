@@ -3,6 +3,12 @@
 > READ FIRST. Resume from here; do not restart. Additive-only (Rule #4) — no existing Bravo report,
 > handler, pipeline cell, or scheduled task may be modified.
 
+> **CURRENT (2026-11-30): valuation standard adopted.** Est. value = our own recency-weighted sold
+> price (Bravo Warehouse), then our diamond sales, melt, old comps, and outside sources last; the
+> lower-of rule is retired; disagreements go to review. Rules live in `valuation_rules.json`.
+> Read `VALUATION_STANDARD.md` before changing anything here. Backtest 11/23-11/28: 32 posted flags
+> become 13. Feedback reader fixed (it had stopped understanding Preston's notes on 11/16).
+
 **Last updated:** 2026-06-10
 **Owner:** Joshua Davis
 **Goal:** Daily report that grades what we take in (new pawn LOANS + BUYS from public) against an

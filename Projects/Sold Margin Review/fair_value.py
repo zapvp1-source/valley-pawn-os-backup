@@ -222,6 +222,14 @@ def _gun_engine(ref_iso, exclude):
 
 
 # ── Engine ────────────────────────────────────────────────────────────────────
+# Accessory/device split (2026-11-30) — see item_class.py.
+try:
+    from item_class import cls_prefix
+except Exception:
+    def cls_prefix(desc, category="", extra=""):
+        return ""
+
+
 class FairValueEngine:
     """
     Time-decayed internal comp index. Built separately from market_benchmark's
@@ -279,11 +287,12 @@ class FairValueEngine:
                         age = (self.ref - sold).days if sold else 400
                         age = max(age, 0)
                         cat = (r.get("Category") or "").strip().upper()
+                        pre = cls_prefix(desc, cat)
                         for k in model_keys(desc):
-                            self.model.setdefault(k, []).append((price, age))
+                            self.model.setdefault(pre + k, []).append((price, age))
                         b = brand_of(desc)
                         if b and cat:
-                            self.brand_cat.setdefault((b, cat), []).append((price, age))
+                            self.brand_cat.setdefault((b, pre + cat), []).append((price, age))
                         rows += 1
             except Exception as e:
                 if self.verbose:
@@ -293,9 +302,10 @@ class FairValueEngine:
                   f"{len(self.brand_cat):,} brand-cats from {rows:,} dated sold rows")
 
     # ── internal (time-decayed) ───────────────────────────────────────────────
-    def internal(self, desc: str, category: str) -> dict | None:
+    def internal(self, desc: str, category: str, extra: str = "") -> dict | None:
         hl = half_life_for(desc, category)
         best = None
+        pre = cls_prefix(desc, category, extra)   # accessories only compare with accessories
         # Consoles: "PS5" as a model key matches every GAME with PS5 in the
         # title ($20-40), polluting the comp from the inside (live 2026-08-15:
         # a $450 PS5 drew fair ~$37 from our own games history). For AMBIGUOUS
@@ -303,7 +313,7 @@ class FairValueEngine:
         # System' from 'Video Games' and gives the honest console comp.
         mk = [] if AMBIGUOUS_RE.search(desc or "") else model_keys(desc)
         for k in mk:
-            raw = self.model.get(k)
+            raw = self.model.get(pre + k)
             if not raw or len(raw) < MIN_INTERNAL_N_USE:
                 continue
             pairs = [(p, 0.5 ** (age / hl)) for p, age in raw]
@@ -315,7 +325,7 @@ class FairValueEngine:
             return best
         b = brand_of(desc)
         cat = (category or "").strip().upper()
-        raw = self.brand_cat.get((b, cat)) if (b and cat) else None
+        raw = self.brand_cat.get((b, pre + cat)) if (b and cat) else None
         if raw and len(raw) >= MIN_INTERNAL_N_USE:
             pairs = [(p, 0.5 ** (age / hl)) for p, age in raw]
             st = _decayed_stats(pairs)
@@ -389,7 +399,7 @@ class FairValueEngine:
 
     # ── the blend ─────────────────────────────────────────────────────────────
     def estimate(self, desc: str, category: str, sale_price: float | None = None,
-                 store: str | None = None, date: str | None = None) -> dict:
+                 store: str | None = None, date: str | None = None, extra: str = "") -> dict:
         """
         Returns:
           {fair, band, basis, disputed, internal:{...}|None, external:{...}|None,
@@ -420,7 +430,7 @@ class FairValueEngine:
                            internal=g["internal"], external=g["external"])
                 return out
 
-        iv = self.internal(desc, category)
+        iv = self.internal(desc, category, extra)
         # (b) firearms -> internal only, never eBay
         ev = None if FIREARM_RE.search(f"{desc} {category}") else self.external(desc, category)
         out["internal"], out["external"] = iv, ev

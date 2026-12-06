@@ -33,10 +33,10 @@ vp_lock() {
 
 # Store calendar: stores open on a given date (YYYY-MM-DD). Sunday: none. Wednesday: CUL + ROA + WAY
 # (Roanoke open Wednesdays from 2026-09-30, Joshua 2026-10-01; Waynesboro from 2026-10-14, Joshua 2026-10-14;
-# earlier Wednesdays were CUL only).
+# earlier Wednesdays were CUL only; Harrisonburg open Wednesdays from 2026-11-29, Joshua 11/29 — only Lexington closed Wed).
 open_stores() {
   local dow; dow=$(date -j -f %Y-%m-%d "$1" +%u)   # 1=Mon .. 7=Sun
-  case "$dow" in 7) echo "" ;; 3) if [[ "$1" < "2026-09-30" ]]; then echo "CUL"; elif [[ "$1" < "2026-10-14" ]]; then echo "CUL ROA"; else echo "CUL ROA WAY"; fi ;; *) echo "CUL HAR LEX ROA WAY" ;; esac
+  case "$dow" in 7) echo "" ;; 3) if [[ "$1" < "2026-09-30" ]]; then echo "CUL"; elif [[ "$1" < "2026-10-14" ]]; then echo "CUL ROA"; elif [[ "$1" < "2026-11-29" ]]; then echo "CUL ROA WAY"; else echo "CUL HAR ROA WAY"; fi ;; *) echo "CUL HAR LEX ROA WAY" ;; esac
 }
 
 # Bravo pipeline busy? (claimed trigger or result written in the last N minutes, default 6)
@@ -92,8 +92,24 @@ bravo_close_terminals() {
 
 # Drop a trigger and wait for its result. $1 id  $2 reports-json-array-body  $3 cap seconds (default 3000)
 # One self-heal (watcher restart) if unclaimed >3 min or log silent >12 min. Returns 0 when result exists.
+# 2026-12-04 SCREEN-SIZE GUARD. Every Bravo handler was built with the Windows screen at 1817x1001 (3634x2002 at 2x).
+# Parallels follows the Mac window size; when it shrinks, Custom Report dialogs run off-screen (11/1-12/4: FFL, eBay
+# sold-today, month-end). Before any pull, if parallels.log's latest guest mode is not 3634x2002, run the "display-fix"
+# Bravo job first (sets the mode from inside Windows; Parallels resizes its window to match). Off: remove the flag file.
+bravo_screen_mode() { grep -a 'SetMode(0,' "$HOME/Parallels/Windows 11.pvm/parallels.log" 2>/dev/null | tail -1 | sed -n 's/.*SetMode(0,\([0-9]*x[0-9]*\)x.*/\1/p'; }
+bravo_screen_guard() {
+  [ -f "$OS_DIR/fleet/state/display_guard_on" ] || return 0
+  case "$1" in display-fix*) return 0 ;; esac
+  local m; m=$(bravo_screen_mode)
+  [ -z "$m" ] || [ "$m" = "3634x2002" ] && return 0
+  vlog "screen guard: Bravo screen is $m (want 3634x2002) — running display-fix before $1"
+  VP_SCREEN_GUARD_INNER=1 bravo_run "display-fix-$(date +%Y%m%dT%H%M%S)" '{"name":"display-fix","stores":["CUL"],"date":"'"$(date +%F)"'"}' 900
+  vlog "screen guard: now $(bravo_screen_mode)"
+}
+
 bravo_run() {
   local id="$1" reports="$2" cap="${3:-3000}"
+  [ -z "$VP_SCREEN_GUARD_INNER" ] && bravo_screen_guard "$id"
   printf '{"id":"%s","requested_at":"%s","reports":[%s]}' "$id" "$(date +%Y-%m-%dT%H:%M:%S%z)" "$reports" > "$BRAVO/triggers/$id.json"
   vlog "trigger written: $id"
   local t0=$(date +%s) healed=0 last_size=0 last_change=$(date +%s) now size unclaimed twait=$(date +%s) requeued=0 busy

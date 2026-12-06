@@ -247,6 +247,30 @@ if today.day in (1, 2, 3):   # MobilePawn participation fires 1st-3rd 09:15 and 
                  lambda s: receipt_since("monthly-mobilepawn-participation", s) or file_since(LOGF("monthly-mobilepawn-participation"), s)))
 
 
+# 2026-12-03 MONTH-END CARRY-OVER. On 12/1 iCloud left the Bravo files as placeholders and the Bravo watcher was down
+# 06:30-17:56, so every month-end pull failed on the 1st; the retry loop below only covers the job's own day, so the
+# November FFL final ranking, gold scrap rankings, Monthly Business Update (and the CEO scorecard that needs it) sat
+# unposted for days. Days 2-7: any month-end publication with no receipt since the 1st is re-kicked (45-min gap, via
+# RETRY below), 09:00-16:30 only (clear of the 06:30-08:15 and evening Bravo corridors). Each job keeps its own
+# completeness gate + duplicate guard, so a kick either posts complete data once or holds again.
+MONTH_START = dt.datetime.combine(today.replace(day=1), dt.time(0, 0))
+CARRY = [(1, "com.valleypawn.nics-monthly", "nics_monthly.py", "nics-monthly-ranking"),
+         (1, "com.valleypawn.scrap-rankings-monthly", "scrap_rankings_monthly.py", "monthly-scrap-rankings"),
+         (1, "com.valleypawn.monthly-analytics-report", "monthly_analytics_report.py", "monthly-analytics-report"),
+         (1, "com.valleypawn.monthly-employee-rankings", "monthly_employee_rankings.py", "monthly-employee-sales-rankings"),
+         (1, "com.valleypawn.sales-tax-monthly", "sales_tax_monthly.py", "sales-tax-monthly-update"),
+         (3, "com.valleypawn.ceo-monthly-scorecard", "ceo_monthly_scorecard.py", "ceo-monthly-scorecard")]
+_carry_labels = {j[0] for j in JOBS}
+for _dom, _label, _pat, _task in CARRY:
+    if _dom < today.day <= 7 and _label not in _carry_labels:
+        JOBS.append((_label, _pat, at(9, 0), at(16, 30),
+                     (lambda t: lambda s: receipt_since(t, MONTH_START))(_task)))
+# The Monthly Business Update needs the prestage sidecar (30 window files). Its launcher only runs on the last day of
+# the month, so a short sidecar was never finished afterwards. Days 2-7, while the update is still unposted, resume the
+# runner for the prior month (resumable: complete windows are skipped; own 3-h lock), at most once per 45 min.
+PRESTAGE_KICK = 2 <= today.day <= 7 and at(9, 0) <= now <= at(15, 0) and not receipt_since("monthly-analytics-report", MONTH_START)
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # 2026-11-01 SAME-DAY RETRY LOOP (Joshua: "we need ALL reports to be completed ... a failed or errored report gets
 # fixed as soon as it can, not put off till next day"). The JOBS above treat "the agent wrote its log" as done, so a
@@ -264,6 +288,7 @@ RETRY = {
     "com.valleypawn.daily-report-discount": (lambda s: receipt_since("daily-report-discount", s), at(21, 0)),
     "com.valleypawn.funds-verification": (lambda s: receipt_since("daily-funds-verification", s), at(23, 30)),
     "com.valleypawn.monthly-analytics-report": (lambda s: receipt_since("monthly-analytics-report", s), at(22, 0)),
+    "com.valleypawn.nics-monthly": (lambda s: receipt_since("nics-monthly-ranking", s), at(22, 0)),
     "com.valleypawn.monthly-employee-rankings": (lambda s: receipt_since("monthly-employee-sales-rankings", s), at(22, 0)),
     "com.valleypawn.scrap-rankings-monthly": (lambda s: receipt_since("monthly-scrap-rankings", s), at(22, 0)),
     "com.valleypawn.sales-tax-monthly": (lambda s: receipt_since("sales-tax-monthly-update", s), at(22, 0)),
@@ -325,6 +350,19 @@ def main():
             os.replace(RETRY_STATE + ".tmp", RETRY_STATE)
         except OSError:
             pass
+    if PRESTAGE_KICK and not running("monthly_prestage_runner.py"):
+        last = rs.get("prestage-carry")
+        if not last or (now - dt.datetime.fromisoformat(last)).total_seconds() >= RETRY_GAP_MIN * 60:
+            fired.append("monthly-prestage-resume(%s)" % _prev)
+            if not render:
+                rs["prestage-carry"] = now.isoformat(timespec="seconds")
+                try:
+                    json.dump(rs, open(RETRY_STATE + ".tmp", "w"), indent=1); os.replace(RETRY_STATE + ".tmp", RETRY_STATE)
+                except OSError:
+                    pass
+                subprocess.Popen(["/usr/bin/python3", os.path.join(OS_DIR, "bin/monthly_prestage_runner.py"), "--report-month", _prev],
+                                 cwd=os.path.join(OS_DIR, "bin"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                 start_new_session=True)
     line = "%s %s %s" % (now.strftime("%Y-%m-%d %H:%M"), "WOULD FIRE" if render else "fired", ", ".join(fired) or "nothing due")
     print(line)
     if not render and fired:

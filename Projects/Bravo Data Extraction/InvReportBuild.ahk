@@ -40,6 +40,33 @@ GoMain() {
         DirCreate(OUT_DIR)
     InitLog(A_ScriptDir . "\logs", "invreport-" . FormatTime(, "yyyy-MM-ddTHH-mm-ss"))
     MerStatus("STARTING")
+    if (MODE = "closechrome") {
+        n := 0
+        for exe in ["chrome.exe", "msedge.exe", "WinStore.App.exe", "SearchHost.exe", "notepad.exe"] {
+            Loop 10 {
+                if !WinExist("ahk_exe " . exe)
+                    break
+                WinClose("ahk_exe " . exe)
+                n++
+                Sleep(1200)
+            }
+        }
+        for ttl in ["Microsoft Store", "Google Chrome"] {
+            Loop 5 {
+                if !WinExist(ttl)
+                    break
+                WinClose(ttl)
+                n++
+                Sleep(1200)
+            }
+        }
+        Sleep(1500)
+        ok := EnsureBravoDashboard(BRAVO_PASSWORD, STORES[1])
+        try WinActivate("ahk_exe Bravo.exe")
+        GoResult(STORES[1], "CLOSECHROME closed=" . n . " dashboard=" . (ok ? "yes" : "NO"))
+        MerStatus("COMPLETE closechrome closed=" . n)
+        ExitApp(0)
+    }
     if !EnsureBravoDashboard(BRAVO_PASSWORD, STORES[1]) {
         MerStatus("ABORT no-dashboard-at-start")
         ExitApp(2)
@@ -67,6 +94,8 @@ GoMain() {
             GoRptProbe(st)
         else if (MODE = "invprobe")
             GoInvProbe(st)
+        else if (MODE = "critdump" || MODE = "critdump2")
+            GoCritDump(st)
         else if (MODE = "layprobe")
             GoLayProbe(st)
         else if (MODE = "layprobe2")
@@ -2827,4 +2856,110 @@ GoRptProbe(st) {
         Sleep(1000)
     }
     GoResult(st, "RPTPROBE " . summary)
+}
+
+; ============================================================================
+; critdump (2026-12-04, one-click close-out packet, READ ONLY): for each live Inventory saved report, select it,
+; record name box, layout, shared and the full criteria list (values included), leave by Cancel. Then New Report:
+; add a Status row, open its operator link and value list, record the choices, leave by Cancel. Never presses Save/Ok.
+; ============================================================================
+GoCritDump(st) {
+    global DUMP_COUNT
+    names := ["Claude Jewelry Audit - Rings","Claude Jewelry Audit - Bracelets","Claude Jewelry Audit - Pendants"
+            , "Claude Jewelry Audit - Charms","Claude Jewelry Audit - Brooches","Claude Jewelry Audit - Earrings"
+            , "Claude Jewelry Audit - Chains","Claude Jewelry Audit - Necklaces","Claude Sold Inv Details"
+            , "Claude Markdown Verification","Claude Active Inv Details","Claude InStock Detail","Claude Sold Yesterday"]
+    out := ""
+    for nm in names {
+        if !GoInvOpen() {
+            out .= "#### " . nm . "`r`n## dialog did not open`r`n"
+            try BackToDashboard()
+            continue
+        }
+        bar := MerFind(GetBravoRoot(), {ClassName: "EntityAdvancedSearchControlBarView"})
+        sc := bar ? MerFind(bar, {ClassName: "BravoComboBox"}) : 0
+        seen := ";"
+        got := sc ? CrPick(sc, [nm], &seen, true) : ""
+        Sleep(2500)
+        v := CdName()
+        out .= "#### " . nm . "`r`nselected='" . got . "' name box='" . v . "'`r`n"
+        if (A_Index = 1)
+            out .= "## saved report list: " . seen . "`r`n"
+        if (v = nm) {
+            out .= "rows = " . CrRowTexts() . "`r`n"
+            out .= "layout selected = '" . CrSelected(MerFind(GetBravoRoot(), {AutomationId: "BoxColumns"})) . "'`r`n"
+            out .= "shared selected = '" . CrSelected(MerFind(GetBravoRoot(), {AutomationId: "BoxIsShared"})) . "'`r`n## criteria dump`r`n"
+            DUMP_COUNT := 0
+            try MerDump(CrList(), 0, &out)
+            ir := 0
+            try ir := MerFind(GetBravoRoot(), {ClassName: "LayoutView"})
+            if ir {
+                DUMP_COUNT := 0
+                out .= "## header (rows/sort)`r`n"
+                try MerDump(ir, 0, &out)
+            }
+        } else
+            out .= "## NOT LOADED - skipped`r`n"
+        c := ""
+        closed := CrCancelOut(&c)
+        out .= c . "## closed=" . (closed ? "yes" : "NO") . "`r`n"
+        try BackToDashboard()
+        Sleep(1500)
+        MerWrite(OUT_DIR . "\" . st . "_critdump.txt", out)
+    }
+    ; operator / value test on a NEW unsaved report (skipped in critdump2)
+    if (MODE = "critdump" && GoInvOpen()) {
+        nr := MerFind(GetBravoRoot(), {Name: "New Report", Type: "Button"})
+        if nr {
+            nr.Click("left")
+            Sleep(2500)
+            cb := MerFind(GetBravoRoot(), {AutomationId: "BoxSelectCriteria"})
+            seen := ";"
+            got := cb ? CrPick(cb, ["Status"], &seen, true) : ""
+            Sleep(2000)
+            out .= "#### NEW REPORT status test: added '" . got . "' rows=" . CrRowTexts() . "`r`n"
+            lnk := 0
+            try lnk := MerFind(CrList(), {Type: "Hyperlink"})
+            if lnk {
+                try lnk.Click("left")
+                Sleep(1500)
+                pops := CrPopups()
+                out .= "## after operator click: popups=" . pops.Length . "`r`n"
+                for p in pops {
+                    DUMP_COUNT := 0
+                    try MerDump(p, 0, &out)
+                }
+                Send("{Escape}")
+                Sleep(800)
+                out .= "## rows after = " . CrRowTexts() . "`r`n"
+            }
+            vb := CrAfter("Status", "BravoComboBox")
+            if vb {
+                seen := ";"
+                CrPick(vb, ["__none__"], &seen, false)
+                out .= "## status values: " . seen . "`r`n"
+            }
+            DUMP_COUNT := 0
+            out .= "## criteria list after test`r`n"
+            try MerDump(CrList(), 0, &out)
+        }
+        c := ""
+        closed := CrCancelOut(&c)
+        out .= c . "## closed=" . (closed ? "yes" : "NO") . "`r`n"
+    }
+    MerWrite(OUT_DIR . "\" . st . "_critdump.txt", out)
+    GoResult(st, "CRITDUMP done (nothing saved)")
+    try BackToDashboard()
+}
+
+
+CdName() {
+    v := ""
+    el := MerFind(GetBravoRoot(), {AutomationId: "BoxReportName"})
+    if el {
+        try v := el.Value
+        if (v = "")
+            try v := el.Name
+    }
+    return v
 }

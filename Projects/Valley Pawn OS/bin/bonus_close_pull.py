@@ -81,7 +81,7 @@ def build_dm(month, nxt, notes):
     except OSError:
         st = ""
     mn, nn = dt.date(int(month[:4]), int(month[5:]), 1).strftime("%B"), dt.date(int(nxt[:4]), int(nxt[5:]), 1).strftime("%B")
-    L = ["%s bonus targets (from the annual plan sheet%s):" % (nn, "" if tg.get("method") == "sheet" else " — NOT from the sheet this time, the trailing-12 fallback")]
+    L = ["%s bonus targets%s:" % (nn, " (your method: assets x yield, Waynesboro on Culpeper's yield, edged up)" if tg.get("method") == "yield+edge" else " — NOT the final method this time (%s)" % tg.get("method", "unknown"))]
     for s in STORES:
         L.append("• %s — %s" % (NAMES[s], fmt0(tg.get("targets", {}).get(s, 0)) if tg.get("targets", {}).get(s) else "no target on file"))
     L += ["", "%s results vs target:" % mn]
@@ -151,6 +151,12 @@ def main():
         elif p.returncode != 0:
             notes.append("The plan sheet didn't update this time; targets above are the fallback numbers.")
             ledger("sheet_sync failed for %s (rc %d): %s" % (month, p.returncode, (p.stderr or p.stdout)[-200:].replace("\n", " ")))
+        # Joshua's final target method (2026-12-02): replaces the sheet/trailing-12 numbers, rewrites slack_targets.txt
+        p = subprocess.run([PY, os.path.join(BONUS, "bin", "final_targets.py"), "--month", month], capture_output=True, text=True, timeout=600, cwd=BONUS)
+        log.append("final_targets rc=%d" % p.returncode)
+        if p.returncode != 0:
+            notes.append("These targets are not on your final method yet; I'll redo them before you post.")
+            ledger("final_targets failed for %s (rc %d): %s" % (month, p.returncode, (p.stderr or p.stdout)[-200:].replace("\n", " ")))
     dm = build_dm(month, nxt, notes)
     if render:
         print("=== RENDER ONLY (no pull, no engine run) ===\n" + dm); return 0

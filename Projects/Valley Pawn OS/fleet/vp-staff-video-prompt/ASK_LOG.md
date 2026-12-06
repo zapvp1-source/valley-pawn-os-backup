@@ -13,3 +13,4 @@ Rotation history and skip audit. One row per week. Dates are ask-post dates (usu
 | 2026-11-10 | "30 seconds — the weirdest thing that walked in this week." | 2026-11-11 2 PM | — | — | native post; 8-week rotation pick (weirdest thing) |
 | 2026-11-17 | "Quick tour of what's new on the jewelry counter this week." | 2026-11-18 2 PM | — | — | native post; 8-week rotation pick (jewelry counter) |
 | 2026-11-24 | "Show us the best deal on your counter right now. Phone video, hold it upright, 20 seconds." | 2026-11-25 2 PM | — | — | native post; 8-week rotation pick (best deal on your counter) |
+| 2026-12-01 | "Show us something that came in that you had to look up." | 2026-12-02 2 PM | — | — | native post; 8-week rotation pick (had to look up) |

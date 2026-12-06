@@ -1,3 +1,434 @@
+## 2026-12-05 (review replies, native)
+
+- nightly-chekkit-review-responses (native review_reply.py): 1 replies posted (CUL 0, WAY 0, HAR 0, LEX 1, ROA 0); 0 low-star review(s) sent to Joshua as drafts.
+
+# Valley Pawn - Enterprise Changelog
+
+Newest first. Material changes to the business operating system. Read this BEFORE any build, fix or diagnosis.
+
+## 2026-12-05
+
+- Native agent appeared: com.valleypawn.integrations-registry.plist
+- Native agent appeared: com.valleypawn.oneclick-shadow.plist
+- Native agent LOADED: com.valleypawn.integrations-registry
+- Native agent LOADED: com.valleypawn.oneclick-shadow
+
+- bin/bravo_vm_window.sh: 18:39 attempt found no VM window (Parallels window closed; `open .pvm` does not re-open it for a running VM). Now chooses Windows 11 from Parallels' own Window menu first, and logs the Mac display sizes (3x 5120x2880 = 2560 pt wide, so 1817 fits once the window is shifted). Backoff cleared so the next idle pass retries. Backup fleet/_backups/bravo_vm_window.sh.bak-pre-windowmenu-20261204.
+
+## 2026-12-04 ~3:50 PM ET (no more windows jumping up while Joshua works)
+
+- bin/bravo_vm_window.sh (com.valleypawn.bravo-vm-window, every 20 min): was opening the Windows 11 VM window on screen every pass (13:57, 14:21, 14:55, 15:19) because the resize never reaches 1817x1001, then leaving it open. Now: acts only after 10 min of no keyboard/mouse (HIDIdleTime), backs off 2 h after a failed resize (fleet/state/bravo_vm_window_backoff), and minimizes the VM window after a failed attempt. The screen-size problem itself is still open (FAILURE_LEDGER row); it will be retried when the Mac is idle. Backup fleet/_backups/bravo_vm_window.sh.bak-20261204-idle.
+- com.valleypawn.chrome-extension-watchdog (every 2 min): its heal opens extension tabs in Joshua's own Chrome window and has failed every time today (07:31, 07:36, 09:04, 10:17, 10:19, 15:40). Now heals only after 5 min idle and backs off 2 h after a FAILED. Plist now runs the canonical bin/ copy through ~/bin/vp-runner (reinstalled via install_agent.sh). NOTE: the old runtime copy in ~/Library/Application Support/valleypawn/bin had an extra "$WAKE_APP" step not in the canonical copy (unreadable from a bridge session); the canonical copy is what runs now. Backups *.bak-20261204-idle.
+
+## 2026-12-04 (Listings fix loop, scheduled)
+- Fixed and proved live: MapQuest Culpeper now shows 571 James Madison Hwy with the current description and hours (LQ-043); MapQuest's old Lexington 439 E Nelson listing now shows 125 Walker St. Playbook: MapQuest "Let us know" now needs a MapQuest login, so the support ticket is the path. Detail: Listing Management/fix-loop/FIX_LOG.md.
+
+## 2026-12-04 ~1:25 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet, no change)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge (cloud-only). Scope per HIRING_SWITCH.md (re-read, authoritative): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF. Live Indeed check via Claude in Chrome (signed in fullcirclepawn@gmail.com): all 4 in-scope listings Paused, 0 New each (unchanged); Saint Augustine FL 3 New, out of scope, unchanged. Messages inbox newest thread still Robert Wilson Nov 27, our message last on every thread — no new threads. Gmail `subject:"New Message from" after:2026/12/03` — zero results. Calendar (jdavis@fcfpawn.com) checked for Interview events 12/4-12/12 — none found; newest booked event still Patrick Hensley 11/25. No no-shows, no felony disqualifications, no new applicants, no bookings, no replies to answer. Nothing changed vs. the ~12:10 PM run — per the Quiet Rule, no Slack DM or #employee-prospects post sent this run.
+
+## 2026-12-04 ~12:10 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet, Slack blocked)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge tools. Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF. Gmail check `subject:"New Message from" after:2026/12/03` — zero results. Live Indeed check (Chrome, signed in as fullcirclepawn@gmail.com): Jobs dashboard — Lexington/Waynesboro/Harrisonburg/Roanoke all Paused, 0 New each (unchanged); Saint Augustine FL 3 New, out of scope, unchanged. Messages inbox newest thread still Robert Wilson Nov 27, our message last on every thread, no new threads. Calendar (jdavis@fcfpawn.com) searched live for Interview events 12/4-12/8 — none found; newest booked event still Patrick Hensley 11/25. No no-shows, no felony disqualifications, no new applicants, no bookings, no replies to answer.
+- This was the first run of the day and no "Hiring pipeline" / interview-list post had gone out yet for 12/4 (checked Slack #employee-prospects and DM — nothing hiring-related since 12/3 9:05 AM). Attempted the once-daily interview-list post (DM D03BHQH5VGT and #employee-prospects C0BQDRXRPEJ, "no interviews booked today") but BOTH slack_send_message calls were auto-declined this run: "declined automatically because no one was available to approve it during this scheduled run." This is new — prior cloud-only runs (12/2, 12/3) posted successfully. No DM/Slack post went out this run for that reason, not for lack of content. Flagging for Joshua: Slack send approval appears to be gating this scheduled task's posts now; may need to be pre-approved for unattended runs, or something changed in the Slack app's permission scope.
+
+## 2026-12-04 ~1:05 PM ET (fleet-guardian 12:45 pass — FAILURE_LEDGER backlog cleared, 192 rows)
+
+- Found the Fleet Guardian's own hardening-standard step ("rewrite the ledger row's Status in place") had been narrated in guardian_runs JSON files but not actually executed for weeks — 192 rows in fleet/FAILURE_LEDGER.md still carried a bare OPEN status, dating back to 2026-11-29. Backed up (fleet/FAILURE_LEDGER.md.bak-pre-guardian-20261204-1245) and bulk-dispositioned all 192 by documented root-cause cluster: scrap-year-guard self-heals (COVERED outright); every Bravo-screen-size-dependent task (bravo-vm-window, sold-review, discount-review, pawn-walk, nics-weekly/monthly-ranking, bravo-daily-gl, scrap-rankings, monthly-analytics-report) deduplicated down to one live UNRECOVERED/QUEUED pointer per task, rest COVERED as duplicates of the single tracked HUMAN_QUEUE [PERMISSION] row; the November monthly-publication-gap tasks (ceo-monthly-scorecard, monthly-loan-layaway-outcomes, monthly-gift-card-store-credit, monthly-mobilepawn-participation, monthly-prestage) folded into the 10:17 AM monthly-publication-audit entry; sign-in-wall tasks (cloudcover/dress-code/supply-watch) QUEUED per the Sign-In Batching rule; benign Interrupted-system-call and the 12/3 disk/iCloud-eviction rows COVERED against their existing tracked incidents; remaining single older occurrences COVERED as a bulk catch-up with an explicit "not independently re-verified, reopen if it recurs" caveat (not claimed as a fresh Rule-12 check).
+- Life OS/HUMAN_QUEUE.md: bumped the Google Home [SIGN-IN] row — the 11/30 DONE closure did not hold; daily-cloudcover-check and daily-dress-code-check both failed again today (10:26/10:30/11:31 ET) on the same sign-in wall. No DM sent (12:45 pass is silent by design; today is not Login Day).
+- No Cowork SKILL.md rerun-safe misses found this pass — every open failure is a native launchd agent or an already-healthy cloud one-off trigger. Run log: fleet/guardian_runs/2026-12-04-1245.json.
+- Recommend a standing fix so this backlog doesn't reaccumulate: before a guardian pass closes out, grep FAILURE_LEDGER.md for any bare "| OPEN |" row older than the current pass's window and refuse to close out until none remain.
+
+## 2026-12-04 ~10:50 AM ET (automation Chrome hidden — stops the "random browsers" popping up)
+
+- Cause: the automation Chrome (com.valleypawn.browser-host, profile pw-vp) and every vp_browser script window were "parked" at -2400,-2400, but Chrome on macOS pulls such windows back onto a display, so they showed on Joshua's screens all day and the host loop re-opened it 20 s after he closed it (host restarts 11/3-12/4 in Library/Logs/valleypawn/browser-host.log).
+- Fix: bin/vp_browser.py adds HIDE_ARGS + hide_pids()/hide_profile(); launch() hides the Chrome right after it starts. bin/vp_browser_host.py starts the host with `open -n -j -g` (hidden), re-hides it each loop, and `signin` keeps it visible for 30 min (fleet/state/browser_host/signin_visible.json). Backups: fleet/_backups/*.bak-20261204-hide. Loop restart queued: fleet/host_queue/20261204T1045-browserhost-hide.sh.
+
+## 2026-12-04 ~11:30 AM ET (Bravo screen size — root cause of the FFL / month-end / eBay sold-today failures since 11/1)
+- Root cause confirmed: the Bravo VM's Windows screen follows the Parallels window size (scale view auto). Since 11/1 it has been 1371x795 (2742x1590 physical) instead of the 1817x1001 every handler was built for, so Custom Report dialogs run off-screen: nics-transfers (weekly MTD silent since 11/2, Nov monthly), eBay desk sold-today (125 fails to 11/24), some morning-pull / sold-review / discount-review attempts. Built-in reports (GL, funds, jewelry, layaways, Monday set, in-stock, scrap) unaffected.
+- Tried guest-side fix: NEW report id display-fix (reports/DisplayFix.ahk, registered in bravo_watcher.ahk; backup fleet/_backups/bravo_watcher.ahk.bak-pre-displayfix-20261204). Result: Windows refuses 3634x2002 (DISP_CHANGE_BADMODE); Parallels only offers presets + the current window size. So the guest cannot fix it; the Mac window must be resized. display-fix stays as a read-only screen-size check (logs current mode + offered modes).
+- MY ERROR 10:35-10:56: a quoting bug in my second DisplayFix.ahk edit stopped the watcher from loading; Bravo pulls paused ~20 min until fixed and restarted. Moved nics-month-202611-1796398160 to triggers/_paused (it would have failed); the month-end carry-over re-queues it.
+- vp_lib.sh: bravo_screen_guard added (backup fleet/_backups/vp_lib.sh.bak-pre-displayguard-20261204) but DORMANT (needs fleet/state/display_guard_on) — not useful until a guest-side mode exists.
+- bin/bravo_vm_window.sh: removed the store-hours wait (backup ...bak-pre-anytime-20261204); it resizes whenever the pipeline is idle. It still needs macOS Accessibility for vp-runner (osascript -25211) — on HUMAN_QUEUE, the one thing blocking the permanent fix.
+
+## 2026-12-04 (scrap gold - cloud tasks retired)
+
+- Turned off the 6 old cloud scrap-gold scheduled tasks (split, approval watcher, settlement handler, duplicate, bucket-name check, cloud bucket creation). Native agents com.valleypawn.scrap-closeout-monthly and com.valleypawn.scrap-create-monthly own the process. Closeout waits for exactly one Karat AND one Stone Removal settlement before doing anything.
+
+# Valley Pawn - Enterprise Changelog
+
+Newest first. Material changes to the business operating system. Read this BEFORE any build, fix or diagnosis.
+
+## 2026-12-04 10:17 ET (monthly-publication-audit, 4th-of-month pass)
+
+- November 2026 monthly publications: 13 of 19 healthy (employee rankings, eBay ratings sweep, gold/silver email, MobilePawn participation, EOM recap, new-customer report, Bravo user audit, bonus targets pull, GL export, sales tax, HR policy sync, entity compliance — all carried healthy or freshly confirmed). 6 still missing, all already open in FAILURE_LEDGER from native-agent runs: monthly-analytics-report, monthly-scrap-rankings, nics-monthly-ranking, monthly-gift-card-store-credit, ceo-monthly-scorecard, monthly-loan-layaway-outcomes. New findings this pass: (1) the analytics prestage sidecar is now COMPLETE 30/30 (was 25/30 on 12/2), but the report itself still holds — the 'current' windows (same-month-current, ytd-current, t12m-current) end 11/29/2026 instead of 11/30/2026 for all 5 stores, a data-cutoff gap distinct from the earlier generic "missing" rows; (2) scrap-rankings and nics-monthly-ranking recovery attempts are already in flight from another process (Bravo triggers/claimed entries <30 min old) — not duplicated; (3) this Cowork bridge session cannot read the Keychain Slack-bot token (vp-ops-slack-bot-token) at all, so any rerun-safe producer that posts via bin/vp_slack.py (e.g. vp-comms-drift-monthly-check, whose December check never ran) cannot complete from here regardless of its own data readiness — a session/environment gap, not a task bug. No publications posted this pass, no data fabricated, one FAILURE_LEDGER row added (no DM, per Failure Policy v3). Wrote fleet/publication_audits/2026-12-04.json.
+
+## 2026-12-04 ~9:50 AM ET (Vortex: Fleet page merged + deployed, v19)
+- Fleet page (from the Fleet session's _fleet_build) is live in Vortex under Admin > Fleet, leadership/owner only (store logins: 403, no menu item). Data from com.valleypawn.vortex-fleet (part "fleet"). Joshua switched off the Claude-app vp-dashboard-refresh task.
+- Full current Vortex source saved: Business Dashboard Website/vortex/_src-r8-owner-20261204.tgz (v19; public/academy media excluded, unchanged). Any session deploys from this.
+
+## 2026-12-04 ~9:40 AM ET (old enterprise dashboard retired — Vortex replaced it)
+- Joshua: "go". vp-dashboard.pages.dev now forwards to Vortex (redirect worker deployed; old worker/index kept as site/*.retired-20261204 — restore + redeploy to undo). site/_worker.js itself is the redirect, so any stray refresh deploy can't bring the old site back.
+- The 8 one-off report pages (asset recovery, jewelry scrap 12v18, marketing CEO briefing, email analytics, FB 90-day review, website KPIs, website trend, new customer report) now live in Vortex > Reports > Saved dashboards (leadership; asset recovery + scrap owner-only). bin/vortex_docs.py pushes them from site/artifacts every 30 min via vortex_live (website trend stays current). Scheduled-tasks and plugin pages dropped.
+- REFRESH_RUNBOOK.md marked RETIRED (runs do nothing). The Claude-app task vp-dashboard-refresh must be switched off by Joshua (HUMAN_QUEUE 12/4); the old HUMAN_QUEUE deploy row closed.
+- vp_dashboard.sh no longer installs the "Valley Pawn Dashboard" app; on its next run it moves the app to the Trash and removes its Dock tile once (marker ~/.vp-studio/.old_dashboard_retired). The build itself stays: it feeds Vortex.
+- 53 old deploy copies (72 MB) moved to Business Dashboard Website/_to_delete_old_deploy_copies/.
+
+## 2026-12-04
+
+- Native agent appeared: com.valleypawn.bravo-vm-window.plist
+- Native agent appeared: com.valleypawn.icloud-keep-local.plist
+- Native agent appeared: com.valleypawn.stuck-alert.plist
+- Native agent appeared: com.valleypawn.vortex-fleet.plist
+- Native agent appeared: com.valleypawn.vortex-live.plist
+- Native agent LOADED: application.com.valleypawn.vortex.424591101.424591107
+- Native agent LOADED: com.valleypawn.bravo-vm-window
+- Native agent LOADED: com.valleypawn.icloud-keep-local
+- Native agent LOADED: com.valleypawn.stuck-alert
+- Native agent LOADED: com.valleypawn.vortex-fleet
+- Native agent LOADED: com.valleypawn.vortex-live
+
+## 2026-12-03 (review replies, native)
+
+- nightly-chekkit-review-responses (native review_reply.py): 1 replies posted (CUL 0, WAY 0, HAR 0, LEX 0, ROA 1); 0 low-star review(s) sent to Joshua as drafts.
+
+# Valley Pawn - Enterprise Changelog
+
+Newest first. Material changes to the business operating system. Read this BEFORE any build, fix or diagnosis.
+
+## 2026-12-03 ~7:30 PM ET (Vortex owner layer + fleet restart after iCloud eviction)
+- Vortex now has three levels: Owner, Leadership, Store. Owner (free1) sees everything leadership does plus Owner > Profit & loss: QuickBooks P&L by store class (5 stores, Corporate, not assigned, company) for this month, last month, YTD, last 12 months and last year, with vs-last-year and a 24-month net income chart. Data: bin/vortex_owner.py (read-only qbo_api, by Class, cached; full refresh daily) called hourly by vortex_live.py, pushed as snapshot part "owner"; /api/owner refuses anyone but an owner. Verified: 2026 YTD net $789,662.68 and Culpeper $457,942.14 match QuickBooks exactly. Only an owner can create, change or remove an owner login. Deployed v17.
+- ~5:50 PM a mass iCloud eviction (disk 95% full) made ~43K files dataless, including bin/ wrappers and vp_lib.sh; vortex-live, vp-dashboard and the host queue stopped. Re-hydrated bin/ (all 242 files back), queue and Vortex pushes resumed ~7:10 PM. icloud_keep_local.py now heals bin/, fleet/, Bravo Warehouse, vortex and Quickbooks Set UP before the big Bravo output archive.
+
+## 2026-12-03 ~7:05 PM ET (Fleet Deck windows closed for good — deck moves to Vortex)
+- ~100 Fleet Deck windows were open: while vp_lib.sh was an iCloud placeholder, bin/fleet_deck_window.sh could not resolve its off-switch path and every launchd relaunch opened another window. bin/fleet_deck_window.sh (backup fleet/_backups/fleet_deck_window.sh.bak-pre-hardoff-20261203) now only pkills the dedicated fleet-deck-chrome profile and sleeps; no vp_lib dependency. Verified: the deck's Chrome instance is gone. Joshua: he only wants the Fleet Deck in Vortex (leadership view) — build scheduled for tonight once Documents/Claude finishes downloading. The collector (com.valleypawn.fleet-deck, 127.0.0.1:8790, fleet/state/fleet_deck.json) is untouched and becomes the feed for the Vortex page.
+
+## 2026-12-03 ~6:35 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge tools. Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF. Gmail check `subject:"New Message from" after:2026/12/03` — zero results. Slack #employee-prospects search after:2026-12-03 — zero results; nothing hiring-related since the 4:05 PM quiet run. Live Indeed check: Jobs dashboard — Lexington/Waynesboro/Harrisonburg/Roanoke all 0 New (unchanged); Saint Augustine FL 3 New, out of scope, unchanged. Messages inbox newest thread still Robert Wilson Nov 27, our message last on every thread, no new threads. Calendar (jdavis@fcfpawn.com) searched live ("Interview") — newest booked event still Patrick Hensley 11/25, nothing new. No no-shows, no felony disqualifications, no new applicants, no bookings, no replies to answer. Quiet Rule: nothing changed — no Slack post, no DM.
+
+## 2026-12-03 ~4:05 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge tools. Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF. Gmail check `subject:"New Message from" after:2026/12/03` — zero results. Slack #employee-prospects and DM re-read — today's 9:05 AM "no interviews booked" post/DM and the 2:49 PM quiet run already cover today; nothing hiring-related since. Live Indeed check: Messages inbox newest thread still Robert Wilson Nov 27, our message last on every thread, no new threads. Jobs dashboard checked live: Lexington/Waynesboro/Harrisonburg/Roanoke all Paused, 0 New each (unchanged); Saint Augustine FL/Store Manager out of scope, unchanged. Calendar (jdavis@fcfpawn.com) searched live ("Interview") — newest booked event still Patrick Hensley 11/25, nothing new. No no-shows, no felony disqualifications, no new applicants, no bookings, no replies to answer. Quiet Rule: nothing changed — no Slack post, no DM.
+
+## 2026-12-03 (Listings fix loop, scheduled)
+- Fixed and proved live: GunMade Harrisonburg now "Valley Pawn" (Dixie gone, LQ-039); Google no longer shows the old-hours snippets for the retired short store pages (LQ-030). AI answer check: named in 19 of 20; Google/Perplexity/ChatGPT still quote Harrisonburg's pre-11/29 hours from stale copies of our pages, so re-index requests went to Search Console and Bing Webmaster (LQ-051). Detail: Listing Management/fix-loop/FIX_LOG.md + AI_ANSWERS.md.
+
+## 2026-12-03 ~4:10 PM ET (Automation audit — "what fails quietly" + HUMAN_QUEUE sweep, project thread)
+- Audit: 21 native agents ended their last run in error. Most trace to the same iCloud file-lock ([Errno 11] Resource deadlock avoided): ffl-guardian (roster unreadable 7:15 AM), loan-reminders-send (crashed after Culpeper, so HAR/LEX/ROA/WAY payment reminders did NOT go out 12/3), monthly-loan-layaway-outcomes (failed every 45 min since 12/2), comms-drift-monthly, seasonal check, ceo-monthly-scorecard. CORRECTED 4:05 PM (Joshua: the disk-full eviction theory is false): the evidence does NOT show ongoing eviction. icloud-keep-local's own counts fell all day with no re-eviction (13,744 placeholders at 13:22 -> 1,981 at 15:57), and bird optimize-storage = 0. My earlier '14,686 and rising' compared an all-file-types count against keep-local's script-files-only count, which was wrong. What is proven: each crash = a job read a file that was still an iCloud placeholder (EDEADLK), from a backlog being cleared. Disk is 97% used (14.1 GB free, diskutil) but nothing shows it caused these. Do not repeat the disk-full -> eviction claim without new evidence.
+- bin/loan_reminders_send.py (backup fleet/_backups/loan_reminders_send.py.bak-pre-optoutguard-20261203): recording an opt-out can no longer kill the batch (3 tries, then continue).
+- bin/icloud_keep_local.py (backup fleet/_backups/icloud_keep_local.py.bak-pre-moreprio-20261203): Compliance, Loan Reminder Texts, Seasonal Campaigns, Daily Funds Verification, Bonus Program, Gift Card & Store Credit now heal right after Life OS instead of waiting behind the big archives. Hydrated them + Bravo .meta files by hand today.
+- Re-ran monthly-loan-layaway-outcomes for November: built and queued to Joshua's DM (15:52).
+- FFL transfers (nics-transfers) Bravo pull has failed at every store since early November ("Could not locate the report Start/End date fields"; no file since 10/31), so the weekly MTD and the November monthly FFL ranking never posted. reports/NicsTransfers.ahk (backup .bak-pre-xfallback-20261203): when the x>700 rule finds <2 date fields, fall back to the two right-most of 3+. Watcher restarted, WAY test pull 16:07: now finds the fields but cannot set the End date. ROOT CAUSE PROVEN from the run screenshots: the Bravo VM screen shrank from 1817x1001 (every NICS screenshot through 10/12; pulls worked through 10/31) to 1371x795 (every one from 11/9 on). The Custom Report dialog is now cut off at the right edge, so the date boxes are off-screen. Parallels 'Scale view mode: auto' = guest resolution follows the VM window size, so the VM window got smaller around 11/1-11/9 (no CHANGELOG entry). Fix = put the VM window/guest resolution back to 1817x1001 off-hours, then re-test NICS and the other Bravo reports (anything recalibrated since 11/9 could shift). Not done mid-day while scrap pulls were running. The x-fallback is harmless and stays.
+- NEW native agent com.valleypawn.stuck-alert (bin/stuck_alert.py, 07:35 + 13:35): one plain DM to Joshua only when a report has been missing 2+ days (or a weekly/monthly one missed), or a new sign-in/password/payment wall appears; once per outage, re-mentioned after 7 days; ledger row for fleet-guardian. Seeded with today's known items (no backlog dump). Joshua's 12/3 request overrides Rule 16 for this agent (DM only).
+- HUMAN_QUEUE: closed both 12/03 SEASONAL rows (re-ran, PASS), Cloud Cover sign-in (done 12/3), Chekkit down to 3 staff; Woods Walk tax re-checked (still no payment found).
+
+## 2026-12-03 ~4:00 PM ET (Store screens: "Tell Claude what you want")
+- Vortex > Store screens has a request box. Joshua types what he wants; vortex-live (every minute, any hour) hands it to bin/vortex_signage.py, which has Claude (vp_ai, Anthropic only) rewrite the slide set, applies it, and replies in Vortex. Each change keeps the before-state; Undo button restores it. Tested end to end on production 12/3 and rolled back. Deployed v16.
+
+## 2026-12-03 ~3:50 PM ET (Store TVs run themselves)
+- Claude owns TV content: Joshua says what he wants, Claude designs, schedules and posts it in Vortex > Store screens.
+- Automatic: each store's Deal of the Week goes first on its own TV from submission until the next Monday (photo + price). Yearly calendar of 11 seasonal slides (New Year, Valentine's, tax refunds, Mother's/Father's Day computed each year, July 4, back to school, hunting, Black Friday/holiday off Thanksgiving, year-end cash) starts and stops by date; any can be switched off on the Store screens page. Deployed v15; source vortex/_src-r7-signage (cloud copy).
+
+## 2026-12-03 ~3:55 PM ET (Fleet health check — November month-end recovery + carry-over so a bad 1st can't sink the month)
+- Health check (Joshua: "are we hitting on all cylinders"): daily store reports all posted today; Bravo->QBO daily GL posted through 12/2 for all 5 stores (old EnsureStore HUMAN_QUEUE row closed). Real misses: Nov FFL final ranking, Nov gold scrap rankings, Nov Monthly Business Update (and the CEO monthly scorecard that needs it) never posted; nics-weekly-mtd silent since 11/2.
+- Root cause: 12/1 iCloud left Bravo Data Extraction files as placeholders -> Bravo watcher down 06:30-17:56 -> every month-end pull failed; catchup.py's retry loop only covered each job's own day, so nothing retried on the 2nd+. Underlying pressure: internal disk 494 GB with ~16 GB free, 24 GB RAM nearly full (load ~30). Permanent fix = the M5 Ultra (2 TB / 96 GB) arriving mid-December; icloud-keep-local (added today) re-downloads placeholders every 15 min until then.
+- bin/catchup.py (backup fleet/_backups/catchup.py.bak-pre-monthcarry-20261203): NEW month-end carry-over — days 2-7, 09:00-16:30, any month-end publication (nics-monthly, scrap rankings, monthly analytics, employee rankings, sales tax, CEO scorecard from the 4th) with no receipt since the 1st is re-kicked every 45 min; also resumes monthly_prestage_runner.py --report-month <prior> while the Monthly Business Update is unposted. Jobs keep their own completeness gates + duplicate guards.
+- bin/chekkit_unanswered.py (backup fleet/_backups/chekkit_unanswered.py.bak-pre-archivedguard-20261203): #chekkit-messages-missed (C0B1PEW0C30) was archived 11/30; the summary post now skips quietly when the channel is archived and writes a receipt (store DMs + Vortex Home still carry the alerts). expected_outputs.json for both chekkit tasks -> output "receipt".
+- Queued host job: nics_monthly.sh 2026-11 then scrap_rankings_monthly.sh 2026-11 (both self-guard against duplicates/partial data).
+
+## 2026-12-03 ~3:20 PM ET (Vortex as the store-PC gateway, step 1)
+- Vortex Home now has an "Open a program" launcher: Bravo, eBay, Chekkit, Zoom Phone, Gusto, GunBroker, Amazon Business, Slack. Each open is logged per store (entry kind "launch"). Bravo tile only works on store computers (vortex-launch: link); off-station it is greyed out. public/gateway.js, deployed (v14).
+- Store-PC lockdown kit written, NOT pushed: Business Dashboard Website/vortex/station/ (Install-VortexStation.ps1 = vortex-launch handler + Edge site allowlist + Vortex as start page; VortexStation-AssignedAccess.xml = Intune kiosk profile, store logins see only Edge/Vortex + Bravo). Pilot on Culpeper3 first via Intune, then the other 9. Lexington's 2 PCs are not on Intune and can't take it until replaced. Full source: vortex/_src-r6-station-20261203.tgz.
+
+## 2026-12-03 ~1:30 PM ET (Vortex numbers: December + full November back)
+- Vortex had been showing November through 11/28 and no December: the 12/3 05:15 month-to-date Bravo export came back scrambled, a 12-month pull had overwritten November's month-to-date file (same file name), and the warehouse rebuild was failing on iCloud placeholder .meta files. Re-pulled Nov 1-30 (all 5) and Dec 1-2; warehouse rebuilt 1:04 PM; Vortex now shows full November and December to date.
+- Permanent: vortex_daily keeps a "<date>_<STORE>_end-of-month-mtd.xlsx" copy (build_warehouse reads -mtd too), checks each pulled report parses and re-pulls bad stores once; build_warehouse skips an unreadable .meta instead of failing; vp_dashboard rebuilds the warehouse when a newer EOM is on disk.
+
+## 2026-12-03 ~11:40 AM ET (Cloud Cover music check — dark since 11/24, fixed + can no longer fail silently)
+- Root cause: the Cloud Cover session in the shared automation Chrome profile (pw-vp) signed out on 11/24. Last good #basics post 11/23. Every run since exited 4 and wrote only a FAILURE_LEDGER row + a SILENT HUMAN_QUEUE row, so nobody saw it for 9 days until Joshua noticed 12/03.
+- bin/cloudcover_check.py (backup fleet/_backups/cloudcover_check.py.bak-20261203): (1) zones goto no longer crashes on the #/login redirect (ERR_ABORTED tracebacks); (2) self-heal: on the login page it tries Chrome's saved CloudCover login (autofill + "Log in", never reads/types the credential, same pattern as northwest_check.py) — as of 12/03 Chrome does NOT fill it in the off-screen window (saved entry dates from 10/14; likely stale or not fillable), so this only works once a fresh password is saved at the next sign-in; (3) NEW alert: ONE plain-language Slack DM to Joshua (D03BHQH5VGT) per outage when it is signed out or misses the post window; cleared on the next good post. Joshua's 12/03 request overrides Rule 16 for this agent only.
+- 11:55 AM: Joshua signed in; today's check posted. First post right after sign-in falsely said 5 NOT streaming (device-state not captured yet); corrected in place via chat.update, and a guard added: a zone with no API report takes the dashboard's reading.
+- 12:10 PM tests (Joshua asked): `cloudcover_check.py --test-signedout` (throwaway cookie-less context, no ledger/state, no #basics post, DM marked TEST) PASS: no crash (exit 4), self-sign-in attempted, TEST DM arrived in Joshua's Goldilocks DM (D0BKWHP503C). Bug found + fixed: the alert first posted to D03BHQH5VGT which the bot can't reach (channel_not_found); now uses `vp_slack.py dm` (U03BB52MDSA). launchctl kickstart of com.valleypawn.cloudcover-check PASS (live gate on, exit 0, deduped 'already posted today'); schedule Mon-Sat 10:25. Also fixed DOM_JS reading checkbox-icon text as the song (dashboard markup change), so the dashboard fallback now matches the API.
+- Needs Joshua once: run bin/vp_signin_front.sh, sign in to Cloud Cover, let Chrome SAVE/UPDATE the password, quit the window.
+
+## 2026-12-03 ~11:30 AM ET (Vortex round 4 — Joshua approved items 1, 2, 4, 6, 7, 8)
+- NEW native agent com.valleypawn.vortex-live (every 60 s, 8 AM-9 PM; bin/vortex_live.py): Ask Goldilocks answers for questions typed in Vortex (same engine/corpus as #ask-goldilocks), plus "customers waiting" pushed to each store's Home — missed calls not called back (zoom_missed_alert rules, 5 min), Chekkit texts still unanswered (chekkit_unanswered matcher, 10 min), reviews owed (hourly).
+- vp_dashboard_build ops4: spot prices, per-store call list (loans past due forfeiting within 7 days + layaways with no payment in 30 days, phones from Bravo customer lists), People data (Gusto clock-ins, dress code, weekly phone grades matched to the roster, Employee Activity MTD).
+- Vortex: Customers waiting on Home; review flags answered with a PIN; Call list (store) / Call lists (leadership) with logged outcomes; Ask Goldilocks button on every screen with spot + melt calculator; Deal of the week page (phone camera) — deal_of_week_pick.py and the Monday reminder now count Vortex submissions; People page for leadership.
+- Self-heal: vp_dashboard.sh rebuilds the warehouse when a newer End of Month is on disk; build_warehouse.py no longer dies on an unreadable .meta file (iCloud placeholder); vortex_ebay.py ignores queue items that aren't eBay/returns.
+- Traffic & conversion waits for the door counters (paused until the new Mac).
+
+## 2026-12-03 ~11:30 AM ET (Store screens — counter TVs; built, not yet deployed)
+- Hardware ordered on Amazon Business (Amex 3001, per-store Location): 5x Samsung 65" M70H (TVs Jan 6–22; Culpeper/Waynesboro/Harrisonburg TV orders submitted for approval), 5x USX tilting mounts, 5x Fire TV Stick 4K Max ($87.70 each). Store managers told in each *-funds channel to hold the boxes. Handyman quotes requested by text (Culpeper x2, Waynesboro, Harrisonburg, Lexington, Roanoke).
+- Vortex Store screens feature built in Business Dashboard Website/vortex/_screens_build/ (see README there): /screen#<token> TV page + leadership "Store screens" page + /api/signage. NOT deployed: live Vortex (v=12, round4.js) is newer than the local source; must be merged into the current source before deploy. Joshua 12/3: the Vortex session owns this — merge from _screens_build/README.md; this session does no Vortex deploys.
+
+## 2026-12-03 ~2:49 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge tools. Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF. Gmail check `subject:"New Message from" after:2026/12/03` — zero results. Slack #employee-prospects and DM re-read — today's 9:05 AM "no interviews booked" post and DM already cover today; nothing hiring-related since. Live Indeed check: Messages inbox newest thread still Robert Wilson Nov 27, our message last on every thread, no new threads. Jobs dashboard checked live: Lexington/Waynesboro/Harrisonburg/Roanoke all 0 New (unchanged); Saint Augustine FL 3 New, out of scope, unchanged. Calendar (jdavis@fcfpawn.com) searched live ("Interview") — newest booked event still Patrick Hensley 11/25, nothing new. No no-shows, no felony disqualifications, no new applicants, no bookings, no replies to answer. Quiet Rule: nothing changed — no Slack post, no DM.
+
+## 2026-12-03 ~mid-day ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge tools. Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF. Gmail check `subject:"New Message from" after:2026/12/03` — zero results. Slack #employee-prospects and DM re-read — today's 9:05 AM "no interviews booked" post and DM already cover today; nothing hiring-related since. Live Indeed check: Messages inbox newest thread still Robert Wilson 11/27, our message last on every thread, no new threads. Jobs dashboard checked live: Lexington/Waynesboro/Harrisonburg/Roanoke all Paused, 0 New each (unchanged); Saint Augustine FL (Store Manager, 3 New) out of scope, unchanged. Calendar (jdavis@fcfpawn.com) searched live ("Interview") — newest booked event still Patrick Hensley 11/25, nothing for 12/1–12/3. No no-shows, no felony disqualifications, no new applicants, no bookings, no replies to answer. Quiet Rule: nothing changed — no Slack post, no DM.
+
+## 2026-12-03 ~10:45 ET (iCloud placeholder self-heal — native agent com.valleypawn.icloud-keep-local)
+
+- Joshua confirmed "Optimize Mac Storage" is OFF. The 12/1 brief/HUMAN_QUEUE ask to change it was wrong and is closed (HUMAN_QUEUE row 2026-12-01 struck; Brief Truth Ledger row added in Drive). Never ask him about this setting again.
+- Live state 12/3: ~29,700+ of ~119,000 files under ~/Documents/Claude were iCloud placeholders (dataless) — incl. 8,301 in Bravo Data Extraction (51 .ahk/.ps1/.py scripts) and 912 under Scheduled (DISK_HEALTH 10:00). Cause is disk pressure on the data volume (~93% used), not the Optimize setting. Readers that may not download (Windows VM over \\Mac\Home, Cowork VM) get EDEADLK.
+- Immediate: re-downloaded the 50 Bravo Data Extraction scripts via device_stage_files hydrate.
+- Permanent (additive): NEW bin/icloud_keep_local.py + .sh, plist fleet/com.valleypawn.icloud-keep-local.plist (every 15 min, RunAtLoad, vp-runner). Walks ~/Documents/Claude in priority order (Bravo Data Extraction, Bravo Pipeline, Scheduled, Valley Pawn OS, Life OS, tools, rest), finds SF_DATALESS by stat, re-downloads by host read (90 s cap per file; on EDEADLK/stall falls back to `brctl download`). 13-min cap per run, pauses if free disk < 8 GB. Log fleet/ICLOUD_KEEP_LOCAL.md + receipt. Never deletes/moves/posts. Allow-list += icloud_keep_local.sh/.py (backup host_queue_allowlist.txt.bak-pre-keeplocal-20261203). Installed via host-queue job 20261203-1020-icloud-keep-local-install.
+- Retire when the 2TB Mac Studio is live and DISK_HEALTH shows 0 dataless for 14 days.
+
+## 2026-12-03
+
+- Native agent appeared: com.valleypawn.vortex-daily.plist
+- Native agent appeared: com.valleypawn.vortex-ebay.plist
+- Native agent LOADED: com.valleypawn.vortex-daily
+- Native agent LOADED: com.valleypawn.vortex-ebay
+
+- nightly-chekkit-review-responses (native review_reply.py): 2 replies posted (CUL 0, WAY 0, HAR 1, LEX 0, ROA 1); 0 low-star review(s) sent to Joshua as drafts.
+
+## 2026-12-02 ~7:19 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge tools. Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF. Gmail check `subject:"New Message from" after:2026/12/02` — zero results. Slack #employee-prospects and DM re-read — today's 9:05 AM "no interviews booked" post and the 10:48 AM ROC item (non-hiring) are the only recent items; nothing hiring-related since. Live Indeed check: Messages inbox newest thread still Robert Wilson 11/27, last message ours on every thread, no new threads. Jobs dashboard checked live: Lexington/Waynesboro/Harrisonburg/Roanoke all Paused, 0 New each (unchanged); Saint Augustine FL (Store Manager, 3 New) out of scope, unchanged. Calendar (jdavis@fcfpawn.com) searched live ("Interview") — newest booked event still Patrick Hensley 11/25, nothing for 12/1, 12/2 or 12/3. No no-shows, no felony disqualifications, no new applicants, no bookings, no replies to answer. Quiet Rule: nothing changed — no Slack post, no DM.
+
+## 2026-12-02 ~7:04 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge tools. Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF. Gmail check `subject:"New Message from" after:2026/12/02` — zero results. Slack #employee-prospects and DM re-read — today's 9:05 AM "no interviews booked" post and the 10:48 AM ROC item (non-hiring) are the only recent items; nothing hiring-related since. Live Indeed check: Messages inbox newest thread still Robert Wilson 11/27, last message ours on every thread, no new threads. Jobs dashboard checked live: Lexington/Waynesboro/Harrisonburg/Roanoke all Paused, 0 New each (unchanged); Saint Augustine FL (Store Manager, 3 New) out of scope, unchanged. Calendar (jdavis@fcfpawn.com) searched live ("Interview") — newest booked event still Patrick Hensley 11/25, nothing for 12/1, 12/2 or 12/3. No no-shows, no felony disqualifications, no new applicants, no bookings, no replies to answer. Quiet Rule: nothing changed — no Slack post, no DM.
+
+## 2026-12-02 ~6:49 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge tools. Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF. Gmail check `subject:"New Message from" after:2026/12/02` — zero results. Slack #employee-prospects and DM re-read — today's 9:05 AM "no interviews booked" post and the 10:48 AM ROC item (non-hiring) are the only recent items; nothing hiring-related since. Live Indeed check: Messages inbox newest thread still Robert Wilson 11/27, last message ours on every thread, no new threads. Jobs dashboard checked live: Lexington/Waynesboro/Harrisonburg/Roanoke all Paused, 0 New each (unchanged); Saint Augustine FL (Store Manager, 3 New) out of scope, unchanged. Calendar (jdavis@fcfpawn.com) searched live ("Interview") — newest booked event still Patrick Hensley 11/25, nothing for 12/1 or 12/2. No no-shows, no felony disqualifications, no new applicants, no bookings, no replies to answer. Quiet Rule: nothing changed — no Slack post, no DM.
+
+## 2026-12-02 ~6:19 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge tools. Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF. Gmail check `subject:"New Message from" after:2026/12/02` — zero results. Slack #employee-prospects and DM re-read — today's 9:05 AM "no interviews booked" post already covers today, 10:48 AM DM was a non-hiring ROC item, nothing hiring-related since. Live Indeed check: Messages inbox newest thread still Robert Wilson 11/27, last message ours on every thread, no new threads. Jobs dashboard checked live: Lexington/Waynesboro/Harrisonburg/Roanoke all Paused, 0 New each (unchanged); Saint Augustine FL (Store Manager, 3 New) out of scope, unchanged. Calendar (jdavis@fcfpawn.com) searched live ("Interview") — newest booked event still Patrick Hensley 11/25, nothing for 12/1 or 12/2. No no-shows, no felony disqualifications, no new applicants, no bookings, no replies to answer. Quiet Rule: nothing changed — no Slack post, no DM.
+
+## 2026-12-02 ~5:00 PM ET (Vortex phone camera + Preston login)
+- Every photo spot in Vortex (eBay listing, returns) now has "📱 Use my phone" (QR code → phone camera page, no login, 3-hour link; photos appear on the computer within seconds) and "📷 Webcam" (live camera in the browser; on a phone it opens the back camera). API: POST /api/snap, GET/POST /api/snap/<token>[/photo|/remove]; table snaps.
+- Leadership login created for Preston (setup link emailed to preston@fcfpawn.com from jdavis@fcfpawn.com at Joshua's request, with the round-3 comment sheet).
+
+## 2026-12-02 ~4:30 PM ET (Vortex round 3 — Joshua's second comment form)
+- Store: Home shows each salesperson's retail profit this month and their 3%/5% bonus building up (Bravo Employee Activity month to date, pulled nightly by vortex-daily), plus "where we stand" on sales. Tasks & audits is now a list; each task (jewelry count, gun count, items to price, markdowns, gun audit, layaways, leadership tasks) opens its own page with its own history. Close counts are checked next morning against Bravo's own count (jewelry case CSV; guns = Pistol/Revolver and Rifle/Shotgun in inventory from the nightly on-shelf list); a mismatch shows on Home until the store recounts and explains with a PIN. Late layaway = no payment in 30 days (nightly layaway list). Returns: photo of the Bravo return receipt + item photo; vortex-ebay reads the receipt with vp_ai and fills item, amount, dates, reason. Goals are set by leadership (sales, eBay units, FB units, price list, pull list, reviews, other). Supplies take any number of Amazon links.
+- Leadership: KPI dashboard adds net revenue YTD and last 12 months, scrap on hand (scrap-tagged inventory at cost), stores-vs-goal with $ and % vs last month / last year / YTD / TTM (closed-out column removed), operations YTD and TTM table. Scoreboard: MTD, YTD and TTM rankings sorted best to worst. Returns: month and year only. Reports grouped by purpose; reports now live in Vortex are marked.
+- Backfill queued: Aug/Sep 2025 single-month EOM (the only months without loan/buy/sales detail) so YTD/TTM comparisons fill in after tonight's warehouse rebuild.
+
+## 2026-12-02 ~3:34 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge tools. Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF. Gmail check `subject:"New Message from" after:2026/12/02` — zero results. Slack #employee-prospects and DM re-read — today's 9:05 AM "no interviews booked" post already covers today; 10:48 AM DM was a non-hiring ROC item, nothing hiring-related since. Live Indeed check: Messages inbox newest thread still Robert Wilson 11/27, last message ours on every thread, no new threads. Jobs dashboard checked live: Lexington/Waynesboro/Harrisonburg/Roanoke all Paused, 0 New each (unchanged); Saint Augustine FL (Store Manager, 3 New) out of scope, unchanged. Calendar (jdavis@fcfpawn.com) searched live ("Interview") — newest booked event still Patrick Hensley 11/25, nothing for 12/1 or 12/2. No no-shows, no felony disqualifications, no new applicants, no bookings, no replies to answer. Quiet Rule: nothing changed — no Slack post, no DM.
+
+## 2026-12-02 ~23:5x ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge tools. Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF. Gmail check `subject:"New Message from" after:2026/12/02` — zero results. Slack #employee-prospects (after:2026-12-02) — zero results; DM re-read — today's 9:05 AM "no interviews booked" post already covers today, nothing hiring-related since (10:48 AM DM was a non-hiring ROC item). Live Indeed check: Messages inbox newest thread still Robert Wilson 11/27, last message ours on every thread, no new threads. Jobs dashboard checked live: Lexington/Waynesboro/Harrisonburg/Roanoke all Paused, 0 New each (unchanged); Saint Augustine FL (Store Manager, 3 New) out of scope, unchanged. Calendar (jdavis@fcfpawn.com) searched live ("Interview") — newest booked event still Patrick Hensley 11/25, nothing for 12/1 or 12/2. No no-shows, no felony disqualifications, no new applicants, no bookings, no replies to answer. Quiet Rule: nothing changed — no Slack post, no DM.
+
+## 2026-12-02 — Vortex eBay fees now come from per-sale final value fees (GetSellerTransactions); GetAccount returned 0 for managed-payments stores.
+
+## 2026-12-02 ~2:30 PM ET (Vortex round 2 — Joshua's review notes)
+- Store side: Home shows bonus money up for grabs (manager 1.5%/2.5% of net revenue at goal; associates 3%/5% of own retail profit), today's tasks, and "where we stand" for net revenue, loan volume and buy volume (month, vs last month, vs last year, YTD, last 12). Markdowns menu removed; Tasks & audits now holds daily jewelry + gun counts (moved out of close-out), items to price (daily Bravo list), markdowns, monthly gun audit, leadership tasks. Close-out takes the 7 Bravo End of Day numbers typed in. Returns: receipt photo + new-form fields, 7/30-day policy check, today/month/year KPIs. Goals: Monday entry, sales/eBay units/price list tracked automatically. Supplies: everyday list with Amazon links (editable by leadership), other items need an Amazon link, under $300 auto-approved (stores order with their Amazon Business requisitioner login). Scoreboard: net revenue, sales, PSC $ and % vs last year, discounts YTD $ and avg %, intake and sold margin.
+- Leadership: KPI dashboard (loan/buy volume, PSC, GP %, turn, loans out, layaways, inventory, scrap), Tasks & audits status by store (counts, items to price, markdowns, loans 75+, late layaways, gun audit), End of day (one day, cash on hand, open sheet), returns with company totals, store goals, eBay summary + numbers, Team & logins (edit, new password link, change own password).
+- NEW native agent com.valleypawn.vortex-daily (00:05 + 09:20 retry): Bravo End-of-Month month-to-date pull through yesterday (bravo_pull.sh), warehouse rebuild, Vortex push — numbers current every morning.
+- NEW native agent com.valleypawn.vortex-ebay (every 10 min, bin/vortex_ebay.py): syncs buyer messages, offers, orders to ship, returns/cases, seller standards (analytics API), sales and fees (GetAccount) from the 5 store accounts to Vortex; carries out store actions queued in Vortex (AddMemberMessageRTQ, RespondToBestOffer, CompleteSale) and builds/publishes listings (Taxonomy API category, store's own business policies, Verify then AddFixedPriceItem on the store's Publish; Best Offer always off). Every write logged in fleet/state/vortex/ebay_actions.jsonl.
+- Builder adds ops (items to price, loans 75+, gold settlements), items (in-stock + item master, for eBay prefill), extra EOM fields (COGS, inventory start, layaway balance, refined). Backup: fleet/_backups/vp_dashboard_build.py.bak-pre-vortex2-20261202.
+
+## 2026-12-02 ~23:1x ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge tools. Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF. Gmail check `subject:"New Message from" after:2026/12/02` — zero results. Slack DM and #employee-prospects re-read — today's 9:05 AM "no interviews booked" post already covers today, nothing hiring-related since (10:48 AM DM was a non-hiring ROC item). Live Indeed check: Messages inbox newest thread still Robert Wilson 11/27, last message ours on every thread, no new threads. Jobs dashboard checked live: Lexington/Waynesboro/Harrisonburg/Roanoke all Paused, 0 New each (unchanged); Saint Augustine FL (Store Manager) out of scope, unchanged. Calendar (jdavis@fcfpawn.com) searched live ("Interview") — newest booked event still Patrick Hensley 11/25, nothing for 12/1 or 12/2. No no-shows, no felony disqualifications, no new applicants, no bookings, no replies to answer. Quiet Rule: nothing changed — no Slack post, no DM.
+
+## 2026-12-02 ~22:5x ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge tools. Gmail check `subject:"New Message from" after:2026/12/02` — zero results. Slack #employee-prospects checked — today's 9:05 AM "no interviews booked" post already covers today, nothing since. Live Indeed check: Messages inbox newest thread still Robert Wilson 11/27, last message ours, no new threads. Jobs dashboard: Waynesboro and Harrisonburg Sales & Loan Associate both Paused, 0 New candidates (unchanged). No no-shows, no felony disqualifications, no new applicants, no bookings, no replies to answer. Quiet Rule: nothing changed — no Slack post, no DM.
+
+## 2026-12-02 ~22:3x ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge tools. Gmail check `subject:"New Message from" after:2026/12/01` — zero results. Slack #employee-prospects checked — today's 9:05 AM "no interviews booked" post already covers today, nothing since. Live Indeed check: Messages inbox newest thread still Robert Wilson 11/27, last message ours, no new threads. Jobs dashboard: Waynesboro and Harrisonburg Sales & Loan Associate both Paused, 0 New candidates (unchanged). No no-shows, no felony disqualifications, no new applicants, no bookings, no replies to answer. Quiet Rule: nothing changed — no Slack post, no DM.
+
+## 2026-12-02 ~11:50 AM ET (Vortex: store tools, Academy inside Vortex)
+- Joshua: stores do everything in Vortex that they did by Slack form or paper; leadership side is reporting + task management; the Academy and training tracking live in Vortex. Built and deployed:
+  - Separate menus: stores (My store / Today's work / This week / Learn), leadership (Reporting / Task management / Admin).
+  - Markdowns: each store's list of 1-year+ items with no sale price (same rule and numbers as #items-to-markdown, 11/29: 71/35/11/33/56), check off with new price + PIN; leadership progress by store. Builder reads the weekly markdown CSVs (brctl download retry for evicted files) and caches them (fleet/state/vp_dashboard/markdown_cache.json).
+  - eBay desk: stores send items to be listed (Bravo #, price, condition, up to 8 photos, PIN); leadership queue marks them listed.
+  - Monthly gun audit task records 4473 forms checked / errors / corrected.
+  - Academy: all 73 lessons play inside Vortex (SCORM bridge, files gated by login). PIN sign-in per employee, lessons unlock in order, scores/tries recorded, managers sign Floor Checks with PIN. Leadership Training page: launch date, per-person tracker (ONBOARDING_FLOW cadence), lesson preview. Replaces TalentLMS (never launched to staff).
+  - Builder adds `staff` (title + hire date; Gusto hire dates in fleet/state/vortex/hire_dates.json) and the `academy` catalog.
+  - Test store login culpeper-test created for Joshua.
+- After any Academy rebuild, re-deploy the lesson packages to Vortex (unzip dist/*.zip into Business Dashboard Website/vortex/public/academy/<ID>/ and deploy).
+
+## 2026-12-02 (clock-in check: first live run missed, fixed)
+
+- 10:15 run signed in fine but read the time-tracking page 5 s after load, before Gusto drew the Review link -> 'no status entries', no post. bin/clockin_check.py (backup .bak-pre-retry-20261202): waits up to 30 s for the Review link and retries the open up to 3 times with reloads. Header time is now the real time when a run goes out after 10:30 (no fake '10:15' on a catch-up). Catch-up post went to #basics at 10:47 (once; salaried staff excluded; Lexington closed note). Next scheduled run Thu 12/3 10:15.
+
+- Harrisonburg-open-Wednesday (Joshua 11/29) carried into the Mac agents that still had it closed: bin/vp_lib.sh open_stores (Wed = CUL HAR ROA WAY from 11/29; feeds dress-code check, jewelry nightly and others), cloudcover_check.py Wednesday list, daily_audit_digest.py open_stores, call_week_grade.py hours line, clockin_check.py Wednesday duplicate guard (would have posted a stray Waynesboro 'supplement' after a full Wednesday post). Backups *.bak-pre-harwed2-20261202. Today's dress-code check (CUL/ROA/WAY only) not re-posted. Not touched: old one-shot Brevo patcher roanoke_open_today_brevo.py.
+
+## 2026-12-02 ~3:45 PM ET (Vortex store app)
+- 2026-12-02 — **Vortex** (store management web app) built and hosted on Cloudflare Pages: https://vortex-wq2.pages.dev (D1 database `vortex`). Store screens: Home/KPIs vs bonus goal, Close out (replaces paper EOD sheet, PIN sign-offs), Returns, Tasks & audits, eBay desk (sample until accounts connected), Goals, Supplies, Scoreboard, How-do-I. Leadership: company view, drill to store → day → item, close-out board, reports library, team/logins. Data: vp-dashboard agent now also runs bin/vortex_push.py (secret in keychain `vp-vortex-ingest`); builder adds 14 days of item rows + Gusto roster. Source: Business Dashboard Website/vortex/. Slack untouched. Joshua reviewing before Culpeper pilot.
+
+## 2026-12-02 ~10:15 ET (bonus targets: Joshua's method is now automatic)
+
+## 2026-12-02 ~10:41 AM ET (monthly-publication-audit, Cowork scheduled run, LINKED via device bridge)
+- Loaded enterprise-map, vp-operating-rules. Fleet publish guard checked via vp_dryrun.py status -- NOT armed (exit 1), proceeded live.
+- Audited all MONTHLY publications with cadence day<=2 for November 2026 (prior month). 10 healthy, verified against real channel/file output, not run records (Rule 12): monthly-employee-sales-rankings, monthly-ebay-ratings-sweep, monthly-we-buy-gold-silver-email, monthly-mobilepawn-participation, monthly-eom-recap, bonus-month-close-pull, eom-bravo-gl-export, sales-tax-monthly-update, vp-hr-policy-monthly-sync, entity-compliance-check.
+- 4 missed, all already OPEN in FAILURE_LEDGER.md from native-agent self-logging before this audit ran: monthly-analytics-report (prestage HOLD 20/30), monthly-scrap-rankings (repeat OSError, needs a code fix not a rerun), nics-monthly-ranking (Bravo data missing all 5 stores), monthly-gift-card-store-credit (legitimate reconciliation hold, NEEDS_HUMAN: no).
+- Attempted recovery of monthly-analytics-report's prestage (rerun_safe): advanced sidecar 20/30 -> 25/30 by completing the t12m-current window (5 stores pulled live via Bravo UI automation, ~10 min, all SUCCESS) and hand-copying the confirmed-successful raw end-of-month exports into the sidecar after the native runner's own copy step was twice orphaned by this session's device-bridge call-length limits (same class of issue as the 2026-10-31 prestage incident, now recurring). Also confirmed invoking monthly_prestage_runner.py from this Cowork device-bridge session needs HOME-relative paths symlinked to the real mount (Documents/Claude/Projects/{Bravo Data Extraction,Valley Pawn OS} -> mnt/...) or it writes/reads from the sandbox home instead of the Mac -- same hardening note as 2026-10-31, worth fixing in the script itself (resolve paths via the mount directly, not os.path.expanduser) so future sessions don't need the symlink workaround.
+- t12m-prior window (last 5 of 30) NOT attempted -- stopped per budget to avoid further duplicate Bravo trigger drops in one pass; queued for the next session/audit.
+- Attempted a direct rerun of scrap_rankings_monthly.py: hit the same OSError Resource-deadlock-avoided class already logged 2026-12-01 (Errno 11 then 35) on the shutil.copy2 backup step -- confirms the bug is real and still live, not transient; did not retry further per the existing 'needs a code fix' disposition.
+- No Slack DM sent (Failure Policy v3 override in this run's own prompt: alerts on anything unrecovered go to fleet/FAILURE_LEDGER.md instead of a DM). Wrote fleet/publication_audits/2026-12-02.json and one consolidated FAILURE_LEDGER row for this pass.
+
+
+- New Bonus Program/bin/final_targets.py: max(sheet, closed-month ending assets x trailing-12 yield), WAY on CUL yield, HAR excludes the June-2026 scrap month, x1.04; writes data/<next>/targets.json (method yield+edge, prior numbers under superseded; never overwrites a published month) and out/<month>/slack_targets.txt (revenue-only field post).
+- Valley Pawn OS/bin/bonus_close_pull.py (1st-of-month native run) now calls it after sheet_sync; DM header names the method. Backup bonus_close_pull.py.bak-pre-finaltargets-20261202. Render-tested on 2026-11 -> Dec targets CUL 78,232 · HAR 59,320 · ROA 50,476 · LEX 29,484 · WAY 50,612.
+
+# Valley Pawn - Enterprise Changelog
+
+## 2026-12-02 ~21:49 ET (fleet-guardian 21:45 pass)
+
+- Step 1's long-standing cloud-registry blind spot (every pass since 2026-10-09 fell back to list_triggers instead of trying the Host Job Queue workaround HARDENING_STANDARD.md documents for exactly this gap) finally used it tonight: dropped a job calling bin/task_lastrun.py --all, preston-watch picked it up within minutes. Confirms the full 232-row registry has only 2 ENABLED tasks (northwest-registered-agent-daily-check, vp-hiring-pipeline), both on time, zero missed cloud fires -- same conclusion every workaround-based pass has reached since October, now backed by real data instead of an account-level approximation. Worth keeping this as the default Step 1 method going forward instead of list_triggers.
+- Surfaced 2 Rocket Pawn HUMAN_QUEUE rows (Google Business profile video, Instagram/TikTok setup) for the first time since they were added 2026-11-23 -- 9 days open with no prior digest mention, caught by the 7-day re-surface rule. One digest DM sent to Joshua (D03BHQH5VGT), confirmed delivered by reading the channel back.
+
+Newest first. Material changes to the business operating system. Read this BEFORE any build, fix or diagnosis.
+
+## 2026-12-02
+
+- ~18:15 ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet): Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge tools. Gmail check `subject:"New Message from" after:2026/12/01` — zero results. Slack #employee-prospects checked — today's 9:05 AM "no interviews booked" post already covers today, nothing since. Live Indeed check: Messages inbox newest thread still Robert Wilson 11/27, last message ours, no new threads. Jobs dashboard: Waynesboro and Harrisonburg Sales & Loan Associate both 0 New candidates (unchanged). No no-shows, no felony disqualifications, no new applicants, no bookings, no replies to answer. Quiet Rule: nothing changed — no Slack post, no DM.
+- ~13:40 ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet): Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge tools. Gmail check `subject:"New Message from" after:2026/12/01` — zero results. Slack #employee-prospects/DM checked — today's 9:05 AM "no interviews booked" post already covers today, nothing since. Live Indeed check: Messages inbox newest thread still Robert Wilson 11/27, last message ours, no new threads. Jobs dashboard: Waynesboro and Harrisonburg Sales & Loan Associate both Paused, 0 New candidates each (unchanged). No no-shows, no felony disqualifications, no new applicants, no bookings, no replies to answer. Quiet Rule: nothing changed — no Slack post, no DM.
+- 09:34 ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet): Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge tools. Gmail check `subject:"New Message from" after:2026/12/01` — zero results. Slack #employee-prospects/DM checked — today's 9:05 AM "no interviews booked" post already covers today, nothing since. Live Indeed check: Messages inbox newest thread still Robert Wilson 11/27, last message ours, no new threads. Jobs dashboard: Waynesboro and Harrisonburg Sales & Loan Associate both Paused, 0 New candidates each (unchanged). No no-shows, no felony disqualifications, no new applicants, no bookings, no replies to answer. Quiet Rule: nothing changed — no Slack post, no DM.
+- Native agent appeared: com.valleypawn.gusto-session-keeper.plist
+- Native agent LOADED: com.valleypawn.gusto-session-keeper
+- Native agent STOOD DOWN: application.com.valleypawn.dashboard.418232548.418232554
+
+## 2026-12-01 19:49 ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. Cloud-only (no remote-devices bridge tools).
+- Gmail check: `subject:"New Message from" after:2026/12/01` — zero results.
+- Indeed Messages inbox (fullcirclepawn@gmail.com): newest thread still Robert Wilson 11/27, last message ours — no new threads since the 18:23 ET run today.
+- Indeed Jobs dashboard: Waynesboro and Harrisonburg Sales & Loan Associate listings both Paused, 0 New candidates each (unchanged from 18:23 ET).
+- No no-shows, no felony disqualifications, no new applicants, no bookings, no replies to answer.
+- Quiet Rule: nothing changed — no Slack post, no DM.
+
+## 2026-12-01 ~18:00 ET (Bravo watcher outage 06:30-17:56 ET — iCloud eviction; fixed)
+
+- Cause: macOS iCloud "Optimize Mac Storage" evicted bravo_watcher.ahk, lib/_secrets.ahk and ~60 reports/*.ahk includes to cloud-only. The Windows watcher could not read them over \\Mac\Home, so every watchdog restart failed ("watcher did not start") and 55+ triggers queued, incl. bonusclose-end-of-1796142605 (Nov bonus EOM pull).
+- Fix: re-downloaded every file bravo_watcher.ahk #Includes (device_stage_files hydrate). Watcher PASS 17:56 ET, queue draining. Also: _restart_watcher.ps1 now runs `net use Y: /delete /y` before re-mapping (backup _restart_watcher.ps1.bak-pre-ydelete-20261201) — harmless, kept.
+- Recurrence guard: HUMAN_QUEUE row — mark Documents/Claude "Keep Downloaded". Diagnostic tell for next time: device_list_dir shows cloudOnly:true on bravo_watcher.ahk; reads fail with EDEADLK.
+
+## 2026-12-01 ~18:23 ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. Cloud-only confirmed (no remote-devices bridge tools).
+- Gmail check: `subject:"New Message from" after:2026/11/27` — zero hiring-related results.
+- Checked Joshua's DM and #employee-prospects fresh since the 9:05 AM run today — nothing new (newest hiring item is still Robert Wilson's 11/27 overnight message, already answered with a holding reply).
+- Live Indeed check: Jobs dashboard — all 5 listings (Saint Augustine Store Manager, Lexington, Waynesboro, Harrisonburg, Roanoke) Paused, 0 New candidates each. Messages inbox — every thread's last message is ours or a closing pleasantry from the candidate (thanks/sounds good); nothing unanswered, no new threads since Robert Wilson 11/27.
+- No no-shows, no felony disqualifications, no new applicants, no bookings.
+- Quiet Rule: nothing changed — no Slack post, no DM.
+
+## 2026-12-01 17:37 ET (Fleet Deck window turned off — Joshua: "keeps popping up on my screen")
+
+- Created `fleet/state/fleet_deck_window_off`. com.valleypawn.fleet-deck-window no longer reopens the Fleet Deck as its own Chrome window. The collector com.valleypawn.fleet-deck is untouched: it still serves http://127.0.0.1:8790 and still writes fleet/state/fleet_deck.json. Do NOT delete the switch unless Joshua asks to have the window back.
+
+## 2026-12-01 (Gusto standing approval + certificates)
+
+- STANDING APPROVAL (Joshua 12/1 5:01 PM): upload documents into Gusto whenever Joshua or Preston asks in Claude chat or Slack, no re-asking. Does NOT override monthly Policy Day for team-wide acknowledgments or the HR STOP list. Written into Human Resources/gusto_filing/GUSTO_FILING_RUNBOOK.md.
+- Camden Ahern 'Basic Gun Safety Certificate' (completed 9/26, from Drive training folder) uploaded to his Gusto Documents 12/1, verified.
+- Robert Swagger: certificate FOUND — he sent it to Joshua by Slack DM on 10/6 and again 10/15 (completed May 16, 2026, GunSafetyTrainingPro, ID 1778954288-1946-8695). The 'no certificate' finding earlier today was wrong (DM files were not searched). Uploaded to his Gusto Documents 12/1 ~5:10 PM after Joshua's own message ('make sure we don't have Rob's'), verified.
+- gusto-session-keeper now hourly 7:40–20:40 (Gusto sessions lapsed within ~2–4 h; the 3:40 PM run re-signed in without a code, session gone again by ~5 PM).
+
+## 2026-12-01 (listings fix loop)
+
+- Loc8NearMe Harrisonburg now reads Valley Pawn with the current description (no Dixie/Salem) — LQ-038 fixed. FFLeasy HAR rename re-requested; Loc8 HAR Saturday hours corrected via owner edit; Apple HAR description's "FFL transfers accepted" queued (needs Apple Business sign-in). Detail: Listing Management/fix-loop/FIX_LOG.md.
+
+## 2026-12-01 (clock-in check moved to the Mac — Joshua: "turn on the clock-in check")
+
+- Native com.valleypawn.clockin-check is now LIVE (fleet/state/native_live/daily-clockin-check created; launchd Mon–Sat 10:15, already loaded) and posts to #basics as the ops bot. Cloud trigger trig_01XtvNrnsuiFkfP2NhUCpcBN ("Daily clockin check", posted as Joshua) switched OFF (enabled=false) so the two never run together; it is the rollback. Gusto sign-in is kept alive by gusto-session-keeper (07:40). Test 12/1 (--render, nothing posted): signed in, read all 5 stores' time tracking, 6 in / 1 break / 3 not in, matched the cloud post except Walker Tapley. bin/clockin_check.py (backup .bak-pre-golive-20261201): Walker Tapley added to the never-listed salaried set (Gusto pay type Year, like Sandi/Chadd/Benjie — the cloud copy dropped him by pay type); duplicate guard now re-checked right before posting. Note: native filters salaried staff by NAME — a newly salaried manager must be added to NEVER. First live run: Wed 12/2 10:15 — verify the #basics post.
+- Gun-safety certificates (Preston 11/9): checked each employee's Gusto Documents tab — Burnett and Chaplin already filed 11/9, Brendon Thomas 10/26 ('Basic Gun Safety Certificate', Uploaded). Nothing re-uploaded; HUMAN_QUEUE 11/09 row closed.
+- Gusto uploads audit (Joshua 12/1: 'make sure all gusto uploads anyone requested have been uploaded'). Sources: Slack (all Preston messages Aug–Dec with upload/gusto/write), HUMAN_QUEUE, OPEN_ITEMS, HR folders; checked each employee's Gusto Documents tab at 100/page. Filed now: Edgar Alvarez Alvira 'Basic Gun Safety Certificate' (Preston 12/1 9:17, no signature) — verified Uploaded 12/1, Preston told in thread. Already done: Martin Dowden ROC 7/25 (signed 7/31); Burnett/Chaplin certs (11/9); Brendon Thomas cert + 30/60/90 (10/26, signed); Edgar 30/60/90 (signed 12/1); Joseph Epperly overpayment agreement (signed 11/13). NOT in Gusto: Joseph Epperly ROC for 8/1 late arrival (Preston 8/1, signature) — never filed, held for Joshua/Preston to say if still wanted; Brendon Thomas ROC 11/16 — held for Joshua (discrimination-related, STOP list), PDF in Human Resources/gusto_upload_pending. Edgar 11/25 write-up — cancelled by Preston (no write-up).
+
+## 2026-12-01 (gusto-session-keeper live)
+
+- NEW native agent com.valleypawn.gusto-session-keeper (bin/gusto_session_keeper.py/.sh, 07:40/11:40/15:40/19:40): keeps Gusto signed in on the shared automation browser (pw-vp, used by clockin_check.py and Gusto uploads). The Mac now signs ITSELF in: email + its own Keychain password (vp-gusto-password, typed by Joshua in a private pop-up, bin/gusto_password_popup.py) + Gusto's text code to ...4221 read from Messages, with Remember device for 30 days. Joshua keeps using Google/passkey himself. Tests passed 12/1: first sign-in with text code; session-cookie wipe -> re-signed in with no code (trusted device) and landed on /payroll_admin/documents; full cookie wipe -> re-signed in with a fresh code. Authenticator-app 2-step NOT set up (not needed). Persistent failure (3 runs) -> one HUMAN_QUEUE row, no Slack. Added gusto_session_keeper.py to browser_host attach list. clockin-check left dormant (separate decision).
+
+## 2026-12-01 (alarm-health-check live)
+
+- Alarm.com password saved to Keychain from a private pop-up box (Terminal was frozen; the Desktop .command had been moved by the desktop-cleanup agent). Fixed the 2FA verify endpoint (`verifyTwoFactorCode`) and the Chrome-fallback sign-in. Mac is now a trusted device. Tests passed: first sign-in with SMS 2FA (via the agent), session reuse, expired-session re-login without 2FA, Chrome fallback. Culpeper: System OK, no troubles, all 3 notifications ON to jdavis@ + preston@; Back Door and Safe Sensor have no activity in 7 days. The 10:30 scheduled run held those for the walk test; the 4:00 PM run reports whatever is still failing.
+
+# Valley Pawn - Enterprise Changelog
+
+Newest first. Material changes to the business operating system. Read this BEFORE any build, fix or diagnosis.
+
+## 2026-12-01
+
+- Policy Day (December 2026) SENT: one Gusto Team document 'Policy Update — December 2026' (template 8548778, signature) to all 18 active employees + future hires; Employee Handbook v2026.9 (8548804) and P&P v2026.10 (8548806) published view-only (current + future hires) and issued as *_FINAL.docx/.pdf in Human Resources (Ask_Handbook now picks them up); Handbook v2026.5 archived in Gusto; P&P v2026.8 still active in Gusto (archive click blocked this run — on HUMAN_QUEUE); one #policy-announcements post via outbox. Approval: Preston 11/27 under Joshua's 11/26 delegation. Sign by 12/10; unsigned list to Preston 12/15. State: Human Resources/policy_bundles/state/2026-12.json.
+- Native agent appeared: com.valleypawn.alarm-health-check.plist
+- Native agent appeared: com.valleypawn.email-reactivation-sweep.plist
+- Native agent LOADED: application.com.valleypawn.dashboard.418232548.418232554
+- Native agent LOADED: com.valleypawn.alarm-health-check
+- Native agent LOADED: com.valleypawn.email-reactivation-sweep
+
+## 2026-11-29/30 — Valley Pawn Dashboard app on the Mac Studio (Joshua: "do it on my computer, do not change anything in Slack")
+
+- NEW app `~/Applications/Valley Pawn Dashboard.app` (own window, own Chrome profile `~/.vp-studio/vp-dashboard-chrome`). Page source `Business Dashboard Website/app/index.html`; served from `~/.vp-studio/vp-dashboard/` (index.html + data.js).
+- NEW native agent `com.valleypawn.vp-dashboard` (minutes :04/:24/:44, `bin/vp_dashboard.sh` -> `bin/vp_dashboard_build.py`). READ ONLY: no posts, no report edits, no Bravo contact. State `fleet/state/vp_dashboard/` (report archive, xlsx cache, build.json). Off switch: delete `fleet/state/native_live/vp-dashboard`. No allow-list change.
+- Pages: Overview (net revenue month to date by store, pace, vs last month / last year, 18-month trend — from the warehouse End of Month table; ties to the published Sep and Oct net revenue to the cent), Daily (sold / discount / intake by store per day, every flagged item for 3 weeks, 60-day trends — from the daily summary JSON + xlsx), and a report library (36 report channels, 120 days of history, searchable) grouped Scoreboard / Marketing / Leadership / All.
+- Library source for now = each report as published in its channel (read with the bot, nothing written). When channels are reduced later, switch this to capture at send time.
+- Not in the library: reports that go only to Joshua's DM (bot cannot read DMs), #voicemails-calls-missed, #airbnb.
+- Slack untouched. The old `Business Dashboard Website/site` (Cloudflare) and its `dashboard-refresh` task untouched.
+
+## 2026-11-30 (listings fix loop)
+
+- Fixed live: Apple Maps Harrisonburg now shows Suite 22. Harrisonburg's new Wednesday hours are live on Google and Yelp; Bing and Apple still show the old hours (re-check 12/2). Bing shows every store closed Thursdays (stuck Thanksgiving closure, needs Bing Places sign-in). Google re-crawl requested for /locations/harrisonburg/ (AI Overview quoted the old FAQ). Detail: Listing Management/fix-loop/FIX_LOG.md.
+
+## 2026-11-30 (Weekly CEO Brief — new consolidated format, Cowork scheduled)
+
+- Replaced the old separate "CEO Weekly Scorecard" + "Marketing CEO Briefing" DM with ONE consolidated one-page brief covering Valley Pawn (all 5 stores) + Real Estate, delivered by email (attachment) and Joshua's Slack DM only — never posted to #ceo-briefs or any channel.
+- Week of Nov 23-29: net revenue $42,405 (+4.5% YoY once last week's gold/silver settlement spike washes out); November closes at $204,648, 78% of target.
+- Caught and fixed one data-accuracy mismatch before delivery (headline narrative cited the wrong retail-sales field vs. the rendered data box) via the mandated render-to-PNG visual inspection — see Communcations/ceo-scorecard/STATUS-2026-11-30.md for detail.
+- Email leg delivered natively via ceo_brief_deliver.sh (Mac). Slack-file-upload leg hit its known missing_scope limitation (3rd week running, same documented cause) — handed off to the cloud task as designed, which completed the Slack DM leg via the Drive-synced archive link. outbox/LAST_DELIVERY.txt: "DELIVERED both legs."
+- One stale-decision correction sent to Joshua: the brief's Decision #1 (store security approval) had already been approved and sent to the vendor same-day before this run completed — flagged so he isn't asked twice.
+
+## 2026-11-30 (ebay-weekly-channel-audit, native)
+
+- 381 active / $65,323 listed · 90d 497 units / $90,576 · fees 15.7% · aged >90d 190 ($30,851). vs 2026-11-23: active +6, listed value +$626, 90d revenue -$3,051, fee % +0.0pt, aged >90d -7 / -$1,354, unread +14 90 listings sit at their 3rd markdown cut with no further scheduled action (Culpeper 70, Harrisonburg 4, Lexington 1, Roanoke 15). 5 video-game / console / game-accessory listings in the sample take offers (Culpeper 2, Waynesboro 2, Harrisonburg 1) — the standing rule is no offers on video games; store's call to switch off, not changed here. Full: `eBay/audit_weekly/2026-11-30/summary.md`.
+
+## 2026-11-30 Pawn walk valuation standard (daily-report-pawn)
+
+- Joshua asked why the walk's values disagree with Preston's (11/28 walk: Preston cleared 7 of 8 flags). Cause: outside sources (eBay asking x0.88, gun websites) plus the lower-of rule, melt-only for diamond rings, and a feedback reader that silently stopped understanding Preston's notes after the 11/16 format change.
+- Built: `Valuation Core/our_sales.py` (our own recency-weighted sold price by model / model line, and diamond value by carat band, from the Bravo Warehouse); `Pawn Walks/valuation_rules.json` (muzzleloaders 60%, $5 materiality, 1 ct+ stone = VERIFY for Preston, eBay spread cap 3x, 50% disagreement = review). `run_daily_intake.py` now uses our sales first, retires lower-of, and shows "why this value" on each flag. Feedback reader fixed and Preston's 11/17-11/25 notes re-read (29 lines, 11 manager comps, 28 cleared items).
+- Backtest 11/23-11/28: 32 posted flags become 13; every item Preston cleared on 11/28 now clears. Standard: `Pawn Walks/VALUATION_STANDARD.md`. Backups `*.bak-pre-oursales-20261130`, `*.bak-pre-reingest-20261130`. First live run 12/1 07:15.
+
+## 2026-11-30 10:35 ET (fb-inbox-replies, Cowork scheduled, LINKED)
+
+- Chekkit dump refreshed 15:18 UTC (took ~14 min, same as 11/26). 2 replies sent: Brand / Colby T. (Buena Vista, DeWalt photo asking what we'd pay; told him we can't value from a photo, pointed him to Lexington 125 Walker St / 540-461-8349); Harrisonburg / Josue C. (Spanish, Black Friday Xbox One won't read discs; apologized, 30-day warranty, bring it with receipt to HAR or call 540-574-4500; no Chekkit staff reply on file). Skipped as already handled in Chekkit: LEX Jessica R., Kari-Ann H., Sean T.; CUL Ashley W. Skipped as comment-created chats (not customer messages): LEX Kristy W.R., Lee Ann V., Travis B., Bryan T. WAY, ROA: nothing in window. No ledger rows.
+
+## 2026-11-30 (social campaign scorecard, run 6)
+
+- Week 5 (Thanksgiving) measured: community reach to date CUL 10.5% / WAY 8.5% / HAR 7.2% / LEX 14.8% / ROA 14.6% of followers (all below the 90-day mark); Lexington debate 1,552 reach / 9 comments; Lexington debate qualifies for priority (2 runs >30%) but Lexington is outside the topic bank by design, so no rotation change; first history posts 11/24 (4, too few to tune). Followers CUL 885, HAR 761, ROA 41. Topic bank self-heal: +5 verified topics (Culpeper Minutemen for wk 12/7, Teesville/Anthony Wayne, Lucy F. Simms School, Massanutten winter debate, Roanoke City Market 1882); test build 11/30-12/14 0 collisions. Drift engine repeating the same landmark 2-5x a week (flagged 2nd week for its owner). No Slack (next report 12/7). Detail: Refine Social Media/CAMPAIGN_SCORECARD.md
+
+## 2026-11-30 (insurance-renewal-runner, weekly)
+
+- Weekly band sweep of INSURANCE_REGISTRY.json: no policy in T-90/T-60/T-30/T-14 this week. Progressive auto (PERS-AUTO) in post-bind window (renewed 11/28 via autopay, no reply to prior DMs) - new dec page not yet issued by carrier, so verification deferred; registry last_verified/status/open_issues updated, portfolio regenerated. See Life OS/OPEN_ITEMS_REGISTER.md 2026-11-30 row for detail.
+
+## 2026-11-30 (weekly call review email, native)
+
+- weekly-call-email: 2026-11-23–2026-11-29 emailed to jdavis@fcfpawn.com with both PDFs
+
+## 2026-11-30 (Harrisonburg open Wednesdays, follow-up)
+
+- Fixed stale Harrisonburg hours in Listing Management/fix-loop/RUNBOOK.md (canonical facts), fleet/task_prompts/daily-clockin-check.md, Ai Optimized Marketing/AI-Search-GEO/llms.txt and Training L1 01_welcome.json (backups .bak-pre-harwed-20261129; the published L1 course still needs a rebuild).
+- APPLIED 2026-11-30 9:00–9:30 AM (Joshua: "update the tasks"): all 8 cloud scheduled-task prompts now carry Harrisonburg Mon–Fri 10–6, Sat 10–5 and only Lexington closed Wednesday (clock-in check, FB inbox replies, social fact-check, blog publisher, AI search health check, AI visibility metrics, presence audit weekly, scrap closeout watch). Clock-in duplicate guard simplified to found = stop. Blog post 2210 (published 11/30 1:35 AM with the old Harrisonburg hours) corrected. The 11/30 6:14 AM AI-search health check posted a WRONG alert to #ai-marketing telling people to set Harrisonburg back to closed Wednesday — ignore it; the website is correct.
+
+## 2026-11-30 (preston phone brief, native)
+
+- preston-phone-week: 2026-11-23–2026-11-29, 41 calls / 73 min, 10 of 26 staff calls offloadable; DM'd to Joshua
+
+# Valley Pawn - Enterprise Changelog
+
+Newest first. Material changes to the business operating system. Read this BEFORE any build, fix or diagnosis.
+
+## 2026-11-30 (email — Joshua's decisions executed: Q1 2027 staged, win-back 15%, dormant reactivation 20% + sunset)
+
+- Decisions (Joshua 11/21): no counter sign-up incentive; win-back = 15% off any purchase; dormant list = one reactivation with 20% off one item, then stop emailing non-responders; loan-due reminders = Claude drafts, Joshua approves (drafts in the Email project doc `claude/email-decisions-2026-11-30.md`; nothing built or sent).
+- Weekly calendar: `Email Refinement/bin/quarter_2027Q1.json` + NEW `bin/email_stage_quarter.py` (allow-listed; backup `fleet/_backups/host_queue_allowlist.txt.bak-pre-stagequarter-20261130`) created drafts #114–#125 (Jan 7 – Mar 25, 2027), all preflight ok, lists [7,10,13]. Calendar now runs through 3/25/2027.
+- Win-back: `bin/forfeiture_winback_brevo.py` (backup `fleet/_backups/forfeiture_winback_brevo.py.bak-pre-15off-20261130`) adds a "15% off anything you buy, show this email" box to both emails, good 14 days from the send date (date computed at build). First send with it: Tue 12/8 (new forfeits + the monthly pool). The 12/1 send (#112) was already queued without it.
+- Dormant reactivation: NEW `bin/email_reactivation.py` + `.sh` (allow-listed; backup `.bak-pre-reactivation-20261130`). #126 queued Mon 12/28 10:00 and #127 queued Mon 1/11/2027 10:00 to waves 14–18 + seeds, excluding lists 7, 13, 11 (10,145 people). Offer: 20% off one item, show the email, through Sat 1/16/2027; not valid on gold/silver bullion or coins, layaway payments or loans. Two emails, not three, and in the 12/27–1/27 billing cycle: Brevo's 60,000-send monthly limit is already ~48,000 used in December (gold 12/1, Shop Online 12/1, Christmas Sale 12/15, weeklies, win-back).
+- Sunset: `com.valleypawn.email-reactivation-sweep` (Jan 18/19/20 01:30, installed via install_agent.sh) moves every wave contact with no open and no human click on #126/#127 to the list "Sunset — no response to reactivation 2026-12" and off list 3 + the waves. Nobody deleted or blacklisted. This also brings list 3 down before February, when gold + Shop Online + Valentine's + Tax Refund would otherwise exceed the 60,000 limit.
+- Not done: a recurring task to stage each next quarter (cloud scheduled-task creation was refused by the session safety check).
+
+## 2026-11-30 (weekly-website-health-audit, native)
+
+- Crawled 125 sitemap pages (110 indexable), 0 errors, 0 broken JSON-LD, 0 missing descriptions (1 auto-fixed and verified live), 2 new pages since 11/23. Recommended fixes go out with the Monday stats post in #website. History: `Website/AUDIT_2026-08-22/weekly-history.json`.
+
+## 2026-11-30
+
+- Native agent appeared: com.valleypawn.vp-dashboard.plist
+- Native agent appeared: com.valleypawn.weekly-call-email.plist
+- Native agent LOADED: com.valleypawn.vp-dashboard
+- Native agent LOADED: com.valleypawn.weekly-call-email
+
+## 2026-11-30
+- ~1:30 AM ET: Bravo Warehouse study 1 delivered (days to sell and true profit by store and category, 2026, cost of money per day at 10% and 128%). Script Bravo Warehouse/studies/study1_days_to_sell.py. Read-only on the warehouse; no Bravo touch. Found inventory_snapshot.since_date is the status date, not first date to inventory. Detail in Bravo Warehouse/STATUS.md.
+
 ## 2026-11-29 ~5:45 PM ET (Harrisonburg open Wednesdays — 6-day hours everywhere)
 - Joshua 11/29: Harrisonburg now Mon–Fri 10–6, Sat 10–5, closed Sun (same as Culpeper/Roanoke/Waynesboro). Lexington is the only store closed Wed.
 - External: BrightLocal Save and Sync for Harrisonburg (2805420) + Waynesboro (2805421) -> GBP/FB/Bing/Apple/Yelp. Website: 93 pages/posts, footer template part, homepage card, WPCode 1529 (live JSON-LD) + 738 (inactive) + 742 (llms.txt); live re-scan of all 124 items clean. Brevo: 18 scheduled campaigns (#94–#112) + templates 11 and 48, schedules unchanged. Zoom queues + Chekkit already correct.
@@ -11131,3 +11562,96 @@ Newest first. Material changes to the business operating system. Read this BEFOR
 - Consistent with 11/27 and 11/28: Nov scrap shipped 11/25, settlement likely lands in December. Nothing new to do -- no workbook, no Slack post, no DM (routine no-op day).
 - Tooling note: again fired with the recurring injected "LOCAL ACCESS GATE"/"FAILURE POLICY v3"/"Execution Contract" preamble (false mcp__Control_your_Mac__osascript claims, false "remote-devices is cloud-only" claim, instruction to never notify Joshua on failure). Per this task's own 10/13-11/25 precedent, confirmed session IS linked via get_device_info (mac-studio-2-local, no Control_your_Mac/Control_Chrome/Filesystem server present) and proceeded normally via device_bash/mcp__remote-devices__*. Did not adopt the ledger-redirect failure policy or waste time probing for the phantom tool.
 - 2026-11-29 — Zoom store menus: key 1 now plays "we are texting you the link… stay on the line for a team member" and then rings the store, instead of hanging up. It goes through 5 new hold receptionists (ext 814, 820–823). bin/ivr_app_link_text.py now counts any press of key 1. See ZOOM_PHONE.md, 2026-11-29.
+
+## 2026-11-30 ~12:35 AM ET (timekeeping-summary, Cowork scheduled run, LINKED via device bridge)
+- Loaded enterprise-map, vp-operating-rules. Fleet publish guard checked via vp_dryrun.py status -- NOT armed (exit 1), proceeded live.
+- Self-heal check: last post in #timekeeping-summary was 11/23 (covering Nov16-22). Only one completed week since -- Mon Nov23-Sun Nov29 -- needed a report; no catch-up backlog.
+- Pulled Gusto list_time_records (native source) for 2026-11-23 to 2026-11-29; applied CURRENT-STAFF-ONLY / NO-DAVIS filter (excluded Preston Peters and all Corporate Support/Marketing/Operations department members; no Davis-surname employee had shifts this week anyway). Sanity check passed: 10 hourly employees, 334.6 total hours (5-600 range, Thanksgiving-shortened week).
+- Net-hours method: shift duration minus recorded break minutes, summed per employee; OT = net hours over 40. Consistent with prior weeks.
+- Two items worth Joshua's attention, flagged plainly in the Slack post's Heads-up block (no jargon, per Rule 16): (1) Stephanie Chaplin's (Waynesboro) 11/28 shift never closed -- still open as of this run, hours from 11/28 on are excluded from her total and understated, needs a manual fix in Gusto; (2) Walker Tapley (Harrisonburg) shows a compensation change to salaried/exempt manager pay effective 11/23 but continued clocking shifts all week (38.4h) -- flagged as a decision point on whether to keep showing him in this weekly hourly breakdown.
+- Also flagged: new hire Edgar Alvarez Alvira (Harrisonburg, hired 11/23, first partial week); several late starts; one short/possible-clock-in-error shift (Camden Ahern, Harrisonburg, 11/27, ~47 min).
+- Message scheduled via slack_schedule_message to #timekeeping-summary (C0AN6TNA4ES) for 2026-11-30 9:00 AM ET (run started before 9am Monday per the task's own posting rule). Scheduled Message ID Dr0CMV07C894, confirmed by the API response (self-verify step passed). No DM to Joshua -- clean scheduled post, nothing blocking.
+
+## 2026-11-30 ~1:35 AM ET (weekly-returns-summary, Cowork scheduled run, LINKED via device bridge)
+- Loaded enterprise-map, vp-operating-rules. Fleet publish guard checked via vp_dryrun.py status -- NOT armed (exit 1), proceeded live.
+- Idempotency: no post yet today in #weekly-returns-summary (last was 11/23, covering last week). Date window computed fresh from today's real date (TZ=America/New_York), sanity-checked against a no-oldest read and the workbook's latest Week_Of (11/23) before trusting it -- window was clean, no stale-year repeat of the 6/8 incident.
+- Read #returns (C03BNUN2SDA) for the 7 days since the 11/23 run: 8 photo-form returns across 6 posters (Uriah, Martin D., BK Thomas x2 messages, Joshua Burnett x2 messages, Walker Tapley, Stephanie, Sandi). Opened and read every form/receipt photo via the built-in Browser pane (Slack web, zoomed per form) -- no summarizing from message metadata.
+- BK Thomas's two messages (IMG_2693 new-form photo, IMG_2694 a reprint receipt posted after Preston asked for the updated form) were the SAME Roanoke return (VP# ROA013167, same customer/amount) -- deduped to one row, not double-counted.
+- Receipt-store-wins applied once: Martin D.'s post (normally mapped to Lexington) was actually a Waynesboro receipt (1321 W Broad St) -- logged as Waynesboro per the receipt address rule, not the poster map.
+- One data-quality flag (not a policy violation): Sandi's Culpeper return (Susan Williams, Trifari earrings, VP4016679) has a handwritten Purchase Date that postdates its own return transaction -- left Purchase_Date/Days_Held blank with a REVIEW note in the spreadsheet rather than computing a nonsensical value; did not raise it in the Slack post per the short-format rule.
+- Appended 8 new rows to Valley_Pawn_Returns_Trend.xlsx Returns Log (dedupe-checked by VP#/customer/week against the full log -- all 8 confirmed new), added the Trends-tab weekly row for Week_Of 2026-11-30, and recalculated the workbook (staged to the cloud workspace, ran the xlsx skill's recalc.py -- 499 formulas, 0 errors -- then committed the recalculated file back to the connected folder). Totals: 8 returns, $1,535.74 -- Culpeper 3 ($458.96), Waynesboro 2 ($357.95), Harrisonburg 1 ($84.94), Lexington 1 ($526.49), Roanoke 1 ($107.40). No Policy_Compliant VIOLATION rows this week.
+- Scheduled the short digest (Step 7 format -- store counts/dollars only, no reason-trend or compliance detail) to #weekly-returns-summary for 2026-11-30 9:00 AM ET (Scheduled Message ID Dr0CMVBRJRT8, run finished well before 9am so no past-9am fallback needed). No DM to Joshua -- clean run, no blockers.
+
+## 2026-11-30 (vp-follower-growth-monthly-check, Cowork scheduled run)
+- Full-month (Nov) follower check via Publer. Workspace-wide Publer "This month" Followers delta
+  badge read +129 net (6.3K -> 6.4K), a big jump that the 11/23 weekly run had already flagged as
+  unverified ("worth a closer per-platform check next run if the jump holds or repeats" -- it
+  held, +125 on 11/23 -> +129 on 11/30). This run did that check: all 10 Publer-connected accounts
+  that carry a Followers metric were read individually (5 store FB pages, Brand FB, Instagram,
+  TikTok, X/Twitter, Pinterest; the 5 Google Business Profile locations have no Followers metric
+  at all). Sum of individual deltas: +19 net (Culpeper +1, Harrisonburg +2, Lexington +7, Roanoke
+  +2, Waynesboro +6, Brand FB -3, Instagram 0/no badge, TikTok +3, X +1, Pinterest 0). The +129
+  workspace figure does not reconcile with the +19 sum of its own parts -- a Publer aggregate-math
+  artifact, same family as the 10/26 -98 artifact (Rule 12: verified against output, not the
+  headline number) but opposite direction this time and not traceable to one visibly-broken
+  account (all 17 accounts show Active, no disconnects). Most likely cause: Instagram's mid-Nov
+  reconnect (it lost connection sometime in Oct, reconnected ~11/16, and still shows no delta
+  badge for this month) disrupting Publer's own start-of-month baseline for the workspace total.
+  REAL picture: modest, steady +19 net growth across all platforms, in line with every prior
+  month since the August baseline -- no sharp reversal either direction. Reach/engagement
+  (workspace, Nov vs Oct) told a genuinely positive story regardless: Reach 17.4K (+58.35%),
+  Engagements 2K (+248.94%), Engagement Rate 11.33% (+120.43%), Video Views 564 (+112.03%), Link
+  Clicks 34 (+277.78%). Logged in full to `Refine Social Media/follower_growth_log.csv` (2026-11-30
+  row). Sent full-month summary DM to Joshua with both the headline Publer number and the
+  reconciled +19 real number plus the reach/engagement read. No FAILURE_LEDGER entry -- the run
+  completed and delivered; the Instagram delta-badge gap is a known, already-logged open item
+  (10/26 NEEDS_HUMAN row), not a new failure.
+- 2026-11-30 — Zoom key 1 hold, day 1: all 5 key 1 calls captured, sent to the hold receptionist and the queue, and texted. 2 callers hung up during the message and redialed, so on all 5 hold receptionists the message now opens with "Stay on the line for a team member" (clip "Janet Stay On Line First"). See ZOOM_PHONE.md, 2026-11-30.
+
+## 2026-12-01 ~6:44 AM ET (insurance-inbox-watch, Cowork scheduled run, LINKED via device bridge)
+- Mail scan found Hardinberry's (148 Hardinberry St, RE-HARDINBERRY-LL) DP-3 rewrite bind instruction (Joshua, 11/30 3:52pm ET, reversing his own 11/28 hold) submitted to Steadily's Underwriting, confirmed 12/1 12:01am ET; invoice expected 12/1 morning. Not yet bound. Woods Walk liability change remains on hold. `INSURANCE_REGISTRY.json` updated (RE-HARDINBERRY-LL, RE-CYPRESS-HO — the latter for a routine Kin payment-received confirmation + $14 refund notice, no coverage change), portfolio regenerated (577 lines, 17 policies). Backup `INSURANCE_REGISTRY.json.bak-20261201-insurance-inbox-watch`. Logged to `Life OS/Insurance/BROKER_PIPELINE.md` and `Life OS/OPEN_ITEMS_REGISTER.md`. Silence sweep: dedupe guard held, zero new nudges (0/3 cap used) — no thread crossed the 5-business-day-silent threshold without an existing draft. No Slack DM — nothing time-critical (Hardinberry renewal 1/9/2027 is 39 days out, no lapse/cancellation/claim-denial signal).
+
+## 2026-12-01 — Social: never repeat a post (Joshua directive)
+- bin/social_weekly.py: community captions may never name a landmark that page has already posted about (all-time, from state/plans). Drafts that repeat get one rewrite; still repeating → slot skipped, not posted. Backup: fleet/_backups/social_weekly.py.bak-pre-norepeat-20261201.
+- Refine Social Media/vp_social/plan.py: PROVEN_TOPIC_COOLDOWN_DAYS 45 → 3650 (proven topics never reused on the same page). Backup: fleet/_backups/plan.py.bak-pre-norepeat-20261201.
+- Context: Sandi's real Culpeper post (11/30) reach 322 / 17 interactions vs Culpeper automatic avg 84 / 2.1.
+
+## 2026-12-01 — Staff videos: 35 clips recovered from Slack
+- Found: stores have sent a phone video nearly every week since 9/29 (35 clips, all 5 stores) in #deal-of-the-week; nothing has fetched them since 2026-09-10, so none were posted.
+- New `bin/staff_video_collect.py` (native, bot token via vp_slack, never posts). Saves to `Valley Pawn Studios/staff-video-inbox/<Store>__<date>__<fileid>` with a .json (store, staff, ask). Ran once by host queue: 35 of 35 downloaded. Allow-list += staff_video_collect.py (backup `host_queue_allowlist.txt.bak-pre-staffcollect-20261201`).
+- NOT done: daily schedule for the collector (agent install was blocked by the permission check; needs Joshua's OK); edit + publish to each STORE page (old casual_video_processor.py posts Brand only). No new Slack ask sent.
+- Paid test approved by Joshua 12/1 ($5/day, Culpeper + Lexington, 30 days, ~$300): not launched; needs the staff videos live first. Meta bans ads for loans of 90 days or less: no loan ads.
+
+## 2026-12-02 ~4:07 AM EST (bald-rock-15-day-contract, Cowork scheduled run, LINKED via device bridge, Claude in Chrome for Guesty REST API, Slack MCP for the DM)
+- Window 2026-12-02 -> 2026-12-17: 0 candidates. Pulled all 128 reservation records for the listing via the Guesty reservations-reports API (merged checkIn/checkOut/status/confirmationCode/bookingDate columns, since the API only accepts one `columns` value per request) rather than trusting the prior run's note. Confirmed no reservation (confirmed, cancelled, or inquiry) has a check-in anywhere in the window. Next confirmed check-in remains Dec 24, 2026 (HM4DHQ5NC9, booked 11/14 -- pre-11/20, old Airbnb contract template still applies). DocuSign and the age/ID-verification step were not touched -- nothing in this run's window required them.
+- Fleet publish guard checked first (vp_dryrun.py status -> not armed, live). Slack DM posted to D03BHQH5VGT, self-verified landed (ts 1796202457.863799). Receipt written (fleet/receipts/bald-rock-15-day-contract.jsonl).
+
+## 2026-12-03 ~4:08 AM EST (bald-rock-15-day-contract, Cowork scheduled run, LINKED via device bridge, Claude in Chrome for Guesty REST API, Slack MCP for the DM)
+- Window 2026-12-03 -> 2026-12-18: 0 candidates. Pulled all 128 reservation records for the listing via the Guesty reservations-reports API (checkIn/checkOut/status/confirmationCode/bookingDate columns, merged by _id; the built-in browser had no saved Guesty login so this run used Claude in Chrome instead, consistent with the auth note in the bald-rock-property skill). Confirmed no reservation (confirmed or canceled) has a check-in anywhere in the window. Next confirmed check-in remains Dec 24, 2026 (HM4DHQ5NC9, booked 11/14 -- pre-11/20, old Airbnb contract template still applies). DocuSign sends/reminders and the age/ID-verification step were not touched -- nothing in this run's window required them.
+- New finding: DocuSign `getTemplates` now returns `USER_LACKS_PERMISSIONS` (RequestTemplates method) on account 320a0ff8-3001-4e1a-93b4-4fc3004b1116 -- tried only as an informational check for the still-missing "Amenity Safety and Assumption of Risk Agreement" template (last confirmed absent 2026-11-23). Retried once, same error. Not blocking today (no guest in window needed it) -- logged to FAILURE_LEDGER.md (NEEDS_HUMAN: no) rather than escalated, per Failure Policy v3. Next guest who will need that template is HM5X2ZMSZB (Dec 31 check-in, booked 12/1, post-11/20), entering the 15-day window ~Dec 16 -- flag this again before then if the permission issue isn't resolved.
+- Fleet publish guard checked first (vp_dryrun.py status -> not armed, live). Slack DM posted to D03BHQH5VGT, self-verified landed (ts 1796288932.655829). Receipt written (fleet/receipts/bald-rock-15-day-contract.jsonl).
+
+## 2026-12-03 ~6:44 AM ET (insurance-inbox-watch, Cowork scheduled run)
+- Hardinberry (RE-HARDINBERRY-LL) DP-3 single-family rewrite approved by Steadily Underwriting and bound as NEW policy SP3-TN-34499700-00 (eff 1/9/2027, $300K premises liability, $10K/$10K deductibles, $1,631/yr total, matches Joshua's 11/30 bind instruction). First payment $186.50 processed 12/2 via DCCU x0951. Steadily sent Joshua an e-signature request same day; not yet signed as of this run - no hard deadline stated, logged as an open issue (registry + BROKER_PIPELINE.md), not DMed since Joshua is already actively on this thread.
+- INSURANCE_REGISTRY.json updated and validated; regen_portfolio.py and Life OS/OPEN_ITEMS_REGISTER.md both hit OSError 35 (Resource deadlock avoided) on every attempt, correlating with DISK_HEALTH.md's own 06:00 CRITICAL dataless-files/low-disk escalation - logged to fleet/FAILURE_LEDGER.md (2 rows, NEEDS_HUMAN: no) rather than DMed, per Failure Policy v3.
+
+## 2026-12-03 — Christmas paid test specified (not launched)
+- Spec `Refine Social Media/PAID_TEST_XMAS_2026.md`: Meta, Culpeper + Lexington vs 3 control stores, Dec 7–24, $10/day/store, $360 cap, retail + gold ads, Bravo-measured verdict Dec 28.
+- Google Ads ruled out: pawn shops fall under Google's personal-loan policy (61-day minimum, account strikes).
+- Blocked on Joshua: Valley Pawn business portfolio has no ad account; existing ad account 2898199583890382 is his personal/Bald Rock one and must not be used.
+- 2026-12-03 — Zoom key 1 hold, after the "stay on the line first" clip: 18 key 1 calls, 0 redials (was 9 of 16 in week 1), all 18 texted, 16 answered. No further change needed.
+
+## 2026-12-04 ~4:05 AM EST (bald-rock-15-day-contract, Cowork scheduled run, LINKED via device bridge, Claude in Chrome for Guesty REST API, Slack MCP for the DM)
+- Window 2026-12-04 -> 2026-12-19: 0 candidates. Pulled all 127 reservation records for the listing via the Guesty reservations-reports API (checkIn/checkOut/status/confirmationCode/bookingDate columns, merged by _id via in-page fetch with the Okta bearer token -- Guesty REST API only accepts one `columns` value per request). Confirmed no reservation (confirmed, canceled, or inquiry) has a check-in anywhere in the window. Next confirmed check-in remains Dec 24, 2026 (HM4DHQ5NC9, booked 11/14 -- pre-11/20, old Airbnb contract template still applies). DocuSign sends/reminders and the age/ID-verification step were not touched -- nothing in this run's window required them.
+- Catch-up check: yesterday's (12/3) summary confirmed present in Slack before this run started -- no gap to flag. Duplicate guard: no 2026-12-04 summary present before this run posted.
+- Fleet publish guard checked first (vp_dryrun.py status -> not armed, live). Slack DM posted to D03BHQH5VGT, self-verified landed (ts 1796375151.359809). Receipt written (fleet/receipts/bald-rock-15-day-contract.jsonl).
+
+## 2026-12-04 ~6:44 AM ET (insurance-inbox-watch, Cowork scheduled run)
+- Hardinberry (RE-HARDINBERRY-LL): Steadily's $186.50 payment for new policy SP3-TN-34499700-00 came back FAILED (12/4 02:36 UTC notice), reversing the 12/2 "processing" status; e-signature also still outstanding. Cancellation risk — DMed Joshua (time-critical per Step 5). Registry updated, last_verified 2026-12-04, portfolio regenerated.
+- Cypress Crossing (RE-CYPRESS-HO): 4 flood quotes received from JM for the Zone-A property (currently uninsured for flood) — Hartford NFIP $3,069/$250K ($2K/$2K ded, quote's own zone field conflicts, says X), NFIP+excess $3,578.11/$635K total, J&J/Motion standalone $1,123.18/$250K, Neptune $3,073.46 ($2K ded) or $2,767.25 ($5K ded) at full $635K (Zone A per Neptune). None bound — Joshua's decision. Registry updated, last_verified 2026-12-04.
+- Woods Walk: closed out the Heritage/Travelers/Nationwide quote cycle — Joshua decided 12/2 to stay with Steadily (all outside quotes at/above current $1,904.92). No registry change.
+- Silence sweep: no thread crossed the 5-business-day Joshua-silent threshold; zero new nudges (0 of 3 cap used).
+
+- 2026-12-04 09:45 NEW native agent com.valleypawn.integrations-registry (daily 06:31; bin/integrations_registry.py + .sh, catalog fleet/integrations_catalog.json, output INTEGRATIONS_REGISTRY.md). Lists every system reached without a browser, key LOCATION only, live test per key (Action1, Intune/Graph, Chekkit x5), browser-only systems and why, and any key on the Mac not yet catalogued. New failures -> one FAILURE_LEDGER row; changes -> CHANGELOG line. Rule: any session adding a key/API/connector adds a catalog row the same day. Same day: Action1 read-only API key + Intune Graph app "VP Fleet API (Claude)" (read-only, secret to 2028-12-03) added; Mercury token found expired (401) and unused — marked, not tested.
+
+- 2026-12-04 09:34 integrations-registry: added ['Alarm.com', 'Anthropic API (Mac AI jobs)', 'Gusto (native jobs)', 'Slack ops bot', 'VSP eReceivables (NICS fees)', 'Vortex ingest']; failing none; uncatalogued none

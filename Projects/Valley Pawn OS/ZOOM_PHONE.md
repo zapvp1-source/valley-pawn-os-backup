@@ -461,3 +461,21 @@ Keys unchanged (3 still reaches the queue; no input -> queue after one play). Me
 - Texter change: bin/ivr_app_link_text.py now sends whenever key 1 appears anywhere in the call path (ivr_keys). Before, it only sent when key 1 was the last key pressed. Backup: fleet/_backups/ivr_app_link_text.py.bak-pre-anykey-20261129.
   - A caller who stays on the line gets the text when the call ends. Zoom only lists a call in its history once the call is over.
 - Rollback: on each store menu, set key 1 back to "Play a message, then disconnect" with the "Janet App Link Message" clip. The hold receptionists can stay as they are.
+
+## 2026-11-30 — First day of the key 1 hold (v6) and a reworded hold message (v6.1)
+- The new path works on real calls. There were 5 key 1 calls by 2 PM ET.
+  - Each call path shows press_key 1, then the store's hold receptionist (814/820–823), then the store queue.
+  - All 5 callers got the text, 2–11 seconds after their call ended.
+  - 2 callers stayed on the line and were answered: ROA, after 144 seconds and after 121 seconds.
+  - 1 caller (HAR) hung up while the queue was ringing and did not call back.
+  - 2 callers (HAR, WAY) hung up about 6 seconds into the hold message, before "stay on the line" played. Both redialed within 5 seconds.
+- Fix, applied 11/30 about 2:15 PM ET on all 5 hold receptionists: "stay on the line" now comes first.
+  - New clip: "Janet Stay On Line First" (5.3 s): "Stay on the line for a team member. We're texting you the link to our free MobilePawn app right now."
+  - It was spliced from the existing Janet greeting and app-link recordings, and a transcription check confirmed it.
+  - File: assets/janet_voice/Janet Stay On Line First.mp3.
+  - The previous clip, "Janet App Link Stay On Line", is still in Personal Audios if this ever needs to be rolled back.
+- 12/03 check, covering 11/30 2:15 PM to 12/03 2 PM ET with the "stay on the line first" clip:
+  - 18 key 1 calls. All 18 got the text.
+  - 16 stayed on the line and were answered.
+  - 1 hung up while the queue was ringing; 1 rolled over to the queue's overflow.
+  - None hung up during the message, and none redialed within 2 minutes. Before the change it was 2 of 5 on 11/30, and 9 of 16 in week 1.

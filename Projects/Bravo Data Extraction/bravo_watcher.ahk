@@ -91,6 +91,7 @@ Persistent
 #Include reports\RetailReportsDashboard.ahk
 #Include reports\ItemsToPrice.ahk
 #Include reports\NicsTransfers.ahk
+#Include reports\DisplayFix.ahk   ; ADDED 2026-12-04 keep the guest screen at 1817x1001
 #Include reports\Loans75GridRead.ahk
 #Include reports\PostToAccountingGL.ahk
 #Include reports\PostToAccountingPost.ahk
@@ -213,6 +214,7 @@ Main() {
     REPORT_HANDLERS["inventory-base"]               := PullInventoryBase
     REPORT_HANDLERS["inventory-by-location"]        := PullInventoryByLocation
     REPORT_HANDLERS["nics-transfers"]               := PullNicsTransfers
+    REPORT_HANDLERS["display-fix"]                  := PullDisplayFix
     REPORT_HANDLERS["lost-stolen-or-damaged"]       := PullLostStolenOrDamaged
     REPORT_HANDLERS["vendor-purchase"]              := PullVendorPurchase
     REPORT_HANDLERS["vendor-repairs"]               := PullVendorRepairs

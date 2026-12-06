@@ -52,19 +52,32 @@ def _cfg():
 def _norm(s):
     return re.sub(r"\s+", " ", (s or "").upper().strip())
 
+def _material(cost, val, thr):
+    try:
+        import sys as _s
+        _s.path.insert(0, PW_DIR)
+        import valuation_rules as _vr
+        return _vr.material(cost, val, thr)
+    except Exception:
+        return True
+
+
 def _recompute(r, note):
     """Recompute margin / flag / overpay / meets from r['value'] (keeps engine semantics)."""
     val, cost = r.get("value"), r.get("cost") or 0
     r["margin"] = ((val - cost) / val) if (val and val > 0) else None
     trusted = r.get("conf") in ("high", "medium")
     r["trusted"] = 1 if trusted else 0
-    thr = BULLION_FLAG if r.get("is_bullion") else FLAG_MARGIN
+    thr = r.get("flag_margin") or (BULLION_FLAG if r.get("is_bullion") else FLAG_MARGIN)
     tgt = BULLION_TARGET if r.get("is_bullion") else TARGET
     cat_thr = r.get("_cat_flag_margin")
     if cat_thr is not None:
         thr = min(thr, cat_thr)
-    r["flag"] = 1 if (trusted and r["margin"] is not None and r["margin"] < thr) else 0
-    r["overpay"] = 1 if (trusted and val is not None and cost > val) else 0
+    mat = _material(cost, val, thr)          # 2026-11-30: shared $ floor (valuation_rules.json)
+    r["flag"] = 1 if (trusted and r["margin"] is not None and r["margin"] < thr and mat) else 0
+    r["overpay"] = 1 if (trusted and val is not None and cost > val and mat) else 0
+    if r.get("verify"):
+        r["flag"], r["overpay"] = 0, 0
     r["meets"] = 1 if (trusted and r["margin"] is not None and r["margin"] >= tgt) else 0
     r.setdefault("fb_notes", []).append(note)
 
@@ -177,6 +190,7 @@ def _apply(valued, date):
         c = comps.get(key) if key else None
         if c and fresh(c.get("date", ""), comp_days) and c.get("value"):
             r["value"], r["source"], r["conf"], r["comp_n"] = float(c["value"]), "MGR-COMP", "high", 1
+            r["basis"] = f"{c.get('by','?')}'s value ${float(c['value']):,.0f} ({c.get('date','')}): {str(c.get('note',''))[:80]}"
             r["t3_range_lo"] = r["t3_range_hi"] = None
             _recompute(r, f"manager comp ${float(c['value']):,.0f} ({c.get('by','?')} {c.get('date','')})")
 

@@ -802,6 +802,14 @@ NicsFindReportDatePositions() {
         if (xv > 700)
             poss.Push(idx)
     }
+    ; 2026-12-03: since early Nov every pull failed here ("Could not locate the report Start/End date
+    ; fields") although all 3 BravoDateEdit fields were present: the VM window got narrower, so the
+    ; dialog fields now sit left of x=700. Fallback: the store Business Date is the left-most date field,
+    ; the report Start/End are the two right-most. Used only when the x>700 rule finds fewer than 2.
+    if (poss.Length < 2 && xs.Length >= 3) {
+        LogMessage("    date fields: x>700 rule found " . poss.Length . "; using the two right-most of " . xs.Length)
+        return [xs.Length - 1, xs.Length]
+    }
     if (poss.Length < 2)
         return ""
     return [poss[1], poss[2]]

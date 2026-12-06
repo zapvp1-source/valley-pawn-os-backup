@@ -457,3 +457,46 @@ Claims re-verified this morning (primary pages, 2026, no cancellation/postponeme
 - Waynesboro FB 6b0497d2… + GBP_Waynesboro 6b0497da… (15:00 11/29): A Christmas Story: The Musical, Wayne Theatre, 521 W. Main St, Dec 4 (7 PM) – Dec 13 (2 PM) 2026. Source: https://www.waynetheatre.org/events/a-christmas-story-the-musical . 100th anniversary / 2016 reopening verified 11/27–11/28 runs (waynetheatre.org/about-us; virginialiving.com 6/16/2026).
 Skipped (evergreen/history/product): Culpeper Depot (FB+GBP), Lexington mural (FB+GBP), BrandYouTube Shorts x2 (no dated claims).
 Unverifiable: none.
+
+## 2026-11-30 (Mon) — daily fact-check, 36h window
+
+Posts checked: 2 (Publer scheduled, 11/30 12:10 through 12/01 12:10 ET). Edited: 0. Published-wrong: 0.
+Claims verified: none needed — both posts carry no dated or time-sensitive claims.
+Skipped (product/evergreen): BrandYouTube 6b020099… (Roanoke jewelry count Short, 11/30 12:10), BrandYouTube 6b0200a6… (Culpeper robot mower Short, 12/01 12:10). Store addresses match standing records.
+Unverifiable: none.
+Note: Projects folder was not connected at session start; access re-granted this run.
+
+## 2026-12-01 (Tue) — daily fact-check, 36h window
+
+Posts checked: 8 (Publer scheduled, 12/01 10:40 through 12/02 12:10 ET). Edited: 1. Published-wrong: 0.
+Claims verified:
+- Waynesboro FB 6b0dd115… (12/02 10:40): "Mon-Fri 10am-6pm or Sat 10am-5pm" matches standing Waynesboro hours. Address 1321 West Broad Street matches standing record. No dated event claims.
+- All other posts are product or evergreen: Culpeper Kohler stump grinder (FB, BrandIG, BrandYouTube, 12/01 10:40), BrandYouTube Mowbot Short (12/01 12:10), Waynesboro LV Pochette (BrandIG, BrandYouTube, 12/02 10:40). No web-checkable dated claims.
+Edits:
+- BrandYouTube 6b0200b3… (12/02 12:10): "Trimmers, blowers and mowers come in the last week of August. So do laptops. The yard is over. School is not." (stale late-August/back-to-school timing, unverifiable as a store fact, wrong season for a Dec 2 post) → "Mowers and laptops on the same shelf. Only one can wait till spring." Addresses/hashtags unchanged. First QA pass refused (YouTube title >75 chars); shortened and APPLIED.
+Unverifiable: none left in posts.
+Note: Projects folder not connected at session start; access re-granted this run.
+
+## 2026-12-02 07:39 ET — daily fact check (next 36h)
+- Posts checked: 13 (Waynesboro FB, BrandIG x2, BrandYouTube x5, Harrisonburg FB, GBP_Culpeper, GBP_Waynesboro, GBP_Harrisonburg, GBP_Lexington, GBP_Roanoke).
+- All are product/price or evergreen posts; no games, festivals, markets, parades, closings or dated events.
+- Time-sensitive claims checked: store hours in 5 posts (6b0dd115 Waynesboro FB, 6b0dd0dc GBP_Culpeper, 6b0dd106 GBP_Waynesboro, 6b0dd158 GBP_Lexington, 6b0dd181 GBP_Roanoke). All match the canonical hours (Mon-Fri 10-6, Sat 10-5, closed Sun; Lexington Mon/Tue/Thu/Fri/Sat 10-6, closed Wed/Sun). Source: canonical store hours in the task spec.
+- "Holiday season" wording is generic and true in December; no web source needed.
+- Posts edited: 0. Unverifiable: none. Published-wrong: none.
+
+## 2026-12-03 (Thu) 07:45 ET — daily fact-check, 36h window
+
+Posts checked: 16 (Publer scheduled, 12/03 10:40 through 12/04 12:10 ET). Edited: 0. Published-wrong: 0.
+- All 16 are product/price or evergreen posts: Harrisonburg Neon Flex 45" OLED monitor (FB, BrandIG, BrandYouTube, GBP_Harrisonburg), Harrisonburg Yamaha digital piano Short (BrandYouTube), Culpeper Kohler stump grinder (GBP_Culpeper), Waynesboro LV Pochette (GBP_Waynesboro), Lexington Steam Deck 1010 (GBP_Lexington, Lexington FB, BrandIG, BrandYouTube), Roanoke LG S55T soundbar (Brand, BrandTikTok, BrandYouTube, GBP_Roanoke), Lexington Santa blow mold Short (BrandYouTube). No games, festivals, markets, parades, closings or dated events.
+Claims verified:
+- Store hours in 4 posts (6b0dd0dc GBP_Culpeper, 6b0dd106 GBP_Waynesboro, 6b0dd158 GBP_Lexington, 6b0dd181 GBP_Roanoke) match canonical hours (Mon-Fri 10-6, Sat 10-5, closed Sun; Lexington Mon/Tue/Thu/Fri/Sat 10-6, closed Wed/Sun). Source: task spec canonical hours.
+- Addresses (all 5 stores) and Lexington phone (540) 461-8349 on BrandIG 6b0dd16e match audit_2026-06-22/canonical_nap.json. No phone numbers in GBP posts.
+- "Holiday season"/"holiday gift" wording is generic and true in December.
+Unverifiable: none.
+Note: Projects folder not connected at session start; access re-granted. vp_social/*.py, publer_client.py and other Refine Social Media files were cloud-evicted (Errno 35 on read); hydrated by staging, then publer_upcoming.py ran clean.
+
+## 2026-12-04 07:40 ET — daily fact-check (window: next 36 h)
+- Posts checked: 8 (Lexington FB, BrandIG x2, BrandYouTube x4, Roanoke FB). Note: Projects folder was not connected at start; re-granted this run.
+- Product/price posts with no dated claim (skipped per rules): Steam Deck (Lexington FB 6b0dd166, BrandIG 6b0dd16e, YouTube 6b0dd177), LG soundbar (BrandIG 6b0dd198, YouTube 6b0dd1a1), Santa blow mold (YouTube 6b0200cd), store-list Short (YouTube 6b0200da).
+- Claim verified: Roanoke FB 6b0dd18f (Sat 12/5 10:40 ET) "We're open until 5 today" — 12/5/2026 is a Saturday; Roanoke Saturday hours 10-5 per company standard hours. No holiday closure on 12/5. Web search found no conflicting listing (third-party directories only, no hours shown).
+- Posts edited: 0. Unverifiable dated claims: none. Published-wrong: none.

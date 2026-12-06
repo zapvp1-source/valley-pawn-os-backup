@@ -26,7 +26,7 @@ Start-Sleep -Seconds 2
 # present in joshuadavis's drive table (per-user, per-session mapping).
 $mapTaskName = "ClaudeMapYDrive"
 Unregister-ScheduledTask -TaskName $mapTaskName -Confirm:$false -ErrorAction SilentlyContinue
-$mapAction    = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument '/c net use Y: \\Mac\Home /persistent:yes'
+$mapAction    = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument '/c net use Y: /delete /y & net use Y: \\Mac\Home /persistent:yes'
 $mapTrigger   = New-ScheduledTaskTrigger -Once -At ((Get-Date).AddYears(10))
 $mapPrincipal = New-ScheduledTaskPrincipal -UserId "joshuadavis" -LogonType Interactive -RunLevel Limited
 $mapSettings  = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries

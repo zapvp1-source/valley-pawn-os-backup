@@ -18,7 +18,7 @@ You are checking Valley Pawn employee clock-in status in Gusto and posting a sum
 **Run timing & day context:**
 - Stores open at 10:00 AM; this runs ~10:20 AM (15-minute grace).
 - Determine the day in America/New_York (0=Sun … 3=Wed … 6=Sat).
-- **Wednesdays (from 2026-10-14): Culpeper, Roanoke and Waynesboro are open. Harrisonburg and Lexington are closed.** On Wednesday, filter the report to Culpeper, Roanoke and Waynesboro employees only.
+- **Wednesdays (from 2026-10-14): Culpeper, Roanoke, Waynesboro and Harrisonburg are open. Lexington is closed.** On Wednesday, filter the report to Culpeper, Roanoke, Waynesboro and Harrisonburg employees only.
 - Mon/Tue/Thu/Fri/Sat: all five stores.
 
 ## Step 0 — Duplicate guard (do this FIRST)
@@ -64,7 +64,7 @@ CURRENT STAFF ONLY, NO DAVIS (Joshua 2026-10-21, fleet-wide): name only people w
 # PATH A — Headless via Gusto connector (PRIMARY)
 **A1.** Load Gusto tools (ToolSearch `gusto`: `list_time_records`, `list_employees`) and Slack send/read tools. `today` = local YYYY-MM-DD.
 **A2.** `list_time_records(start_date=today, end_date=today)`. Expect `source: "native"` with `shifts`. If not native, missing, or empty on an open day → PATH B. Per member: open break (null `endTime`) = 🟡 On Break; `clockOutTimestamp` null and not on break = 🟢 Clocked In; clocked out = not currently in. Clock-in time = earliest `clockInTimestamp` today (`h:mm AM/PM`); a 00:00 clock-in means a rollover — use the next real clock-in and append `_(shift rolled over from previous night)_`. Resolve member IDs via the crosswalk; unknown ID → Unknown-Member subroutine (PATH B), append mapping, continue.
-**A3. Roster:** `list_employees(terminated=false)`, then apply Who can appear. **Wednesday:** keep only department Culpeper, Roanoke or Waynesboro. Sanity check: no Davis, no non-store department.
+**A3. Roster:** `list_employees(terminated=false)`, then apply Who can appear. **Wednesday:** keep only department Culpeper, Harrisonburg, Roanoke or Waynesboro. Sanity check: no Davis, no non-store department.
 **A4. Categorize:** join shifts to the filtered roster by employee_uuid; shifts for people not in the roster are dropped. 🟢 Clocked In (time) · 🟡 On Break (time) · 🔴 Not Clocked In (roster member with no open shift). Apply overrides → Build & Send.
 
 # PATH B — Gusto website via Chrome (FALLBACK ONLY)
@@ -72,7 +72,7 @@ Navigate to `https://app.gusto.com/payroll_admin/time_tracking`. If signed out, 
 **Unknown-Member subroutine:** open that person's timesheet, match the clock-in time to the unknown shift, get their employee_uuid from `list_employees`, append to the crosswalk, resume PATH A.
 
 # Build & Send
-Final filter: Who can appear; **Wednesday:** only Culpeper, Roanoke, Waynesboro. Skip empty sections.
+Final filter: Who can appear; **Wednesday:** only Culpeper, Roanoke, Waynesboro, Harrisonburg. Skip empty sections.
 
 Standard days (Mon/Tue/Thu/Fri/Sat):
 ```
@@ -90,8 +90,8 @@ Standard days (Mon/Tue/Thu/Fri/Sat):
 
 Wednesday:
 ```
-🕙 *Valley Pawn — Daily Clock-In Check (Culpeper, Roanoke & Waynesboro)* | [Wednesday, Month Day, Year] @ 10:15 AM
-_Harrisonburg and Lexington are closed on Wednesdays._
+🕙 *Valley Pawn — Daily Clock-In Check (Culpeper, Harrisonburg, Roanoke & Waynesboro)* | [Wednesday, Month Day, Year] @ 10:15 AM
+_Lexington is closed on Wednesdays._
 
 🟢 *Clocked In (N)*
 • [Name] — clocked in at [time]
@@ -102,7 +102,7 @@ _Harrisonburg and Lexington are closed on Wednesdays._
 
 Everyone clocked in (any day):
 ```
-🕙 *Valley Pawn — Daily Clock-In Check[ (Culpeper, Roanoke & Waynesboro) if Wed]* | [Date] @ 10:15 AM
+🕙 *Valley Pawn — Daily Clock-In Check[ (Culpeper, Harrisonburg, Roanoke & Waynesboro) if Wed]* | [Date] @ 10:15 AM
 ✅ All [N] employees are clocked in. Great start to the day!
 
 🟢 *Clocked In (N)*

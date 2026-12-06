@@ -91,7 +91,7 @@ HARD_RULES = ("Never mention firearms/guns/ammo. Never 'Dixie Pawn'. Never 'Full
 #     the store's Google profile (one image per GBP post is that platform's norm). The freed Facebook placement
 #     becomes a 5th community post: Thursday 13:30 (no account-minute collision with GBP deal stills or hiring :50).
 TOPICS_PATH = config.RSM / "community_topics.json"
-PROVEN_TOPIC_COOLDOWN_DAYS = 45
+PROVEN_TOPIC_COOLDOWN_DAYS = 3650   # 2026-12-01 Joshua: "we should never repeat a post ever" (was 45)
 DEAL_PHOTO_FB_RETIRED = True
 COMMUNITY_DAYS = [1, 2, 4, 6, 3]   # 2026-11-16 (Joshua OK): slot 0 Monday 13:30 -> Tuesday 13:30 — the plan is built Mon 14:30, so Monday was always in the past
 COMMUNITY_TIMES5 = COMMUNITY_TIMES + ["13:30"]

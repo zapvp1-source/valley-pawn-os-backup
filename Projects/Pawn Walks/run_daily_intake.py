@@ -101,6 +101,31 @@ except Exception as _e:
     print(f"WARNING: feedback loop unavailable ({_e}) — valuations unadjusted.", file=sys.stderr)
 
 
+# ── Our own sales + shared flag rules (added 2026-11-30, see VALUATION_STANDARD.md) ──
+# Source #1 for anything that is not metal: what WE actually sold the same model for
+# (Bravo Warehouse, all 5 stores). Fail-soft: if either module is missing the engine
+# runs exactly as before.
+_OUR = None
+_our_sales = _VR = None
+try:
+    sys.path.insert(0, os.environ.get("VP_VALUATION_CORE",
+                    "/Users/joshuadavis/Documents/Claude/Projects/Valuation Core"))
+    import our_sales as _our_sales
+except Exception as _e:
+    print(f"WARNING: our-sales source unavailable ({_e})", file=sys.stderr)
+try:
+    import valuation_rules as _VR
+except Exception as _e:
+    print(f"WARNING: valuation_rules unavailable ({_e})", file=sys.stderr)
+
+
+def _vr(key, default):
+    try:
+        return _VR.cfg(key, default) if _VR else default
+    except Exception:
+        return default
+
+
 def _get_slack_token() -> str | None:
     """Try env var → Bravo config JSON → shell profile. Returns xoxb-... or None."""
     # 1. Environment variable (preferred, set in launchd plist or shell)
@@ -417,29 +442,70 @@ def value_item(it: dict, by_cat: dict, cat_prices: dict) -> dict:
             and val is not None and cost > val * 1.4):
         val, src, conf, n, is_bullion = None, 'COIN-NEEDS-COUNT', 'none', 0, False
 
+    # T0 (2026-11-30): OUR OWN SALES. Same model sold at our stores beats any outside
+    # estimate — it is what Preston means by "pre-owned selling $120". Diamonds: gold pieces
+    # with real diamond weight are valued on our comparable diamond sales (melt = floor).
+    basis = None
+    our = None
+    large_stone = False
+    if _OUR is not None and getattr(_OUR, 'ok', False) and src != 'COIN-NEEDS-COUNT':
+        try:
+            if str(src).startswith('MELT') and not is_bullion:
+                tot_ct, big_ct = _OUR.diamond_ctw(desc)
+                large_stone = big_ct >= float(_vr('large_stone_ct', 1.0))
+                if tot_ct >= float(_vr('diamond_min_ctw', 0.25)):
+                    dv = _OUR.diamond_value(desc, cat)
+                    if dv:
+                        our = dv
+                        if dv['conf'] in ('high', 'medium') and val and dv['value'] > val:
+                            basis = f"{dv['basis']}; melt ${val:,.0f} is the floor"
+                            val, src, conf, n = dv['value'], 'OUR-DIAMOND', dv['conf'], dv['n']
+            elif not is_pm and not str(src).startswith(('COIN-', 'BULLION', 'MELT', 'PM-')):
+                ov = _OUR.value(desc, cat)
+                if ov:
+                    our = ov
+                    if ov['conf'] in ('high', 'medium'):
+                        val, src, conf, n = ov['value'], 'OUR-SALES:' + ov['tier'], ov['conf'], ov['n']
+                        basis = ov['basis']
+        except Exception:
+            pass
+
     # T3: external market (eBay sold-proxy). For RESALE MERCH we always pull eBay and
     # reconcile against our internal comp, letting the MORE CONSERVATIVE (lower) trusted
     # value win — never overstate. For guns, external stays a fallback only. PM skips T3.
     t3_rlo = t3_rhi = None
-    if USE_TIER3 and _get_t3 and not is_pm and src not in ('COIN-NEEDS-COUNT',):
+    if USE_TIER3 and _get_t3 and not is_pm and src not in ('COIN-NEEDS-COUNT',) \
+            and not str(src).startswith('OUR-'):
         try:
             t3 = _get_t3(desc, cat, cost)   # routes merch→eBay, guns→GunBroker-style sites
             t3v = t3.get('value')
-            t3_trusted  = bool(t3v) and t3.get('confidence') in ('high', 'medium')
+            t3c = t3.get('confidence')
+            # eBay ACTIVE listings are asking prices, not sales. Trust them to flag only when the
+            # matched listings agree with each other (2026-11-30: DCG413 drew $20-$108 -> "$35").
+            lo_, hi_ = t3.get('range_low'), t3.get('range_high')
+            # Same test for online gun values (M&P 10 drew $200-$1,700 -> "$575").
+            if lo_ and hi_ and lo_ > 0 and hi_ / lo_ > float(_vr('browse_max_spread', 3.0)):
+                t3c = 'low'
+            t3_trusted  = bool(t3v) and t3c in ('high', 'medium')
             cur_trusted = (val is not None) and conf in ('high', 'medium')
-            # Conservative cross-check: the LOWER trusted value wins. Internal comp is
-            # historical and most non-metal merch depreciates, so a stale-high comp must
-            # never overstate. Applies to merch (eBay) AND guns (external gun values).
             if cur_trusted and t3_trusted:
-                if t3v < val:                       # external lower → take it
-                    val, conf, n = t3v, t3['confidence'], 0
-                    src = t3['source'] + '|cons<comp'
-                    t3_rlo, t3_rhi = t3.get('range_low'), t3.get('range_high')
-                else:                               # our comp was already lower/equal
-                    src = src + '|cons<ext'
-            elif t3_trusted:                        # no trusted internal comp → use external
-                val, src, conf, n = t3v, t3['source'], t3['confidence'], 0
+                # Two trusted sources. The old rule took the LOWER one, which made every
+                # disagreement an "overpay". Now: keep our own data; if the two disagree by
+                # more than disagree_ratio, mark for review instead of flagging.
+                gap = abs(t3v - val) / max(t3v, val)
+                if gap > float(_vr('disagree_ratio', 0.5)):
+                    conf = 'review'
+                    basis = f"sources disagree: ours ${val:,.0f} vs outside ${t3v:,.0f}"
+                src = src + '|x-ext'
                 t3_rlo, t3_rhi = t3.get('range_low'), t3.get('range_high')
+            elif t3_trusted:                        # no trusted internal comp → use external
+                val, src, conf, n = t3v, t3['source'], t3c, 0
+                t3_rlo, t3_rhi = t3.get('range_low'), t3.get('range_high')
+                # sanity: our own brand+category sales say this kind of item sells for far more
+                if our and our.get('value') and val < 0.4 * our['value']:
+                    conf = 'review'
+                    basis = (f"outside value ${val:,.0f} is far below what we sell this brand "
+                             f"and category for (${our['value']:,.0f}, n={our['n']})")
         except Exception:
             pass    # T3 failure is non-fatal; keep T1/T2 result
 
@@ -458,19 +524,40 @@ def value_item(it: dict, by_cat: dict, cat_prices: dict) -> dict:
     # Bullion is measured against its own lower target (we pay a premium to acquire it).
     flag_thr = BULLION_FLAG   if is_bullion else FLAG_MARGIN
     target   = BULLION_TARGET if is_bullion else TARGET_MARGIN
-    # flag = trusted item below its overpay-risk threshold
-    flag    = 1 if (trusted and margin is not None and margin < flag_thr) else 0
+    thr_why = None
+    if _VR is not None and not is_bullion:
+        try:
+            flag_thr, thr_why = _VR.flag_threshold(cat, desc, flag_thr)
+        except Exception:
+            pass
+    def _mat():
+        try:
+            return _VR.material(cost, val, flag_thr) if _VR is not None else True
+        except Exception:
+            return True
+    # flag = trusted item below its overpay-risk threshold, by at least min_dollars_over
+    flag    = 1 if (trusted and margin is not None and margin < flag_thr and _mat()) else 0
     # overpay = trusted item where we paid MORE than the estimate
-    overpay = 1 if (trusted and val is not None and cost > val) else 0
+    overpay = 1 if (trusted and val is not None and cost > val and _mat()) else 0
     meets   = 1 if (trusted and margin is not None and margin >= target) else 0
+    verify  = None
+    if large_stone and (flag or overpay):
+        flag, overpay = 0, 0
+        verify = "large stone (1 ct or more) — Preston's call, needs his approval note"
 
     out = dict(it,
         value=val, source=src, comp_n=n, conf=conf,
         t3_range_lo=t3_rlo, t3_range_hi=t3_rhi,
         margin=margin, flag=flag, overpay=overpay, meets=meets,
         trusted=1 if trusted else 0, is_bullion=1 if is_bullion else 0,
-        target_margin=target,
+        target_margin=target, flag_margin=flag_thr, flag_rule=thr_why,
+        basis=basis,
+        our_value=(our or {}).get('value'), our_n=(our or {}).get('n'),
+        our_tier=(our or {}).get('tier'), our_tag=(our or {}).get('tag_median'),
+        our_examples='; '.join((our or {}).get('examples') or []) or None,
     )
+    if verify:
+        out['verify'] = verify
     out['group'] = group_of(out)
     return out
 
@@ -613,13 +700,45 @@ def build_slack_message_flags(valued, date):
         det = [f"{kw}{(' #' + str(r['ticket'])) if r.get('ticket') else ''}",
                f"paid ${r.get('cost', 0):,.0f}"]
         if r.get('value'):
-            det.append(f"est. value ${r['value']:,.0f}")
+            det.append(f"est. value ${r['value']:,.0f} ({_basis_short(r)})")
         if r.get('category'):
             det.append(str(r['category']).strip())
         if len(desc) > 42:   # the full description, since line 1 is cut for the feedback parser
             det.append(desc[:140] + ("…" if len(desc) > 140 else ""))
         lines.append("      _" + " · ".join(det) + "_")
+    if _fb_rules is not None:
+        try:
+            lines += _fb_rules.verify_lines(valued)
+        except Exception:
+            pass
     return "\n".join(lines)
+
+
+def _basis_short(r) -> str:
+    """Plain words for where the estimate came from (shown on every flag line, 2026-11-30)."""
+    src = str(r.get('source') or '')
+    n = r.get('our_n') or r.get('comp_n') or 0
+    if src.startswith('MGR-COMP'):
+        return "Preston's value"
+    if src.startswith('OUR-DIAMOND'):
+        return f"our sales of {n} similar diamond pieces"
+    if src.startswith('OUR-SALES:model'):
+        return f"we sold {n} of this model" if n != 1 else "we sold 1 of this model"
+    if src.startswith('OUR-SALES:family'):
+        return f"we sold {n} of this model line"
+    if src.startswith(('MELT',)):
+        return "melt at today's spot"
+    if src.startswith(('COIN-', 'BULLION')):
+        return "metal content at today's spot"
+    if src.startswith('GUN-'):
+        return "our gun sales"
+    if src.startswith('T3-GUN'):
+        return "online gun values"
+    if src.startswith('T3-EBAY'):
+        return "eBay listings"
+    if src.startswith('COMP'):
+        return "our sales, close match"
+    return src.split('|')[0].lower() or "estimate"
 
 
 # ── Post to Slack ──────────────────────────────────────────────────────────────
@@ -704,7 +823,7 @@ def write_excel(valued: list[dict], date: datetime.date, path: str) -> bool:
     ws1.freeze_panes = "A3"
 
     title = f"Valley Pawn — Daily Intake Margin  |  {ds}  |  T3={USE_TIER3}  |  Flag<{int(FLAG_MARGIN*100)}% (bullion<{int(BULLION_FLAG*100)}%)"
-    ws1.merge_cells(f"A1:P1")
+    ws1.merge_cells(f"A1:T1")
     t = ws1["A1"]
     t.value = title
     t.fill  = PatternFill("solid", fgColor="0D1B40")
@@ -715,7 +834,8 @@ def write_excel(valued: list[dict], date: datetime.date, path: str) -> bool:
     hdrs1 = ["Store", "Ticket", "Category", "Description", "Associate",
              "Cost Paid", "Est Value", "Value Source", "Confidence",
              "Margin", "Meets Target?", "Flag?", "Overpay",
-             "T3 Range Lo", "T3 Range Hi", "Group"]
+             "T3 Range Lo", "T3 Range Hi", "Group",
+             "Why this value", "We sold (n)", "Our tag price", "Our recent sales"]
     for ci, h in enumerate(hdrs1, 1):
         _hdr(ws1, 2, ci, h)
     ws1.row_dimensions[2].height = 28
@@ -755,8 +875,12 @@ def write_excel(valued: list[dict], date: datetime.date, path: str) -> bool:
         _cell(ws1, ri, 14, r.get('t3_range_lo'), fmt='"$"#,##0.00')
         _cell(ws1, ri, 15, r.get('t3_range_hi'), fmt='"$"#,##0.00')
         _cell(ws1, ri, 16, r.get('group', ''))
+        _cell(ws1, ri, 17, r.get('verify') or r.get('basis') or r.get('flag_rule') or '')
+        _cell(ws1, ri, 18, r.get('our_n'))
+        _cell(ws1, ri, 19, r.get('our_tag'),     fmt='"$"#,##0.00')
+        _cell(ws1, ri, 20, r.get('our_examples') or '')
 
-    for ci, w in enumerate([7, 16, 22, 46, 16, 10, 10, 26, 10, 9, 12, 8, 12, 10, 10, 16], 1):
+    for ci, w in enumerate([7, 16, 22, 46, 16, 10, 10, 26, 10, 9, 12, 8, 12, 10, 10, 16, 44, 9, 11, 44], 1):
         ws1.column_dimensions[get_column_letter(ci)].width = w
 
     # ── Tab 2: Summary ────────────────────────────────────────────────────────
@@ -895,6 +1019,17 @@ def main():
         print(f"WARNING: build_comp_index failed ({e}) — T2 comps will be empty.",
               file=sys.stderr)
         by_cat, cat_prices = {}, {}
+
+    # ── Our-sales index for this date (only sales BEFORE the graded day) ──────
+    global _OUR
+    if _our_sales is not None:
+        try:
+            _OUR = _our_sales.OurSales(ref_date=date)
+            print(f"Our-sales index: {len(_OUR.rows):,} sold items, {len(_OUR.by_key):,} model keys"
+                  f" ({'ok' if _OUR.ok else 'unavailable'})")
+        except Exception as e:
+            _OUR = None
+            print(f"WARNING: our-sales index failed ({e})", file=sys.stderr)
 
     # ── Value each item ───────────────────────────────────────────────────────
     print(f"Valuing {len(intake)} items (T1/T2{'+ T3 (cached)' if USE_TIER3 else ''})...")

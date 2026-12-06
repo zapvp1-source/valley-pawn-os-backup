@@ -3,6 +3,12 @@
 Joshua 2026-10-21: keep all HR paperwork "nice and neat and properly stored in Gusto", with no sign-ins from him.
 Read by the scheduled task "Gusto HR filing (weekly)". Unattended: act, don't ask. Paths relative to ~/Documents/Claude/Projects.
 
+## STANDING APPROVAL — Gusto uploads on request (Joshua, 2026-12-01 5:01 PM)
+Joshua: "i give you forever approval to upload docs into gusto when preston or [I] ask either in chat or slack".
+- When Joshua or Preston asks (Claude chat or Slack) to put a document into an employee's Gusto file, do it right away without asking again: certificates, signed copies and other no-signature files, and individual documents for one named employee (write-ups/Records of Warning, action plans, 30/60/90 goals).
+- Still applies: the monthly Policy Day gate for team-wide policies and acknowledgments (Joshua 2026-10-21); the HR STOP list (e.g. anything touching discrimination/harassment goes to Joshua first); duplicate check, Ghostscript normalize, verify the row in the employee's Documents tab, confirm to the asker in plain words.
+- Keep Gusto signed in first: bin/gusto_session_keeper.py (native agent com.valleypawn.gusto-session-keeper).
+
 ## What gets filed
 Since 2026-10-21 HR documents are signed directly in Gusto, so this only catches fallbacks: every COMPLETED DocuSign envelope from the Valley Pawn HR rails (DocuSign account 320a0ff8-3001-4e1a-93b4-4fc3004b1116):
 - HR E-Sign Playbook forms — Record of Warning, Action Plan, Policy Acknowledgment (Drive HR_ESIGN_LOG.md, id 1HMJZ1rBtBYJFNzH2FTQstNzG__MHZPJ9)

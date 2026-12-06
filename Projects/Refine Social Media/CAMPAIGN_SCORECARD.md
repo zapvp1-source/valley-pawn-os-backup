@@ -13,6 +13,111 @@ consecutive runs → lower its rotation (never delete); >30% above → give it p
 
 ---
 
+## 2026-11-30 (run 6 — week 5, 11/23–11/29, Thanksgiving week; campaign to date 10/26–11/29)
+
+**Thanksgiving week.** The Tuesday proven slot carried a history post on all 4 rolled-out stores (Tue 11/24 13:31); Friday 11/27
+was left empty on purpose, so no game posts. Lexington ran its own debate Wed 11/25 — **1,552 reach, 9 comments**, the top
+community post of the week — and its hiring post (Tue 11/24) reached 1,205.
+
+**Measurement correction:** the 15-minute matcher tagged Lexington's 11/25 14:41 deal photo (59 reach) as "debate" because it
+posted 10 minutes after the real debate. Removed by hand below; the raw file still shows it.
+
+### Per store — week 5 (Publer post insights, store FB pages, posts 11/23–11/29; Sun 11/29 still accruing; % uses 11/23 followers)
+| Store | Posts | Median reach | % followers | Community posts | Community median | Community % | Baseline % | Eng. | Comments | Shares |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Culpeper | 11 | 40 | 4.5% | 5 | 89 | 10.1% | 17% | 24 | 0 | 5 |
+| Waynesboro | 10 | 38 | 3.1% | 5 | 84 | 6.8% | 12% | 19 | 0 | 2 |
+| Harrisonburg | 6 | 45 | 5.9% | 5 | 48 | 6.3% | 11% | 2 | 0 | 0 |
+| Lexington | 8 | 210.5 | 13.0% | 6* | 210.5 | 13.0% | 28% | 29 | 10 | 3 |
+| Roanoke | 9 | 4 | 9.8% | 5 | 5 | 12.2% | ~30% | 2 | 0 | 0 |
+*includes the mis-tagged deal photo; without it Lexington community median is 218 (13.5%).
+Whole-page medians are pulled down by 13 Black Friday / Thanksgiving / event posts (median reach 14).
+
+### Per store — campaign to date (10/26–11/29)
+| Store | Posts | Median reach | % followers | Community posts | Community median | Community % | Last run | Baseline % |
+|---|---|---|---|---|---|---|---|---|
+| Culpeper | 36 | 67.5 | 7.6% | 22 | 92.5 | 10.5% | 10.2% | 17% |
+| Waynesboro | 37 | 84 | 6.8% | 22 | 105.5 | 8.5% | 8.9% | 12% |
+| Harrisonburg | 31 | 53 | 7.0% | 23 | 55 | 7.2% | 6.8% | 11% |
+| Lexington | 30 | 219 | 13.5% | 22 | 240 | 14.8% | 16.7% | 28% |
+| Roanoke | 37 | 7 | 17.1% | 23 | 6 | 14.6% | 12.5% | ~30% |
+All five still below the 90-day mark. Culpeper, Harrisonburg and Roanoke ticked up; Waynesboro and Lexington slipped.
+
+### Per format (pooled across stores)
+| Format | Week 5 posts / median | To date posts / median | Note |
+|---|---|---|---|
+| Debate | 1 / 1,552 (LEX) | 7 / 116 | pooled +41% vs other community (82.5). To date vs each store's other community: LEX 342 vs 222 (+54%), CUL 116 vs 92.5 (+25%), HAR 68 vs 53 (+28%), WAY 80 vs 111 (−28%), ROA 5 vs 6 (−17%) |
+| History (Tue 11/24) | 4 / 53.5 | 4 / 53.5 | first ones. vs that week's other community: CUL 126 vs 69 (+83%), HAR 49 vs 45 (+9%), ROA 5 vs 5, WAY 58 vs 97 (−40%). Under 6 posts — no tuning |
+| HS game week | 0 (Thanksgiving Friday empty) | 16 / 69.5 | unchanged |
+| Other community | 20 / 52 | 84 / 82.5 | |
+| Hiring | 1 / 1,205 (LEX) | 8 / 103 | |
+| Deal video | 4 / 13.5 | 22 / 27.5 | still under the ~43 deal-photo baseline |
+| Other (Black Friday promos, Thanksgiving greeting, events) | 13 / 14 | 29 / 20 | Black Friday promos 0–40 reach |
+| Staff video | 0 | 0 | |
+
+**Repetition in the drift engine (not the topic bank) got worse, and it costs reach:** Culpeper's 1904 Depot posted 3 more times
+(11/26 89 → 11/27 49 → 11/29 46; 5 times in two weeks); Waynesboro's Wayne Theatre centennial 3 times (bank history 11/24 58,
+drift 11/27 110, 11/29 29); Roanoke's Mill Mountain Star twice more (11/25, 11/27) after the bank deferred its own; Harrisonburg's
+Chesapeake Western and Winter Wonderfest twice each; Lexington's Pumpkinseeds wall twice (11/27, 11/29). The drift/community
+writer is hardened infra outside this task — second week flagged for its owner. Bank topics chosen today avoid all of these.
+
+### Followers (Facebook page headers, 11/30)
+| Store | 10/24 launch | 11/23 | 11/30 | Week | Since launch |
+|---|---|---|---|---|---|
+| Culpeper | 881 | 884 | 885 | +1 | +4 |
+| Waynesboro | 1.2K | 1.2K | 1.2K | — | — (rounded on page) |
+| Harrisonburg | 760 | 761 | 761 | 0 | +1 |
+| Lexington | 1.6K | 1.6K | 1.6K | — | — (rounded on page) |
+| Roanoke | 38 | 41 | 41 | 0 | +3 |
+Page URLs that work in Chrome: Culpeper profile.php?id=100478091680300, Waynesboro ?id=303444680270846, Harrisonburg
+/474248069342834, Lexington /379605279045904, Roanoke ?id=61553773147464 (the Publer page IDs for CUL/WAY/ROA show "content
+isn't available").
+
+### Outbound engagement (engagement_outbound/ledger.jsonl, 11/23–11/29)
+Posted 11/28–11/29 only: Lexington 3 replies (11/28), Harrisonburg 1 share, Culpeper 1 comment + 1 share, Waynesboro 1 comment +
+1 share, Roanoke 1 comment + 1 follow. Follower change still ±1 per page.
+
+### Tuning
+- **Debate — Lexington:** beat its other community posts by >30% two runs running (+52% wk 4, +637% wk 5; +54% to date) →
+  qualifies for priority. Lexington has no entries in `community_topics.json` by design (its page earns these organically), so
+  there is no rotation to change here; logged as a finding only.
+- **Debate — other stores:** no debate posted this week (history week), so still at run 1 of 2. Culpeper/Harrisonburg to date
+  +25%/+28% (under the line); Waynesboro −28%, Roanoke −17% (not >30% below). No change.
+- **History:** 4 posts pooled (<6) — no tuning. **HS game:** no new posts; Waynesboro priority stays. No rotation lowered.
+
+### Topic bank (self-heal)
+- Trigger: every rolled-out store had only 2 weeks of unused debate/history topics (CUL, WAY, HAR, ROA). Games: all ≥2 future
+  dated (CUL 4, WAY 6, HAR 5, ROA 5) — no game adds needed.
+- **Added 5 verified topics** (verified today, sources in each entry):
+  - `cul-his-minutemen-1775` — Culpeper Minutemen organized 1775 in Clayton's old field (Culpeper/Orange/Fauquier), "Virginia's
+    first", first fight at Great Bridge Dec 1775, "Liberty or Death". prefer_week 12/7 (Great Bridge anniversary 12/9). Sources:
+    HMDB marker 12710 + Wikipedia. Excludes the disputed organizing day and "Don't Tread on Me".
+  - `way-his-teesville-wayne` — Teesville renamed for Gen. Anthony Wayne after Fallen Timbers (1794); state recognition
+    1/8/1801; Basic City merger 1923; city 1948. Britannica + Wikipedia (no single founding year — they disagree).
+  - `har-his-lucy-simms` — Lucy F. Simms School built 1938–39 with a PWA grant; Lucy Simms born enslaved 1855 on that land;
+    closed 1966; NRHP 2004; Continuing Education Center since 2005. Virginia DHR + Living New Deal + Wikipedia.
+  - `har-deb-massanutten-winter` — skis, snowboard or tube (23 runs, 7 lifts, 2,922 ft; 14-lane 900-ft tubing hill). massresort.com.
+  - `roa-his-city-market-1882` — City Market began 1882 with 25 licensed hucksters; oldest continuously operating open-air market
+    in Virginia (Downtown Roanoke Inc.); building 1922 (first 1886, lost to fire); NRHP 1983.
+  - Considered and not added (not confirmable on a primary page): Texas Tavern debate (official site unreachable), Lake
+    Culpeper vs Mountain Run Lake (county page down), Waynesboro parks debate (city site pages not found).
+- **Test build** (copy of package + plans + ledger in VM scratch, real planner, seed 1, 11/23 deals file, weeks 11/30 → 12/14):
+  **0 collisions** (validate plan_level clean, no account+minute duplicates), no "resting" notes. Tuesday proven slot filled every
+  week at all 4 stores: 12/1 debates (Blue Devils/Cyclones, Basic, **Massanutten**, Triple Crown) + Fri 12/4 games CUL/WAY/ROA;
+  12/8 history (**Minutemen**, Rockfish Gap 1818, JMU 1909, the 611) + Fri 12/11 games CUL/WAY; 12/15 (Washington surveyor,
+  **Teesville**, Reddish Knob, **City Market**) + Fri 12/18 games WAY/HAR/ROA. Harrisonburg still has no game 12/4 or 12/11
+  (not required). Copy deleted. Today's real 14:30 build reads the updated bank.
+
+### Changes made
+- `community_topics.json` (+5 topics, change note 2026-11-30, updated 2026-11-30), `state/store_followers.json` (as_of 11/30:
+  CUL 885, HAR 761, ROA 41), `follower_growth_by_store.csv` (+11/30 row).
+- Backups: `Valley Pawn OS/fleet/_backups/{community_topics.json,store_followers.json,follower_growth_by_store.csv,
+  CAMPAIGN_SCORECARD.md,CHANGELOG.md}.bak-pre-scorecard-20261130`.
+- Measurement output: `state/scorecard/measure_2026-11-30_{week5,campaign}.json`.
+- Report to Joshua: not a report week (next: Mon 12/7, first Monday of December). No Slack sent.
+
+---
+
 ## 2026-11-23 (run 5 — week 4, 11/16–11/22; campaign to date 10/26–11/22)
 
 **The Tuesday proven slot works.** First week with the fix: the debate post went out on all 4 rolled-out stores Tue 11/17

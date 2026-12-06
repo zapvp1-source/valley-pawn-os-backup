@@ -170,7 +170,7 @@ def qa_check_caption(caption: str, store_keys: list[str]) -> list[str]:
         if pattern.search(stripped):
             problems.append(f"factual error: {reason}")
     if bad_5pm_close(stripped, store_keys):
-        problems.append("factual error: only Culpeper, Roanoke & Waynesboro close at 5pm, and only on Saturday -- every other close is 6pm")
+        problems.append("factual error: only Culpeper, Roanoke, Waynesboro & Harrisonburg close at 5pm, and only on Saturday -- every other close is 6pm")
     if way_stale_hours(stripped, list(store_keys or []) + [normalize_store_key(k) for k in (store_keys or [])]):
         problems.append("factual error: stale Waynesboro hours -- Waynesboro is Mon-Fri 10-6, Sat 10-5, closed Sun (open Wed from 10/14)")
     # GBP-style hard rules apply to any Google account key if ever routed here

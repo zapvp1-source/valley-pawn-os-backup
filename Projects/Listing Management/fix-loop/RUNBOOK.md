@@ -91,6 +91,7 @@ Goal: pick the next improvements from real search data instead of only fixing de
 - Facebook "Valley Pawn" pages 100057490088122 / 367260950022473 belong to a different business in Waynesville, NC. They are not ours and not a defect.
 - Facebook @valleypawnIV ("Valley Pawn", (760) 353-7946, valleypawnonline.com) is a different business in California. Not ours, not a defect (2026-11-24).
 - Roanoke "2362-D" on ATF/FFL records is correct. Never ask an FFL directory to change it to Suite C (a 11/19 request to MasterFFL/GunMade was retracted the same day).
+- Culpeper "571 James Madison Hwy Unit C" on ATF/FFL and gun-directory records is its ATF premises address (Compliance/FFL_REGISTRY.md). Not a defect on gun directories (added 2026-12-03).
 
 ## Joshua-approved actions
 - 2026-11-17: report legacy Facebook pages we don't control as impersonating our store page (Gold N Pawn 100041735065936, valleypawnlex). Same approval covers re-reporting these two if Facebook rejects the first report.

@@ -28,7 +28,7 @@ password; never a screenshot of anything but its own automation window):
   3 Store filter ("Who can appear"): each person's Gusto DEPARTMENT from the People list (same profile),
     cached daily in fleet/state/clockin/roster.json (yesterday's cache is used if today's read fails).
     Department must be Culpeper / Harrisonburg / Lexington / Roanoke / Waynesboro; last name Davis,
-    Preston Peters and Sandi (Sandra) Cole never appear. Wednesday: Culpeper, Roanoke, Waynesboro only.
+    Preston Peters and Sandi (Sandra) Cole never appear. Wednesday: all but Lexington (Harrisonburg open Wed from 11/29).
     Display overrides: Bridgett Grayson -> Bree Grayson; George (B) Moore -> Benjie Moore.
   4 Step 0 duplicate guard: a "Daily Clock-In Check" already in #basics today -> post nothing (Wednesday:
     post only the Waynesboro supplement if the existing post covers Culpeper & Roanoke only).
@@ -75,7 +75,7 @@ PEOPLE_URLS = ["https://app.gusto.com/payroll_admin/people",
 DEPT_URL = "https://app.gusto.com/payroll_admin/departments"
 STORES = ["Culpeper", "Harrisonburg", "Lexington", "Roanoke", "Waynesboro"]
 WED_STORES = ["Culpeper", "Harrisonburg", "Roanoke", "Waynesboro"]  # Harrisonburg open Wed from 2026-11-29 (Joshua)
-NEVER = {"preston peters", "sandi cole", "sandra cole", "chadd mcclintic", "george moore", "george b moore", "benjie moore"}  # salaried managers never listed (Joshua 2026-11-13)
+NEVER = {"preston peters", "sandi cole", "sandra cole", "chadd mcclintic", "george moore", "george b moore", "benjie moore", "walker tapley"}  # + Walker Tapley (salaried HAR manager, Gusto pay type Year — 2026-12-01)  # salaried managers never listed (Joshua 2026-11-13)
 OVERRIDES = {"bridgett grayson": "Bree Grayson", "george b moore": "Benjie Moore", "george moore": "Benjie Moore"}
 STATUS_LABELS = {"Clocked in": "in", "On Break": "break", "Clocked out": "out"}
 TIME_RX = re.compile(r"\b(\d{1,2}):(\d{2})\s*([AaPp])\.?[Mm]\.?")
@@ -709,18 +709,31 @@ def read_live(today):
                     ledger("The clock-in check signed in but could not open the time tracking page, so nothing was posted.")
                     sys.exit(6)
             # the active pay period's Review
-            statuses = read_statuses(page)
-            if not statuses:
+            # 2026-12-02: the 10:15 run read the page 5 s after load, before Gusto had drawn the "Review" link,
+            # found nothing and gave up (no post). Now: wait for the link, and retry the whole open up to 3 times.
+            for attempt in range(3):
+                statuses = read_statuses(page)
+                if statuses:
+                    break
+                try:
+                    page.get_by_role("link", name=re.compile(r"^\s*Review", re.I)).first.wait_for(state="visible", timeout=30000)
+                except Exception:
+                    pass
                 clicked = click_text(page, ["Review", "Review hours", "Review time", "Review timesheets"])
                 if clicked:
                     page.wait_for_timeout(4000)
                     notes.append("opened %r" % clicked)
                     try:
-                        page.wait_for_selector("[aria-label='Clocked in'], [aria-label='Clocked out'], [aria-label='On Break']", timeout=20000)
+                        page.wait_for_selector("[aria-label='Clocked in'], [aria-label='Clocked out'], [aria-label='On Break']", timeout=30000)
                     except Exception:
                         pass
                     save_diag(page, "review")
                     statuses = read_statuses(page)
+                if statuses:
+                    break
+                log("no status entries on attempt %d — reloading time tracking" % (attempt + 1))
+                page.goto(TT_URL, wait_until="domcontentloaded", timeout=60000)
+                page.wait_for_timeout(8000 * (attempt + 1))
             if not statuses:
                 save_diag(page, "review-empty")
                 ledger("The clock-in check opened the time tracking page but found no clock-in status entries on it, so nothing was posted.")
@@ -791,11 +804,11 @@ def build(today, statuses, roster, wed, supplement_only=False):
 
     date = today.strftime("%A, %B %-d, %Y")
     if supplement_only:
-        head = "🕙 *Valley Pawn — Daily Clock-In Check (Waynesboro)* | %s @ 10:15 AM" % date
+        head = "🕙 *Valley Pawn — Daily Clock-In Check (Waynesboro)* | %s @ %s" % (date, snap_time())
     elif wed:
-        head = "🕙 *Valley Pawn — Daily Clock-In Check (Culpeper, Harrisonburg, Roanoke & Waynesboro)* | %s @ 10:15 AM" % date
+        head = "🕙 *Valley Pawn — Daily Clock-In Check (Culpeper, Harrisonburg, Roanoke & Waynesboro)* | %s @ %s" % (date, snap_time())
     else:
-        head = "🕙 *Valley Pawn — Daily Clock-In Check* | %s @ 10:15 AM" % date
+        head = "🕙 *Valley Pawn — Daily Clock-In Check* | %s @ %s" % (date, snap_time())
     parts = [head]
     if wed and not supplement_only:
         parts.append("_Lexington is closed on Wednesdays._")
@@ -845,6 +858,15 @@ def probe():
     print("native_live:", os.path.exists(os.path.join(OS_DIR, "fleet/state/native_live", AGENT)))
 
 
+def snap_time():
+    """Header time: '10:15 AM' for the scheduled run; the real time when a run goes out later (2026-12-02),
+    so a catch-up post never claims to be a 10:15 snapshot."""
+    n = dt.datetime.now(ET)
+    if n.hour == 10 and n.minute <= 30:
+        return "10:15 AM"
+    return n.strftime("%-I:%M %p")
+
+
 def main():
     if "--probe" in sys.argv:
         probe()
@@ -864,7 +886,7 @@ def main():
     if not RENDER:
         found = slack_has(MARKER)
         if found:
-            if not wed or slack_has("Clock-In Check (Culpeper, Roanoke & Waynesboro)") or slack_has("Clock-In Check (Waynesboro)"):
+            if True:   # 2026-12-02: any clock-in post today = done (the old Wednesday "Waynesboro supplement" path is retired; Slack stores "&" as "&amp;", so its title checks never matched)
                 log("already posted today — not posting again")
                 return 0
             supplement = True
@@ -912,6 +934,11 @@ def main():
     if RENDER:
         print(post)
         log("[render] nothing posted")
+        return 0
+    # 2026-12-01: re-check the duplicate guard right before posting — the read takes ~6 min, so another copy
+    # (e.g. the retired cloud task, if ever switched back on) could have posted meanwhile.
+    if slack_has(MARKER) and not supplement:
+        log("already posted today (found just before posting) — not posting again")
         return 0
     env = dict(os.environ, VP_TASK=AGENT)
     r = subprocess.run(["/usr/bin/python3", os.path.join(BIN, "vp_slack.py"), "post", CH, post], capture_output=True, text=True, env=env)

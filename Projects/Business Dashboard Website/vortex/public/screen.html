@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valley Pawn</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; font-family: "Helvetica Neue", Arial, sans-serif; }
+  #stage { position: fixed; inset: 0; }
+  .slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 8vw 12vh; box-sizing: border-box;
+    opacity: 0; transition: opacity 1.2s ease; background-size: cover; background-position: center; }
+  .slide.on { opacity: 1; }
+  .slide h1 { font-size: 9.5vw; line-height: .95; margin: 0 0 3vh; font-weight: 800; letter-spacing: -.02em; }
+  .slide p { font-size: 3.6vw; line-height: 1.25; margin: 0 0 5vh; max-width: 70vw; font-weight: 500; }
+  .slide .cta { display: inline-block; font-size: 2.6vw; font-weight: 700; padding: 1.6vh 3vw; border-radius: 99px; align-self: flex-start; }
+  .t-navy { background: radial-gradient(ellipse at 80% 20%, #1d3157, #0F1A2E 65%); color: #fff; }
+  .t-navy .cta { background: #D4A017; color: #0F1A2E; }
+  .t-gold { background: radial-gradient(ellipse at 80% 20%, #f2cf5b, #C99A12 70%); color: #0F1A2E; }
+  .t-gold .cta { background: #0F1A2E; color: #F2CF5B; }
+  .t-red { background: radial-gradient(ellipse at 80% 20%, #c7323a, #7d1016 70%); color: #fff; }
+  .t-red .cta { background: #fff; color: #7d1016; }
+  .t-green { background: radial-gradient(ellipse at 80% 20%, #2f8f5b, #0f4d2c 70%); color: #fff; }
+  .t-green .cta { background: #fff; color: #0f4d2c; }
+  .t-photo { color: #fff; }
+  .t-photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.72), rgba(0,0,0,.15) 70%); }
+  .t-photo > * { position: relative; }
+  .t-photo .cta { background: #D4A017; color: #0F1A2E; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; height: 9vh; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4vw; background: rgba(15,26,46,.92); color: #fff; font-size: 2.2vw; z-index: 5; }
+  #bar b { color: #D4A017; letter-spacing: .08em; }
+  #dots { display: flex; gap: .8vw; }
+  #dots i { width: 1vw; height: 1vw; border-radius: 50%; background: rgba(255,255,255,.3); }
+  #dots i.on { background: #D4A017; }
+  #off { position: fixed; inset: 0; background: #000; z-index: 10; display: none; }
+  #msg { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; color: #889; font-size: 2vw; z-index: 11; text-align: center; padding: 0 10vw; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="bar"><span><b>VALLEY PAWN</b> &nbsp;·&nbsp; <span id="where"></span></span><span id="dots"></span><span id="clock"></span></div>
+<div id="off"></div>
+<div id="msg"></div>
+<script>
+"use strict";
+// Store counter screen. The Fire TV stick opens https://vortex-wq2.pages.dev/screen#<token> in Fully Kiosk.
+// Pulls this store's slides from Vortex every 5 minutes, keeps the last good set if the internet drops,
+// and goes black outside store hours.
+const TOKEN = (location.hash || "").slice(1) || new URLSearchParams(location.search).get("t") || "";
+let cfg = null, idx = 0, timer = null;
+const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+try { cfg = JSON.parse(localStorage.getItem("vx_screen_" + TOKEN) || "null"); } catch {}
+
+async function load() {
+  if (!TOKEN) return show("This screen needs its store link. Open it from Vortex → Store screens.");
+  try {
+    const r = await fetch("/api/screen/" + encodeURIComponent(TOKEN), { cache: "no-store" });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || "error");
+    const changed = !cfg || cfg.ver !== j.ver || JSON.stringify(cfg.slides) !== JSON.stringify(j.slides);
+    cfg = j; try { localStorage.setItem("vx_screen_" + TOKEN, JSON.stringify(j)); } catch {}
+    if (changed) build();
+  } catch (e) {
+    if (!cfg) show("Waiting for the internet…");
+  }
+}
+function show(t) { const m = document.getElementById("msg"); m.textContent = t; m.style.display = "flex"; }
+function build() {
+  document.getElementById("msg").style.display = "none";
+  document.getElementById("where").textContent = cfg.name || "";
+  const st = document.getElementById("stage");
+  const S = cfg.slides || [];
+  st.innerHTML = S.map((x, i) => `<div class="slide t-${esc(x.theme || "navy")}" data-i="${i}" ${x.theme === "photo" && x.img ? `style="background-image:url('/api/screen/${encodeURIComponent(TOKEN)}/img/${esc(x.img)}')"` : ""}>
+    <h1>${esc(x.title)}</h1>${x.sub ? `<p>${esc(x.sub)}</p>` : ""}${x.cta ? `<span class="cta">${esc(x.cta)}</span>` : ""}</div>`).join("");
+  document.getElementById("dots").innerHTML = S.map(() => "<i></i>").join("");
+  idx = -1; clearTimeout(timer); next();
+}
+function next() {
+  const els = document.querySelectorAll(".slide"), dots = document.querySelectorAll("#dots i");
+  if (!els.length) return show("No slides are set for this store yet.");
+  idx = (idx + 1) % els.length;
+  els.forEach((e, i) => e.classList.toggle("on", i === idx));
+  dots.forEach((e, i) => e.classList.toggle("on", i === idx));
+  const secs = ((cfg.slides[idx] || {}).secs || 10) * 1000;
+  timer = setTimeout(next, secs);
+}
+function tick() {
+  const n = new Date();
+  document.getElementById("clock").textContent = n.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  const h = cfg && cfg.hours;
+  let open = true;
+  if (h) {
+    const hm = String(n.getHours()).padStart(2, "0") + ":" + String(n.getMinutes()).padStart(2, "0");
+    open = (h.days || []).includes(n.getDay()) && hm >= h.open && hm < h.close;
+  }
+  document.getElementById("off").style.display = open ? "none" : "block";
+  if (n.getHours() === 4 && n.getMinutes() === 0 && n.getSeconds() < 30) location.reload(); // pick up any app update overnight
+}
+if (cfg) build();
+load(); setInterval(load, 5 * 60 * 1000);
+tick(); setInterval(tick, 20 * 1000);
+</script>
+</body>
+</html>

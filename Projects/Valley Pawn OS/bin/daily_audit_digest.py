@@ -68,6 +68,8 @@ def open_stores(day):
     if dow == 3:
         # Roanoke open Wednesdays from 2026-09-30 (Joshua 2026-10-01); Waynesboro from 2026-10-14 (Joshua 2026-10-14,
         # 6-day week); earlier Wednesdays CUL only.
+        if day >= dt.date(2026, 11, 29):          # Harrisonburg open Wednesdays (Joshua 11/29); only Lexington closed
+            return ["CUL", "HAR", "ROA", "WAY"]
         if day >= dt.date(2026, 10, 14):
             return ["CUL", "ROA", "WAY"]
         return ["CUL", "ROA"] if day >= dt.date(2026, 9, 30) else ["CUL"]

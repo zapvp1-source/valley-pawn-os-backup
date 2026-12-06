@@ -351,6 +351,44 @@ def compute_margin(r: dict) -> dict:
     return out
 
 
+# ── Item identity (added 2026-11-30) ───────────────────────────────────────────
+# Walker Tapley 11/28: every questionable-sale line needs the item number and the model number
+# so staff can pull the item up. The sold export has the item Number only; Manufacturer, Model
+# and Serial come from the prior-day in-stock detail snapshots (item_identity.py). Fails soft.
+def attach_identity(valued: list[dict], date: datetime.date) -> list[dict]:
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from item_identity import lookup
+        ids = lookup([(r["store"], r.get("ticket")) for r in valued if r.get("ticket")], date)
+    except Exception as e:
+        print(f"WARNING: item identity unavailable ({e}) — lines go out without model numbers.",
+              file=sys.stderr)
+        ids = {}
+    n = 0
+    for r in valued:
+        ident = ids.get((r["store"], r.get("ticket"))) or {}
+        r["manufacturer"] = ident.get("manufacturer", "")
+        r["model"] = ident.get("model", "")
+        r["serial"] = ident.get("serial", "")
+        r["id_source"] = ident.get("id_source", "")
+        if r["model"]:
+            n += 1
+    print(f"    Item identity: model found for {n}/{len(valued)} items")
+    return valued
+
+
+def _model_label(r: dict) -> str:
+    """Model as staff would look it up: the Bravo Model field, or "no model on file"."""
+    m = (r.get("model") or "").strip()
+    if m:
+        return f"model {m}"
+    # Jewelry, metals and bulk SKU lines have no model by nature — say nothing rather than nag.
+    if re.search(r'\b(GOLD|SILVER|S925|925|10K|14K|18K|PLATINUM|BULLION|COIN|DWT|CTW|DIAS?)\b',
+                 f"{r.get('desc') or ''} {r.get('category') or ''}", re.I):
+        return ""
+    return "no model on file"
+
+
 # ── Market benchmark (added 2026-08-14) ────────────────────────────────────────
 # WHY: cost-margin alone cannot answer "did we sell it too cheap." An item bought for $10,
 # worth $200, sold for $60 posts an 83% margin and never flags — it looks like a win. This
@@ -384,7 +422,8 @@ def attach_market(valued: list[dict], date: datetime.date) -> list[dict]:
     for r in valued:
         try:
             res = _BENCH_ENGINE.evaluate(r.get("desc") or "", r.get("category") or "",
-                                         r.get("price"), r.get("cost"))
+                                         r.get("price"), r.get("cost"),
+                                         extra=f"{r.get('model') or ''}")
             r["market_value"]      = res["value"]
             r["market_pct"]        = res["pct_of_benchmark"]
             r["market_gap"]        = res["gap_dollars"]
@@ -448,7 +487,7 @@ def attach_fair_value(valued: list[dict], date: datetime.date) -> list[dict]:
         try:
             est = eng.estimate(r.get("desc") or "", r.get("category") or "",
                                r.get("price"), store=r.get("store"),
-                               date=date.isoformat())
+                               date=date.isoformat(), extra=f"{r.get('model') or ''}")
             r["fair_value"]    = est["fair"]
             r["fair_band"]     = est["band"]
             r["fair_basis"]    = est["basis"]
@@ -721,7 +760,11 @@ def build_slack_message_compact(valued, date, missing_stores):
             ref = f" · typical ~${r['market_value']:,.0f}" if r.get("market_flag") and r.get("market_value") else (
                   f" · fair ~${r['fair_value']:,.0f}" if r.get("fair_value") else "")
             aged = f" · {r['days_on_shelf']}d old" if r.get("aged") else ""
-            lines.append(f"• *{r['store']}* · {desc} · sold ${r['price']:,.0f} / cost ${r['cost']:,.0f}{ref} · {why}{aged}")
+            # 2026-11-30 (Walker): item # and model # on every line so staff can look it up.
+            item_no = f"Item #{r['ticket']}" if r.get("ticket") else "Item # not in export"
+            ml = _model_label(r)
+            lines.append(f"• *{r['store']}* · {item_no} · {desc} · {ml + ' · ' if ml else ''}"
+                         f"sold ${r['price']:,.0f} / cost ${r['cost']:,.0f}{ref} · {why}{aged}")
     else:
         lines += ["", "_No questionable sales today._ ✅"]
     return "\n".join(lines)
@@ -796,7 +839,8 @@ def write_excel(valued: list[dict], date: datetime.date, path: str) -> bool:
 
     hdrs1 = ["Store", "Ticket/Inv #", "Category", "Description", "Cost", "Sale Price",
               "Margin", "Margin $", "Days On Shelf", "Meets Target?", "Flag?",
-              "Fair Value", "± Band", "Sale vs Fair"]
+              "Fair Value", "± Band", "Sale vs Fair",
+              "Manufacturer", "Model", "Serial #"]   # O-Q added 2026-11-30 (item lookup)
     for ci, h in enumerate(hdrs1, 1):
         _hdr(ws1, 2, ci, h)
     ws1.row_dimensions[2].height = 28
@@ -831,8 +875,11 @@ def write_excel(valued: list[dict], date: datetime.date, path: str) -> bool:
         ratio = (r["price"] / fv) if fv else None
         _cell(ws1, ri, 14, ratio, fmt='0%',
               fill=(FILL_FLAG if (ratio is not None and ratio < 0.70) else None))
+        _cell(ws1, ri, 15, r.get("manufacturer") or "")
+        _cell(ws1, ri, 16, r.get("model") or "")
+        _cell(ws1, ri, 17, r.get("serial") or "")
 
-    for ci, w in enumerate([7, 16, 20, 46, 10, 11, 9, 11, 13, 12, 12, 11, 9, 11], 1):
+    for ci, w in enumerate([7, 16, 20, 46, 10, 11, 9, 11, 13, 12, 12, 11, 9, 11, 16, 28, 18], 1):
         ws1.column_dimensions[get_column_letter(ci)].width = w
 
     ws2 = wb.create_sheet("Summary")
@@ -864,7 +911,7 @@ def write_excel(valued: list[dict], date: datetime.date, path: str) -> bool:
     if flags_list:
         ws3 = wb.create_sheet("Flags")
         hdrs3 = ["Store", "Ticket/Inv #", "Category", "Description", "Cost", "Sale Price",
-                 "Margin", "Days On Shelf", "Critical?"]
+                 "Margin", "Days On Shelf", "Critical?", "Model"]
         for ci, h in enumerate(hdrs3, 1):
             _hdr(ws3, 1, ci, h)
         for ri, r in enumerate(flags_list, 2):
@@ -877,7 +924,8 @@ def write_excel(valued: list[dict], date: datetime.date, path: str) -> bool:
             _cell(ws3, ri, 7, r["margin"], fmt='0.0%', fill=(FILL_CRIT if r["critical"] else FILL_FLAG))
             _cell(ws3, ri, 8, r.get("days_on_shelf"))
             _cell(ws3, ri, 9, "⛔ YES" if r["critical"] else "")
-        for ci, w in enumerate([7, 16, 20, 46, 10, 11, 9, 13, 10], 1):
+            _cell(ws3, ri, 10, r.get("model") or "")
+        for ci, w in enumerate([7, 16, 20, 46, 10, 11, 9, 13, 10, 28], 1):
             ws3.column_dimensions[get_column_letter(ci)].width = w
 
     wb.save(path)
@@ -930,6 +978,7 @@ def main():
     valued = [compute_margin(r) for r in raw]
     stores_seen = sorted(set(r["store"] for r in valued))
     print(f"Loaded {len(valued)} sold items from {len(stores_seen)} store(s): {', '.join(stores_seen)}")
+    valued = attach_identity(valued, date)
     valued = attach_market(valued, date)
     valued = attach_fair_value(valued, date)
 

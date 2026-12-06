@@ -168,14 +168,79 @@ def brand_media(slot, used, deals, week):
     return sorted(cands)[-1] if cands else None
 
 
+_VOCAB = None
+
+
+def kb_vocab():
+    """Named landmarks from CITY_COMMUNITY_KB.md 'Landmarks:' lines (multi-line entries joined), cleaned. Town names,
+    school mascots and dates are NOT topics (game-week posts legitimately name the same teams)."""
+    global _VOCAB
+    if _VOCAB is not None:
+        return _VOCAB
+    kb = open(os.path.join(RSM, "CITY_COMMUNITY_KB.md"), errors="replace").read()
+    towns = {"culpeper", "waynesboro", "harrisonburg", "lexington", "roanoke", "rockbridge", "the valley", "virginia"}
+    terms = set()
+    for block in re.findall(r"\*\*Landmarks:\*\*(.*?)(?:\n\n|\n\*\*)", kb, re.S):
+        for part in block.replace("\n", " ").split("·"):
+            part = re.sub(r"\(.*?\)|\*|`|\[.*?\]", "", part)
+            part = re.split(r"[—;,:]| – ", part)[0].strip(" .'\"")
+            part = re.sub(r"^(the|a|an)\s+", "", part, flags=re.I).strip()
+            if len(part) >= 5 and re.search(r"[A-Za-z]{3}", part) and part.lower() not in towns and len(part.split()) <= 6:
+                terms.add(part)
+    _VOCAB = sorted(terms, key=len, reverse=True)
+    return _VOCAB
+
+
+def used_terms(account):
+    """Every KB place/event already named in a caption for this account, in any saved plan (all time)."""
+    voc, seen = kb_vocab(), set()
+    for f in glob.glob(os.path.join(RSM, "state", "plans", "plan_20*.json")):
+        if "results" in os.path.basename(f):
+            continue
+        try:
+            for s in json.load(open(f)).get("slots", []):
+                cap = (s.get("captions") or {}).get(account) or ""
+                low = cap.lower()
+                for v in voc:
+                    if v.lower() in low:
+                        seen.add(v)
+        except Exception:
+            pass
+    return seen
+
+
+def repeats(caption, prior):
+    low = (caption or "").lower()
+    return sorted(v for v in prior if v.lower() in low)
+
+
 def write_captions(slot, kb):
+    """2026-12-01 (Joshua: "we should never repeat a post ever"): community captions may not name any place/event
+    that the same page has already posted about (all time, from the saved plans). The banned list goes into the
+    prompt; a caption that still repeats is rewritten once, and if it still repeats it is left empty (slot skipped)."""
     rules = slot["contract"].get("channel_rules") or {a: vps_plan._rules_for(a) for a in slot["accounts"]}
-    extra = ("\n\nCOMMUNITY KNOWLEDGE BASE (use one real, named place/event from it):\n" + kb) if slot["lane"] == "community" else ""
+    extra, prior = "", {}
+    if slot["lane"] == "community":
+        prior = {a: used_terms(a) for a in slot["accounts"]}
+        banned = sorted(set().union(*prior.values())) if prior else []
+        extra = ("\n\nCOMMUNITY KNOWLEDGE BASE (use one real, named place/event from it):\n" + kb +
+                 "\n\nNEVER REPEAT: this page has already posted about these - do NOT name or feature any of them; pick "
+                 "something it has never covered: " + "; ".join(banned))
     prompt = ("Write one caption per account for this scheduled post. Accounts: %s.\nSlot contract (facts + rules): %s\n"
               "Channel rules per account: %s\nScheduled for: %s.%s\n\nReturn ONLY a JSON object {account_key: caption}."
               % (", ".join(slot["accounts"]), json.dumps(slot["contract"]), json.dumps(rules), slot["scheduled_at"], extra))
     caps = vp_ai.ask_json(prompt, VOICE, max_tokens=2500)
-    return {a: (caps.get(a) or "").strip() for a in slot["accounts"]}
+    out = {a: (caps.get(a) or "").strip() for a in slot["accounts"]}
+    if prior:
+        bad = {a: repeats(c, prior.get(a, set())) for a, c in out.items() if repeats(c, prior.get(a, set()))}
+        if bad:
+            fix = prompt + "\n\nYour last draft repeated topics this page already covered: " + json.dumps(bad) + \
+                  ". Rewrite those captions about a different place/event that is not in the NEVER REPEAT list."
+            caps2 = vp_ai.ask_json(fix, VOICE, max_tokens=2500)
+            for a in bad:
+                c2 = (caps2.get(a) or "").strip()
+                out[a] = "" if (not c2 or repeats(c2, prior.get(a, set()))) else c2
+    return out
 
 
 ENG_SYS = VOICE + (" You write ENGAGEMENT posts whose whole job is to get a reply: every caption ends on one genuine, easy "

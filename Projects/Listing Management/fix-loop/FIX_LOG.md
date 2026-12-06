@@ -1,5 +1,70 @@
 # Listings Fix Loop — FIX_LOG (newest first)
 
+## 2026-12-04 — daily run (scheduled, unattended, Joshua's Chrome) — 8 actions
+- **Ingest:** no new presence scorecard (latest 11/29) or FFL_DRIFT (11/29); nothing new. Another session this morning pushed Bing hours (HAR/CUL/ROA) and Roanoke descriptions through the BrightLocal connector; Bing verify moved to 12/7 (LQ-049/LQ-050).
+- **FIXED (proved live):** LQ-043 MapQuest Culpeper now 571 James Madison Hwy with our current description and correct hours. LQ-028 part: MapQuest 370030847 Lexington now 125 Walker St. (The 11/20 MapQuest ticket worked.) LQ-052 normalized to fixed from the 12/3 attended verification.
+- **SUBMITTED:** LQ-028 MapQuest 415053384 (640 N Lee Hwy) still live → follow-up on ticket #3229823 (check-replies clean; last try on rung 3; re-check 12/18). LQ-040 pawnshopatlas still "Since 1988" + Mon–Sat 10–6 → corrected request sent as a reply in PawnAtlas's own outreach thread (their manager offered same-day fixes); last try on rung 3; re-check 12/11.
+- **ESCALATED → Joshua:** LQ-022 Yelp Harrisonburg still "Jewelry" first. BrightLocal does not sync Yelp for this store (Yelp Active Sync off), so no rung 4. Needs a 2-minute call to Yelp business support (877) 767-9357.
+- **Blocked:** LQ-037 BrightLocal connections — the connector works but doesn't name connected profiles; Chrome's BrightLocal session expired and Google SSO opens a popup outside the Claude tab group.
+- **NEW LQ-056:** BrightLocal Harrisonburg services list contains "FFL Transfers"; check whether it reaches GBP/Apple (no-firearms rule) next run.
+- **Status hygiene:** LQ-035/036 IN_PROGRESS → submitted (Apple review), LQ-050 PARTIAL → submitted.
+- **Playbook change:** MapQuest "Let us know" now requires a MapQuest login (login.mapquest.com, not permitted for Claude in Chrome); use the support ticket instead.
+- **Sign-in probe:** BrightLocal connector ✅ (web UI ❌). Apple Business / Bing Places not probed — Chrome disconnected mid-run (~3:50 PM). YP Lexington behind Cloudflare. [LISTINGS] HUMAN_QUEUE row updated in place (Apple done; Yelp call + BrightLocal connections).
+- Proof: evidence/2026-12-04_live_checks.txt. No Thursday AI check, no Saturday post, no Wednesday search review (Friday).
+
+## 2026-12-03 — Joshua request: "all hours accurate everywhere" (attended, Joshua's Chrome)
+- **Canonical confirmed by Joshua 12/3:** Culpeper, Roanoke, Waynesboro, Harrisonburg Mon–Fri 10–6, Sat 10–5, closed Sun; Lexington Mon/Tue/Thu/Fri/Sat 10–6, closed Wed & Sun.
+- **Verified correct live:** Google (HAR), Yelp (HAR), website /locations/harrisonburg/, homepage schema, llms.txt.
+- **Still wrong live before push:** Bing HAR (Wed + Thu closed, Sat 6 — showed CLOSED at 3:55 PM Thursday). ChatGPT/Copilot read Bing.
+- **BrightLocal (signed in via Google SSO):** all 5 locations hold correct hours, no stale Thanksgiving override; Save and Sync re-pushed on all 5 → Google, FB, Bing, Apple, Yelp + aggregators (Data Axle, Neustar, GPS, YP now Active). Rejected FB "Virginia Beach" city alert on HAR.
+- **FIXED:** LQ-054 Facebook HAR page city "Virginia Beach" → Harrisonburg (Meta Business Suite).
+- **Root causes found:** (1) Bing listings are not owned by the jdavis@fcfpawn.com Microsoft account (it has none) — public "Suggest an edit" only offers close/remove; (2) BrightLocal's Apple connection for HAR points at a "Dixie Pawn" Apple place, not owned place I383D053AE1D31CD6, so Apple never gets the hours.
+- **Internal sources fixed:** AI-Search-GEO faq-page.md, city-answer-snippets.md, valley-pawn-schema.html, valley-pawn-schema-v2-scoped.php (HAR moved to 6-day; backups .bak-pre-harwed-20261203); Refine Social Media SOCIAL_SYSTEM_SPEC.md + one publisher message string. Handbook/P&P hours queued for Policy Day 2027-01 (POLICY_QUEUE.md).
+- **Verify 12/5:** Bing HAR/CUL/LEX hours, Apple HAR, FB HAR hours/address. If Bing still wrong → Joshua decision (Bing Places import from GBP).
+
+## 2026-12-03 — daily run + Thursday AI answer check (scheduled, unattended, Joshua's Chrome) — 7 actions
+- **Ingest:** no new presence scorecard (latest 11/29) or FFL_DRIFT (11/29); nothing new to add.
+- **AI answer check (week 3):** Valley Pawn named in 19 of 20 (first miss: Copilot Roanoke, which leaned on YellowPages' "Gold-N-Pawn" listing → LQ-009 note). 5 wrong facts, all Harrisonburg's pre-11/29 hours (closed Wed / Sat 6) on Google, Perplexity and ChatGPT, taken from stale copies of our own pages. Every live page (contact, location, sell-*, careers) is correct. Detail: AI_ANSWERS.md.
+- **SUBMITTED:** LQ-051 widened to Perplexity/ChatGPT → Search Console "Request indexing" for /contact/ and /sell-gold-harrisonburg/; Bing Webmaster URL Submission for 7 Harrisonburg/contact URLs (accepted). Re-check 12/7. New LQ-055: GunMade Harrisonburg hours still Wed closed / Sat 6 → GunMade contact form ("Message Sent"); re-check 12/17. LQ-013 mallsinamerica still "Dixie Pawn", no reply in 14 days → follow-up email in the same thread (check-replies clean); last try on this rung, re-check 12/17.
+- **FIXED (proved live):** LQ-039 GunMade Harrisonburg now "Valley Pawn" with no Dixie. LQ-030 Google no longer shows the old-hours snippets (/roanoke/, /waynesboro/ dropped; /culpeper/ snippet current).
+- **ESCALATED → Joshua:** LQ-011 GunNook still $20 fee; GunNook replied 11/27 that they won't edit, we must claim the cards (new account). Added to the owner-accounts decision on the Joshua row.
+- **Still wrong:** LQ-020 MapQuest Staunton (817 Richmond Ave) still live; report window ends 12/10.
+- **Settled:** Culpeper "Unit C" on gun directories = ATF premises address. Added to RUNBOOK ingest filters; not a defect.
+- **Sign-in probe:** Apple Business ❌, Bing Places ❌ ("Continue as Joshua" stalls), BrightLocal not probed by this run (the attended session today signed in via Google SSO and re-synced all 5). Bing Webmaster Tools works via Continue with Google. [LISTINGS] HUMAN_QUEUE row updated in place.
+- Proof: evidence/2026-12-03_live_checks.txt. No Saturday post, no Wednesday search review.
+
+## 2026-12-02 — daily run + Wednesday search review (scheduled, unattended, Joshua's Chrome) — 7 actions
+- **Ingest:** no new presence scorecard (latest 11/29) or FFL_DRIFT (11/29) since the 11/30 run; nothing new to add.
+- **Fixed:** none today.
+- **ESCALATED → Joshua (LQ-050, P0):** Harrisonburg's new hours (open Wednesday, Sat 10–5) are still not on Bing or Apple after the 3-day window; the 11/29 BrightLocal sync did not carry them. Bing still shows Wed + Thu closed and Sat until 6 (LQ-049/LQ-048 also unchanged, "more than 30 years" still there); Apple still shows Wed closed, Sat until 6, and "FFL transfers accepted" (LQ-052). Now blocked_signin; already named in the [LISTINGS] Joshua row.
+- **Still wrong (LQ-017):** Facebook "Gold N Pawn" (Roanoke, our phone) still live 15 days after the report; stays with Joshua.
+- **Sign-in probe:** Apple Business ❌, Bing Places ❌, BrightLocal connector ❌ (refused). [LISTINGS] HUMAN_QUEUE row updated in place (dates refreshed to 12/2).
+- **Search review (week 2):** Google clicks 1.21K vs 896 (+35%), impressions 35.7K (+30%); every store's location page gained, and Waynesboro, Lexington and Harrisonburg brand/city searches now rank #1. /sell-jewelry-roanoke/ (changed 11/25) too early to judge; keep. Bing: 4 clicks / 244 impressions since 11/20, mostly pawn-vs-payday questions. No change made (cap); next week's picks: /sell-gold-roanoke/ and /sell-coins-harrisonburg/ (lost 4–5 positions). GBP performance still not pulled. File: search-review/SEARCH_REVIEW_2026-12-02.md.
+- Proof: evidence/2026-12-02_live_checks.txt. No Thursday AI check, no Saturday post.
+- search-review: 0 changes
+
+## 2026-12-01 — daily run (scheduled, unattended, Joshua's Chrome) — 6 actions
+- **Ingest:** no new presence scorecard (latest 11/29) or FFL_DRIFT (11/29) since the 11/30 run; nothing new to add.
+- **Due today:** nothing (earliest verify dates are 12/2). Used the run for early checks on the 12/2 items.
+- **FIXED (proved live):** LQ-038 Loc8NearMe Harrisonburg now shows "Valley Pawn" with our own description, with no Dixie Pawn and no Salem text.
+- **SUBMITTED:** LQ-010 FFLeasy Harrisonburg still "DIXIE PAWN INC" 13 days after the 11/18 form → second contact-form request, citing the current ATF record (VALLEY PAWN) and asking them not to remove the listing. That is the last try on this rung; re-check 12/15. New LQ-053: Loc8NearMe Harrisonburg shows Saturday open until 6 → owner Suggest an Edit with Saturday close set to 5 PM; re-check 12/15.
+- **Still wrong (LQ-050, P0):** Harrisonburg's new hours (open Wednesday, Sat 10–5) are still not on Bing or Apple, 2 days after the BrightLocal sync. Bing also still shows Thursday closed (LQ-049). The window ends tomorrow; then it moves to the Apple/Bing sign-in already on the Joshua row.
+- **NEW LQ-052 (blocked_signin):** Apple Maps Harrisonburg's business description ends "FFL transfers accepted." We don't mention firearms in Apple content. Fix needs the Apple Business sign-in. Check the other 4 Apple places then.
+- **Sign-in probe:** Apple Business ❌, Bing Places ❌, BrightLocal connector ❌ (refused). [LISTINGS] HUMAN_QUEUE row updated in place (Apple item now also names the FFL sentence).
+- Proof: evidence/2026-12-01_live_checks.txt. No Thursday AI check, no Saturday post, no Wednesday search review (Tuesday).
+
+## 2026-11-30 — daily run (scheduled, unattended, Joshua's Chrome) — 7 actions
+- **Ingest:** new presence scorecard 11/29 + FFL_DRIFT 11/29. FFL_DRIFT = 0 drift / 15 unverified (every gun directory blocked the checker); nothing new to queue, known gun-directory items carried. Scorecard items already queued or non-listing (YouTube channel, ATF renewal date, task-prompt maintenance). Applied the 11/29 Harrisonburg change (now open Wednesdays, Sat 10–5) from the RUNBOOK.
+- **FIXED (proved live):** LQ-001 Apple Maps Harrisonburg owned place now shows "1790 E Market St, Ste 22".
+- **Not sent (already handled):** LQ-004/LQ-005 BBB follow-up. Joshua emailed BBB (Angie Adams) himself today about the Dixie Pawn name, the 2024 complaint and Waynesboro's phone. Re-check 12/10.
+- **SUBMITTED:** new LQ-051: Google's AI Overview still says Harrisonburg is closed Wednesdays, from a cached copy of our Harrisonburg page (the live page is right). Search Console "Request indexing" done; re-check 12/3.
+- **NEW LQ-050 (P0, submitted):** Harrisonburg's new hours are live on Google and Yelp, but Bing and Apple still show closed Wednesday / Sat 6. The 11/29 BrightLocal sync should carry them; re-check 12/2, then the sign-in route.
+- **LQ-049 widened:** Bing shows Thursday closed for Culpeper, Harrisonburg and Lexington, 4 days after Thanksgiving. The holiday closure never expired; needs the Bing Places sign-in. LQ-048 is now only Harrisonburg's "more than 30 years" description.
+- **Still wrong:** LQ-009 YellowPages Roanoke ("Gold-N-Pawn", no Wednesday). Thryv Client Care has not replied since 11/26; re-check 12/7, then rung 4 / Joshua.
+- **LQ-022 (Yelp Harrisonburg category):** the owner editor hides categories already on the listing, so Pawn Shops can't be moved to first place by an edit. Cancelled; still needs BrightLocal.
+- **Sign-in probe:** Apple Business ❌, Bing Places ❌, BrightLocal connector ❌ (refused). [LISTINGS] HUMAN_QUEUE row updated in place (Apple Ste 22 done; Bing Thursday all stores + Harrisonburg hours).
+- Proof: evidence/2026-11-30_live_checks.txt. No Thursday AI check, no Saturday post, no Wednesday search review (Monday).
+
 ## 2026-11-28 — daily run (scheduled, unattended, Joshua's Chrome) — 7 actions
 - **Ingest:** no new presence scorecard (latest 11/22) or FFL_DRIFT (11/22); nothing new to add.
 - **Due today:** nothing (BBB items due 11/29; everything else later or blocked). Used the run for early live checks.

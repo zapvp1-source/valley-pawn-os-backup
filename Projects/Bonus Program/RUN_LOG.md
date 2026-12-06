@@ -252,3 +252,25 @@ Payday 2026-11-20 confirmed via close.json. Pulled the processed payroll (check_
 Gusto paid $5,673.92 in bonuses on that payroll, to exactly the 6 people Joshua approved after the Waynesboro/Preston DQ logged on 2026-11-19: Sandi/Sandra Cole $2,118.47 · Benjie/George Moore $1,349.52 · Robert Swagger $647.16 · Joshua Burnett $599.33 · Uriah Tiglao $595.52 · Joseph Epperly $363.92 — every amount matches the engine's per-employee figure exactly.
 The remaining $2,723.01 of the full $8,396.93 engine total (Chadd McClintic $1,002.38, Martin Dowden $520.63, Preston Peters $1,200.00) is the intentional hold from 2026-11-18/19, not a payment gap — gusto_lines.csv still shows held=N for those three because the withholding was done by hand at payroll entry, not by the engine; this run cross-checked against the 11-19 RUN_LOG entry rather than treating that as a mismatch.
 No discrepancy found. Short confirmation DM sent to Joshua (D03BHQH5VGT) noting the match and that the gap is accounted for. Ledger Trend tab G5 (2026-10) updated with the verification note.
+
+## 2026-12-01T21:34 — sheet_sync 2026-11
+Sheet refreshed with 2026-11 actuals; 2026-12 targets from sheet: CUL $74,276, HAR $55,175, ROA $48,535, LEX $26,204, WAY $47,860. Plan source: sheet.
+
+## 2026-12-01 11:30 — bonus-month-close-pull (native)
+pulled end-of-month; pulled chekkit-invites-range; pulled employee-activity-range; gold: pulled 2026-10..2026-11 per store, union-merged, nothing lost; collect rc=2; collect (retry) rc=0; targets rc=0; sheet_sync rc=0; DM sent
+
+## 2026-12-01 22:30 ET — December targets FINAL on the November method (interactive, Joshua asked)
+The 21:34 native run (after the Bravo watcher outage 06:30–17:56 ET delayed the EOM pull) DM'd sheet-method numbers in its summary and own-yield numbers in its paste block, without the +4% edge-up or the Waynesboro-on-Culpeper rule. Recomputed per Joshua's November method: base = max(sheet, Nov ending assets x T12 yield); HAR yield ex-June scrap month (15.16%); WAY on CUL yield (17.93%); x1.04.
+**December: CUL $78,232 · HAR $59,335 · ROA $50,476 · LEX $29,484 · WAY $50,612** (all above Dec 2025). Sheet set kept as targets.json.bak-sheet-20261201 and under `superseded`. Revenue-only field body: out/2026-11/slack_targets_final.txt. Not posted — Joshua posts when ready.
+November (EOM 11/1–11/30, engine): CUL $64,774.25 / $78,615 · HAR $49,920.33 / $54,600 · ROA $39,942.00 / $51,844 · LEX $18,233.97 / $28,597 · WAY $40,158.87 / $48,235 — no store hit its revenue gate; no store bonuses for November. Preston's gold piece pending the November settlement(s).
+
+## 2026-12-02T15:02 — final_targets 2026-11 -> 2026-12
+CUL $78,232 · HAR $59,320 · ROA $50,476 · LEX $29,484 · WAY $50,612 (company $268,124).
+
+NOTE 2026-12-02: HAR December corrected 59,335 -> 59,320 (yield computed unrounded by final_targets.py). Final Dec: CUL 78,232 · HAR 59,320 · ROA 50,476 · LEX 29,484 · WAY 50,612.
+
+## 2026-12-02T15:04 — final_targets 2026-11 -> 2026-12
+CUL $78,232 · HAR $59,320 · ROA $50,476 · LEX $29,484 · WAY $50,612 (company $268,124).
+
+## 2026-12-02 10:06 ET — December targets POSTED to #bonus-goals by Joshua
+CUL $78,232 · HAR $59,320 · ROA $50,476 · LEX $29,484 · WAY $50,612. Recorded in data/2026-12/targets.json published block.

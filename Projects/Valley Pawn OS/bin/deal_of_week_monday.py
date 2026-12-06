@@ -138,6 +138,10 @@ def reminder(day, live, at=None):
             img = any((f.get("mimetype") or "").startswith("image/") for f in (d["msg"].get("files") or []))
             if d["store"] and img and d["price"]:
                 have.add(d["store"])
+    try:                                     # 2026-12-03: a Vortex submission counts too
+        have |= set(pick.vortex_deals(day))
+    except Exception as e:
+        print("vortex check failed:", e)
     missing = [s for s in ORDER if s not in have]
     print("submitted: %s | missing: %s" % (", ".join(s for s in ORDER if s in have) or "none", ", ".join(missing) or "none"))
     if not missing:

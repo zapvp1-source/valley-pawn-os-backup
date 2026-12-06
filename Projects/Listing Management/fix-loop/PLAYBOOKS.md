@@ -26,6 +26,7 @@
 
 ## MapQuest
 - Owned by the weekly "MapQuest Dixie Pawn removal" task. Free path = listing page → "Let us know" → duplicate. Direct confirm-listing URLs give "Session Expired".
+- *2026-12-04:* "Let us know" now opens a business.mapquest.com chooser; "Sign in to report an issue" goes to login.mapquest.com (signed out, and Claude in Chrome is not permitted there). Use the Zendesk ticket thread (#3229823, support@mapquest.zendesk.com) instead — it fixed Culpeper 438523385 and Lexington 370030847.
 - *2026-11-26:* "Let us know" (left rail, "See a problem?") opens a NEW TAB at business.mapquest.com/confirm-listing?mqid=<id>, already signed in as jdavis@fcfpawn.com → "Yes, this is correct" → skip the $12.50/mo claim box → "Report an issue" (free, bottom) → pick "This business should be removed" / "duplicate" / "information is incorrect" → Continue → "Thank You!". No text box. Close the extra tab after.
 
 ## Loc8NearMe

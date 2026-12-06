@@ -7,6 +7,14 @@
 # Off switch (no uninstall needed):  touch "fleet/state/fleet_deck_window_off"   — window stays closed
 #                                    rm    "fleet/state/fleet_deck_window_off"   — comes back within a minute
 AGENT="fleet-deck-window"
+# 2026-12-03 HARD OFF (Joshua: ~100 Fleet Deck windows open). When vp_lib.sh was an iCloud placeholder the
+# source below failed, OS_DIR was empty, the off-switch path resolved to /fleet/state/... and every launchd
+# relaunch opened ANOTHER window. The Fleet Deck now lives in Vortex (leadership view). This agent's only job
+# is to close any leftover deck windows (only the dedicated fleet-deck-chrome profile, never Joshua's Chrome)
+# and stay quiet. Absolute paths, no vp_lib dependency, so it works even while files are still downloading.
+/usr/bin/pkill -f "user-data-dir=$HOME/.vp-studio/fleet-deck-chrome" 2>/dev/null
+sleep 300
+exit 0
 . "$HOME/Documents/Claude/Projects/Valley Pawn OS/bin/vp_lib.sh"
 vp_lock "$AGENT" 5
 URL="http://127.0.0.1:8790/"
