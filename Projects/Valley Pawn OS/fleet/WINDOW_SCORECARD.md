@@ -1,0 +1,225 @@
+# Outputs owed vs delivered — last 28 days
+
+_Written by bin/window_catchup.py (native agent com.valleypawn.window-catchup, daily). Source: fleet/expected_outputs.json + fleet/receipts. A missed window with a registered safe re-run (fleet/window_jobs.json) is re-run automatically; the rest are listed here and carried once into the fleet-guardian digest._
+
+Updated 2026-12-07 17:20 ET — **161 delivered, 16 owed, 0 pending (inside grace)**, 25 tasks not verifiable yet (no receipt file).
+
+## Owed (missed, not yet delivered)
+
+| Task | Cadence | Due | Safe re-run registered |
+|---|---|---|---|
+| weekly-employee-perf-canvas-refresh | weekly-monday-0924et | Mon 11/16 09:24 | no |
+| nics-weekly-mtd-ranking | weekly-monday-0930et | Mon 11/16 09:30 | no |
+| weekly-website-health-audit | weekly-monday-0515et | Mon 11/23 05:15 | no |
+| nics-weekly-mtd-ranking | weekly-monday-0930et | Mon 11/23 09:30 | no |
+| weekly-website-health-audit | weekly-monday-0515et | Mon 11/30 05:15 | no |
+| nics-weekly-mtd-ranking | weekly-monday-0930et | Mon 11/30 09:30 | no |
+| vp-content-batch-weekly | weekly-monday-1340et | Mon 11/30 13:40 | no |
+| vp-content-batch-weekly | weekly-monday-1430et | Mon 11/30 14:30 | no |
+| monthly-gift-card-store-credit | monthly-day2-0230et | Wed 12/02 02:30 | no |
+| vp-staff-video-chase | weekly-wednesday-1115et | Wed 12/02 11:15 | no |
+| vp-comms-drift-monthly-check | monthly-day3-0800et | Thu 12/03 08:00 | no |
+| vp-publer-analytics-friday | weekly-friday-1600et | Fri 12/04 16:00 | no |
+| weekly-website-health-audit | weekly-monday-0515et | Mon 12/07 05:15 | no |
+| weekly-loan-layaway-manager-dms | weekly-monday-0900et | Mon 12/07 09:00 | no |
+| weekly-layaway-review-canvas-refresh | weekly-monday-0922et | Mon 12/07 09:22 | no |
+| weekly-aged-inventory-canvas-refresh | weekly-monday-0926et | Mon 12/07 09:26 | no |
+
+## Delivered
+
+| Task | Cadence | Due | Status |
+|---|---|---|---|
+| bonus-month-close | monthly-day10-0900et | Tue 11/10 | delivered |
+| bonus-month-close-pull | monthly-day1-1130et | Tue 12/01 | delivered |
+| bonus-pace-monday | weekly-monday-0935et | Mon 11/16 | delivered |
+| bonus-pace-monday | weekly-monday-0935et | Mon 11/23 | delivered |
+| bonus-pace-monday | weekly-monday-0935et | Mon 11/30 | delivered |
+| bonus-pace-monday | weekly-monday-0935et | Mon 12/07 | delivered |
+| ceo-monthly-scorecard | monthly-day3-1200et | Thu 12/03 | delivered |
+| chekkit-weekly-review-requests | weekly-tuesday-0900et | Tue 11/10 | delivered |
+| chekkit-weekly-review-requests | weekly-tuesday-1640et | Tue 11/10 | delivered |
+| chekkit-weekly-review-requests | weekly-tuesday-0900et | Tue 11/17 | delivered |
+| chekkit-weekly-review-requests | weekly-tuesday-1640et | Tue 11/17 | delivered |
+| chekkit-weekly-review-requests | weekly-tuesday-0900et | Tue 11/24 | delivered |
+| chekkit-weekly-review-requests | weekly-tuesday-1640et | Tue 11/24 | delivered |
+| chekkit-weekly-review-requests | weekly-tuesday-0900et | Tue 12/01 | delivered |
+| chekkit-weekly-review-requests | weekly-tuesday-1640et | Tue 12/01 | delivered |
+| compliance-brief | weekly-monday-0730et | Mon 11/16 | delivered |
+| compliance-brief | weekly-monday-0730et | Mon 11/23 | delivered |
+| compliance-brief | weekly-monday-0730et | Mon 11/30 | delivered |
+| compliance-brief | weekly-monday-0730et | Mon 12/07 | delivered |
+| ebay-weekly-channel-audit | weekly-monday-1145et | Mon 11/16 | delivered |
+| ebay-weekly-channel-audit | weekly-monday-1145et | Mon 11/23 | delivered |
+| ebay-weekly-channel-audit | weekly-monday-1145et | Mon 11/30 | delivered |
+| ebay-weekly-channel-audit | weekly-monday-1145et | Mon 12/07 | delivered |
+| email-analytics-weekly | weekly-friday-0330et | Fri 11/13 | delivered |
+| email-analytics-weekly | weekly-friday-0900et | Fri 11/13 | delivered |
+| email-analytics-weekly | weekly-friday-0330et | Fri 11/20 | delivered |
+| email-analytics-weekly | weekly-friday-0900et | Fri 11/20 | delivered |
+| email-analytics-weekly | weekly-friday-0330et | Fri 11/27 | delivered |
+| email-analytics-weekly | weekly-friday-0900et | Fri 11/27 | delivered |
+| email-analytics-weekly | weekly-friday-0330et | Fri 12/04 | delivered |
+| email-analytics-weekly | weekly-friday-0900et | Fri 12/04 | delivered |
+| entity-compliance-check | monthly-day1-0900et | Tue 12/01 | delivered |
+| eom-bravo-gl-export | monthly-day1-0600et | Tue 12/01 | delivered |
+| forfeiture-winback-texts-weekly | weekly-thursday-1033et | Thu 11/12 | delivered |
+| forfeiture-winback-texts-weekly | weekly-thursday-1033et | Thu 11/19 | delivered |
+| health-weekly-digest | weekly-sunday-0900et | Sun 11/15 | delivered |
+| health-weekly-digest | weekly-sunday-0900et | Sun 11/22 | delivered |
+| health-weekly-digest | weekly-sunday-0900et | Sun 11/29 | delivered |
+| health-weekly-digest | weekly-sunday-0900et | Sun 12/06 | delivered |
+| layaway-yield-weekly | weekly-monday-1115et | Mon 11/16 | delivered |
+| layaway-yield-weekly | weekly-monday-1115et | Mon 11/23 | delivered |
+| layaway-yield-weekly | weekly-monday-1115et | Mon 11/30 | delivered |
+| layaway-yield-weekly | weekly-monday-1115et | Mon 12/07 | delivered |
+| missed-call-text-report | weekly-monday-0807et | Mon 11/16 | delivered |
+| missed-call-text-report | weekly-monday-0807et | Mon 11/23 | delivered |
+| missed-call-text-report | weekly-monday-0807et | Mon 11/30 | delivered |
+| missed-call-text-report | weekly-monday-0807et | Mon 12/07 | delivered |
+| monday-bravo-combined-compile | weekly-monday-0800et | Mon 11/16 | delivered |
+| monday-bravo-combined-compile | weekly-monday-0800et | Mon 11/23 | delivered |
+| monday-bravo-combined-compile | weekly-monday-0800et | Mon 11/30 | delivered |
+| monday-bravo-combined-compile | weekly-monday-0800et | Mon 12/07 | delivered |
+| monthly-analytics-report | monthly-day1-0145et | Tue 12/01 | delivered |
+| monthly-ebay-ratings-sweep | monthly-day1-1000et | Tue 12/01 | delivered |
+| monthly-employee-sales-rankings | monthly-day1-0200et | Tue 12/01 | delivered |
+| monthly-eom-recap | monthly-day1-1030et | Tue 12/01 | delivered |
+| monthly-mobilepawn-participation | monthly-day1-0915et | Tue 12/01 | delivered |
+| monthly-scrap-rankings | monthly-day1-0430et | Tue 12/01 | delivered |
+| monthly-we-buy-gold-silver-email | monthly-day1-0215et | Tue 12/01 | delivered |
+| nics-monthly-ranking | monthly-day1-0930et | Tue 12/01 | delivered |
+| nics-weekly-mtd-ranking | weekly-monday-0930et | Mon 12/07 | delivered |
+| review-obtained-last-week | weekly-monday-0900et | Mon 11/16 | delivered |
+| review-obtained-last-week | weekly-monday-0900et | Mon 11/23 | delivered |
+| review-obtained-last-week | weekly-monday-0900et | Mon 11/30 | delivered |
+| review-obtained-last-week | weekly-monday-0900et | Mon 12/07 | delivered |
+| sales-tax-monthly-update | monthly-day1-0800et | Tue 12/01 | delivered |
+| valley-pawn-blog-publisher | weekly-thursday-0130et | Thu 11/12 | delivered |
+| valley-pawn-blog-publisher | weekly-monday-0130et | Mon 11/16 | delivered |
+| valley-pawn-blog-publisher | weekly-thursday-0130et | Thu 11/19 | delivered |
+| valley-pawn-blog-publisher | weekly-monday-0130et | Mon 11/23 | delivered |
+| valley-pawn-blog-publisher | weekly-thursday-0130et | Thu 11/26 | delivered |
+| valley-pawn-blog-publisher | weekly-monday-0130et | Mon 11/30 | delivered |
+| valley-pawn-blog-publisher | weekly-thursday-0130et | Thu 12/03 | delivered |
+| valley-pawn-blog-publisher | weekly-monday-0130et | Mon 12/07 | delivered |
+| vp-ai-search-health-check | weekly-monday-0610et | Mon 11/16 | delivered |
+| vp-ai-search-health-check | weekly-monday-0610et | Mon 11/23 | delivered |
+| vp-ai-search-health-check | weekly-monday-0610et | Mon 11/30 | delivered |
+| vp-ai-search-health-check | weekly-monday-0610et | Mon 12/07 | delivered |
+| vp-ai-visibility-metrics | weekly-friday-0630et | Fri 11/13 | delivered |
+| vp-ai-visibility-metrics | weekly-friday-0630et | Fri 11/20 | delivered |
+| vp-ai-visibility-metrics | weekly-friday-0630et | Fri 11/27 | delivered |
+| vp-ai-visibility-metrics | weekly-friday-0630et | Fri 12/04 | delivered |
+| vp-content-batch-weekly | weekly-monday-1340et | Mon 11/16 | delivered |
+| vp-content-batch-weekly | weekly-monday-1430et | Mon 11/16 | delivered |
+| vp-content-batch-weekly | weekly-monday-1340et | Mon 11/23 | delivered |
+| vp-content-batch-weekly | weekly-monday-1430et | Mon 11/23 | delivered |
+| vp-content-batch-weekly | weekly-monday-1340et | Mon 12/07 | delivered |
+| vp-content-batch-weekly | weekly-monday-1430et | Mon 12/07 | delivered |
+| vp-deal-of-week-monday-pick | weekly-monday-1230et | Mon 11/16 | delivered |
+| vp-deal-of-week-monday-pick | weekly-monday-1230et | Mon 11/23 | delivered |
+| vp-deal-of-week-monday-pick | weekly-monday-1230et | Mon 11/30 | delivered |
+| vp-deal-of-week-monday-pick | weekly-monday-1230et | Mon 12/07 | delivered |
+| vp-deal-of-week-monday-prompt | weekly-monday-0810et | Mon 11/16 | delivered |
+| vp-deal-of-week-monday-prompt | weekly-monday-0810et | Mon 11/23 | delivered |
+| vp-deal-of-week-monday-prompt | weekly-monday-0810et | Mon 11/30 | delivered |
+| vp-deal-of-week-monday-prompt | weekly-monday-0810et | Mon 12/07 | delivered |
+| vp-deal-of-week-monday-reminder | weekly-monday-1100et | Mon 11/16 | delivered |
+| vp-deal-of-week-monday-reminder | weekly-monday-1100et | Mon 11/23 | delivered |
+| vp-deal-of-week-monday-reminder | weekly-monday-1100et | Mon 11/30 | delivered |
+| vp-deal-of-week-monday-reminder | weekly-monday-1100et | Mon 12/07 | delivered |
+| vp-hr-policy-monthly-sync | monthly-day1-0835et | Tue 12/01 | delivered |
+| vp-knowledge-harvest-monthly | monthly-day22-0630et | Sun 11/22 | delivered |
+| vp-new-customer-report | monthly-day3-0700et | Thu 12/03 | delivered |
+| vp-presence-audit-weekly | weekly-sunday-1620et | Sun 11/15 | delivered |
+| vp-presence-audit-weekly | weekly-sunday-1620et | Sun 11/22 | delivered |
+| vp-presence-audit-weekly | weekly-sunday-1620et | Sun 11/29 | delivered |
+| vp-presence-audit-weekly | weekly-sunday-1620et | Sun 12/06 | delivered |
+| vp-publer-analytics-friday | weekly-friday-1600et | Fri 11/13 | delivered |
+| vp-publer-analytics-friday | weekly-friday-1600et | Fri 11/20 | delivered |
+| vp-publer-analytics-friday | weekly-friday-1600et | Fri 11/27 | delivered |
+| vp-staff-video-chase | weekly-wednesday-1115et | Wed 11/11 | delivered |
+| vp-staff-video-chase | weekly-wednesday-1115et | Wed 11/18 | delivered |
+| vp-staff-video-chase | weekly-wednesday-1115et | Wed 11/25 | delivered |
+| vp-staff-video-prompt | weekly-tuesday-0900et | Tue 11/10 | delivered |
+| vp-staff-video-prompt | weekly-tuesday-0900et | Tue 11/17 | delivered |
+| vp-staff-video-prompt | weekly-tuesday-0900et | Tue 11/24 | delivered |
+| vp-staff-video-prompt | weekly-tuesday-0900et | Tue 12/01 | delivered |
+| vp-website-shop-weekly-report | weekly-monday-0740et | Mon 11/16 | delivered |
+| vp-website-shop-weekly-report | weekly-monday-0740et | Mon 11/23 | delivered |
+| vp-website-shop-weekly-report | weekly-monday-0740et | Mon 11/30 | delivered |
+| vp-website-shop-weekly-report | weekly-monday-0740et | Mon 12/07 | delivered |
+| weekly-aged-inventory-canvas-refresh | weekly-monday-0926et | Mon 11/16 | delivered |
+| weekly-aged-inventory-canvas-refresh | weekly-monday-0926et | Mon 11/23 | delivered |
+| weekly-aged-inventory-canvas-refresh | weekly-monday-0926et | Mon 11/30 | delivered |
+| weekly-analytics-summary | weekly-monday-0900et | Mon 11/16 | delivered |
+| weekly-analytics-summary | weekly-monday-0900et | Mon 11/23 | delivered |
+| weekly-analytics-summary | weekly-monday-0900et | Mon 11/30 | delivered |
+| weekly-analytics-summary | weekly-monday-0900et | Mon 12/07 | delivered |
+| weekly-employee-perf-canvas-refresh | weekly-monday-0924et | Mon 11/23 | delivered |
+| weekly-employee-perf-canvas-refresh | weekly-monday-0924et | Mon 11/30 | delivered |
+| weekly-employee-perf-canvas-refresh | weekly-monday-0924et | Mon 12/07 | delivered |
+| weekly-layaway-review-canvas-refresh | weekly-monday-0922et | Mon 11/16 | delivered |
+| weekly-layaway-review-canvas-refresh | weekly-monday-0922et | Mon 11/23 | delivered |
+| weekly-layaway-review-canvas-refresh | weekly-monday-0922et | Mon 11/30 | delivered |
+| weekly-loan-layaway-manager-dms | weekly-monday-0900et | Mon 11/16 | delivered |
+| weekly-loan-layaway-manager-dms | weekly-monday-0900et | Mon 11/23 | delivered |
+| weekly-loan-layaway-manager-dms | weekly-monday-0900et | Mon 11/30 | delivered |
+| weekly-markdown-verification-pull | weekly-sunday-1900et | Sun 11/15 | delivered |
+| weekly-markdown-verification-pull | weekly-sunday-1900et | Sun 11/22 | delivered |
+| weekly-markdown-verification-pull | weekly-sunday-1900et | Sun 11/29 | delivered |
+| weekly-markdown-verification-pull | weekly-sunday-1900et | Sun 12/06 | delivered |
+| weekly-markdown-verification-review | weekly-monday-0935et | Mon 11/16 | delivered |
+| weekly-markdown-verification-review | weekly-monday-0935et | Mon 11/23 | delivered |
+| weekly-markdown-verification-review | weekly-monday-0935et | Mon 11/30 | delivered |
+| weekly-markdown-verification-review | weekly-monday-0935et | Mon 12/07 | delivered |
+| weekly-online-store-audit | weekly-sunday-0800et | Sun 11/15 | delivered |
+| weekly-online-store-audit | weekly-sunday-0800et | Sun 11/22 | delivered |
+| weekly-online-store-audit | weekly-sunday-0800et | Sun 11/29 | delivered |
+| weekly-online-store-audit | weekly-sunday-0800et | Sun 12/06 | delivered |
+| weekly-social-media-recap | weekly-monday-0940et | Mon 11/16 | delivered |
+| weekly-social-media-recap | weekly-monday-0940et | Mon 11/23 | delivered |
+| weekly-social-media-recap | weekly-monday-0940et | Mon 11/30 | delivered |
+| weekly-social-media-recap | weekly-monday-0940et | Mon 12/07 | delivered |
+| weekly-store-kpis | weekly-monday-0845et | Mon 11/16 | delivered |
+| weekly-store-kpis | weekly-monday-0845et | Mon 11/23 | delivered |
+| weekly-store-kpis | weekly-monday-0845et | Mon 11/30 | delivered |
+| weekly-store-kpis | weekly-monday-0845et | Mon 12/07 | delivered |
+| weekly-store-perf-canvas-refresh | weekly-monday-0928et | Mon 11/16 | delivered |
+| weekly-store-perf-canvas-refresh | weekly-monday-0928et | Mon 11/23 | delivered |
+| weekly-store-perf-canvas-refresh | weekly-monday-0928et | Mon 11/30 | delivered |
+| weekly-store-perf-canvas-refresh | weekly-monday-0928et | Mon 12/07 | delivered |
+| weekly-website-health-audit | weekly-monday-0515et | Mon 11/16 | delivered |
+
+## Held on purpose (hold file present)
+
+- forfeiture-winback-texts-weekly — due Thu 11/26
+- forfeiture-winback-texts-weekly — due Thu 12/03
+
+## Not verifiable yet (task writes no receipt — add vp_receipt to make it count)
+
+- bald-rock-monday-briefing (weekly-monday-0415et)
+- bonus-paid-verify (weekly-monday-1000et)
+- brevo-weekly-efficiency-audit (weekly-friday-0800et)
+- chekkit-weekly-email-upload (weekly-tuesday-1640et)
+- ebay-feedback-reply-weekly (weekly-thursday-1020et)
+- ebay-weekly-rankings (weekly-monday-0930et)
+- mobilepawn-app-social-monthly (monthly-day20-0910et)
+- monthly-bravo-user-audit (monthly-day3-1000et)
+- monthly-gun-audit-report (monthly-day16-0230et)
+- monthly-loan-layaway-outcomes (monthly-day2-1030et)
+- monthly-publication-audit (monthly-day2-1000et)
+- monthly-publication-audit (monthly-day4-1000et)
+- vp-ai-search-autofix (weekly-monday-0830et)
+- vp-ai-visibility-autofix (weekly-friday-0930et)
+- vp-comedy-reel-weekly (weekly-wednesday-1830et)
+- vp-community-weekly (weekly-monday-1510et)
+- vp-deal-reels-weekly (weekly-monday-1430et)
+- vp-engagement-weekly (weekly-monday-1545et)
+- vp-follower-growth-monthly-check (weekly-monday-0950et)
+- weekly-aged-inventory-report (weekly-monday-0800et)
+- weekly-employee-sales-rankings (weekly-monday-0800et)
+- weekly-first-payment-default (weekly-monday-0800et)
+- weekly-layaway-review (weekly-monday-0800et)
+- weekly-returns-summary (weekly-monday-0900et)
+- weekly-timekeeping-analysis (weekly-monday-0900et)

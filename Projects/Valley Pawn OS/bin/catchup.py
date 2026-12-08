@@ -261,6 +261,7 @@ CARRY = [(1, "com.valleypawn.nics-monthly", "nics_monthly.py", "nics-monthly-ran
          (1, "com.valleypawn.sales-tax-monthly", "sales_tax_monthly.py", "sales-tax-monthly-update"),
          (3, "com.valleypawn.ceo-monthly-scorecard", "ceo_monthly_scorecard.py", "ceo-monthly-scorecard")]
 _carry_labels = {j[0] for j in JOBS}
+_CARRY_TASK = {l: t for _d, l, _p, t in CARRY}
 for _dom, _label, _pat, _task in CARRY:
     if _dom < today.day <= 7 and _label not in _carry_labels:
         JOBS.append((_label, _pat, at(9, 0), at(16, 30),
@@ -268,7 +269,7 @@ for _dom, _label, _pat, _task in CARRY:
 # The Monthly Business Update needs the prestage sidecar (30 window files). Its launcher only runs on the last day of
 # the month, so a short sidecar was never finished afterwards. Days 2-7, while the update is still unposted, resume the
 # runner for the prior month (resumable: complete windows are skipped; own 3-h lock), at most once per 45 min.
-PRESTAGE_KICK = 2 <= today.day <= 7 and at(9, 0) <= now <= at(15, 0) and not receipt_since("monthly-analytics-report", MONTH_START)
+PRESTAGE_KICK = 2 <= today.day <= 7 and at(9, 0) <= now <= at(22, 0) and not receipt_since("monthly-analytics-report", MONTH_START)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -313,6 +314,24 @@ RETRY = {
 }
 
 
+# 2026-12-07 (Joshua: "we need this fixed"): the three Monday call-review jobs were never in this list, so when the
+# 02:30 review died after grading (Drive-sync lock day), nothing re-kicked it and the Preston brief + the Weekly Call
+# Review email silently never went out. done = the PUBLICATION artifact only, never the log: review_status.json is
+# written as the review's last step, the Preston PDF by the brief, _emailed.json by the email. All three are
+# rerun-safe (cached grades, own locks, "already delivered" guards). Retried every RETRY_GAP_MIN until the evening.
+if wd == 0:   # Monday
+    _CW = os.path.join(HOME, "Documents/Claude/Projects/Call Analysis", "week_%s" % (today - dt.timedelta(days=7)).isoformat())
+    _cw_review = lambda s: os.path.exists(os.path.join(_CW, "review_status.json"))
+    _cw_preston = lambda s: bool(glob.glob(os.path.join(_CW, "Preston_Phone_Brief_*.pdf")))
+    _cw_email = lambda s: os.path.exists(os.path.join(_CW, "_emailed.json"))
+    JOBS.append(("com.valleypawn.call-week-review", "call_week_grade.py", at(2, 30), at(20, 0), _cw_review))
+    JOBS.append(("com.valleypawn.preston-phone-week", "preston_phone_week.py", at(6, 0), at(20, 30), _cw_preston))
+    JOBS.append(("com.valleypawn.weekly-call-email", "call_week_email.py", at(7, 0), at(21, 0), _cw_email))
+    RETRY["com.valleypawn.call-week-review"] = (_cw_review, at(20, 0))
+    RETRY["com.valleypawn.preston-phone-week"] = (_cw_preston, at(20, 30))
+    RETRY["com.valleypawn.weekly-call-email"] = (_cw_email, at(21, 0))
+
+
 def _retry_state():
     try:
         return json.load(open(RETRY_STATE))
@@ -329,6 +348,11 @@ def main():
         retry = RETRY.get(label)
         if retry:   # same-day retry: publication evidence only, longer window, at most one kick per RETRY_GAP_MIN
             done, until = retry[0], max(until, retry[1])
+        # 2026-12-06: on carry-over days (2-7) a month-end job is done once it has posted ANY time since the 1st.
+        # The same-day retry check above only looks at today, so it re-ran nics-monthly on 12/5 and 12/6 and the
+        # November FFL ranking posted twice more. Carry-over jobs always use the since-the-1st check.
+        if label in _CARRY_TASK and today.day > 1:
+            done = (lambda t: lambda s: receipt_since(t, MONTH_START))(_CARRY_TASK[label])
             last = rs.get(label)
             if last and (now - dt.datetime.fromisoformat(last)).total_seconds() < RETRY_GAP_MIN * 60:
                 continue

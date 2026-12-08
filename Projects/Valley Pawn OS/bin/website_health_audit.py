@@ -152,6 +152,30 @@ def delta(a, b, unit=""):
     return "%s%s → %s%s (%+d)" % (a, unit, b, unit, b - a)
 
 
+
+def still_open_now(m):
+    """2026-12-07: this list used to be copied forward from the previous history entry and had gone stale
+    (it still said '61 pages with zero H1' while the same run measured 0). Now derived from this run's metrics
+    plus the real open decisions that only Joshua can close."""
+    out = []
+    if m.get("zero_h1_pages"):
+        out.append("%d pages with no H1." % m["zero_h1_pages"])
+    if m.get("zero_tel_pages"):
+        out.append("%d pages with no tap-to-call link." % m["zero_tel_pages"])
+    if m.get("broken_jsonld_pages"):
+        out.append("%d pages with structured data that does not parse." % m["broken_jsonld_pages"])
+    if m.get("errors_4xx_5xx"):
+        out.append("%d pages returned an error during the crawl." % m["errors_4xx_5xx"])
+    heavy = [k for k, v in (m.get("sample_weights_kb") or {}).items() if (v or 0) >= 3000]
+    if heavy:
+        out.append("Sample pages over 3 MB: %s." % ", ".join(heavy))
+    out += [
+        "Duplicate blog topics: the pawn-loan explainer cluster keeps growing from the auto-publisher (editorial call: consolidate or stop that topic).",
+        "/in-store-inventory/ pipeline dormant since August (noindex, placeholder text behind the 'Shop in Store' link) - revive or retire.",
+        "/directions-and-contact/ noindex - public or hidden is Joshua's call.",
+    ]
+    return out
+
 def recommended_fixes(day, scan, pages, fixes, decisions, still_open):
     """2026-11-16 (Joshua): #website gets ONE weekly post = website stats + recommended fixes. This builds the
     fixes half in plain words and saves it for weekly_analytics_summary.py (Mon 09:00) to append."""
@@ -245,7 +269,7 @@ def main():
     new_issues = ["New page since %s: '%s' (%s words, %s)" % (md(pdate) if pdate else "last run", path_of(u), pages[u].get("words"),
                   "has a description" if (pages[u].get("meta_desc") or "").strip() else "no description") for u in new_urls]
     entry = {"date": day.isoformat(), "metrics": cur, "auto_fixes": fixes, "new_issues_found": new_issues + decisions,
-             "still_open_from_baseline": (prev or {}).get("still_open_from_baseline", []), "source": "native website_health_audit.py"}
+             "still_open_from_baseline": still_open_now(cur), "source": "native website_health_audit.py"}
 
     # metric is the POST-fix count, as the live runs record it (10/12: 2 missing, 1 fixed -> 1)
     cur["indexable_missing_meta_description"] -= len(fixes)
@@ -293,6 +317,8 @@ def main():
     # 2026-11-16 (Joshua): no separate audit post — its recommended fixes ride on the Monday stats post.
     rf = recommended_fixes(day, scan, pages, fixes, decisions, still_open)
     print("recommended fixes saved for the Monday stats post: %d" % len(rf["recommended"]))
+    # 2026-12-07 fleet intake: the audit no longer posts on its own (Joshua 11/16), so record the run itself as its delivery.
+    vp_slack.receipt("file", "Website/AUDIT_2026-08-22/weekly-history.json", True, 0, "audit run %s; fixes ride on the Monday #website stats post" % day)
     note = ("## %s (weekly-website-health-audit, native)\n\n- Crawled %d sitemap pages (%d indexable), %d errors, %d broken JSON-LD, "
             "%d missing descriptions (%d auto-fixed and verified live), %d new pages since %s. Recommended fixes go out with the Monday stats post in #website. History: "
             "`Website/AUDIT_2026-08-22/weekly-history.json`.%s\n\n" % (day, cur["total_pages_in_sitemap"], cur["indexable_pages"],

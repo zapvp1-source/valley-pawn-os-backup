@@ -606,6 +606,10 @@ def q(args):
     p.add_argument("--gdrive", action="store_true")
     p.add_argument("--drive", action="store_true", dest="gdrive")
     p.add_argument("--photos", action="store_true")
+    p.add_argument("--calendar", action="store_true")
+    p.add_argument("--cal", action="store_true", dest="calendar")
+    p.add_argument("--calls", action="store_true")
+    p.add_argument("--contacts", action="store_true")
     p.add_argument("--pics", action="store_true", dest="photos")
     p.add_argument("--since")
     p.add_argument("--until")
@@ -617,7 +621,10 @@ def q(args):
     term = " ".join(a.terms)
     c = db_connect()
     res = []
-    any_flag = a.mail or a.files or a.msgs or a.notes or a.reminders or a.gdrive or a.photos
+    any_flag = a.mail or a.files or a.msgs or a.notes or a.reminders or a.gdrive or a.photos or a.calendar or a.calls or a.contacts
+    want_calendar = a.calendar or not any_flag
+    want_calls = a.calls or not any_flag
+    want_contacts = a.contacts or not any_flag
     want_mail = a.mail or not any_flag
     want_files = a.files or not any_flag
     want_msgs = a.msgs or not any_flag
@@ -703,6 +710,44 @@ def q(args):
             res += list(c.execute(sql, prm))
         except sqlite3.OperationalError as e:
             print("reminders:", e)
+    if want_calendar:
+        # Apple Calendar (calindex.py, 2026-12-07). ts = event start; --since/--until filter on it.
+        sql = ("SELECT 'cal',title,when_text || '  [' || calendar_name || ']',location,start,calendar_name,"
+               "snippet(calendar,-1,'>>','<<',' ... ',18),bm25(calendar) FROM calendar WHERE calendar MATCH ?")
+        prm = [term]
+        if a.since:
+            sql += " AND start>=?"; prm.append(epoch(a.since))
+        if a.until:
+            sql += " AND start<=?"; prm.append(epoch(a.until))
+        sql += " ORDER BY bm25(calendar) LIMIT ?"
+        prm.append(a.n)
+        try:
+            res += list(c.execute(sql, prm))
+        except sqlite3.OperationalError as e:
+            print("calendar:", e)
+    if want_calls:
+        # phone call log (peopleindex.py, 2026-12-07). ts = call time.
+        sql = ("SELECT 'call',person || ' ' || number,direction || '  ' || when_text,kind,ts,direction,"
+               "snippet(calls,-1,'>>','<<',' ... ',18),bm25(calls) FROM calls WHERE calls MATCH ?")
+        prm = [term]
+        if a.since:
+            sql += " AND ts>=?"; prm.append(epoch(a.since))
+        if a.until:
+            sql += " AND ts<=?"; prm.append(epoch(a.until))
+        sql += " ORDER BY bm25(calls) LIMIT ?"
+        prm.append(a.n)
+        try:
+            res += list(c.execute(sql, prm))
+        except sqlite3.OperationalError as e:
+            print("calls:", e)
+    if want_contacts:
+        sql = ("SELECT 'contact',name,org || '  ' || phones,emails,0,org,"
+               "snippet(contacts,-1,'>>','<<',' ... ',18),bm25(contacts) FROM contacts WHERE contacts MATCH ?"
+               " ORDER BY bm25(contacts) LIMIT ?")
+        try:
+            res += list(c.execute(sql, [term, a.n]))
+        except sqlite3.OperationalError as e:
+            print("contacts:", e)
     if want_gdrive:
         sql = ("SELECT 'gdrive',name,folder,path_or_url,mtime,folder,"
                "snippet(gdrive,2,'>>','<<',' ... ',18),bm25(gdrive) FROM gdrive WHERE gdrive MATCH ?")
@@ -760,6 +805,15 @@ def stats():
     print("reminders rows:", c.execute("SELECT count(*) FROM reminders").fetchone()[0])
     print("gdrive rows   :", c.execute("SELECT count(*) FROM gdrive").fetchone()[0])
     print("photos rows   :", c.execute("SELECT count(*) FROM photos").fetchone()[0])
+    try:
+        print("calendar rows :", c.execute("SELECT count(*) FROM calendar").fetchone()[0])
+    except sqlite3.OperationalError:
+        print("calendar rows : (not built yet)")
+    for _t in ("calls", "contacts"):
+        try:
+            print("%-14s:" % (_t + " rows"), c.execute("SELECT count(*) FROM %s" % _t).fetchone()[0])
+        except sqlite3.OperationalError:
+            print("%-14s: (not built yet)" % (_t + " rows"))
     print("need OCR      :", c.execute("SELECT count(*) FROM files WHERE needs_ocr=1").fetchone()[0])
     print("db size       : %.0f MB" % (os.path.getsize(DB) / 1e6))
 

@@ -104,6 +104,7 @@ def main():
     import vp_slack
     if vp_slack.has(CH, "Report Period: %s (month-to-date)" % d, 20):
         print("already posted for %s (Monday compile) — nothing to do" % d)
+        vp_slack.receipt("slack", CH, True, 0, "delivered by Monday compile for %s (verified in channel)" % d)  # 2026-12-07: skip counts as delivered
         return 0
     if vp_slack.dryrun_intercept("slack", CH, m1 + "\n\n--- thread reply ---\n" + m2):
         return 0

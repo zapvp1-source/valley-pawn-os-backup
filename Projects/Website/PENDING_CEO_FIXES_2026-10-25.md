@@ -21,3 +21,5 @@ Conflicts: tells customers about a 15-day grace period, says "the due date is no
 
 ## Upstream
 The blog publisher (cloud scheduled task trig_0185SCjZ7mLBCAKknGvsKrAq) wrote post 1684. Its prompt should carry: "Never mention a grace period or any hold period; a loan is due on its due date; late fee on the 6th day past due; no partial payments." Not edited here (cloud task change).
+
+## 2026-12-07 — verified live: all three text fixes above are already in post 1684 (Your Due Date heading, 6th-day late fee, extend wording). Nothing pending here.

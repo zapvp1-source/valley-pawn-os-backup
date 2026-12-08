@@ -9,7 +9,10 @@ PullDisplayFix(store, dateOrRange, outputDir) {
     started := A_TickCount
     result := Map("report", "display-fix", "store", store, "date", dateOrRange, "status", "error",
                   "output_path", "", "row_count", 0, "duration_ms", 0, "error", "")
-    W := 3634, H := 2002
+    ; 2026-12-06: 3634x2002 is not a mode Windows offers (only presets + the current window size). Bravo pulls are
+    ; UIA (no fixed coordinates) and fail only when the screen is too SMALL, so use the nearest preset above it:
+    ; 3840x2160 physical = 1920x1080 at 200%.
+    W := 3840, H := 2160
     before := DfCurrent()
     LogMessage("  [display-fix] current mode " . before)
     modes := DfModes()

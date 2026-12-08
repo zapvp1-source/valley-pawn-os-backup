@@ -1,6 +1,6 @@
 # November 2026 Employee Sales Rankings — Working File (native)
 
-Run: 2026-12-05 21:25 ET (live)
+Run: 2026-12-06 10:40 ET (live)
 Metric: Retail Sales Excluding Fees | Source files: 2026-11-30_<STORE>_employee-activity-range.csv (reused full-month files already on disk)
 Roster: hr/ROSTER.json
 

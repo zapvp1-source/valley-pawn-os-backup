@@ -47,7 +47,7 @@ WINDOW_KEYS = ["same-month-current", "same-month-prior", "ytd-current",
                "ytd-prior", "t12m-current", "t12m-prior"]
 BRAVO_FLOOR = dt.date(2024, 6, 3)   # Bravo calendar floor (verified 2026-06-04)
 POLL_SECS = 20
-WINDOW_TIMEOUT_SECS = 15 * 60
+WINDOW_TIMEOUT_SECS = 60 * 60   # 2026-12-06: was 15 min; a busy queue made every window time out, then the late results were overwritten (same output file name)
 MIN_GOOD_BYTES = 2048
 
 _log_fh = None

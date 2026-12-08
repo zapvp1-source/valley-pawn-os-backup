@@ -47,25 +47,34 @@ def main():
     pull = (today - dt.timedelta(days=1)).isoformat()
     day = os.path.join(LR, "trial", today.isoformat())
     for code, town in lp.STORES:
+        try:          # 2026-12-07: one store's error (file lock, network) never stops the other stores
+            send_store(code, town, day, pull, today, dry)
+        except Exception as e:
+            print("%s: ERROR %s - this store stopped, the others continue" % (code, str(e)[:200]))
+    return 0
+
+
+def send_store(code, town, day, pull, today, dry):
+    if True:
         live = os.path.exists(os.path.join(LIVE, code))
         plan = os.path.join(day, "plan_%s.csv" % code)
         if not os.path.exists(plan):
-            print("%s: no plan for %s - nothing sent" % (code, today)); continue
+            print("%s: no plan for %s - nothing sent" % (code, today)); return
         rows = list(csv.DictReader(open(plan, newline="")))
         ok, why = lp.send_window_ok(os.path.join(lp.BRAVO_OUT, "%s_%s_loan-reminders.csv" % (pull, code)), today)
         long_ = [r for r in rows if len(r["text"]) > 160]
-        if not ok: print("%s: HELD (%s) - %d planned, nothing sent" % (code, why, len(rows))); continue
+        if not ok: print("%s: HELD (%s) - %d planned, nothing sent" % (code, why, len(rows))); return
         if long_ or len(rows) > MAX_PER_DAY:
-            print("%s: HELD (%d over 160 characters, %d planned vs cap %d) - nothing sent" % (code, len(long_), len(rows), MAX_PER_DAY)); continue
+            print("%s: HELD (%d over 160 characters, %d planned vs cap %d) - nothing sent" % (code, len(long_), len(rows), MAX_PER_DAY)); return
         if dry or not live:
-            print("%s: %s - would send %d (%s)" % (code, "dry run" if dry else "not live", len(rows), why)); continue
+            print("%s: %s - would send %d (%s)" % (code, "dry run" if dry else "not live", len(rows), why)); return
         sent_path = os.path.join(day, "sent_%s.csv" % code)
         done = set()
         if os.path.exists(sent_path):
             done = {(r["phone"], r["kind"]) for r in csv.DictReader(open(sent_path, newline=""))}
         tok = token(code)
         if not tok:
-            print("%s: no Chekkit key - nothing sent" % code); continue
+            print("%s: no Chekkit key - nothing sent" % code); return
         new = not os.path.exists(sent_path)
         n = bad = 0
         with open(sent_path, "a", newline="") as fh:
@@ -92,7 +101,6 @@ def main():
                                 else: time.sleep(2)
                 time.sleep(1.1)
         print("%s: sent %d, rejected %d of %d planned" % (code, n, bad, len(rows)))
-    return 0
 
 
 if __name__ == "__main__":

@@ -391,3 +391,17 @@ Joshua 11:31 AM "why wouldnt we turn all stores off now" and 1:06 PM "loop until
 - FREE (unbilled) MobilePawn "coming due" texts still go to non-app customers (5, 3, 1 days before and on the due date), so those customers also get the Chekkit due-tomorrow text. No cost.
 
 - 2026-12-03 3:28 PM: Joshua approved; note sent to Preston by Slack DM asking Roanoke (Benjie) to stop texting from Bravo and use Chekkit. Verify in the December usage invoice / next Bravo SMS log that Roanoke hand-sent Bravo texts stopped.
+
+## 2026-12-07 9:25 AM ET (one-week report 11/28-12/4 + fixes)
+- Delivered 11/28-12/4: CUL 222, HAR 188, LEX 127, ROA 230, WAY 161 (30-day pace 951/806/544/986/690). Opt-out refusals 3-8 a store.
+- Missed sends: 12/2 HAR (Bravo list never came back that night) and 12/3 HAR/LEX/ROA/WAY (sender crashed after CUL on an iCloud file lock during the 12/3 disk incident; opt-out write retry added by another session 12/3). Hardened 12/7: loan_reminders_send.py now runs each store separately, so one store's error can never stop the others (backup fleet/_backups/loan_reminders_send.py.bak-pre-perstore-20261207). 12/7 9:15 send clean: CUL 28/30, HAR 22/22, LEX 11/12, ROA 29/29, WAY 22/24 (rest opted out).
+- Chekkit census 12/1-12/7 (fleet/state/chekkit_text_census_2026-11-28.json): the Dec 1 gold text went out at CUL (~1,110), ROA (~995), LEX (~780). December projection: CUL ~2,700 (~700 over, ~$21), ROA ~2,370 (~370 over, ~$11), LEX ~1,650, HAR ~1,050, WAY ~1,200.
+- Preston answered "Yes" 12/3 3:36 PM to stopping Roanoke's Bravo texts.
+
+- 2026-12-07 11:10 AM Joshua: "we buy gold and silver etc is the most important". Gold/silver text gets first claim on each store's 2,000 every month; other marketing texts (Shop Us Online, win-back) only use what is left.
+
+- 2026-12-07 11:15 AM Joshua: "skip the shop our store unless we know its effective". Shop Us Online TEXT held at all stores: fleet/state/shop_online_texts.HOLD; build_text_lists.py exits when it exists (backup fleet/_backups/build_text_lists.py.bak-pre-hold-20261207); packs 2026-12..2027-09 store lists moved to packs/<m>/_held_texts/ and chekkit_sent.json written as held, so the 3rd-Thursday sender skips. The Shop Us Online email (Brevo) is not affected.
+
+## 2026-12-07 12:00 PM ET (text effectiveness audit)
+- Full write-up: project doc claude/TEXT_EFFECTIVENESS_AUDIT_2026-12-07.md. Data: effect/recipients_<STORE>.csv (new read-only bin/chekkit_text_recipients.py, allow-listed, backup fleet/_backups/host_queue_allowlist.txt.bak-pre-recipients-20261207); analysis scripts in effect/scripts/. Buys 11/27-12/6 pulled (cell buys-written).
+- Headline: gold text Aug+Sep, 9,810 texts: 16 sold us gold in 14 days vs 16.5 usual for the same people (no lift); list is the old 2023-24 list, its customers sell gold at ~0.16% per two weeks vs ~0.7% for customers not on it. Loan due text: 39% paid within 3 days vs 31% app customers (not proven). Birthday/anniversary: no measurable lift. Shop Us Online: 5.4% opt-out, no lift. Waiting on Joshua: rebuild the gold list from actual gold/jewelry sellers and pawners + 1-in-5 holdout.

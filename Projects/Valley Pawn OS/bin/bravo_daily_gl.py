@@ -478,6 +478,9 @@ def main():
             pending.append((d, todo))
     log("pending days: %s" % ", ".join("%s(%s)" % (d, ",".join(s)) for d, s in pending) if pending else "nothing pending")
     retrying = any(st["days"].get(d.isoformat(), {}).get(s, {}).get("tries", 0) for d, todo in pending for s in todo)
+    # 2026-12-07: a store-day waiting on "not offered" may be waiting on a SECOND GL set Bravo has not posted yet
+    # (Sat 12/5: second set appeared Monday; Bravo: "There are dates that need to be posted first"). Always run the post step.
+    retrying = retrying or any("not offered" in st["days"].get(d.isoformat(), {}).get(s, {}).get("last_error", "") for d, todo in pending for s in todo)
     if pending and not NO_PULL and (retrying or st.get("posted_through", "") < pending[-1][0].isoformat()):
         pstores = [s for s in STORES if any(s in todo for _, todo in pending)]
         cells = bravo_pull("post-to-accounting-post-v2", "%s..%s" % (pending[0][0], pending[-1][0]), pstores, "post")
@@ -535,6 +538,17 @@ def main():
             summary.append("%s ALL STORES not offered - kept pending, retry next run" % d)
             log("%s: all %d open stores not offered by Bravo GL - kept pending" % (d, len(ops)))
             save_state(st)
+        # 2026-12-07 per-store recheck: Saturday 12/5 came back offered for WAY only, so CUL/HAR/LEX/ROA were written off
+        # as "no activity" on a normal business Saturday (Bravo only offers a store-day once that store's day has been
+        # closed and posted, which for a Saturday can be Monday). A single store "not offered" is now rechecked every
+        # run for 4 days before it is accepted as no-activity.
+        for s in ops:
+            r3 = drec.get(s, {})
+            if r3.get("status") == "no-activity" and "not offered" in r3.get("note", "") and (yday - d).days < 4:
+                r3["status"] = "pending"
+                r3["last_error"] = "store not offered by Bravo GL yet - rechecking for 4 days"
+                summary.append("%s %s not offered yet - recheck" % (d, s))
+        save_state(st)
     # month proof for any closed month since START not yet proven
     m = START.replace(day=1)
     while (m.year, m.month) < (t.year, t.month):

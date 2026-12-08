@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Shadow adapter: rebuild <date>_<STORE>_jewelry-case-counts.csv from the nightly in-stock list (M1).
 Read-only on the pipeline. Writes only to one_click/shadow/. Category rules proven 2026-12-04 (LEX/CUL/WAY 12/03 exact)."""
-import csv, re, os, sys, glob
+import csv, re, os, sys, glob, json
 OUT = os.path.join(os.path.dirname(__file__), "..", "shadow")
 SRC = os.path.join(os.path.dirname(__file__), "..", "..", "..", "Bravo Data Extraction", "output")
 def bucket(cat):
@@ -18,6 +18,9 @@ def bucket(cat):
     if re.search(r"\bChain\b", c) and "saw" not in c.lower(): return "Chains"
     if "Necklace" in c or "Rosary" in c: return "Necklaces"
     return None
+KNOWN = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "known_categories.json"))))
+JEWELISH = re.compile(r"Gold|Silver|Platinum|Diamond|Stone|Pearl|Lady's|Gent's|Unisex|Jewel|Ring|Chain|Necklace|Bracelet|Pendant|Charm|Brooch|Earring")
+NEWCATS = {}
 ORDER = ["Rings","Bracelets","Pendants","Charms","Brooches","Earrings","Chains","Necklaces"]
 def find_src(store, d):
     for kind in ("instock-detail.tsv", "instock-all.tsv"):
@@ -31,7 +34,9 @@ def build(store, d):
     with open(src, encoding="utf-8-sig", errors="replace") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
             if row.get("Status", "INVENTORY") != "INVENTORY": continue
-            b = bucket(row.get("Category", ""))
+            cat = row.get("Category", "")
+            if cat not in KNOWN and JEWELISH.search(cat): NEWCATS.setdefault(cat, set()).add(store)
+            b = bucket(cat)
             if b: n[b] += int(float(row.get("Quantity") or 1) or 1)
     os.makedirs(OUT, exist_ok=True)
     out = os.path.join(OUT, f"{d}_{store}_jewelry-case-counts.csv")
@@ -42,3 +47,7 @@ def build(store, d):
 if __name__ == "__main__":
     for d in sys.argv[1:]:
         for s in ["CUL","HAR","LEX","ROA","WAY"]: print(d, s, build(s, d))
+    p = os.path.join(OUT, "..", "compare", "_new_categories.json")
+    old = json.load(open(p)) if os.path.exists(p) else {}
+    for k, v in NEWCATS.items(): old[k] = sorted(set(old.get(k, [])) | v)
+    os.makedirs(os.path.dirname(p), exist_ok=True); json.dump(old, open(p, "w"), indent=1)

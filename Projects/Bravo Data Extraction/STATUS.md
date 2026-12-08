@@ -277,3 +277,34 @@ Jewelry Count — Thursday 12/3 CATCH-UP (expected = Bravo pulled this morning i
 
 Harrisonburg — count sheet not posted tonight.
 
+
+## RUN RECORD — 2026-12-05 (Saturday) — native jewelry-onhand-catchup
+
+Open: CUL HAR LEX ROA WAY. Bravo freeze-window CSVs: all open stores. Sheets: CUL NOT USED — count sheet not readable; HAR ok (Camden-Ahern, 17:35); LEX NOT USED — count sheet not posted tonight; ROA ok (Benjie-Moore, 17:38); WAY ok (Chadd, 17:30).
+
+Jewelry Count — Saturday 12/5 CATCH-UP (expected = Bravo pulled this morning inside freeze window; counted = last night's PM sheet)
+
+| Store | Category | Expected | Counted | Variance |
+|---|---|---|---|---|
+| HAR | Rings | 415 | 415 | 0 |
+| HAR | Bracelets | 45 | 45 | 0 |
+| HAR | Earrings | 55 | 55 | 0 |
+| HAR | Pendants | 96 | 92 | -4 |
+| HAR | Necklaces | 118 | 118 | 0 |
+| **HAR Total** | | **729** | **725** | **-4** |
+| ROA | Rings | 611 | 611 | 0 |
+| ROA | Bracelets | 144 | 144 | 0 |
+| ROA | Earrings | 79 | 78 | -1 |
+| ROA | Pendants | 178 | 178 | 0 |
+| ROA | Necklaces | 159 | 159 | 0 |
+| **ROA Total** | | **1171** | **1170** | **-1** |
+| WAY | Rings | 379 | 379 | 0 |
+| WAY | Bracelets | 50 | 50 | 0 |
+| WAY | Earrings | 60 | 60 | 0 |
+| WAY | Pendants | 70 | 70 | 0 |
+| WAY | Necklaces | 79 | 79 | 0 |
+| **WAY Total** | | **638** | **638** | **0** |
+
+Culpeper — count sheet not readable.
+Lexington — count sheet not posted tonight.
+

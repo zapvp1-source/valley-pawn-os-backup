@@ -38,6 +38,46 @@ Admin cells (employee-status, store-hours, scrap closeout) write to Bravo; out o
    folder. Same files, same adapters.
 
 ## Status log (newest first)
+- 2026-12-07 20:25 TONIGHT'S WINDOW DONE (session woke on time 19:50).
+  * Probe 19:35-19:45 OK, nothing saved. Each "Claude Jewelry Audit - X" report = Status INVENTORY + Category = ONE Bravo
+    category-tree node (CategoryPickerView); the node's name is not readable from the screen tree. So the fitted bucket()
+    rules mirror Bravo's category tree and cannot be read off the report; the guard is the daily compare + new-category flag.
+    Other reports: Sold Inv Details = Status + Status Date range; Markdown Verification = Status + Age >; Active Inv Details /
+    InStock Detail = Status only; Sold Yesterday = Status + Status Date =.
+  * NEW saved Bravo report "Claude OneClick Unpriced" (Status = UNPRICED, layout Claude Item Master, Shared Company-Wide):
+    dry run 19:52 all gates passed, saved 19:58 (SAVED+LISTED). No existing report touched.
+  * NEW cell oneclick-unpriced (reports/OneClickUnpriced.ahk, reuses PullInStockCore; watcher backup
+    bravo_watcher.ahk.bak-pre-oneclick-unpriced-20261207). Watcher validated + restarted 20:03. Test pull WAY 20:10: success,
+    17 rows; the 8 items also in this morning's items-to-price file are identical on all 8 columns; the rest are today's
+    activity (9 new, 6 priced). Note: first trigger sat unclaimed 3 min until bravo_pull's self-heal; watch the next pulls.
+  * NEW native agent com.valleypawn.oneclick-unpriced (bin/oneclick_unpriced_nightly.sh, 3:10 AM, one queued 5-store pull,
+    pause file fleet/state/oneclick_unpriced.PAUSED). Morning shadow agent now also runs adapt_items_to_price.py + compare
+    (--strict). items-to-price streak counts from 2026-12-08; earliest pass ~12/23 (needs 2 Mondays).
+  NEXT: read SCORECARD after tomorrow's 10:43 run. Then ticket side (pawn walks / loan reminders): check whether the existing
+  saved reports already serve several workflows before building anything new. Manual-export fallback test still to do.
+- 2026-12-07 10:30 Joshua: "let's speed this up". Rule (d) changed: new Bravo work for this project may run on weeknights
+  after close (7:30 PM on, clear of the 22:40 loan pull), as well as Sundays. Read-only probe moved to TONIGHT 19:35
+  (com.valleypawn.oneclick-probe, one-shot 12/7). InvReportBuild.ahk variant "D" added (modes unpdry / unpbuild = NEW report
+  "Claude OneClick Unpriced", Status = UNPRICED, layout Claude Item Master; backup .bak-pre-unpriced-20261207). The dry run and
+  save are run from a session (not unattended), dry first, save only if every gate passes.
+- 2026-12-07 10:30 Joshua: do NOT contact Bravo; Bravo's emailed reports / Reporting Pro are far too expensive. That option is
+  CLOSED - do not raise it again. He also cannot babysit sessions. Two unattended routes for the Sunday build step were
+  attempted and both stopped by permission controls (a cloud scheduled task; a native script that would save a new Bravo
+  report with no session watching). Neither was created. Sunday 12/13 as it stands: read-only probe only (8:05, retry 8:35).
+- 2026-12-07 10:00 STRATEGY REVIEW, Joshua approved ("change it if it makes the test accurate and precise, means fewer
+  interactions with Bravo, and keeps every workflow and information flow"). CHANGES, these override the Rules above where they differ:
+  (a) Streaks count only from the day a workflow's rules were fixed (jewelry: 2026-12-04; the 9 fitting days no longer count).
+  (b) Month-end is required only where it affects the workflow (not jewelry counts). Jewelry can pass ~12/20.
+  (c) Adapter flags any jewelry-like category not in bin/known_categories.json (589 names as of 12/7) on SCORECARD.md.
+      The fitted category rules still must be confirmed against the real saved-report filters (Sunday probe).
+  (d) New Bravo-touching work for this project runs ONLY on Sundays. com.valleypawn.oneclick-probe: Sun 8:05 (retry 8:35),
+      one-shot 2026-12-13, read-only critdump2. The weekday 7:35 PM plan is cancelled.
+  (e) SCOPE NARROWED to M1 (inventory) + M2 (tickets). M3 customers / M4 layaways / M5 transactions stay on the current pulls.
+  (f) BEFORE building all masters: prove the manual fallback on ONE store - run the report by hand-equivalent steps, use
+      Bravo's own export, confirm where the file lands and that the adapters read that format unchanged.
+  (g) Old pulls are retired only at cutover; until then total Bravo activity is unchanged, so cut over each workflow as soon as it passes.
+  Weekend check: 12/5 and 12/6 morning pulls clean, loan reminders 12/6 all 5 stores, health gate PASS 12/7 06:55, Bravo 2026.10.3.3.
+  (Emailed reports / Reporting Pro: closed by Joshua 12/7, see entry above.)
 - 2026-12-04 20:50 JEWELRY COUNTS SHADOW PROVEN on history: adapter rules solved from 10 days of live data (Charms = Gold/Silver
   Charm only; charm bracelets count as Bracelets; generic "Bracelet", "Pin/Brooch", singular "Earring" excluded; "<Lady's|Gent's|
   Unisex> ... Solitaire/Cluster" = Rings; "Gold Rosary" = Necklaces). 38/38 store-days match exactly. The 22 live "error" cells

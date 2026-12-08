@@ -2,6 +2,9 @@
 
 Compares public FFL listings to `ffl_vendors.json`. Fix drift through the owning site (see FFL_DEPT_OS.md); most need a store sign-in.
 
+## 2026-12-06 02:40 — 0 drift, 0 ok, 15 unverified
+- unverified: masterffl:CUL, masterffl:WAY, masterffl:HAR, masterffl:LEX, masterffl:ROA, gunnook:WAY, gunnook:HAR, gunnook:LEX, gunmade:CUL, gunmade:WAY, gunmade:HAR, gunmade:LEX, gunmade:ROA, gunmade:SAL, ffleasy:HAR
+
 ## 2026-11-29 02:40 — 0 drift, 0 ok, 15 unverified
 - unverified: masterffl:CUL, masterffl:WAY, masterffl:HAR, masterffl:LEX, masterffl:ROA, gunnook:WAY, gunnook:HAR, gunnook:LEX, gunmade:CUL, gunmade:WAY, gunmade:HAR, gunmade:LEX, gunmade:ROA, gunmade:SAL, ffleasy:HAR
 

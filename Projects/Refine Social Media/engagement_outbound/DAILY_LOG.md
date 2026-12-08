@@ -1,5 +1,49 @@
 # Outbound engagement — daily log (newest first)
 
+## 2026-12-07 (daily PREP run, 12:41–13:00 ET by the Mac clock, Monday) — 8 picks queued for the next POST-mode chat; this run published nothing
+- Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt (the 12/6 [BROWSER] block did not recur). facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks. Tab closed.
+- Folders were not connected at start; device_request_folder_access was granted unattended (per the 11/10 note).
+- Clock note: today's POST-mode section above is stamped 13:05–13:36 ET and its ledger rows 13:24–13:35, but the Mac clock read 12:42 ET when this run started and the files were already written. Those stamps look about 2.5 h late. Ledger rows left as written; count today's 13 follows as done.
+- Caps: no comments or shares used today or this week (Mon 12/7), so the picks below fit level 1 (1 comment/day, 1 share/week per page). The 13 church follows from today's POST chat are within the 5/day follow cap; no new follow picks this run.
+- New picks (each permalink opened and key phrase confirmed; times from the relative label, approx):
+  - Roanoke comment → RVSPCA, Annie and Queenie Home to Home listing (to 12/9 11:30). Text stays on the dogs; the post mentions the owner's health.
+  - Roanoke share → Downtown Roanoke, Inc. reel, Night 2 of Dickens of a Christmas Fri 12/11 6–10 PM, parade 6:30 PM (to 12/9 07:30).
+  - Culpeper comment → CCPS, Maintenance Appreciation week (to 12/9 07:30).
+  - Culpeper share → Culpeper Renaissance Inc. weekly happenings (to 12/9 10:30). The caption has no dates because the details are only in the images.
+  - Waynesboro comment → Waynesboro Public Library, Teen Paint and Craft Sat 12/12 (to 12/9 07:30).
+  - Harrisonburg comment → Massanutten Regional Library, Northern Lights Art for ages 6–11 (to 12/8 16:30).
+  - Lexington share → Main Street Lexington event, Holiday Church Open House Fri 12/18 4–6 PM (to 12/9 11:30). This would be Lexington's first share.
+  - Brand comment → Shenandoah National Park, American woodcock (to 12/9 10:30).
+- Skipped: Mill Mountain Zoo (newest post 12/4, too old); Waynesboro Parks & Rec and Harrisonburg Parks & Rec (newest 12/4, parade already held); Harrisonburg Downtown Renaissance brewcade opening (12/6; MRL was the better fit); Collage Spa giveaway on CRI (giveaway/promo).
+- Watchlist: 12 pages' last_checked / last_post_seen updated. No new pages resolved, no status changes. Follow sweep skipped (today's POST chat did 13 follows).
+- Ramp: all pages hold level 1 (no warnings).
+- Needs a person (carried over): Valley Pawn- Harrisonburg Va page city showing "Virginia Beach" in page search; reply/follow-back candidates (Mark Lyon on Culpeper; "Synster Gates Fan" mention on Valley Pawn; Lexington new followers).
+- Totals this run: comments 0, shares 0, replies 0, follows 0, new pages resolved 0.
+
+## 2026-12-07 (POST mode, chat with Joshua, 13:05–13:36 ET, Monday) — 13 follows published, all verified
+- Facebook signed in as Joshua, no security check (the 12/4 check is cleared). Chrome reached without a browser-choice prompt.
+- Followed as each store page, label checked in the account menu before every store, "Following" confirmed on screen after every click, ~20 s between follows:
+  - Roanoke 3: Free Will Baptist, Northminster Presbyterian, 5th Avenue Presbyterian.
+  - Culpeper 3: Precious Blood Catholic, Reformation Lutheran, Culpeper Church of Christ.
+  - Waynesboro 3: Westminster Presbyterian, St. Mark's UMC, Main Street UMC.
+  - Harrisonburg 2: Victory Baptist, Blessed Sacrament Catholic.
+  - Lexington 2: St. Patrick Catholic, First Baptist.
+- No comments or shares were queued, so none posted. No warnings or blocks on any page. All pages hold ramp level 1.
+- Switched back to Joshua Davis ("What's on your mind, Joshua?" confirmed). Tab closed.
+- Ledger 98 → 111 rows. QUEUE now empty. WATCHLIST followed_local updated.
+
+## 2026-12-06 (daily PREP run, 12:41–12:50 ET, Sunday) — STOPPED before opening Chrome: two Chrome browsers are connected; nothing browsed, nothing published
+- Claude in Chrome reported two connected browsers ("Browser 1" and "Browser 2", both macOS) with none selected for this session, and requires the person to choose one. An unattended run cannot answer that, so the run did not pick one and did not open Facebook. The bald-rock-guest-reviews task hit the same block at 11:10 ET today.
+- Because Facebook was never opened, the 12/4 security check (HUMAN_QUEUE row) could not be re-checked; it may still be pending.
+- No 12/5 section exists in this log — the 12/5 run left no trace here.
+- HUMAN_QUEUE: added one [BROWSER] row (pick which Chrome Claude should use / disconnect the extra one). No messages were sent to anyone.
+- Folders were not connected at start; device_request_folder_access was granted unattended (per the 11/10 note).
+- No POST chat since 11/29 00:14 (ledger still 98 rows); nothing to sync into WATCHLIST (WATCHLIST.json left unchanged and valid).
+- QUEUE cleaned: dropped 4 lapsed picks: Waynesboro library Santa/Winter Market share (12/5 06:30), Harrisonburg MRL Teen Battle of the Books comment (12/4 16:15), Lexington RRL greenery comment (12/5 11:45), Brand SNP December comment (12/4 15:15). Still pending: 13 church follows (2 Lexington, 3 Waynesboro, 2 Harrisonburg, 3 Culpeper, 3 Roanoke). No comment or share picks are queued.
+- Ramp: all pages hold level 1 (no page warnings).
+- Needs a person (carried over): Valley Pawn- Harrisonburg Va page city showing "Virginia Beach" in page search; reply/follow-back candidates (Mark Lyon on Culpeper; "Synster Gates Fan" mention on Valley Pawn; Lexington new followers).
+- Totals this run: comments 0, shares 0, replies 0, follows 0, new pages resolved 0.
+
 ## 2026-12-04 (daily PREP run, 12:42–12:52 ET, Friday) — STOPPED at a Facebook security check; nothing browsed, nothing published
 - Opening facebook.com in Joshua's Chrome redirected to `/two_step_verification/authentication/` showing Meta's "I'm not a robot" reCAPTCHA box. Per the RUNBOOK step 2 the run switched nothing, did not touch the check, closed its tab and stopped. No store page was entered and the account was never acting as a page.
 - HUMAN_QUEUE: added one [SECURITY] row ("Facebook wants a security check on the Mac's Chrome") — there was no existing row for it. No messages were sent to anyone.

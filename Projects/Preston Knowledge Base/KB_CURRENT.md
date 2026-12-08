@@ -1,6 +1,6 @@
 # VALLEY PAWN OPS AGENT - KNOWLEDGE BASE (Preston Peters' operational knowledge)
 
-AUTO-GENERATED 2026-12-04 22:11 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
+AUTO-GENERATED 2026-12-07 22:13 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
 To change an entry, edit verified.json (status/correction) and rebuild.
 
 Full Circle Finance Inc DBA Valley Pawn - 5 Virginia stores (Culpeper, Waynesboro,
@@ -854,17 +854,18 @@ SOURCE: #harrisonburg-funds (C03BWRKEDUZ) | 2026-02-23 | https://valleypawnworks
 PRESTON'S CORRECTION (2026-11-05): Preston 11/5/26: that was a one-off deal, not a standard. Being under 50% of melt is not by itself an approval rule — send it to Preston.
 id: below-50-percent-approval-he-69474b54
 
+### [VERIFIED] buy-vs-pawn-offer-presentation
+RULE: When presenting a deal, quote the BUY amount higher than the PAWN (loan) amount to force a decision from the customer.
+PRESTON SAID: "Buy should be presented as more money than loan to force a decision from the customer."
+SOURCE: #preston-claude (Preston Peters, Operations Manager) | 2026-11-09 | https://valleypawnworkspace.slack.com/archives/C0BGXSTT4TY/p1794233493723639?thread_ts=1794233493.723639&cid=C0BGXSTT4TY
+PRESTON'S CORRECTION (2026-12-07): Drop it
+id: buy-vs-pawn-offer-presentati-5b0f53e1
+
 ### [VERIFIED] buy-vs-pawn-presentation
 RULE: When presenting a deal, quote the BUY amount higher than the PAWN amount so the customer is forced to decide. Low-dollar loans have high default rates and tie up cash for a minimum of 45 days.
 PRESTON SAID: "When taking in items are we looking at customer loyalty reports? When discussing loan vs buy are we differentiating BUY amount vs PAWN amount? Buy should be presented as more money than loan to force a decision from the customer. Low dollar loans have high default rates and tie up our money for a minimum of 45 days. This is super important when it comes to cash flow!"
 SOURCE: #loans-and-buys | 2023-11-10 | https://valleypawnworkspace.slack.com/archives/C03GBDKSLRE/p1699626600129519
 id: buy-vs-pawn-presentation-7990b820
-
-### [HIGH] buy-vs-pawn-offer-presentation
-RULE: When presenting a deal, quote the BUY amount higher than the PAWN (loan) amount to force a decision from the customer.
-PRESTON SAID: "Buy should be presented as more money than loan to force a decision from the customer."
-SOURCE: #preston-claude (Preston Peters, Operations Manager) | 2026-11-09 | https://valleypawnworkspace.slack.com/archives/C0BGXSTT4TY/p1794233493723639?thread_ts=1794233493.723639&cid=C0BGXSTT4TY
-id: buy-vs-pawn-offer-presentati-5b0f53e1
 
 ### [HIGH] customer-and-id-photo-mandatory
 RULE: A photo of the customer and a photo of their ID are mandatory on every intake — not optional.
@@ -1290,6 +1291,13 @@ SOURCE: #loans-and-buys | 2024-01-13 | https://valleypawnworkspace.slack.com/arc
 PRESTON'S CORRECTION (2026-11-05): Preston 11/5/26: yes — the Bravo Price Guide should be referenced when evaluating an item, along with our other sources (not by itself).
 id: bravo-price-guide-report-5941c1bf
 
+### [VERIFIED] broken-location-unsellable-returns
+RULE: Returned items that cannot be sold go in the Bravo location "Broken," priced at cost. Stage them in a designated back area until inventory, then write them off and dispose of them.
+PRESTON SAID: "I have created a new location "Broken" for return items that cannot be sold. Please price these items at cost and designate an area for them in the back until we do inventory to write them off and dispose of them."
+SOURCE: #preston-claude (Preston Peters, Operations Manager) | 2026-11-09 | https://valleypawnworkspace.slack.com/archives/C0BGXSTT4TY/p1794233493723639?thread_ts=1794233493.723639&cid=C0BGXSTT4TY
+PRESTON'S CORRECTION (2026-12-07): I believe we wanted it documented but there was one sent out for everyone to sign so we may not need it now.
+id: broken-location-unsellable-r-fd899894
+
 ### [VERIFIED] broken-returns-location
 RULE: Returned items that cannot be sold go to a Bravo location called "Broken," priced at cost, and staged in a designated back area until inventory, when they are written off and disposed of.
 PRESTON SAID: "I have created a new location "Broken" for return items that cannot be sold. Please price these items at cost and designate an area for them in the back until we do inventory to write them off and dispose of them. 
@@ -1305,12 +1313,6 @@ PRESTON SAID: "Everyone, if you are calling out, you need to physically call me 
 SOURCE: #preston-goldilocks (Preston Peters, Operations Manager) | 2026-11-23 | https://valleypawnworkspace.slack.com/archives/C0BGXSTT4TY/p1795463474632929?thread_ts=1795463474.632929&cid=C0BGXSTT4TY
 PRESTON'S CORRECTION (2026-11-30): qty 2xl men's (black)
 id: call-out-procedure-289787c3
-
-### [HIGH] broken-location-unsellable-returns
-RULE: Returned items that cannot be sold go in the Bravo location "Broken," priced at cost. Stage them in a designated back area until inventory, then write them off and dispose of them.
-PRESTON SAID: "I have created a new location "Broken" for return items that cannot be sold. Please price these items at cost and designate an area for them in the back until we do inventory to write them off and dispose of them."
-SOURCE: #preston-claude (Preston Peters, Operations Manager) | 2026-11-09 | https://valleypawnworkspace.slack.com/archives/C0BGXSTT4TY/p1794233493723639?thread_ts=1794233493.723639&cid=C0BGXSTT4TY
-id: broken-location-unsellable-r-fd899894
 
 ### [HIGH] c-grade-goods-ten-dollar-offer
 RULE: Never pay full value on a C-condition item even to build goodwill with a new customer. Make a $10 offer and use the moment to explain what we pay more for — no other shop will offer anything on it anyway.
@@ -1909,6 +1911,12 @@ PRESTON SAID: "Sales are #1 priority always. Ask for the sale."
 SOURCE: #general (Preston Peters, Operations Manager) | 2026-11-12 | https://valleypawnworkspace.slack.com/archives/C03BETSS669/p1794495590312279
 id: sales-priority-ask-for-sale-38429e41
 
+### [HIGH] secondary-id-must-show-address
+RULE: For an out-of-state firearm purchase, the secondary ID must show the buyer's physical address. A card without an address, such as a disabled veteran card, can't be used.
+PRESTON SAID: "Oh, yeah, you can't use it then. It's got to have his address on it."
+SOURCE: zoom-call:eae4c4f8566e4b559fd73c926404a7d3 | 2026-12-07 | UNK Walker Tapley
+id: secondary-id-must-show-addre-4c68a9e7
+
 ### [HIGH] selling-gold-below-melt
 RULE: Preston objects to automated aged-inventory markdowns being applied to gold, because they can push listed gold below melt once fees are factored in.
 PRESTON SAID: "I'm worried about selling gold under melt"
@@ -2482,6 +2490,18 @@ SOURCE: DM Joshua<->Preston (D03C7RBGY56) | 2025-11-11 | https://valleypawnworks
 NOTE: Message timestamp shown in channel read as 2025-11-11 14:17:00 EST; exact permalink ts not surfaced by search — verify before publishing this one.
 id: scale-recertification-da9ab479
 
+### [MEDIUM] secondary-id-purpose-residence-match
+RULE: The secondary ID exists to match the residence on the primary ID. Its address should confirm the buyer's place of residence.
+PRESTON SAID: "Yeah, the whole point of that secondary idea is to match on his primary ID, his place of residence."
+SOURCE: zoom-call:eae4c4f8566e4b559fd73c926404a7d3 | 2026-12-07 | UNK Walker Tapley
+id: secondary-id-purpose-residen-9d39e4d8
+
+### [MEDIUM] secondary-id-vehicle-registration-acceptable
+RULE: A vehicle registration that shows the buyer's address is acceptable as a secondary ID for a firearm purchase.
+PRESTON SAID: "No, that would work."
+SOURCE: zoom-call:eae4c4f8566e4b559fd73c926404a7d3 | 2026-12-07 | UNK Walker Tapley
+id: secondary-id-vehicle-registr-3ab9037a
+
 ### [MEDIUM] shipping-cost-in-valuation
 RULE: For items that won't sell in store, factor shipping cost and realistic resale into the offer, not just the online comp.
 PRESTON SAID: "Oscar Schmidt OS-21C autoharp - $150- Seeing a good number of these sell for $150-$200. Not an item that will likely sell in store. Did we think about shipping costs and realistic resell price?"
@@ -2867,6 +2887,18 @@ PRESTON SAID: "Told them if we are interested we will follow up via phone call"
 SOURCE: #boro-funds (Chadd McClintic, Waynesboro manager) | 2026-10-09 | https://valleypawnworkspace.slack.com/archives/C03BLLRN64U/p1791582604693559
 id: job-applicant-interview-inqu-8bbce9dc
 
+### [LOW] label-printer-feeding-blank-tickets-reset
+RULE: If the label printer keeps pushing out blank labels or tickets, unplug it, open and close it, and plug it back in to reset the power. Also check that nothing is stuck in the print queue.
+PRESTON SAID: "Unplug it open it and then Close it and then plug it back in Just try reset all the power stuff Also, you can check to make sure There's no print queue like going."
+SOURCE: zoom-call:01565672ec9c41e780427a257f918d4e | 2026-12-07 | UNK Walker Tapley
+id: label-printer-feeding-blank--19a2a62c
+
+### [LOW] label-printer-wrong-size-labels
+RULE: Labels that are the wrong size for the label printer can cause it to keep feeding labels. The printer looks for the break between labels to separate them.
+PRESTON SAID: "If they're not the right size, that's probably the issue"
+SOURCE: zoom-call:01565672ec9c41e780427a257f918d4e | 2026-12-07 | UNK Walker Tapley
+id: label-printer-wrong-size-lab-7646bb4b
+
 ### [LOW] layaway-pawn-cancel-expire-manager-only
 RULE: Only managers should be able to cancel layaways or expire pawns. Non-manager associates should have no reason to do either, and the system permission is to be changed.
 PRESTON SAID: "I can definitely fix that real quick there's really no reason for someone that's not a manager to expire upon or Cancel anyway."
@@ -2950,6 +2982,12 @@ RULE: To check whether an older Pokémon card is real, get a magnified photo of 
 PRESTON SAID: "There's like, they look like the older cards have like a flowering effect that I don't know how to explain it without showing it."
 SOURCE: zoom-call:8ff2cdb1c20e43959d80c28b59c06c4c | 2026-10-30 | UNK Walker Tapley
 id: pokemon-card-authentication--9d4e9868
+
+### [LOW] pokemon-newer-cards-market-drop
+RULE: Newer Pokémon card values have dropped fairly fast, though they have settled somewhat. For one card currently valued around $95, Preston said it should be safe up to $50.
+PRESTON SAID: "Fairly fast. They have settled some though. That one's about $95 currently. SHOULD be safe up to $50"
+SOURCE: #deal-questions (Preston Peters, Operations Manager) | 2026-12-07 | https://valleypawnworkspace.slack.com/archives/C03BWGT5F5X/p1796680135567159
+id: pokemon-newer-cards-market-d-00e258c8
 
 ### [LOW] pos-renewal-increase-principal-edit-fees
 RULE: When increasing the principal on a renewal in the POS, the outstanding amount won't come out right until the fees (interest, storage, etc.) are also edited. Zeroing those fees makes the outstanding amount balance to the new principal.
@@ -3159,5 +3197,5 @@ id: past-due-75-day-5-percent-ce-30eeab0b
 
 
 ==============================================================================
-COVERAGE: 448 entries - 33 verified by Preston, 162 high-confidence rules, 134 medium, 117 low, 2 superseded.
+COVERAGE: 454 entries - 35 verified by Preston, 161 high-confidence rules, 136 medium, 120 low, 2 superseded.
 ==============================================================================

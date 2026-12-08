@@ -219,7 +219,9 @@ if [ $RENDER -eq 0 ]; then
   for f in "$BRAVO/output/${TODAY}..${TODAY}_"*.csv; do
     [ -f "$f" ] || continue
     c="$BRAVO/output/${TODAY}_${f##*/${TODAY}..${TODAY}_}"
-    [ -f "$c" ] || cp -p "$f" "$c"
+    # 2026-12-07 fleet intake: also re-copy when the canonical copy is EMPTY (a 0-byte copy on 12/7 held 3 Monday reports).
+    [ -s "$c" ] || cp -p "$f" "$c"
+    [ -s "$c" ] || { sleep 5; cp -p "$f" "$c"; }
   done
   vlog "canonical copies ensured for ${TODAY}"
 fi

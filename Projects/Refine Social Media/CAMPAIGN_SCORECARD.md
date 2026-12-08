@@ -13,6 +13,95 @@ consecutive runs → lower its rotation (never delete); >30% above → give it p
 
 ---
 
+## 2026-12-07 (run 7 — week 6, 11/30–12/6; campaign to date 10/26–12/6)
+
+**No community posts went out on any store page this week.** The week-of-11/30 store build (`social_weekly.py`, native
+`com.valleypawn.social-weekly`, Mon 11/30 14:30) planned 48 slots (25 community: debates Tue 12/1, games Fri 12/4, drift posts) but
+crashed before publishing — FAILURE_LEDGER 11/30 14:42/14:45: "Weekly social batch for 2026-11-30 scheduled nothing" and
+`sqlite3.OperationalError: disk I/O error`. There is no `plan_2026-11-30_results.json`. The 12/4 guardian bulk pass marked both rows
+COVERED without checking output. Cause matches the iCloud eviction in DISK_HEALTH (this morning `state/social_ledger.sqlite`,
+`vp_social/__main__.py`, `vp_social/report.py` and 20+ plan files were dataless and unreadable). Only the humor plan (Brand, 12/2),
+deal reels, Black Friday promos and the Sat 12/6 hiring posts reached store pages.
+
+**Self-heal done this run (no hardened file edited):** re-downloaded every dataless file the social engine reads (ledger sqlite,
+vp_social/__main__.py + report.py, creative_drift.py, novelty_gate_v2.py, publer_weekly_digest.py, deal-reel scripts, 20 plan files,
+community_topics.json) so today's 14:30 build can open them; re-queued the 4 debate topics the failed plan had burned (below).
+Eviction can return before 14:30 — next run checks for a `plan_2026-12-07_results.json`.
+
+### Per store — week 6 (Publer post insights, store FB pages, posts 11/30–12/6; Sun 12/6 still accruing; % uses 11/30 followers)
+| Store | Posts | Median reach | % followers | Community posts | Eng. | Comments | Shares | What ran |
+|---|---|---|---|---|---|---|---|---|
+| Culpeper | 4 | 52.5 | 5.9% | 0 | 33 | 1 | 7 | Mon 11/30 "Looking a lot like Christmas" 478 (store's own post, the page's best of the week), elf post 76, deal reel 29, BF extension 29 |
+| Waynesboro | 3 | 16 | 1.3% | 0 | 2 | 0 | 0 | hiring 145, BF extension 16, deal reel 14 |
+| Harrisonburg | 2 | 38 | 5.0% | 0 | 1 | 0 | 0 | hiring 63, deal reel 13 |
+| Lexington | 1 | 12 | 0.7% | 0 | 1 | 0 | 0 | deal reel 12 |
+| Roanoke | 3 | 8 | 19.5% | 0 | 1 | 0 | 0 | BF extension 10, hiring 8, deal reel 3 |
+
+### Per store — campaign to date (10/26–12/6; reach keeps accruing, so earlier weeks read slightly higher than last run)
+| Store | Posts | Median reach | % followers | Community posts | Community median | Community % | Last run | Baseline % |
+|---|---|---|---|---|---|---|---|---|
+| Culpeper | 40 | 75.5 | 8.5% | 22 | 97.5 | 11.0% | 10.5% | 17% |
+| Waynesboro | 40 | 85.5 | 6.9% | 22 | 107 | 8.6% | 8.5% | 12% |
+| Harrisonburg | 33 | 53 | 7.0% | 23 | 57 | 7.5% | 7.2% | 11% |
+| Lexington | 31 | 225 | 13.9% | 22 | 275.5 | 17.0% | 14.8% | 28% |
+| Roanoke | 40 | 11 | 26.8% | 23 | 11 | 26.8% | 14.6% | ~30% |
+All five still below the 90-day mark; all five ticked up on accrued reach (Roanoke's % is on 41 followers).
+
+### Per format (pooled across stores, to date)
+| Format | Week 6 | To date posts / median | Note |
+|---|---|---|---|
+| Debate | 0 | 8 / 100 | vs other community 85.5 (+17%). Lexington 4 / 337.5 vs 242.5 (+39%) |
+| History | 0 | 4 / 57.5 | <6 posts — no tuning |
+| HS game week | 0 | 16 / 71 | Waynesboro 164.5 vs 107 (+54%, priority stays); CUL 85.5 vs 102.5, HAR 60.5 vs 57, ROA 10.5 vs 11 |
+| Other community | 0 | 84 / 85.5 | |
+| Hiring | 3 / 63 | 11 / 93 | |
+| Deal video | 5 / 13 | 27 / 28 | still under the ~43 deal-photo baseline |
+| Other (BF promos, holiday, store posts) | 5 / 29 | 34 / 29 | |
+| Staff video | 0 | 0 | 35 store clips recovered 12/1, not yet posting to store pages |
+
+### Followers (Facebook page headers, 12/7 — built-in browser; Claude in Chrome had two browsers connected and an unattended run can't pick one)
+| Store | 10/24 launch | 11/30 | 12/7 | Week | Since launch |
+|---|---|---|---|---|---|
+| Culpeper | 881 | 885 | 891 | +6 | +10 |
+| Waynesboro | 1.2K | ~1,240 | 1,246 | — | first exact read |
+| Harrisonburg | 760 | 761 | 761 | 0 | +1 |
+| Lexington | 1.6K | ~1,620 | 1,627 | — | first exact read |
+| Roanoke | 38 | 41 | 42 | +1 | +4 |
+Facebook now shows exact counts for Waynesboro and Lexington; earlier 1,240/1,620 were estimates from 1.2K/1.6K, so their weekly
+change is not computable this once.
+
+### Outbound engagement (engagement_outbound, 11/30–12/6)
+0 comments, 0 shares, 0 replies, 0 follows published. PREP-only runs 11/30–12/3 (picks queued for a POST-mode chat that never came);
+12/4 stopped at a Facebook security check; 12/6 stopped (two Chrome browsers connected — already on HUMAN_QUEUE 2026-12-06 [BROWSER]).
+Last published outbound action: Lexington replies 11/28.
+
+### Tuning
+- No community posts this week → no new signal; consecutive-run counters carry over unchanged. Debate: Lexington qualifies for
+  priority (no bank entries by design); other stores still at run 1 of 2. History <6 posts. HS game: Waynesboro priority stays.
+  No rotation lowered or raised.
+
+### Topic bank (self-heal)
+- The failed 11/30 plan file still marks 4 debates as used under the 3,650-day cooldown although they never posted. Before fix,
+  unused debate/history: CUL 2, WAY 2, HAR 3, ROA 2 (Star deferred to 2027 not counted) → CUL/WAY/ROA under 3 weeks.
+- **Re-queued 4 topics** (same verified facts, `-r2` ids, `reissued` note): `cul-deb-blue-devils-cyclones-r2`, `way-deb-basic-r2`,
+  `har-deb-massanutten-winter-r2`, `roa-deb-triple-crown-r2`. After: CUL 3, WAY 3, HAR 4, ROA 3. Future dated games: CUL 3, WAY 5, HAR 5,
+  ROA 4 (all ≥2).
+- **Test build** (copy of package + plans + ledger in VM scratch, real planner, seed 1, 11/30 deals file, weeks 12/7 → 12/21):
+  **0 collisions**, plan-level checks clean, no "resting" notes, community times 13:05–15:00. 12/8 history (Minutemen, Rockfish Gap 1818,
+  JMU 1909, the 611) + Fri 12/11 games CUL/WAY; 12/15 debates (all four `-r2`) + Fri 12/18 games WAY/HAR/ROA; 12/22 history
+  (Washington surveyor, Teesville, Lucy Simms, City Market). Copy deleted.
+- **Next run must add topics:** after 12/22 the banks are CUL 0, WAY 0, HAR 1, ROA 0 unused (debates exhausted at every store).
+
+### Changes made
+- `community_topics.json` (+4 re-queued debates, change note 2026-12-07, updated 2026-12-07), `state/store_followers.json`
+  (as_of 12/7, all exact), `follower_growth_by_store.csv` (+12/7 row).
+- Backups: `Valley Pawn OS/fleet/_backups/{community_topics.json,store_followers.json,follower_growth_by_store.csv,
+  CAMPAIGN_SCORECARD.md,CHANGELOG.md}.bak-pre-scorecard-20261207`.
+- Measurement output: `state/scorecard/measure_2026-12-07_{week6,campaign}.json`.
+- Report to Joshua: due today (first Monday of December) — one plain Slack DM (D03BHQH5VGT).
+
+---
+
 ## 2026-11-30 (run 6 — week 5, 11/23–11/29, Thanksgiving week; campaign to date 10/26–11/29)
 
 **Thanksgiving week.** The Tuesday proven slot carried a history post on all 4 rolled-out stores (Tue 11/24 13:31); Friday 11/27

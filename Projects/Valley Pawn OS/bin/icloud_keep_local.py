@@ -105,9 +105,30 @@ def materialize(p):
     _cat(p)
 
 
+def disk_guard():
+    """2026-12-07: macOS turns these files into iCloud placeholders when free disk falls to ~20 GB (seen 12/7 00:00
+    and 06:00: free fell ~2-13 GB/hour, then 30-49k files were evicted). The space is held by hourly local Time
+    Machine snapshots pinning the Parallels disk's churn while the network backup is failing. Release it BEFORE the
+    eviction point: below 40 GB free, ask macOS to thin local snapshots (Apple's own safe command; never while a
+    backup is running). Log only."""
+    f0 = free_gb()
+    if f0 >= 40:
+        return ''
+    try:
+        st = subprocess.run(['/usr/bin/tmutil', 'status'], capture_output=True, text=True, timeout=30).stdout
+        if 'Running = 1' in st:
+            return f' — disk guard: {f0:.0f} GB free, backup running, not thinned'
+        subprocess.run(['/usr/bin/tmutil', 'thinlocalsnapshots', '/', '60000000000', '4'],
+                       capture_output=True, text=True, timeout=180)
+        return f' — disk guard: thinned local snapshots, free {f0:.0f} -> {free_gb():.0f} GB'
+    except Exception as e:
+        return f' — disk guard error: {str(e)[:80]}'
+
+
 def main():
     report = '--report' in sys.argv
     t0 = time.time()
+    guard = '' if report else disk_guard()
     seen, found, healed, failed, skipped_space = set(), 0, 0, 0, False
     bytes_healed = 0
     fails = []
@@ -140,13 +161,17 @@ def main():
             f"dataless found {found}, downloaded {healed} ({bytes_healed/1e6:.0f} MB), failed {failed}, "
             f"left {remaining}, free {free_gb():.0f} GB, {time.time()-t0:.0f}s"
             + (" — PAUSED: low disk" if skipped_space else "")
+            + guard
             + (f" — e.g. {'; '.join(fails)}" if fails else ""))
-    new = not os.path.exists(LOG)
-    with open(LOG, 'a') as fh:
-        if new:
-            fh.write('# iCloud keep-local log\n\nNative agent com.valleypawn.icloud-keep-local (bin/icloud_keep_local.py). '
-                     'Re-downloads any file under ~/Documents/Claude that macOS left as an iCloud placeholder.\n\n')
-        fh.write(line + '\n')
+    try:   # 2026-12-07: the log itself can be an iCloud placeholder mid-eviction (EDEADLK); never die on it
+        new = not os.path.exists(LOG)
+        with open(LOG, 'a') as fh:
+            if new:
+                fh.write('# iCloud keep-local log\n\nNative agent com.valleypawn.icloud-keep-local (bin/icloud_keep_local.py). '
+                         'Re-downloads any file under ~/Documents/Claude that macOS left as an iCloud placeholder.\n\n')
+            fh.write(line + '\n')
+    except OSError as e:
+        print('log write failed:', e)
     print(line)
     rc = os.path.join(OS_DIR, 'bin', 'vp_receipt.py')
     if os.path.exists(rc) and not report:

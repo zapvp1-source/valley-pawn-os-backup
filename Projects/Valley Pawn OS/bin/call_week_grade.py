@@ -56,6 +56,7 @@ EXT = {"802": "HAR", "805": "HAR", "803": "WAY", "806": "WAY", "807": "LEX", "80
        "808": "CUL", "810": "CUL", "809": "ROA", "812": "ROA", "813": "PRE"}
 MISS = {"no_answer", "abandoned", "voicemail", "hang_up", "overflowed", "busy", "ring_timeout", "missed", "timeout", "rejected"}
 BATCH = 8
+TEXT_BUDGET_SECS = 1200  # 2026-12-07: hard ceiling on the Chekkit text audit (see texts()); a slow day measured ~18 min
 MODEL = "claude-sonnet-5-5"
 
 SCHEMA = {
@@ -383,11 +384,21 @@ def texts(since, until):
     start = dt.datetime.combine(since, dt.time(0), ET).astimezone(UTC)
     end = dt.datetime.combine(until + dt.timedelta(days=1), dt.time(0), ET).astimezone(UTC)
     out = {}
+    # 2026-12-07: the text audit has a WALL-CLOCK BUDGET. On 12/7 Chekkit was slow/unavailable fleet-wide and this
+    # loop (hundreds of per-conversation calls x 3 retries x 30 s each) ran for hours after grading finished at
+    # 03:43, so no PDF, no Preston brief and no Weekly Call Review email went out. The texts block is a side panel;
+    # the call review must never wait on it. Past the budget the remaining stores are marked and the report goes on.
+    budget_end = time.time() + TEXT_BUDGET_SECS
     for code in STORES:
         o = {"conversations": 0, "customer_msgs": 0, "unanswered_threads": 0, "automated": 0, "stops": 0, "ai_replies": 0, "error": ""}
+        if time.time() > budget_end:
+            o["error"] = "skipped: text audit time budget (%d min) exhausted" % (TEXT_BUDGET_SECS // 60)
+            out[code] = o; continue
         try:
             convs = ck.conversations_since(code, start)
             for p, c in convs.items():
+                if time.time() > budget_end:
+                    o["error"] = "partial: text audit time budget (%d min) exhausted" % (TEXT_BUDGET_SECS // 60); break
                 msgs = ck.messages(code, c.get("id") or c.get("_id") or "")
                 wk = [m for m in msgs if start <= (ck.ts(m.get("createdAt")) or start) < end]
                 if not wk:
@@ -608,8 +619,12 @@ def deliver(since, until, nar, pdf, drive_dst, d, partial_note, render):
     tpath = os.path.join(FLEET, "outbox", "%s-joshua-%s.txt" % (TASK, stamp))
     if render:
         print("=== DM (render only)\n" + txt); return
+    mark = os.path.join(d, "_delivered.json")   # 2026-12-07: a rerun of an already-delivered week must not DM twice
+    if os.path.exists(mark):
+        log("deliver: already DM'd for this week (%s) — skipping the DM" % mark); return
     os.makedirs(os.path.join(FLEET, "outbox"), exist_ok=True)
     open(tpath, "w").write(txt)
+    json.dump({"ts": stamp, "pdf": os.path.basename(pdf)}, open(mark, "w"))
     json.dump({"channel": JOSHUA, "file": tpath}, open(tpath[:-4] + ".json", "w"))
     with open(os.path.join(OS_DIR, "CHANGELOG.md"), "r+") as f:
         body = f.read(); f.seek(0)

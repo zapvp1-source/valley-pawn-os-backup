@@ -163,3 +163,38 @@ recovered it in-session:
   fresh this run but failed on UI fragility — fell back to the stale 2026-10-06 channel_growth.json
   being simply omitted from the artifact (per render_yield_artifact.py's designed behavior), not
   substituted or invented.
+
+## 2026-12-06 (yield-by-asset-class-monthly, Cowork scheduled run, LINKED via device bridge)
+- **Step 0 (channel split):** foreground guard CLEAR. Dropped trigger `yield-channel-20261206`
+  requesting company-kpis for 2025-01-01..2025-11-30 and 2026-01-01..2026-11-30. Polled output/
+  for ~12 minutes; the trigger never left the queue (still pending, not claimed by the watcher) —
+  no company-kpis files landed. Per this task's own fallback rule, continued without the channel
+  split; `render_yield_artifact.py` omits the growth-by-channel section since `output/channel_growth.json`
+  is unchanged from its prior (stale) state. Not logged to FAILURE_LEDGER.md — the runbook explicitly
+  provisions for this degraded path.
+- **Step 1 (regression harness):** `test_yield_by_asset_class.py` → **RESULT: PASS**, 6/6 checks
+  green. 24 months, Aug 2024–Oct 2026, 144 rows — same span as the November refresh.
+- **Finding (not a harness failure, logged per "Known context" in this task and Rule 4 — additive
+  only, no pipeline file touched):** November 2026 did not advance into the dataset. Root cause
+  confirmed directly: `eom_archive/` has no `2026-11-01_2026-11-30_CUL.xlsx` — only
+  `2026-01-01_2026-11-30_CUL.xlsx` (a YTD pull) landed with that same end-date today. The canonical
+  Culpeper month-end file for November was silently overwritten in `output/` before archiving,
+  exactly the end-date-only naming trap this runbook documents. `eom_validate.resolve('CUL','2026-11')`
+  returns `None`, so the shared resolver correctly excluded November rather than publishing a
+  4-store number — Rule 18 working as designed, not a bug to chase here. Logged to
+  `Life OS/OPEN_ITEMS_REGISTER.md` for Joshua; `monthly-analytics-prestage` / `store_kpis_compile.py`
+  / the EOM pipeline were not touched (Rule 4).
+- **Step 2 (render artifact):** `render_yield_artifact.py` ran clean, same figures as the November
+  cycle (no new month resolved). 2026 YTD: loan 12.34%/mo · inventory 21.66%/mo · blended 16.99%/mo.
+  October 2026 alone (COMPANY, from CSV): loan 13.48%/mo (161.8%/yr), inventory 21.29%/mo (255.5%/yr),
+  blended 17.40%/mo (208.8%/yr). Jan–Oct 2025 blended 15.93% vs Jan–Oct 2026 16.99% (+1.06 pts YoY).
+- **Step 3 (republish):** Read the live artifact first (confirmed it was on the November 2026
+  refresh, version 1793992677-ecc5), then republished `artifact/yield-by-asset-class.html` to the
+  existing URL (https://claude.ai/code/artifact/a2c1c285-29a3-4c6c-9388-f9b460063239), label
+  "December 2026 refresh." Published as version 12 (version id 1796584896-ca5a).
+- **Step 4 (this entry).**
+- **Step 5 (Joshua DM):** sent — see Slack D03BHQH5VGT.
+- **Sources used:** all 24 months read from existing EOM-export-derived yield data already on disk
+  (validated by `eom_validate.py` range/header checks); company-kpis channel-split pull attempted
+  fresh this run but never got claimed by the watcher within the poll window — fell back to the
+  stale channel_growth.json being simply omitted, per render_yield_artifact.py's designed behavior.

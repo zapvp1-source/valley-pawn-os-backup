@@ -1,6 +1,192 @@
 # Sent mail — last 7 days (iCloud + all other Mail accounts)
 
-_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-06 00:10 EST._
+_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-08 00:09 EST._
+
+**[zapvp1@me.com]** ### 2026-12-07 17:02 EST — [EXTERNAL] 1st Follow Up: Proper Insurance | 282 Bald Rock Rd - PIV20260922140051
+- From: Joshua Davis <zapvp1@me.com>
+- To: Rikki Vallance <rikki@proper.insure>
+- Cc: Reed Newman <reed@proper.insure>, Account Services Proper <account.services@proper.insure>
+
+I’ll send you Minut sensors later this week and the moen autovalve installed also.  Sent from my iPhone
+
+ On Dec 7, 2026, at 4:50 PM, Vallance, Rikki <rikki@proper.insure> wrote:
+
+ ﻿
+
+ Great, thank you Joshua! 
+
+ <image001.png>
+
+ Rikki Vallance 
+
+Account Executive, Proper Insurance® 
+
+ P   888-631-6680  
+
+ E   rikki@proper.insure  
+
+ W   www.proper.insure 
+
+ Coverholder:  Lloyd's
+ of London | Concert Specialty 
+
+ My Digital Business Card: 
+ Click to Save and Share My Contact 
+
+ From: Joshua Davis <zapvp1@me.com>
+
+ Sent: Monday, December 7, 2026 1:59 PM
+
+ To: Newman, Reed <reed@proper.insure>
+
+ Cc: Proper Account Services <account.services@proper.insure>; Vallance, Rikki <rikki@proper.insure>
+
+ Subject: [EXTERNAL] RE: 1st Follow Up: Proper Insurance | 282 Bald Rock Rd - PIV20260922140051 
+
+ Hi Reed, 
+
+ Sorry the photos didn't come through last time. Attached are the four pool depth marker photos for 282 Bald Rock Rd (PIV301688). Please let me know if the underwriter
+ needs anything else. 
+
+ Thank you, 
+
+ Joshua Davis 
+
+ (804) 930-4221 
+
+ <image002.jpg>
+ <image003.jpg>
+ <image004.jpg>
+ <image005.jpg>
+
+**[zapvp1@me.com]** ### 2026-12-07 15:58 EST — 1st Follow Up: Proper Insurance | 282 Bald Rock Rd - PIV20260922140051
+- From: Joshua Davis <zapvp1@me.com>
+- To: reed@proper.insure
+- Cc: account.services@proper.insure, rikki@proper.insure
+
+> Hi Reed,
+> 
+> Sorry the photos didn't come through last time. Attached are the four pool depth marker photos for 282 Bald Rock Rd (PIV301688). Please let me know if the underwriter needs anything else.
+> 
+> Thank you,
+> Joshua Davis
+> (804) 930-4221
+> 
+￼￼￼￼
+
+**[zapvp1@me.com]** ### 2026-12-07 15:00 EST — 282 Bald Rock Road Verona VA 24482
+- From: Joshua Davis <zapvp1@me.com>
+- To: Aaron Sherwood <atek.soils@gmail.com>
+
+There’s a well on the back right corner  Sent from my iPhone
+
+ On Dec 7, 2026, at 2:38 PM, Aaron Sherwood <atek.soils@gmail.com> wrote:
+
+ ﻿ Dear Joshua,
+
+I inspected the property today and determined that expanding the drain field is not feasible. The pool and pool deck were constructed directly within the site's original reserve area, leaving minimal usable space. Consequently, the remaining area is insufficient to accommodate the eight lines for which it was originally permitted. is there a well on that lot for the water supply?
+
+Best regards,
+
+Aaron M. Sherwood
+ATEK Environmental & Soil Testing, LLC
+540.414.4660
+ https://www.ateksoils.us/ 
+
+ Aaron M. Sherwood 
+
+ ATEK Environmental & Soil Testing, llc 
+
+ 540.414.4660 
+ https://www.ateksoils.us/ 
+
+ On Tue, Dec 1, 2026, 12:43 PM Joshua Davis < zapvp1@me.com > wrote:
+
+Hi Aaron,
+
+Checking back as you asked. You offered to look at the property. Can you get out there in the next week or two, and what's your fee? We're weighing your idea of more lines in the reserve with an alternative reserve, against a treatment unit on the existing field. The full septic file is in my email from 11/18.
+
+Thanks,
+Joshua Davis
+(804) 930-4221
+
+**[zapvp1@me.com]** ### 2026-12-07 07:55 EST — Luxe Onboarding-Joshua Davis-July/2026    [ ref:!00D1U0D5Kw.!500Ph01MG2jv:ref ]
+- From: Joshua Davis <zapvp1@me.com>
+- To: Luxe Host Operations Team <luxehosts@airbnb.com>
+
+Hi, 
+
+Following up here. Say photo shoot not edible when I click on the link
+
+Joshua Davis
+
+> On Nov 27, 2026, at 12:58 AM, Luxe Host Operations Team <luxehosts@airbnb.com> wrote:
+> 
+> Hi Joshua,
+> 
+> As per your request, we sent you a new walkthrough invite, you can accept it through this link:
+> 
+> https://elevate.translated.com/dashboard/79511641686/NNIT3sBxcMAdHb1
+> 
+> Under Walkthroughs > Listing tile, click on Accept 
+> Listings will now appear under the "In Progress" section
+> Click 'Open' next to each listing to view your walkthrough scheduling progress
+> Click on the Share desired dates tile and select 8 potential walkthrough dates & times
+> After selecting dates you'll be matched with a home consultant, an independent quality evaluation professional, who will reach out via email to confirm or adjust dates, if necessary
+> Should you receive a booking during the walkthrough dates, please inform the home consultant to reschedule
+> As a reminder, your listing will continue to be published as regular Airbnb listings until the property successfully passes the walkthrough, which is required to join the Luxe category. ?
+> 
+> Please review your listing content using the attached P
+
+**[zapvp1@me.com]** ### 2026-12-07 07:54 EST — Scheduled visit reminder by Coastal Gas Services - Dec 07, 2026
+- From: Joshua Davis <zapvp1@me.com>
+- To: Coastal Gas Services <support@coastalgas.co>
+
+Hi,
+
+Im trying to get the plumber out today, stay tuned!
+
+Best
+Joshua Davis
+
+> On Dec 6, 2026, at 4:02 PM, Coastal Gas Services <notification@msg.getjobber.com> wrote:
+> 
+> 
+> 
+> Coastal Gas Services
+> 
+> 
+> 
+> 
+> 
+> Appointment Reminder
+> 
+> Scheduled visit reminder by Coastal Gas Services - Dec 07, 2026
+> 
+> Hi Joshua Davis,
+> 
+> Just a friendly reminder that we have an upcoming appointment.
+> 
+> Date: Dec 07, 2026
+> Where: 844 Cypress Crossing Trail / St. Augustine, Florida 32095
+> 
+> If you have any questions or concerns, please don't hesitate to get in touch with us at support@coastalgas.co <mailto:support@coastalgas.co>.
+> 
+> CLICK LINK BELOW TO VIEW YOUR APPOINTMENT:
+> 
+> View Appointment <https://clienthub.getjobber.com/client_hubs/0978b355-86ec-459f-bc59-18b5de221f5f/appointments/2420795225.html?auth_token=eyJhbGciOiJIUzI1NiJ9.eyJidW5rZXJfdXNlcl9pZCI6MTU3OTg4MTI4LCJkZWxlZ2F0ZSI6ZmFsc2UsImV4cCI6MTc5Nzc5ODkzMH0.W67_4xlRSsWqZDD6IHDcG6kYKPGUIQerqSsmU6xy2Ok&comm_channel=email&comm_type=visit_reminder&key=3932a&utm_medium=email&utm_source=sendgrid>
+> 
+> Sincerely,
+> Coastal Gas Services
+> 
+> 
+> 
+> 
+> 
+> Coastal Gas Services
+> 9049903430
+> support@coastalgas.co
+> 4423 Horseshoe B
 
 **[zapvp1@me.com]** ### 2026-12-05 16:17 EST — Are you the person who shows everyone what AI can actually do?
 - From: Joshua Davis <zapvp1@me.com>
@@ -582,275 +768,4 @@ It seems by all the emails, test results, and conversations I have gained access
 > Since we moved into 844 Cypress Crossing we've found mold in the ducts, the hallway walls, kitchen, and high amounts in the air overall causing my 9 year old daughter, my wife, and myself to have several health issues. We’ve paid for testing and remediation, and my family and I have been to the doctor several times relating to this since we moved in. 
 > 
 > I've since learned the house had known mold problems before we bought it. The tenant told you about mold in the back bathroom and the roof leaks starting in early 2024. A mold assessment was done on the house September 28, 2024, the day before our offer, and it found microbial growth on the air handler and mold on a bathroom ceiling. She als
-
-**[zapvp1@me.com]** ### 2026-11-30 15:27 EST — Permit and Clearance Sheet
-- From: Joshua Davis <zapvp1@me.com>
-- To: Barb Coxwell <barb@courtesyscreening.com>
-
-Great! Hope you all are doing well
-
-Joshua
-Sent from my iPhone
-
-> On Nov 30, 2026, at 3:19 PM, Barb Coxwell <barb@courtesyscreening.com> wrote:
-> 
-> ﻿Hi Josh ,
-> 
-> I have attached a copy of the Permit clearance sheet and everything that goes with our approved Permit. 
-> 
-> Please let me know if there’s anything else you need. Robert should be reaching out to you soon to schedule everything. 
-> 
-> Thank you,
-> Barbara 
-> <Permit and Clearance 844 Cypress.pdf>
-
-**[zapvp1@me.com]** ### 2026-11-30 13:29 EST — Invoice from Courtesy Screening - Progress payment for project
-- From: Joshua Davis <zapvp1@me.com>
-- To: Rudy Wohlfarth <courtesyscreening@gmail.com>
-
-Paid.  TY Sent from my iPhone
-
- On Nov 30, 2026, at 1:12 PM, Joshua Davis <zapvp1@me.com> wrote:
-
- ﻿ Ah ok.  I’ll send payment shortly.  Sent from my iPhone
-
- On Nov 30, 2026, at 1:04 PM, Rudy Wohlfarth <courtesyscreening@gmail.com> wrote:
-
- ﻿ Hi Josh,
-
-The permit is now ready for payment. We will process this as soon as we receive your payment.
-
-Once everything is paid and approved, I will email you a copy of the permit. Please let me know if you have any questions.
-
-Thank you,
-Barbara
-
- On Mon, Nov 30, 2026 at 12:14 PM Joshua Davis < zapvp1@me.com > wrote:
-
- Hey guys. Can you all send over the permit. Hope you had a great Thanksgiving! 
-
- Beet
- Joshua Sent from my iPhone
-
- On Nov 30, 2026, at 11:01 AM, Courtesy Screening < notification@msg.getjobber.com > wrote:
-
- ﻿
-
- Invoice
-
- Courtesy Screening
-
- $12,250.00
-
- Your invoice is due on Nov 30, 2026
-
- Pay Invoice
-
- Secure payments
-
- Bank payment • Check scan
-
- Hi Joshua Davis,
-
-Thank you for your recent business with us.
-
-The invoice total is $12,250.00, with $12,250.00 to be paid by upon receipt.
-
-If you have any questions or concerns regarding this invoice, please don't hesitate to get in touch with us at courtesyscreening@gmail.c
-
-**[zapvp1@me.com]** ### 2026-11-30 13:12 EST — Invoice from Courtesy Screening - Progress payment for project
-- From: Joshua Davis <zapvp1@me.com>
-- To: Rudy Wohlfarth <courtesyscreening@gmail.com>
-
-Ah ok.  I’ll send payment shortly.  Sent from my iPhone
-
- On Nov 30, 2026, at 1:04 PM, Rudy Wohlfarth <courtesyscreening@gmail.com> wrote:
-
- ﻿ Hi Josh,
-
-The permit is now ready for payment. We will process this as soon as we receive your payment.
-
-Once everything is paid and approved, I will email you a copy of the permit. Please let me know if you have any questions.
-
-Thank you,
-Barbara
-
- On Mon, Nov 30, 2026 at 12:14 PM Joshua Davis < zapvp1@me.com > wrote:
-
- Hey guys. Can you all send over the permit. Hope you had a great Thanksgiving! 
-
- Beet
- Joshua Sent from my iPhone
-
- On Nov 30, 2026, at 11:01 AM, Courtesy Screening < notification@msg.getjobber.com > wrote:
-
- ﻿
-
- Invoice
-
- Courtesy Screening
-
- $12,250.00
-
- Your invoice is due on Nov 30, 2026
-
- Pay Invoice
-
- Secure payments
-
- Bank payment • Check scan
-
- Hi Joshua Davis,
-
-Thank you for your recent business with us.
-
-The invoice total is $12,250.00, with $12,250.00 to be paid by upon receipt.
-
-If you have any questions or concerns regarding this invoice, please don't hesitate to get in touch with us at courtesyscreening@gmail.com .
-
-Sincerely,
-
-Courtesy Screening
-
- Courtesy Screening
-
- Powered by Jobber · © Jobber 2026
-
-**[zapvp1@me.com]** ### 2026-11-30 12:25 EST — Following up on your early trade-in
-- From: Joshua Davis <joshua@luckydavis.com>
-- To: julking@tesla.com
-
-> Hi Julian,
-> 
-> Quick question. Do you have any Model 3 Premium RWD in inventory with Pearl White exterior and white interior? The 2027 configurator only shows black inside.
-> 
-> If so, can you send the price and a lease quote?
-> 
-> Thanks,
-> Joshua Davis
-> (804) 930-4221
->
-
-**[zapvp1@me.com]** ### 2026-11-30 12:17 EST — Follow up
-- From: Joshua Davis <zapvp1@me.com>
-- To: Customer Service The Grounds Guys of St. Augustine <csr.groundsguys@gmail.com>
-
-Not right fit
-Joshua Davis
-
-> On Nov 30, 2026, at 12:13 PM, Customer Service The Grounds Guys of St. Augustine <csr.groundsguys@gmail.com> wrote:
-> 
-> 
-> 
-> This is Brittany with The Grounds Guys,
-> 
-> I’m reaching out to follow up on the lawn care estimate we sent over.
-> 
-> If you have any questions, need to make adjustments, or have decided we aren't the right fit for your lawn care needs, please let us know. You can reply directly to this email or reach us at
-> 904-203-8461.
-> 
-> Thank you,
-> 
-> Brittany
-> 
-> Customer Service Representative
-> 
-> 
-> 
-> Customer Service Representative
-> The Grounds Guys of St. Augustine, FL
-> 
-> 2025 Community Choice Award Winner 
-> Best Pest Control Company
-> Runner Up - Best Lawn and Landscape Company
-> NDS Certified Contractor
-> Tremron Authorized Contractor
-> American Syn-Turf Certified
-> Office: 904-203-8461
-> 
-> 
-> Email:  <mailto:Email:+csr.groundsguys@gmail.com>csr.groundsguys@gmail.com <mailto:csr.groundsguys@gmail.com>
-> 
-> <https://www.tiktok.com/@groundsguys.staugustine>      <https://www.facebook.com/GroundsGuysStAugustineFL/> <https://x.com/GGStAug>
-> 
-> 
-> Stay in touch with us through social media!
-> 
-> <image.png>
-
-**[zapvp1@me.com]** ### 2026-11-30 12:13 EST — Invoice from Courtesy Screening - Progress payment for project
-- From: Joshua Davis <zapvp1@me.com>
-- To: Courtesy Screening <courtesyscreening@gmail.com>
-
-Hey guys. Can you all send over the permit. Hope you had a great Thanksgiving! 
-
- Beet
- Joshua Sent from my iPhone
-
- On Nov 30, 2026, at 11:01 AM, Courtesy Screening <notification@msg.getjobber.com> wrote:
-
- ﻿
-
- Courtesy Screening 
-
- Invoice
-
- Courtesy Screening
-
- $12,250.00
-
- Your invoice is due on Nov 30, 2026
-
- Pay Invoice
-
- Pay Invoice
-
- Secure payments
-
- Bank payment • Check scan
-
- Hi Joshua Davis,
-
-Thank you for your recent business with us.
-
-The invoice total is $12,250.00, with $12,250.00 to be paid by upon receipt.
-
-If you have any questions or concerns regarding this invoice, please don't hesitate to get in touch with us at courtesyscreening@gmail.com.
-
-Sincerely,
-
-Courtesy Screening
-
- Courtesy Screening
-
- Powered by Jobber · © Jobber 2026
-
-**[zapvp1@me.com]** ### 2026-11-30 12:09 EST — Mold Report
-- From: Joshua Davis <zapvp1@me.com>
-- To: Jodi R Gillman <thegillmanfamily@icloud.com>
-
-This is great, if you have actual emails or call logs, we can get this done, 
-Joshua Davis
-
-> On Nov 30, 2026, at 11:46 AM, Jodi R Gillman <thegillmanfamily@icloud.com> wrote:
-> 
-> Hi Joshua,
-> Please find attached the mold report. We knew by Jan 2024 there was mold in bathroom attached to back bedroom. They had carpet at sink. The tub was not level and water dripped down and underneath. We told Brian and he said to use bleach and water. I told him I could not due to asthma. He came and just and pulled carpet back to dry. He told me they knew had once had a pipe burst . They sent a plumber who said pipes fine was from tub. They never addressed or fixed. Black mold was discovered in bathroom. We told him we were coughing and did nothing. Once we gave notice he said was not able to let you know issues with house. They had house listed at 600 and got 500k offers. They raised price when you were interested. I will look for texts or emails. I showed him roof upstairs in loft and bedroom and showed him the leaking. Nothing was done to fix. 
-> 
-> <844_Cypress_Crossing_Trail___Mold_Assessment_.pdf>
-> If find anything else will send.
-> Thanks,
-> Jodi ☺️
-
-**[zapvp1@me.com]** ### 2026-11-30 08:48 EST — 844 cypress
-- From: Joshua Davis <zapvp1@me.com>
-- To: coastalgasinfo@gmail.com
-
-Hi!
-
-Checking in on schedule. Hope everyone has a great Thanksgiving. 
-
-Best
-Joshua
-Sent from my iPhone
 

@@ -2,7 +2,7 @@
 
 <!-- LIVE-STATE:BEGIN - machine generated, do not hand-edit -->
 
-# LIVE STATE - auto-refreshed 2026-12-05
+# LIVE STATE - auto-refreshed 2026-12-07
 
 This block is regenerated daily from the machine itself. It is the ONLY
 section of this document guaranteed current. If a hand-written section
@@ -274,46 +274,46 @@ below disagrees with this block, THIS BLOCK WINS.
 
 | Last touched | Project | Status file |
 |---|---|---|
-| 2026-12-05 | Valley Pawn OS | - |
-| 2026-12-05 | Unified Search | - |
-| 2026-12-05 | Quickbooks Set UP | - |
-| 2026-12-05 | Loan Reminder Texts | STATUS.md |
-| 2026-12-05 | Life OS | - |
-| 2026-12-05 | Bravo Warehouse | STATUS.md |
-| 2026-12-05 | Bravo Data Extraction | STATUS.md |
-| 2026-12-04 | eBay | - |
-| 2026-12-04 | Zoom Call Pipeline | - |
-| 2026-12-04 | Website | - |
-| 2026-12-04 | Valuation Core | README.md |
+| 2026-12-07 | Zoom Call Pipeline | - |
+| 2026-12-07 | Valley Pawn OS | - |
+| 2026-12-07 | Unified Search | - |
+| 2026-12-07 | Quickbooks Set UP | - |
+| 2026-12-07 | Loan Reminder Texts | STATUS.md |
+| 2026-12-07 | Life OS | - |
+| 2026-12-07 | Call Analysis | - |
+| 2026-12-07 | Bravo Warehouse | STATUS.md |
+| 2026-12-07 | Bravo Data Extraction | STATUS.md |
+| 2026-12-06 | eBay | - |
+| 2026-12-06 | Website | - |
+| 2026-12-06 | Valuation Core | README.md |
+| 2026-12-06 | Store Conduct Watch | STATUS.md |
+| 2026-12-06 | Sold Margin Review | STATUS.md |
+| 2026-12-06 | Seasonal Campaigns | STATUS.md |
+| 2026-12-06 | Refine Social Media | - |
+| 2026-12-06 | Pawn Walks | STATUS.md |
+| 2026-12-06 | Listing Management | STATUS.md |
+| 2026-12-06 | Health Optimization | STATUS.md |
+| 2026-12-06 | Discount Outlier Review | STATUS.md |
+| 2026-12-06 | Daily Funds Verification | - |
+| 2026-12-06 | Compliance | - |
+| 2026-12-06 | Communcations | - |
+| 2026-12-06 | Business Dashboard Website | - |
+| 2026-12-06 | Ai Optimized Marketing | - |
+| 2026-12-05 | Jewelry Count Reconciliation | STATUS.md |
+| 2026-12-05 | Ask Valley Pawn | STATUS.md |
 | 2026-12-04 | Valley Pawn Studios | STATUS.md |
-| 2026-12-04 | Store Conduct Watch | STATUS.md |
-| 2026-12-04 | Sold Margin Review | STATUS.md |
-| 2026-12-04 | Seasonal Campaigns | STATUS.md |
-| 2026-12-04 | Refine Social Media | - |
 | 2026-12-04 | Preston Knowledge Base | - |
 | 2026-12-04 | Precious Metals Settlements | - |
-| 2026-12-04 | Pawn Walks | STATUS.md |
-| 2026-12-04 | Listing Management | STATUS.md |
-| 2026-12-04 | Jewelry Count Reconciliation | STATUS.md |
 | 2026-12-04 | Human Resources | - |
-| 2026-12-04 | Health Optimization | STATUS.md |
 | 2026-12-04 | Email Refinement | - |
-| 2026-12-04 | Discount Outlier Review | STATUS.md |
-| 2026-12-04 | Daily Funds Verification | - |
-| 2026-12-04 | Compliance | - |
-| 2026-12-04 | Communcations | - |
-| 2026-12-04 | Business Dashboard Website | - |
 | 2026-12-04 | Business Continuity | - |
-| 2026-12-04 | Ask Valley Pawn | STATUS.md |
 | 2026-12-03 | Short Term Rental Optimization | - |
 | 2026-12-03 | Sales Tax | STATUS.md |
 | 2026-12-03 | MobilePawn Participation | README.md |
 | 2026-12-03 | Claude outputs | - |
-| 2026-12-03 | Ai Optimized Marketing | - |
 | 2026-12-03 | 844 Cypress Mold Claim | - |
 | 2026-12-02 | Bonus Program | - |
 | 2026-11-30 | _scratch | - |
-| 2026-11-30 | Training Program | STATUS.md |
 
 <!-- LIVE-STATE:END -->
 

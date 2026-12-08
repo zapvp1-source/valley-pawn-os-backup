@@ -160,6 +160,13 @@ def main():
         except Exception as e:
             st["t_" + key] = time.time() - mins * 60 + 120     # retry in 2 minutes
             log(key, "failed:", type(e).__name__, str(e)[:200])
+    if due("wish", 30):                     # customer wish list: match open wishes against Bravo's shelf lists
+        try:
+            import vortex_wish
+            vortex_wish.push_if_changed(vx, sec, log)
+        except Exception as e:
+            log("wish list failed:", type(e).__name__, str(e)[:200])
+        st["t_wish"] = time.time()
     if due("docs", 30):                     # saved report pages from the retired vp-dashboard site
         try:
             import vortex_docs

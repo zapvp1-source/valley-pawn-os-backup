@@ -122,7 +122,9 @@ PtaGlSelectStore(combo, store, storeItem) {
     ; survives the blur; an uncommitted paint reverts (which we can detect).
     CoordMode("Mouse", "Screen")
     ActivateBravo()
-    Loop 2 {
+    ; 2026-12-06: ~30% first-try success at any hour/screen size — the popup item is often not in the UIA tree
+    ; yet. More attempts, longer settle after opening, longer item search.
+    Loop 5 {
         attempt := A_Index
         crect := 0
         try crect := combo.BoundingRectangle
@@ -135,13 +137,13 @@ PtaGlSelectStore(combo, store, storeItem) {
         MouseMove(ccx, ccy, 10)
         Sleep(150)
         Click(ccx, ccy)          ; REAL click: focus + open popup
-        Sleep(900)
+        Sleep(1800)
         LogMessage("    [store-combo] attempt " . attempt . " opened; value='" . PtaGlComboValue(combo) . "'")
         ; Real-click the popup item.
         el := 0
         try el := GetBravoRoot().FindElement({Type: "ListItem", Name: storeItem})
         if !el
-            el := FindByName(storeItem, 1200)
+            el := FindByName(storeItem, 3000)
         clicked := false
         if el {
             try el.ScrollIntoView()
@@ -157,6 +159,31 @@ PtaGlSelectStore(combo, store, storeItem) {
                 Sleep(700)
                 clicked := true
                 LogMessage("    [store-combo] real-clicked item at " . ecx . "," . ecy)
+            }
+        }
+        ; 2026-12-07: PROVEN from the popup contents (LEX 12/5: list held only "All stores" and "WAY") - Bravo's list
+        ; offers only stores that have posted GL activity in the date range. When the list is readable and the
+        ; store is not in it, that is Bravo's answer, not a click problem: say so and stop (no more attempts).
+        ; The caller's error text keeps "Could not select store", which bravo_daily_gl.py already treats as
+        ; "not offered / not posted yet".
+        if !clicked {
+            items := []
+            try items := GetBravoRoot().FindElements({Type: "ListItem"})
+            diag := "items=" . items.Length
+            offered := false, sawAll := false
+            for it in items {
+                nm := ""
+                try nm := it.Name
+                diag .= " | " . SubStr(nm, 1, 12)
+                if (SubStr(nm, 1, 3) = store)
+                    offered := true
+                if InStr(nm, "All stores")
+                    sawAll := true
+            }
+            LogMessage("    [store-combo] " . SubStr(diag, 1, 400))
+            if (sawAll && !offered) {
+                LogMessage("    [store-combo] " . store . " is not offered by Bravo for this date range (no posted GL activity) - stopping")
+                return false
             }
         }
         if !clicked {
@@ -605,6 +632,12 @@ PullPostToAccountingGL(store, dateOrRange, outputDir) {
         if !okClosed
             throw Error("Consolidated GL dialog did not close after Ok attempts")
         Sleep(1000)
+        ; 2026-12-07: record what Bravo says if it answers Ok with a message (was dismissed unread).
+        try {
+            pm := GetBravoRoot().FindElement({AutomationId: "txtMessage"})
+            if pm
+                LogMessage("    [popup-text] " . SubStr(pm.Name, 1, 300))
+        }
         DismissPopups()
 
         ; step 5: wait for the DevExpress preview window/ribbon to appear at

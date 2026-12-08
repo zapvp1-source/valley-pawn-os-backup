@@ -1,5 +1,16 @@
 # Listings Fix Loop — FIX_LOG (newest first)
 
+## 2026-12-07 — daily run (scheduled, unattended, Joshua's Chrome) — 8 actions
+- **Ingest:** new presence scorecard 12/6 + FFL_DRIFT 12/6 (0 drift / 15 unverified, all gun directories still bot-blocked; nothing new to queue). Scorecard items mapped to existing rows: Gemini "formerly Dixie Pawn" (12/4 AI-visibility) → LQ-033 note; MapQuest 410128854 description → LQ-019 note; BBB Harrisonburg 404 → verified below. YouTube, ATF renewal date, task-prompt $100,000 and review-gap items are not listing fixes.
+- **FIXED (proved live):** LQ-004 BBB "Dixie Pawn" Harrisonburg profile is gone; BBB now lists Harrisonburg as a Valley Pawn branch with Ste 22 and the right phone. LQ-048 Bing Harrisonburg description no longer says "more than 30 years". LQ-049 Bing shows Thursday open at all 5 stores.
+- **REGRESSED → re-pushed (LQ-050):** Bing Harrisonburg is back to Wed closed / Sat until 6 (the 12/7 morning note said it was right). BrightLocal holds the right hours with Bing sync on; re-sent them through the connector. Re-check 12/10; if still wrong, Bing Places sign-in (Joshua row item 5, rewritten).
+- **SUBMITTED:** LQ-056 "FFL Transfers" was in the BrightLocal services list of all 5 stores (feeds Google/Apple) → replaced with "Free Layaway" on all 5; verify 12/10. LQ-024 Nextdoor "Valley Pawn-Wayneboro" duplicate (313 W Main St, "Staunton & Lexington") still live → second "Permanently closed" suggestion (last try on rung 2; re-check 12/21). Culpeper duplicate page still errors.
+- **Moved up:** LQ-009 YellowPages Roanoke still "Gold-N-Pawn", Thryv silent since 11/26 → rung 4 (BrightLocal aggregators, YP active since 12/3); re-check 2027-01-02.
+- **Closed route:** LQ-003 Yext replied 11/24 that we have no Yext account and it can't touch old records; the leftover text is worked site by site (LQ-020/024/025/019/028) → tracking.
+- **Still wrong:** LQ-005 BBB Waynesboro branch shows Lexington's phone; Joshua's 11/30 email to BBB is open, re-check 12/10. LQ-051 Google AI Overview for Harrisonburg Wednesday is now correct; Perplexity/ChatGPT checked Thursday 12/10.
+- **Sign-in probe:** Bing Places ❌ (Google popup outside the tab group), Apple Business ❌ (not needed now), BrightLocal connector ✅ read+write. [LISTINGS] HUMAN_QUEUE row item 5 rewritten (only Harrisonburg's Bing hours left).
+- Proof: evidence/2026-12-07_live_checks.txt. No Thursday AI check, no Saturday post, no Wednesday search review (Monday).
+
 ## 2026-12-04 — daily run (scheduled, unattended, Joshua's Chrome) — 8 actions
 - **Ingest:** no new presence scorecard (latest 11/29) or FFL_DRIFT (11/29); nothing new. Another session this morning pushed Bing hours (HAR/CUL/ROA) and Roanoke descriptions through the BrightLocal connector; Bing verify moved to 12/7 (LQ-049/LQ-050).
 - **FIXED (proved live):** LQ-043 MapQuest Culpeper now 571 James Madison Hwy with our current description and correct hours. LQ-028 part: MapQuest 370030847 Lexington now 125 Walker St. (The 11/20 MapQuest ticket worked.) LQ-052 normalized to fixed from the 12/3 attended verification.

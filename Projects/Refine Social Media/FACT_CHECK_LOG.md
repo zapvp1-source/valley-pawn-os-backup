@@ -500,3 +500,11 @@ Note: Projects folder not connected at session start; access re-granted. vp_soci
 - Product/price posts with no dated claim (skipped per rules): Steam Deck (Lexington FB 6b0dd166, BrandIG 6b0dd16e, YouTube 6b0dd177), LG soundbar (BrandIG 6b0dd198, YouTube 6b0dd1a1), Santa blow mold (YouTube 6b0200cd), store-list Short (YouTube 6b0200da).
 - Claim verified: Roanoke FB 6b0dd18f (Sat 12/5 10:40 ET) "We're open until 5 today" — 12/5/2026 is a Saturday; Roanoke Saturday hours 10-5 per company standard hours. No holiday closure on 12/5. Web search found no conflicting listing (third-party directories only, no hours shown).
 - Posts edited: 0. Unverifiable dated claims: none. Published-wrong: none.
+
+## 2026-12-07 (Mon) 07:42 ET — daily fact-check (window: next 36 h)
+- Posts checked: 14 (BrandYouTube x2; MobilePawn app promo on Brand, BrandIG, Culpeper, Waynesboro, Harrisonburg, Lexington, Roanoke FB and GBP_Culpeper, GBP_Waynesboro, GBP_Harrisonburg, GBP_Lexington, GBP_Roanoke, all 12/08 11:00 ET).
+- No games, festivals, markets, parades, closings, hours or other dated community claims in any post.
+- Claims verified: MobilePawn landing page https://thevalleypawn.com/app/ returns 200 (live today). Store addresses in the two BrandYouTube Shorts (6b0200f4, 6b020101) match the standing store records. "All in one week across our stores" / "went home with somebody" are product/inventory statements, skipped per rules.
+- Channel rules: GBP posts have no hashtags, no phone numbers, no emojis. FB posts have no hashtags. No banned terms.
+- Posts edited: 0. Unverifiable: none. Published-wrong: none.
+- Note: Projects folder not connected at start; access re-granted. publer_config.json and publer_accounts.json were cloud-evicted (Errno 35); hydrated by staging, then publer_upcoming.py ran clean.

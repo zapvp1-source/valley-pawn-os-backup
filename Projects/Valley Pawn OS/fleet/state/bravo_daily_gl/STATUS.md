@@ -1,19 +1,16 @@
 # Daily Bravo -> QuickBooks — status
 
-Updated 2026-12-04 15:30 ET
+Updated 2026-12-07 13:18 ET
 
-- Store-day entries posted: 253 (from 2026-10-01)
-- Newest day posted: 2026-12-03
+- Store-day entries posted: 264 (from 2026-10-01)
+- Newest day posted: 2026-12-05
 - Months proven against Bravo's monthly ledger: 2026-10, 2026-11
 
 ## Last run
 
-- 2026-12-03 CUL posted
-- 2026-12-03 HAR posted
-- 2026-12-03 LEX ERROR EnsureStore failed for LEX
-- 2026-12-03 ROA posted
-- 2026-12-03 WAY posted
+- 2026-12-05 HAR no-activity (not offered by Bravo GL)
+- 2026-12-05 HAR not offered yet - recheck
 
 ## Open
 
-- 2026-12-03 LEX: EnsureStore failed for LEX (tries 2)
+- 2026-12-05 HAR: store not offered by Bravo GL yet - rechecking for 4 days (tries 0)

@@ -14,6 +14,11 @@ Source: Bravo "Chekkit Invites" range exports (Bravo Data Extraction/output/*_<S
 Output: packs/<m>/chekkit_<Store>.csv  (First Name,Last Name,Phone,Email — Joshua appended as confirmation row)  + packs/<m>/text_lists.json summary.
 """
 import csv, datetime as dt, glob, json, os, re, sys
+
+import os as _os, sys as _sys
+_HOLD = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "Valley Pawn OS", "fleet", "state", "shop_online_texts.HOLD")
+if _os.path.exists(_HOLD):   # 2026-12-07 Joshua: skip the Shop Us Online text unless we know it is effective
+    print("Shop Us Online texts are on HOLD (%s) - no Chekkit lists built" % _HOLD); _sys.exit(0)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Valley Pawn OS", "bin"))
 import vp_textable  # noqa: E402
 

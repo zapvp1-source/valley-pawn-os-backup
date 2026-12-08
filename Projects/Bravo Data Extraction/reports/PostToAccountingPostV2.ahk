@@ -392,6 +392,83 @@ PullPostToAccountingPostV2(store, dateOrRange, outputDir) {
             for rw in rows
                 section .= '  ' . rw['text'] . '  serial=' . rw['serial'] . '`r`n'
             FileAppend(section, outputPath, 'UTF-8')
+            ; 2026-12-07 probe (Joshua: each day has to be exported before the GL download offers it):
+            ; date 'discover-export-YYYY-MM-DD' real-clicks that ONE day's Export button, then records what Bravo shows.
+            ep := InStr(dateOrRange, 'export-')
+            if ep {
+                iso := InStr(dateOrRange, 'export-save-') ? SubStr(dateOrRange, ep + 12, 10) : SubStr(dateOrRange, ep + 7, 10)
+                ip := StrSplit(iso, '-')
+                want := (ip.Length = 3) ? (Integer(ip[2]) . '/' . Integer(ip[3]) . '/' . ip[1]) : ''
+                clickedExp := false
+                try {
+                    grid := GetBravoRoot().FindElement({AutomationId: 'itemsGrid'})
+                    for it in grid.FindElements({Type: 'DataItem'}) {
+                        dc := 0
+                        try dc := it.FindElement({AutomationId: 'CalendarDay'})
+                        if !dc
+                            continue
+                        nm := dc.Name
+                        if (want = '' || SubStr(nm, -StrLen(want) - 1) != ' ' . want)
+                            continue
+                        eb := it.FindElement({Type: 'Button', Name: 'Export'})
+                        r := eb.BoundingRectangle
+                        if (r.b > r.t && r.t > 0) {
+                            CoordMode('Mouse', 'Screen')
+                            MouseMove((r.l + r.r) // 2, (r.t + r.b) // 2, 10)
+                            Sleep(150)
+                            Click((r.l + r.r) // 2, (r.t + r.b) // 2)
+                            clickedExp := true
+                            LogMessage('  [export-probe] real-clicked Export for ' . want . ' at ' . ((r.l + r.r) // 2) . ',' . ((r.t + r.b) // 2))
+                        }
+                        break
+                    }
+                } catch as e {
+                    LogMessage('  [export-probe] error: ' . e.Message)
+                }
+                if clickedExp {
+                    Sleep(6000)
+                    at := '', ac := ''
+                    try at := WinGetTitle('A')
+                    try ac := WinGetClass('A')
+                    LogMessage('  [export-probe] active window after click: title=' . at . ' class=' . ac)
+                    try ScreenshotToFile(store . '_export-probe')
+                    PtaGlDump(outputPath, 'after-export-click')
+                    if (ac = '#32770' && InStr(dateOrRange, 'export-save-')) {
+                        expDir := outputDir . '\gl-day-exports'
+                        try DirCreate(expDir)
+                        expFile := expDir . '\' . iso . '_' . store . '_bravo-day-export_' . FormatTime(, 'HHmmss')
+                        try {
+                            ControlSetText(expFile, 'Edit1', 'Save As')
+                            Sleep(400)
+                            tp := ''
+                            try tp := ControlGetText('ComboBox2', 'Save As')
+                            LogMessage('  [export-probe] Save As type=' . tp . ' -> ' . expFile)
+                            ControlSend('{Enter}', 'Edit1', 'Save As')
+                            Sleep(5000)
+                            at2 := ''
+                            try at2 := WinGetTitle('A')
+                            LogMessage('  [export-probe] after Save: active window=' . at2 . ' saveas-still-open=' . (WinExist('Save As') ? 'yes' : 'no'))
+                            try ScreenshotToFile(store . '_export-probe-after-save')
+                            Loop Files, expDir . '\*.*'
+                                LogMessage('  [export-probe] file: ' . A_LoopFileName . ' ' . A_LoopFileSize . ' bytes')
+                            DismissPopups()
+                        } catch as e2 {
+                            LogMessage('  [export-probe] save error: ' . e2.Message)
+                        }
+                        if WinExist('Save As') {
+                            WinActivate('Save As')
+                            Send('{Escape}')
+                            Sleep(800)
+                        }
+                    } else if (ac = '#32770') {
+                        Send('{Escape}')
+                        Sleep(800)
+                        LogMessage('  [export-probe] closed a standard dialog with Escape')
+                    }
+                } else {
+                    LogMessage('  [export-probe] no Export button clicked for ' . want)
+                }
+            }
             PtaGlExitToDashboard()
             result['output_path'] := outputPath
             result['row_count']   := rows.Length

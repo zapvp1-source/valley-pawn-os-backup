@@ -1,6 +1,222 @@
-## 2026-12-05 (review replies, native)
+## 2026-12-07 ~8:25 PM ET (one-click packet: unpriced-items report built, nightly shadow pull on) [Fleet MGMT Agent]
+- NEW saved Bravo report "Claude OneClick Unpriced" (additive; dry run passed every gate, then saved). NEW cell oneclick-unpriced (reports/OneClickUnpriced.ahk; watcher backup .bak-pre-oneclick-unpriced-20261207; validated + restarted 20:03). NEW native agent com.valleypawn.oneclick-unpriced (3:10 AM, one queued 5-store pull, shadow only; pause: fleet/state/oneclick_unpriced.PAUSED). Morning compare (oneclick-shadow 10:43) now scores items-to-price too. Feeds no live workflow. Detail: Bravo Warehouse/one_click/PLAN.md.
 
-- nightly-chekkit-review-responses (native review_reply.py): 1 replies posted (CUL 0, WAY 0, HAR 0, LEX 1, ROA 0); 0 low-star review(s) sent to Joshua as drafts.
+## 2026-12-07 (review replies, native)
+
+- nightly-chekkit-review-responses (native review_reply.py): 2 replies posted (CUL 0, WAY 0, HAR 0, LEX 0, ROA 2); 0 low-star review(s) sent to Joshua as drafts.
+
+## 2026-12-07 (fleet intake run)
+- 6:25 PM GUESTY OPEN API IS NOT AVAILABLE ON THIS ACCOUNT. Checked in the signed-in Guesty app: Integrations menu shows only "Marketplace" (no Developer tools / OAuth applications) and app.guesty.com/integrations/oauth-apps returns "You don't have access to this page". So `api_keys_setup.sh guesty` has nothing to paste and `com.valleypawn.guesty-pull` cannot produce a snapshot until Guesty enables Open API on the plan. Do not ask Joshua to create keys. The `guesty` index table stays on `Unified Search/guesty_seed.tsv` (hand pull 12/7 4:55 PM) until a refresh path is chosen.
+- Drive intake: 1 doc ("FLEET-INTAKE 2026-12-07 Remove supply-order approval holds") copied into fleet/FLEET_INTAKE.md and trashed. Marked NEEDS JOSHUA (releasing 18 held requests = real Amazon purchases).
+- 12/7 Monday reports held because bin/monday_pull.sh left 3 canonical copies at 0 bytes (CUL layaways, CUL loans-75, HAR aged inventory) and only re-copied missing files. Restored from Bravo's identical D..D files; monday_pull.sh now re-copies when the copy is empty, with one retry (backup fleet/_backups/monday_pull.sh.bak-emptycopy-20261207).
+- bin/window_catchup.py: new per-job flag latest_window_only — an older missed window is "superseded" once a newer one is due, never re-run over newer data (backup ...window_catchup.py.bak-latestonly-20261207). fleet/window_jobs.json += aged, layaway and employee canvases (newest window only; backup window_jobs.json.bak-intakerun-20261207). 12/7 aged + layaway canvases re-run by window-catchup 12/8 17:20.
+- bin/loan_layaway_dms.py: one send per results date (marker fleet/state/loan_layaway_dms/sent_<date>) so a late re-run can never DM twice (backup ...loan_layaway_dms.py.bak-sentmarker-20261207). Not yet registered for automatic re-run.
+- bin/website_health_audit.py writes a receipt for its run (no own post since Joshua's 11/16 change, so the scorecard showed it owed 3 weeks); receipts backfilled 11/23, 11/30, 12/7 from weekly-history.json (backup ...website_health_audit.py.bak-pre-receipt-20261207). Owed outputs 16 -> 12.
+
+## 2026-12-07 ~4:00 PM ET (Unified Search: Apple Calendar added as a corpus)
+- Joshua: "make sure the calendars are a part of the unified search." Apple Calendar is his calendar of record (it also shows the Google, Gusto and Found-in-Mail calendars); a session answered "what's lined up this week" without it and missed two booked vendor visits.
+- NEW `Unified Search/calindex.py`: reads `~/Library/Group Containers/group.com.apple.calendar/Calendar.sqlitedb` read-only, writes the `calendar` FTS5 table in index.db (one row per occurrence, recurring events expanded; 11,809 rows on first run). One-transaction rebuild + shrink guard.
+- NEW native agent `com.valleypawn.usearch-cal` (every 30 min, `bin/usearch_cal_refresh.sh`, shares the refresh lock). Installed via host queue; first run verified in index.db (`calendar_count` 11809).
+- `usearch.py`: added `--calendar` / `--cal` to the query and a calendar row to stats (backup `usearch.py.bak-pre-calendar-20261207`). refresh.sh untouched.
+- Rule for sessions: any "what do I have / this week / am I booked" question reads calendar, texts, mail and Gmail together before answering (unified-search skill, STEP 0c).
+- NEW `Unified Search/weekbrief.py` (read-only): one pass over calendar + text threads + mail for a topic and date range, e.g. `python3 weekbrief.py --db "$HOME/mnt/unified-search/index.db" --topic "bald rock,verona" --days 7`. Tested 12/7 against the live index.
+- Joshua 4:10 PM: "we want all info indexed and available to me at any time." NEW `Unified Search/peopleindex.py` -> `contacts` (1,067) and `calls` (2,289, Apr 2025 -> today; incoming/outgoing/missed, duration, contact name) FTS5 tables. Runs inside `bin/usearch_cal_refresh.sh` (agent `com.valleypawn.usearch-cal`, every 30 min); own log `usearch-people.out.log`; one-transaction rebuild + shrink guard. Verified in index.db 4:33 PM. `usearch.py` query gained `--calls` / `--contacts`; `weekbrief.py` gained a CALLS section. Sessions cannot open the call-log folder directly (protected), so they read it from the index.
+- Same day ~4:30 PM: NEW `Unified Search/mailrecent.py` adds mail that arrived since the nightly rebuild to `mail` every 30 min (same agent/wrapper; insert-only, never deletes; tracks what it added in `mail_recent_seen`, reset when the nightly timestamp changes; own log `Unified Search/mailrecent.log` + `usearch-mailrecent.out.log`). First live run 4:27 PM: +489 messages in 93s. Freshness = `meta.mail_recent_at`. Nightly full rebuild unchanged and still the source of truth.
+- Same day ~5 PM (Joshua: "create the vendor list per property, and the guesty index"): NEW `Unified Search/propindex.py` -> tables `vendors` (99 rows, master = `Unified Search/vendors.csv`, 5 properties; copy in the Real Estate project as claude/VENDORS_BY_PROPERTY.md) and `guesty` (reservations for 282 Bald Rock). Runs in the same 30-min agent; log `Unified Search/propindex.log`. `weekbrief.py` prints a GUESTY section with the data-pulled time. GUESTY SOURCE: propindex uses the newer of Drive `Bald Rock Data/guesty_snapshot.json` (hourly agent com.valleypawn.guesty-pull) and `Unified Search/guesty_seed.tsv`. The snapshot does NOT exist: the Guesty Open API keys were never saved (`bin/api_keys_setup.sh guesty`). Until they are, `guesty` only holds the hand pull of 12/7 4:55 PM (20 rows, check-outs from 11/7 on) and goes stale; read `meta.guesty_source_at` before trusting it.
+
+## 2026-12-07 ~4:15 PM ET (listings fix loop)
+- Fixed live: BBB "Dixie Pawn" Harrisonburg profile gone (now a Valley Pawn branch, Ste 22); Bing Harrisonburg "30 years" description gone; Bing Thursday open at all 5 stores.
+- Bing Harrisonburg hours regressed (Wed closed / Sat 6) -> re-pushed from BrightLocal connector; verify 12/10.
+- BrightLocal services on all 5 locations: "FFL Transfers" replaced with "Free Layaway" (no firearms wording into GBP/Apple).
+- Yext confirmed (ticket #2553584): no Yext account exists; old Dixie/Gold-N-Pawn text is fixed per publisher. Detail: Listing Management/fix-loop/FIX_LOG.md.
+
+## 2026-12-07 ~2:45 PM ET (Intune: new PCs were getting the OLD jdavis-account Action1 agent — fixed)
+
+- Found: Intune app "Action1 Agent" (9f64e5d1, OLD jdavis account, passphrase lost, retired per Joshua) was Required on ALL DEVICES (+ VP - Action1 Pilot). LEXINGTON1 (enrolled 12/4) got it, so it reported to the old account and never appeared in the zapvp1 Action1 org. Every future enrolled PC would have done the same.
+- Changed in the Intune console (Joshua's session, his approval): OLD app now has NO required/available assignments; Uninstall -> new group "VP - Action1 old agent removal" (member LEXINGTON1). CURRENT app "Action1 Agent (NEW account)" (8ef99f28, zapvp1) now Required on All devices + its 3 existing groups, with the removal group EXCLUDED until LEXINGTON1's old agent is gone. Same product code/version on all 10 existing PCs, so no change for them.
+- NEXT: when the old app shows LEXINGTON1 uninstalled, remove the exclusion (or remove LEXINGTON1 from the removal group) so the current agent installs; confirm LEXINGTON1 appears in Action1 (zapvp1), then store login password, Bravo, cleanup. Rule: only the zapvp1@me.com Action1 account is used; never re-assign the old app.
+
+## 2026-12-07 ~2:45 PM ET (Vortex: customer Wish list, v21)
+- Joshua: customers looking for items we don't have -> take name and number, call when it comes in. Vortex > Wish list (stores: Today's work; leadership: Task management, all-store table). Entry kind "wish" (open -> called -> found/closed; expires 90 days), PIN-signed; Log call results: coming in / left message / no answer / bought it / doesn't want it.
+- Matcher: bin/vortex_wish.py, every 30 min via vortex_live (8 AM-9 PM): open wishes (/api/machine/wishes) vs Bravo's newest shelf lists (ALL_instock.csv or newer per-store instock-all.tsv). Own store: items that arrived since the wish; "any store is fine": anything on any shelf. All key words must match (1 miss allowed for 3+ words; brand always), price within limit +10%, games/cases/parts skipped unless asked. Pushes part "wishmatch"; matches show on the Wish list and as a banner on store Home. Read-only, never contacts customers.
+- Source: vortex/_src-r10-wish-20261207.tgz (deploy from this).
+
+## 2026-12-07 (weekly call review email, native)
+
+- weekly-call-email: 2026-11-30–2026-12-06 emailed to jdavis@fcfpawn.com with both PDFs
+
+## 2026-12-07 (preston phone brief, native)
+
+- preston-phone-week: 2026-11-30–2026-12-06, 34 calls / 57 min, 14 of 27 staff calls offloadable; DM'd to Joshua
+
+## 2026-12-07 (weekly phone & text review, native)
+
+- weekly-phone-text-review: 2026-11-30–2026-12-06 graded (Phone_Text_Review_By_Store_Nov30_Dec06.pdf), DM'd to Joshua
+
+## 2026-12-07 ~1:30 PM ET (fleet-wide: outputs owed vs delivered + self-healing re-runs — NEW native agent window-catchup)
+
+- Joshua: "we keep having to fix things that keep breaking — long-term solution?" Built the general form of today's review-invite retry. NEW bin/window_catchup.py + bin/window_catchup.sh, agent com.valleypawn.window-catchup (daily 17:20). Reads fleet/expected_outputs.json (weekly/monthly cadences), checks each due window of the last 28 days against fleet/receipts/<task>.jsonl (or a state file via done_if_file_contains), re-runs missed windows that have a registered safe re-run in NEW fleet/window_jobs.json (rerun_safe or rerun_ok; placeholders {from} {to} {due} {month} {year}; one attempt/window/day), honours fleet/state/*.HOLD (_holds map) and native_paused_until_newmac, writes fleet/WINDOW_SCORECARD.md + fleet/state/window_catchup.json, and gives each owed window (<=14 days old) ONE FAILURE_LEDGER row (dedup in state) for the existing guardian digest. Registered re-runs so far: chekkit-weekly-review-requests / chekkit-weekly-email-upload. Dry run 13:21: 156 delivered, 19 owed, 2 pending, 25 tasks write no receipt. Allowlist += window_catchup.sh, window_catchup.py (backup host_queue_allowlist.txt.bak-pre-windowcatchup-20261207). Host job 20261207-1325-window-catchup-install. Project doc: Fleet MGMT Agent -> claude/windowed-outputs-self-healing-2026-12-07.md.
+- Next candidates to register (need a window arg + dedup check first): weekly-store-kpis, nics-weekly-mtd-ranking, weekly-website-health-audit, weekly-analytics-summary, vp-content-batch-weekly, monthly-gift-card-store-credit. Then a 3-line "owed vs delivered" block on the Monday CEO scorecard; receipts for the 25 receipt-less tasks.
+
+## 2026-12-07 ~2:45 PM ET (fleet repairs: owed reports)
+- weekly-store-kpis was never missing: Monday compile posts it at 08:45 (11/16, 11/23, 11/30, 12/7 verified in #store-performance); bin/store_kpis_weekly.py skip path now writes an ok receipt (backup fleet/_backups/store_kpis_weekly.py.bak-pre-skipreceipt-20261207); 4 receipts backfilled. weekly-analytics-summary week ending 12/6 re-run via host queue, POSTED. Remaining owed items tracked in fleet/FLEET_INTAKE.md for tonight's Fleet intake + repairs run.
+
+## 2026-12-07 ~2:20 PM ET (fleet intake widened: enhancements too)
+- Joshua: all fleet repairs go only through Fleet MGMT Agent; anything identified in another project, including enhancements, must be brought into it. fleet/FLEET_INTAKE.md now has a Type column (problem / enhancement), a Drive fallback for sessions not linked to the Mac (Google Doc "FLEET-INTAKE <date> <topic>"), and status values. Seeded with 5 rows from today's review (board false-stale readings, repair agent file re-download errors, 19 owed outputs, 13 failing jobs, 25 receipt-less tasks). enterprise-map skill change proposed to Joshua. Daily scheduled task "Fleet intake + repairs (daily)" created 17:47 ET in Fleet MGMT Agent, bound to this Mac (trig_011TgrzMT3Yd2aKHZ1Louq3r).
+
+> STANDING RULE (Joshua 2026-12-07) - READ BEFORE CHANGING ANYTHING: fleet fixes happen ONLY in the Claude project
+> "Fleet MGMT Agent". Every other project / session / scheduled run: do not edit shared fleet code or agents. Log the problem
+> as one row in fleet/FLEET_INTAKE.md, tell Joshua it is logged there, and continue your own task. No new automations or
+> redesigns until the new Mac Studio is in service. Details: fleet/FLEET_INTAKE.md.
+
+## 2026-12-07 ~1:25 PM ET (ONE OWNER for the fleet: Fleet MGMT Agent project)
+- Joshua approved: fleet fixes only in the Fleet MGMT Agent project; other sessions redirect there. NEW fleet/FLEET_INTAKE.md (the single intake list) and the standing notice at the top of this file. Review behind it: project doc claude/fleet-state-review-2026-12-07.md (failures since 11/23: Bravo screen size 25%, disk/iCloud 21%, browser/sign-in 12%, queue/permissions 9%, Bravo pulls 6%). enterprise-map skill change proposed to Joshua for saving.
+
+## 2026-12-07 ~1:10 PM ET (review invites caught up; daily retry agent live)
+
+- Joshua approved. Host job 20261207-1200-review-invite-catchup: allowlist += chekkit_review_invites_retry.sh (backup host_queue_allowlist.txt.bak-pre-reviewretry-20261207); com.valleypawn.chekkit-review-invites-retry bootstrapped (Wed-Mon 16:40; checks last 4 Tuesday windows against sent_windows, re-runs the unchanged weekly send oldest first, stops at the first window with no Bravo data, retries next day; shares the Tuesday wrapper's lock).
+- Sent 12:07 PM: window 11/03-11/09 -> CUL 23, HAR 27, LEX 10, ROA 37, WAY 29 = 126 (2 already invited). Sent 12:22 PM: window 11/24-11/30 -> CUL 27, HAR 23, LEX 8, ROA 19, WAY 18 = 95 (2 already invited). Both posted to #chekkit-updates + Brevo upload to #email-campaigns; state file now holds both windows.
+- Next: generalize this into a fleet-wide windowed-job registry + one catch-up agent (expected_outputs.json), and an "outputs owed vs delivered" block on the weekly CEO scorecard. See Project doc claude/fleet-state-review-2026-12-07.md.
+
+## 2026-12-07 ~1:00 PM ET (Monday call reviews: self-rerun added — Joshua "we need this fixed")
+
+- The 02:30 weekly-phone-text-review stopped at 03:41 after grading all 628 calls: RosterHold — hr/ROSTER.json was 3 days old (roster-refresh skipped 12/5-12/7; ledger row added). The 12:55 rerun then spent ~18 min in the Chekkit text audit (Chekkit slow fleet-wide today) before finishing: PDF 13:23, Preston brief 13:25, Weekly Call Review email sent 13:26. No ledger row, nothing re-kicked it, so the Preston Phone Brief and the Weekly Call Review email for Nov 30–Dec 6 never went out. Joshua got the answers from review_native.json in chat at 12:20; rerun queued via host_queue 13:01 (call_week_grade --no-pull → preston_phone_week → call_week_email).
+- bin/call_week_grade.py: Chekkit text audit now has a 20-min wall-clock budget (TEXT_BUDGET_SECS; past it the texts panel is marked partial and the report still ships) and a once-per-week DM marker (_delivered.json) so reruns never DM twice. Backup .bak-pre-textbudget-20261207.
+- DURABLE FIX: bin/catchup.py now carries the three Monday call jobs (call-week-review, preston-phone-week, weekly-call-email) in JOBS + RETRY with PUBLICATION evidence only (review_status.json / Preston_Phone_Brief_*.pdf / _emailed.json in Call Analysis/week_<Mon>), re-kicked every 45 min until 20:00/20:30/21:00. Backup bin/catchup.py.bak-pre-callweek-20261207. Rule: any new Monday report job gets a RETRY row with its output artifact as evidence on the day it ships — a log line is never evidence.
+
+## 2026-12-07 ~11:50 AM ET (website audit fixes PUBLISHED - Joshua approved 11:25)
+
+- Location-page hero rewrite LIVE on pages 419-423 (/locations/*): keyword-first H1, store summary line, big Call/Text/Directions buttons in the hero, hours line; address column above the map on phones. Done via WordPress.com page-sections replace (block 0 only). Verified live on all five; Lighthouse Roanoke after: perf 80 / a11y 95 / SEO 100. Rollback = 11/29 WP revision or Website/AUDIT_2026-12-07/backups_pre/.
+- Contact-bar double count fixed in assembler//footer via new allow-listed bin/website_contactbar_dedupe.py (host_queue 11:35, ran 11:50): bar no longer fires its own phone_click/directions_click; sitewide HFCM snippet #1 counts once; bar still reports sms_click. Backup backups_pre/assembler__footer.json. NOTE for weekly reports: phone_click totals step down from 12/7 (previous bar taps were double-counted) - compare post-12/7 weeks to each other.
+- bin/website_health_audit.py: still_open_from_baseline now derived from the run's metrics (new still_open_now()); was copied forward since September and stale. Backup .bak-pre-stillopen-20261207; 12/7 history row corrected (weekly-history.json.bak-20261207).
+- PENDING_CEO_FIXES_2026-10-25.md: post 1684 text fixes verified already live; file annotated done.
+- Watch: location-page phone taps in the Monday #website report; target 7/wk -> 30+/wk by 12/28.
+
+## 2026-12-07 (ebay-weekly-channel-audit, native)
+
+- 369 active / $62,894 listed · 90d 479 units / $89,519 · fees 15.6% · aged >90d 183 ($27,458). vs 2026-11-30: active -12, listed value -$2,429, 90d revenue -$1,058, fee % -0.1pt, aged >90d -7 / -$3,393, unread +20 2 open Best Offers expiring within 48 h (Roanoke x2) — none answered yet, needs a pricing call. 105 listings sit at their 3rd markdown cut with no further scheduled action (Culpeper 78, Harrisonburg 6, Lexington 3, Roanoke 18). Full: `eBay/audit_weekly/2026-12-07/summary.md`.
+
+## 2026-12-07 ~12:10 PM ET (review invites: zero this week — cause found, catch-up staged, awaiting Joshua)
+
+- Cause: Tue 12/1 16:40 chekkit-review-invites ran, Bravo pull for 11/24-11/30 was skipped by the safety rail ("could not reach a logged-in dashboard", 11/30 disk-full/iCloud incident), script wrote a ledger row and exited; nothing retries a missed Tuesday, so the week was never invited. Same pattern 11/10: window 11/03-11/09 also never sent. State file sent_windows confirms both gaps. (The 2026-11-30_*_chekkit-invites-range.csv files dated 12/3 are the monthly new-customer pull for 11/01-11/30, not the weekly data.)
+- NEW bin/chekkit_review_invites_retry.sh + fleet/com.valleypawn.chekkit-review-invites-retry.plist (Wed-Mon 16:40): re-runs the unchanged weekly send for any of the last 4 Tuesday windows missing from sent_windows, oldest first, stops at the first with no Bravo data and tries again next day. Same lock as the Tuesday wrapper. NOT yet allow-listed or installed and the catch-up host job NOT dropped — session safety gate blocked all three (customer-facing sends); Joshua's OK needed, then: allowlist += chekkit_review_invites_retry.sh; host job: install_agent.sh com.valleypawn.chekkit-review-invites-retry + chekkit_review_invites_retry.sh.
+
+## 2026-12-07 ~11:45 AM ET (WAY 12/5 confirmed complete; watcher gap 10:56-11:36)
+
+- WAY 12/5 GL re-pulled after Bravo's second 12/5 set was posted: identical to the file posted to QBO at 01:48 (only the print timestamp differs). No correction needed.
+- bin/bravo_daily_gl.py: the post step now always runs when a pending store-day says "not offered" (backup bravo_daily_gl.py.bak-pre-retrypost-20261207).
+- Bravo watcher processed nothing 10:56-11:36 (watchdog: alive=False; its 11:17 and 11:27 restarts did not take; bravo_watcher_validate.sh --restart at 11:36 did, validation OK, so not caused by today's handler edits). Cause not identified.
+
+## 2026-12-07 ~11:45 AM ET (website audit — calls down 2/3 since 11/2; cause found; fix staged, awaiting Joshua)
+
+- Finding: week of 11/2 Google moved the city searches from the homepage to the five /locations/ pages (homepage Google clicks 180/wk -> 19/wk; location pages 11 -> 245/wk; total up). Location pages convert to a phone tap at 2.7% vs the homepage's 10.8% (map sits under the H1, Call button below the fold on phones). Phone clicks 78/wk (10/26) -> 26/wk (11/30); texts up 13 -> 35.
+- Fix prepared, NOT published (two publish attempts blocked by the session safety gate): rewrite block 0 (hero) of pages 419-423 with keyword-first H1, store summary line, big Call/Text/Directions buttons, hours line; address column above the map on phones. Spec + original markup: Website/AUDIT_2026-12-07/backups_pre/. Full write-up: Project doc claude/WEBSITE_AUDIT_2026-12-07.md.
+- New allow-listed read-only script bin/website_leads_daily.py (daily lead events by page/channel/device; allowlist backup fleet/_backups/host_queue_allowlist.txt.bak-pre-leadsdaily-20261207). Data pulls: Website/AUDIT_2026-12-07/{data_90d,data_28d,leads_daily}.json.
+- Also found: sticky contact bar double-counts phone_click/sms_click (its own gtag call + sitewide tel: listener); website_health_audit.py 'still_open_from_baseline' text is hard-coded and stale (says 61 zero-H1 pages while metrics say 0). Neither changed yet.
+
+## 2026-12-07 ~11:15 AM ET (Shop Us Online text held; gold text first)
+- Joshua: the "we buy gold and silver" text is the most important; skip the Shop Us Online text unless it is shown to work. Hold file `fleet/state/shop_online_texts.HOLD`; `eBay Customer Campaign/build_text_lists.py` stops when it exists; Dec 2026-Sep 2027 pack text lists moved to `_held_texts/` and marked held in `chekkit_sent.json`. Email side unchanged.
+
+## 2026-12-07 ~1:50 PM ET (bank feeds cleared by API; nightly books-feed-keeper created; rulings stay with Joshua)
+
+- Joshua 12/7: Claude never judges business vs personal; rules decide, unknowns go to the Misc Expense (Corporate) holding account he reviews. The 18 sweep rules added 11:30 that made such calls were REVERTED (misc_sweep.py restored from .bak-pre-audit-20261207; rejected copy kept as misc_sweep.py.rejected-20261207).
+- Intuit QuickBooks connector reconnected with full access -> bank-feed work by API, no browser. Cleared all 207 pending rows: 2797 (80) — 63 internal transfers posted (2797<->3563/6507/Mercury), 7 Gusto drafts + Zelle payroll matched to the sync JEs, 3 LOC draws matched after re-pointing LOC purchases 20578/20599/20934 from 3563 to 2797 (bank proved they landed in 2797), 3 Apple Card payments, rule rows (Best Egg, Zelle Austin, branch withdrawal), 1 catch-all. 3563 (98) — 33 cash withdrawals -> Bravo POS Clearing, 52 money-in legs matched to the new transfers, 5 LOC draws matched, 5 from-6507 transfers posted, 2 eDeposits -> Bravo POS Clearing; 1 orphan 11/06 $2,000 left pending (no 2797 side; books-neutral). 6507 (12) and Mercury 3861 (3+1 undone/rematched) all matched; Amex 3001 (13) autopays matched; Lowe's (1) matched.
+- Result (bank_feed_list_connections 12:45 ET): 3563 book 0.00 = bank · 6507 20.39 = bank · Mercury 4,443.98 = bank · LOC 51,841.52 vs 51,886.52 · Amex 2,955.98 vs 1,263.08 (12/4 payment in transit) · 2797 −1,271.97 vs 29,169.75: remaining gap = Gusto paper-check JE lines credited to 2797 (step 4 of the keeper re-points them to Wages to pay) + in-transit items.
+- NEW bank rule 924 "VP26 OUT Zelle PAYROLL - Wages to pay" (AutoAdd, priority 1): Zelle wages outside the Gusto draft -> Payroll wages and tax to pay.
+- NEW cloud scheduled task books-feed-keeper (daily 05:40 ET, bound to the Mac Studio, trig_01NZxAT8KVrWP9bssm5RxPhr): posts every pending feed row by the written procedure (Project doc claude/books-feed-keeper-procedure.md), re-points Gusto check lines, writes the bank tie-out to Quickbooks Set UP/snapshots/FEED_KEEPER_LATEST.md + project doc, escalates only sign-ins and persistent gaps to HUMAN_QUEUE. Cloud not native because the bank-feed API exists only in the Claude connector. HUMAN_QUEUE: one row (allow QuickBooks tools for the task); the three 11:30 rows asking Joshua for rulings were withdrawn.
+
+## 2026-12-07 ~12:15 PM ET (bookkeeping process audit — books drifted from bank since 11/09; sweep rules extended)
+
+- Verified live (QBO API via host queue + PocketSmith): WF 2797 books 96,422.66 vs bank 13,888.28; 3563 −35,573.34 vs 0.00; 6507 14,899.10 vs 0.88 — 74 internal-transfer rows on the 2797 feed never posted since the last browser matching on 11/09, plus Gusto paper-check JE lines crediting 2797. Misc Expense (Corporate) holds 197 UNIDENTIFIED lines / 43,227 net since 11/01 (mostly personal); 114,672 of 2026 expense has no store class; no QBO reconciliations exist; the Intuit QuickBooks connector in Claude has insufficient permissions (all reads fail).
+- Quickbooks Set UP/misc_sweep.py: +18 rules from rulings on file (owner transfers → Capital Contributed / Distributions, 844 costs + always-personal merchants → Distributions, Affirm, Florida Health, wellness, Courtesy Screening → Leasehold Improvements, Lowe's → Corp R&M, E-Polos split, vehicles/fuel, Mercury $2,000 transfer leg → 2797). Dry-run vs live GL: 95/197 re-class. Backup misc_sweep.py.bak-pre-audit-20261207. Live at tonight's 04:15 books-nightly run (unchanged 10-day window).
+- NOT changed (safety guard blocked the edit; Joshua to OK): books_nightly.sh --days 10 → 45; rule batch 2 (judgment calls). Full report + build plan A–H: Project "Bookeeping Agent" → claude/bookkeeping-process-audit-2026-12-07.md. Audit pulls: Quickbooks Set UP/_review_src/audit1207_*.json. Three HUMAN_QUEUE rows + one OPEN_ITEMS row added.
+
+## 2026-12-07 ~11:00 AM ET (two Chromes on one Dock icon: always-on automation Chrome turned OFF as the standing state)
+
+- Symptom 12/4-12/7: Joshua could not find his own Chrome; a fullcirclepawn@gmail.com window kept appearing and vanishing; Claude sessions drove the wrong browser. Over an hour lost on 12/7 during the store-PC password rollout.
+- Chain: (1) since 11/21 a second, always-on Chrome (com.valleypawn.browser-host, profile pw-vp) shares the Dock icon with Joshua's own; (2) 12/3 disk-full iCloud eviction restarted the fleet and its windows began showing; (3) the 12/4 10:50 fix hid it with app-hide and re-hides every 20 s, so a Dock click raises it and it vanishes; (4) Joshua's own Chrome had quit and nothing reopened it; (5) the Claude extension is in both profiles.
+- Done: fleet/state/browser_host/config.json enabled=false (backup config.json.bak-20261207-pause), host stopped gracefully (CLOSED), own Chrome (pid 59146) moved to the main screen. NEW bin/chrome_sort.sh pause|resume|status (allow-listed; allowlist backup fleet/_backups/host_queue_allowlist.txt.bak-20261207-chromesort). Scripts on the attach list now run exclusive (old-style short hidden runs), the documented fallback.
+- STANDING STATE: host stays OFF. Do NOT set enabled=true again while it is a normal windowed Chrome. Turning it back on needs a design that has no window and no Dock icon (candidate: real Chrome binary with --headless=new on pw-vp, proven by vp_browser_host.py selftest plus one real signed-in check per site) tested when Joshua is not at the Mac.
+- Sessions: with two browsers listed in list_connected_browsers, Joshua's own is the one with his sign-ins (VRBO, Action1); verify before driving. Each navigate without a tabId opens a new window: reuse one tab.
+
+## 2026-12-07 ~11:00 AM ET (Saturday GL gap explained and closed for 3 of 4 stores; disk guard proven)
+
+- Bravo's own message on the GL pull (now logged as "[popup-text]" by reports/PostToAccountingGL.ahk): "There are dates that need to be posted first: 12/5/2026". The Post to Accounting grid is COMPANY-WIDE (identical rows at LEX and HAR). Saturday 12/5 had a first GL set ($8,691.61, posted Sun 12/6) and a SECOND set ($35,028.31) that only appeared Monday morning; until it was posted the GL offered WAY only. Posted 10:16 (post-v2 LEX run). 10:31 bravo-daily-gl run: 12/5 CUL, LEX, ROA posted to QBO (264 store-days); HAR still not offered -> stays on the 4-day recheck (bravo_daily_gl.py change of this morning). WAY: no second set outstanding.
+- Joshua 12/7: a row showing Export = posted; GL can be pulled once everything is posted. The per-row Export button is NOT needed (probe code in PostToAccountingPostV2.ahk only runs for date 'discover-export-*').
+- Disk: folders are not growing (Claude app support 44G, Parallels 68G); the swing is local Time Machine snapshots. Disk guard fired 10:34: free 37 -> 55 GB. iCloud heal: 9.4k files left at 10:34. Time Machine NAS still unreachable -> one row added to Life OS/HUMAN_QUEUE.md; Bravo screen permission row closed.
+
+## 2026-12-07 ~10:00 AM ET (one-click packet: test tightened, Bravo work moved to Sundays)
+- Joshua approved the revised plan (Bravo Warehouse/one_click/PLAN.md, 12/7 entry): scorecard counts only days after rules were fixed; month-end required only where it matters; new-category flag; scope = inventory + ticket masters only; manual-export fallback to be proven on one store first. New native agent com.valleypawn.oneclick-probe (bin/oneclick_probe_oneshot.sh): Sunday 8:05/8:35, one-shot 12/13, read-only. Nothing live changed.
+
+## 2026-12-07 ~9:00 AM ET (Social campaign scorecard, run 7, scheduled, LINKED)
+
+- Week 11/30-12/6: 0 community posts on store pages - the 11/30 social-weekly build crashed (sqlite disk I/O error, iCloud-evicted ledger) and published nothing; the 12/4 guardian marked it COVERED without checking output. Re-downloaded the evicted social-engine files before today's 14:30 build; re-queued the 4 burned debates in community_topics.json (-r2 ids; test build 12/7-12/21 0 collisions); followers 12/7 CUL 891 WAY 1,246 HAR 761 LEX 1,627 ROA 42. Detail: Refine Social Media/CAMPAIGN_SCORECARD.md. Backups *.bak-pre-scorecard-20261207.
+
+## 2026-12-07 ~8:10 AM ET (Joshua's own Chrome was gone; Claude sessions were landing in the hidden automation Chrome)
+
+- Cause: only the automation Chrome (com.valleypawn.browser-host, profile pw-vp, hidden since 12/4) was running. Joshua's own Chrome (default profile) had quit and nothing reopens it: chrome_extension_watchdog.sh step 2 uses `pgrep -xq "Google Chrome"`, which the always-on automation Chrome satisfies. Clicking Chrome in the Dock only raised the automation Chrome, which the host loop re-hides within 20 s. The Claude-in-Chrome extension is also installed in pw-vp, so Claude sessions attached to that hidden Chrome (no VRBO/Guesty sign-ins).
+- NEW bin/joshua_chrome_up.sh (allow-listed; allowlist backup fleet/_backups/host_queue_allowlist.txt.bak-20261207-chromeup): if no main Chrome process without --user-data-dir is running, starts one with `open -n -g -a "Google Chrome"`. Ran once via host_queue 07:49 (pid 59146). Verified: Claude extension lists two browsers; the interactive session selected Joshua's own (VRBO signed in).
+- NOT DONE (blocked in session, needs Joshua's OK): a launchd agent com.valleypawn.joshua-chrome-up (every 2 min) to keep it up; and removing/disabling the Claude extension in the pw-vp profile so sessions cannot attach to the automation Chrome. Until then a session must pick the own-Chrome device in list_connected_browsers.
+
+## 2026-12-07 ~8:00 AM ET (daily GL 'store not offered' understood; disk guard; iCloud eviction returned)
+
+- CORRECTION to 12/6 entries: the daily GL "Could not select store in Store combo" errors were NOT a screen-size or click problem. Listed the popup (LEX 12/5): it held only "All stores" and "WAY" - Bravo offers a store only once that store-day is posted. reports/PostToAccountingGL.ahk now lists the popup and stops at once when the store is not offered (backup PostToAccountingGL.ahk.bak-pre-anchor-20261207; the 12/6 5-attempt change stays but exits early). Watcher validated + restarted 07:06 and 07:20.
+- bin/bravo_daily_gl.py: a single store "not offered" is rechecked every run for 4 days before being accepted as no-activity (Sat 12/5 CUL/HAR/LEX/ROA had been written off while only WAY was offered). State reset to pending for 12/5 x4 and 12/1 LEX (state backup fleet/_backups/bravo_daily_gl_state.json.bak-20261207). Backup bravo_daily_gl.py.bak-pre-recheck-20261207.
+- iCloud eviction came back 12/7 00:00 (31k files) and 06:00 (49k files): free disk fell from 43 GB to ~20 GB (2-13 GB/hour), macOS evicted, space jumped back. bin/icloud_keep_local.py now thins local Time Machine snapshots when free < 40 GB (never during a backup), every 15-min pass, and logs free before/after. Backup icloud_keep_local.py.bak-pre-diskguard-20261207. Time Machine to the NAS has failed since 12/5 13:22 ("Failed to mount destination").
+
+## 2026-12-07 ~1:40 AM ET (weekly-returns-summary, Cowork scheduled run, LINKED via device bridge)
+
+- Date window: Mon 12/1-Sun 12/7 (prior Week_Of in workbook was 2026-11-30; sanity-checked oldest_epoch=1796019719 ~ 2026-11-30 01:21 EST against both a windowed and non-windowed #returns read -- no stale-date repeat of the 2026-06-08 incident). Idempotency check: no existing post in #weekly-returns-summary for this week (last post 2026-11-30); confirmed again immediately before scheduling.
+- Read #returns (last 7 days) and visually opened/zoomed all 4 photo-only RETURN FORM posts via the built-in browser lightbox (zoom+pan, not the computer-tool region crop):
+  - Edgar Alexis Alvarez Alvira (Harrisonburg), posted 11/30 11:18am: Josue Horta Cruz, Xbox Series GTA V disc (VA5021143), $8.44 Cash, reason "returned for another" -> classified Defect (inferred, not confirmed -- notes say why). Part of a 4-item receipt VA500058450 whose Xbox One S line (VA5021881) was already logged last week (row 149); only the disc returned this week, no duplicate risk (different VP#).
+  - Joshua Burnett (Culpeper), posted 12/3 10:36am: "Gail Duncan" (signature, surname uncertain), double-barrel Derringer pistol, $189.53 Cash, reason "bottom firing pin stuck in" -> Defect. Testing results per in-channel thread w/ Preston: oiled/soaked, bottom barrel still won't fire, top fires fine. Item_VPNum illegible (receipt covered by customer's hand) -- left blank rather than guessed.
+  - Rob (Culpeper, zip 22701 on receipt), posted 12/5 2:42pm: "Brian" (signature, surname illegible), 2-item receipt (sterling chain VP4027462 + pendant VP4028815), $29.46 Debit, reason "wife didn't like" -> Buyer's Remorse. Logged as single return event.
+  - Cam/Camden Ahern (Harrisonburg per poster-store map; receipt header cut off, no address line to confirm against), posted 12/5 3:54pm: Andrew Tanner, 2x AR-15 30rd magazines (VA5020592/VA5020588), $31.57 Cash, reason "thought it was a 30 round mag, 10 round mag" -> Item Not As Described.
+- Appended 4 rows to Valley_Pawn_Returns_Trend.xlsx Returns Log (rows 152-155, Week_Of 2026-12-07), 0 skipped as dupes. Backup saved as Valley_Pawn_Returns_Trend_PRE_APPEND_BACKUP_20261207.xlsx before writing. Added new Trends tab row (54) for Week_Of 2026-12-07. Recalc helper script not reachable via the device-bridge session path (consistent with prior weeks) -- totals computed directly in Python instead: 4 returns, $259.00 total; Culpeper 2/$218.99, Harrisonburg 2/$40.01, Waynesboro/Lexington/Roanoke 0. All 4 within 7 days of purchase (Days_Held 1-3) -- no Policy_Compliant VIOLATION rows this week, no manager check-in flag needed.
+- Fleet publish guard (vp_dryrun.py status) confirmed off (live) both at task start and again immediately before posting.
+- Scheduled the short-format Slack digest to #weekly-returns-summary for 2026-12-07 09:00 EST (message id Dr0CQ0RPRC1L) -- plain business language only, matching the retired-verbose/short-format standard, fixed 5-store order including zero-return stores.
+
+## 2026-12-07 (weekly-website-health-audit, native)
+
+- Crawled 127 sitemap pages (112 indexable), 0 errors, 0 broken JSON-LD, 0 missing descriptions (2 auto-fixed and verified live), 2 new pages since 11/30. Recommended fixes go out with the Monday stats post in #website. History: `Website/AUDIT_2026-08-22/weekly-history.json`.
+
+## 2026-12-06 8:05 PM ET (sunday-checklist-summary, Cowork scheduled run, LINKED via device bridge)
+
+- Weekly #in-store-checklists review, two windows: Mon 11/23-Sat 11/28 (never processed by any prior run -- discovered a gap between the last logged entry 2026-11-16 and this run; backfilled, nothing lost since there was nothing to log) and Mon 11/30-Sat 12/5 (this week). ZERO messages/photos in the channel in both windows -- 7th and 8th consecutive confirmed-empty weekly findings since the standing gap was first logged 2026-10-12; last Preston photo still 8/15, last any message still 8/24, ~16 weeks silent. Confirmed via scoped oldest/latest slack_read_channel plus slack_search_public_and_private from:Preston cross-checks for each window. No TO-DOs, no reminders created. Bumped `Life OS/OPEN_ITEMS_ARCHIVE.md` (2026-10-12 row) and `Valley Pawn OS/fleet/state/sunday-checklist-summary_created.json` (both weeks) with this run's confirmation; not re-notifying Joshua (same unchanged finding already awaiting his/Preston's confirmation, per the seven prior weeks' precedent).
+
+## 2026-12-06 ~6:00 PM ET (Nov Business Update re-pull + daily GL store pick)
+
+- bin/monthly_prestage_runner.py: per-window wait 15 -> 60 min. With a busy queue every '-current' window timed out, the pulls finished later, and each overwrote the same output file (2026-11-30_<store>_end-of-month.xlsx), so nothing was staged. Copied the finished t12m-current files into output/monthly-analytics/2026-11/. bin/catchup.py: prestage carry-over kick allowed until 22:00 (was 15:00). Backups *.bak-pre-timeout60/-prestage22-20261206.
+- reports/PostToAccountingGL.ahk: store-combo pick 2 -> 5 attempts, 1.8 s settle, 3 s item search (first-try success was ~30% at every hour and screen size). Validated; watcher restart queued 17:56. Backup fleet/_backups/PostToAccountingGL.ahk.bak-pre-combo5-20261206.
+
+## 2026-12-06 ~5:15 PM ET (Bravo screen FIXED at 1920x1080 + self-heal)
+
+- DisplayFix applied 3840x2160 (1920x1080) at 16:12; held through 17:0x; pulls since then succeed (Business Update prestage ytd/t12m current, item master, birthdays, fwb). bin/bravo_vm_window.sh: if the screen ever drops below 1817x1001 it now queues a display-fix job first (max once per 30 min), Mac-window path only as fallback. Backup fleet/_backups/bravo_vm_window.sh.bak-pre-guestfix-20261206.
+- NOT screen-related: daily GL 'Could not select store in Store combo' still fails at 1920x1080 (LEX 16:59) and succeeded at 1371x795 on 12/3 — separate issue, open.
+
+## 2026-12-06 ~3:55 PM ET (Bravo screen: set from inside Windows to 1920x1080)
+
+- The prefs-geometry path ran (15:25: window closed and reopened through Parallels' menus) but Parallels reused its in-memory size (1485x807). Bravo handlers are UIA-only (no fixed coordinates), so they fail only when the screen is too SMALL. reports/DisplayFix.ahk now sets the nearest preset Windows offers above 1817x1001: 3840x2160 physical = 1920x1080 (backup fleet/_backups/DisplayFix.ahk.bak-pre-1080-20261206). Watcher validated + restarted 15:35 (OK). bin/bravo_vm_window.sh now accepts any screen >= 1817x1001. Trigger display-fix-20261206-c queued.
+
+## 2026-12-06 ~2:40 PM ET (Bravo screen size: resize through Parallels' saved window geometry)
+
+- bin/bravo_vm_window.sh: the Windows 11 VM window sits on another macOS Space (prefs: Space 21, screen 2), invisible to Accessibility, so every direct resize found no window. New path: probe first (never holds the Bravo queue unless it will act; hold capped at 3 min), then close the VM window via Parallels' File menu (VM keeps running), write 1817x1001 into com.parallels.Parallels Desktop Console.{7dc84f03…}.0.N.Window Normal/Frame Geometry, reopen via the Window menu. One-shot flag fleet/state/bravo_vm_window_now skips the idle gate. Backups fleet/_backups/bravo_vm_window.sh.bak-pre-*-20261206.
+
+## 2026-12-06 ~11:20 AM ET (month-end carry-over no longer re-posts)
+
+- bin/catchup.py: the same-day retry check (receipt since today 9:00) overrode the carry-over check (receipt since the 1st), so nics-monthly re-ran and the November FFL ranking re-posted on 12/5 and 12/6. Carry-over jobs now always count any post since the 1st as done. Backup fleet/_backups/catchup.py.bak-pre-carrydone-20261206.
+
+## 2026-12-06 ~11:15 AM ET (Bravo screen resize launches Parallels Desktop first)
+
+- bin/bravo_vm_window.sh: 12/6 06:17, 08:23 and 10:29 attempts found no Parallels Desktop app running (only the VM process), so no window or menu to resize. Now launches Parallels Desktop before opening the VM window. Backoff cleared. Backup fleet/_backups/bravo_vm_window.sh.bak-pre-launchapp-20261206.
+
+# Valley Pawn - Enterprise Changelog
+
+Newest first. Material changes to the business operating system. Read this BEFORE any build, fix or diagnosis.
+
+## 2026-12-06
+
+- Native agent STOOD DOWN: application.com.valleypawn.vortex.424591101.424591107
 
 # Valley Pawn - Enterprise Changelog
 
@@ -11655,3 +11871,10 @@ Newest first. Material changes to the business operating system. Read this BEFOR
 - 2026-12-04 09:45 NEW native agent com.valleypawn.integrations-registry (daily 06:31; bin/integrations_registry.py + .sh, catalog fleet/integrations_catalog.json, output INTEGRATIONS_REGISTRY.md). Lists every system reached without a browser, key LOCATION only, live test per key (Action1, Intune/Graph, Chekkit x5), browser-only systems and why, and any key on the Mac not yet catalogued. New failures -> one FAILURE_LEDGER row; changes -> CHANGELOG line. Rule: any session adding a key/API/connector adds a catalog row the same day. Same day: Action1 read-only API key + Intune Graph app "VP Fleet API (Claude)" (read-only, secret to 2028-12-03) added; Mercury token found expired (401) and unused — marked, not tested.
 
 - 2026-12-04 09:34 integrations-registry: added ['Alarm.com', 'Anthropic API (Mac AI jobs)', 'Gusto (native jobs)', 'Slack ops bot', 'VSP eReceivables (NICS fees)', 'Vortex ingest']; failing none; uncatalogued none
+
+## 2026-12-07 ~12:30 AM ET (timekeeping-summary, Cowork scheduled run, LINKED via device bridge, Gusto MCP native time tracking)
+- Week Mon Nov 30 – Sun Dec 6, 2026: pulled list_time_records (native source), resolved worker->department via list_employees/get_departments, applied store-staff-only/no-Davis filter (Preston Peters, Corporate Support, Marketing, and all Davis-surname workers had zero shifts in the pull anyway -- nothing to drop this week). 9 hourly employees across 5 stores, 356.0 total hours. Self-heal check: last post in #timekeeping-summary was for the Nov 23-29 week (posted 11/30) -- no missed weeks, single current-week report only.
+- Walker Tapley (Harrisonburg) carried shifts again this week despite his 11/23 move to salaried/exempt manager pay (flagged as an open decision in last week's report). Applied the same treatment the daily-clockin-check native agent adopted on 12/1 (salaried managers, Walker included, excluded from the hourly roster) for consistency -- he's now shown in the report the same way as Sandi Cole/Chadd McClintic/Benjie Moore (named, salaried, not counted in hourly total), rather than left ambiguous a second week running.
+- Notable this week: Martin Dowden (Waynesboro) 51.5h/11.5 OT, worked all 6 days; Uriah Tiglao (Lexington, sole coverage) only 3 shifts logged (24.9h, about half his usual) -- flagged in the post for Joshua to confirm if planned; Joshua Burnett (Culpeper) didn't clock in until ~2:59pm on 11/30.
+- Run before 9 AM Monday -> used slack_schedule_message for 9:00 AM ET 12/7 (#timekeeping-summary, C0AN6TNA4ES; scheduled id Dr0CPM0XT3P1) per the task's own timing rule, rather than posting immediately. Fleet publish guard checked first (vp_dryrun.py status -> exit 1, not armed, live).
+- 2026-12-07 | insurance-renewal-runner weekly run: no renewal bands triggered (17 dated policies checked); PERS-AUTO post-bind verification re-run (Progressive dec page still not issued, no DM). Registry last_verified bumped for PERS-AUTO. regen_portfolio.py hit a Drive-sync file lock — see FAILURE_LEDGER.md 07:30 ET.

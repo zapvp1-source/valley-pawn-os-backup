@@ -18,7 +18,8 @@ def main():
         name = os.path.basename(sp); lp = os.path.join(LIVE, name)
         if not os.path.exists(lp): res[name] = {"verdict": "no-live-file"}; continue
         L, S = load(lp, keys, vals), load(sp, keys, vals)
-        live_errors = [k for k, v in L.items() if any(x == "" for x in v)]
+        # default: a blank live value = the live pull failed for that cell (jewelry counts). --strict: blanks are real data.
+        live_errors = [] if "--strict" in sys.argv else [k for k, v in L.items() if any(x == "" for x in v)]
         diffs = {"|".join(k): {"live": L.get(k), "shadow": S.get(k)} for k in set(L) | set(S)
                  if k not in live_errors and L.get(k) != S.get(k)}
         verdict = "match" if not diffs else "DIFF"

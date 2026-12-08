@@ -2,6 +2,30 @@
 
 Weekly loop (Tuesdays). Newest week first. Keep 12 weeks in full; roll older weeks into one line each.
 
+## 2026-12-07 (Mon) — week 2 — READ (run a day early; Joshua says the Apple sign-in will not last until Tue 2:41 PM)
+
+Data week Nov 29 – Dec 5, 2026. If the 12/08 scheduled run finds Apple signed out, this week is ALREADY READ: do not add a HUMAN_QUEUE row for it.
+
+| Store | Taps | Views | Calls | Directions | Website | Actions | Category-search share | Wk/wk (taps / views) |
+|---|---|---|---|---|---|---|---|---|
+| Culpeper | 26 | 37 | 8 | 5 | 4 | — | below threshold | 42→26 / 59→37 |
+| Waynesboro | 40 | 49 | 3 | 15 | <3 | — | 45% (18 of 40) | 21→40 / 35→49 |
+| Harrisonburg | 5 | 6 | <3 | <3 | <3 | — | below threshold | 8→5 / 9→6 |
+| Lexington | building | building | — | — | — | — | — | dashboard still "being built" |
+| Roanoke | 26 | 38 | 4 | 13 | 5 | — | 20% (5 of 25) | 20→26 / 30→38 |
+
+Apple YoY: CUL taps about the same, views +19%; WAY taps and views >+100%; HAR about the same; ROA >+100%. Photo interactions: CUL 26, ROA 5. Showcase below threshold everywhere.
+
+- Apple Business Support message sent 12/07 11:17 AM (in-app Send a Message; Apple replies by email to zapvp1@me.com, typically within 5 business days): (1) Lexington Insights stuck on "being built" since 12/03; (2) merge/remove the two duplicate place cards (HAR I56B889A9AE1BB9B4, ROA I9F8A1857E4F231BB), both still In Review.
+- Harrisonburg remains the weakest card (5 taps). Hours fixed 12/03; duplicate still public. Week 3 is the first full week with correct hours.
+- Compare week 1 with care: it was Thanksgiving week.
+
+## 2026-12-07 (Mon) — status check (not a weekly read)
+
+- Joshua signed back in to Apple Business (session had expired again since 12/03).
+- Duplicate pins: Harrisonburg and Roanoke both still "In Review" (submitted 12/03).
+- Lexington Insights still says "Your dashboard is being built" 4 days on (Apple says up to 1 hour). If still building on the 12/08 run, queue an Apple Business support message.
+
 ## 2026-12-03 (Wed) — baseline (week 1) — READ
 
 First live read after Joshua signed back in. Data week Nov 22–28, 2026. Apple shows year-over-year change, not week-over-week; the Wk/wk column carries Apple's YoY figure until week 2 exists.

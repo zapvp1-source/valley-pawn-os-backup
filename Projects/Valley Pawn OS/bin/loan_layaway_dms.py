@@ -148,6 +148,12 @@ def main():
         for uid, code, text in outbox:
             print("\n--- to %s (%s) ---\n%s" % (uid, code, text))
         return 0
+    # 2026-12-07 fleet intake: one send per results date, so a late re-run (window_catchup) can never DM twice.
+    mark_dir = os.path.join(OS_DIR, "fleet", "state", "loan_layaway_dms")
+    mark = os.path.join(mark_dir, "sent_%s" % str(data.get("date"))[:10])
+    if os.path.exists(mark):
+        print("already sent for %s — nothing to do" % str(data.get("date"))[:10])
+        return 0
     sent, failed = 0, []
     for uid, code, text in outbox:
         ok, err = send(uid, text)
@@ -156,6 +162,11 @@ def main():
         else:
             failed.append("%s/%s" % (code, uid))
             print("send failed %s: %s" % (uid, err))
+    if sent:
+        try:
+            os.makedirs(mark_dir, exist_ok=True); open(mark, "w").write(dt.datetime.now().isoformat())
+        except OSError as e:
+            print("could not write sent marker:", e)
     if failed:
         ledger("The weekly loan and layaway DMs went to %d of %d people; these did not go through: %s." % (sent, len(outbox), ", ".join(failed)))
     ok, _ = send(JOSHUA, "✅ Weekly layaway results delivered to all store teams. %d store%s flagged for attention."

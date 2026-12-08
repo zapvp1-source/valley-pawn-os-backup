@@ -1,18 +1,19 @@
-# We Buy Gold — weekly scorecard 2026-11-23 → 2026-11-29
+# We Buy Gold — weekly scorecard 2026-11-30 → 2026-12-06
 
-**Bought (the number that counts):** 124 precious-metal/jewelry buys, $9,492, over 35/35 store-days captured → 3.54 buys and $271 per store-day. Baseline (Sep 1–Oct 6): 3.65 buys and $270 per store-day.
+**Bought (the number that counts):** 72 precious-metal/jewelry buys, $4,272, over 28/35 store-days captured → 2.57 buys and $153 per store-day. Baseline (Sep 1–Oct 6): 3.57 buys and $262 per store-day.
+Coverage: 7 store-days missing from Bravo this week — the nightly backfill re-pulls them; rates above use captured days only.
 
 | Store | Found (sessions) | Acted (text/call/chat) | Gold convos | Buys | $ | Store-days | $/day | Baseline $/day |
 |---|---|---|---|---|---|---|---|---|
-| Culpeper | 2 | 1 | 0 | 44 | $3,720 | 7/7 | $531 | $514 |
-| Waynesboro | 4 | 0 | 1 | 38 | $1,527 | 7/7 | $218 | $290 |
-| Harrisonburg | 3 | 0 | 0 | 11 | $2,534 | 7/7 | $362 | $250 |
-| Lexington | 4 | 0 | 0 | 7 | $350 | 7/7 | $50 | $123 |
-| Roanoke | 10 | 4 | 4 | 24 | $1,361 | 7/7 | $194 | $171 |
-| Hub /sell-gold/ | 0 | 0 | | | | | | |
+| Culpeper | 6 | 3 | 3 | 33 | $1,449 | 7/7 | $207 | $473 |
+| Waynesboro | 4 | 0 | 2 | 14 | $838 | 4/7 | $210 | $361 |
+| Harrisonburg | 9 | 8 | 2 | 13 | $1,263 | 5/7 | $253 | $240 |
+| Lexington | 3 | 0 | 0 | 6 | $414 | 6/7 | $69 | $75 |
+| Roanoke | 8 | 5 | 3 | 6 | $308 | 6/7 | $51 | $151 |
+| Hub /sell-gold/ | 2 | 0 | | | | | | |
 
-**Searched:** 6 Google clicks from 618 impressions on gold/silver/coin/jewelry searches (avg position 19.7). Top: “jewelry store near me” 1/7 @12.7; “pawn shop that buys jewelry” 1/2 @4; “gold n pawn” 1/1 @1; “how much is broken gold jewelry worth” 1/1 @1; “sell coins near me” 1/1 @8
-**Whole site for context:** 50 calls, 20 texts, 10 chats, 8 directions.
+**Searched:** 9 Google clicks from 703 impressions on gold/silver/coin/jewelry searches (avg position 18.5). Top: “jewelry store near me” 1/11 @8.5; “gold bars for sale near me” 1/2 @6.5; “gold n pawn near me” 1/2 @4.5; “where to sell gold near me” 1/2 @1; “sell gold.” 1/1 @4
+**Whole site for context:** 26 calls, 35 texts, 11 chats, 3 directions.
 
-**Rule that fired:** TRAFFIC — 23 sessions landed on the sell-gold pages (rule: ≥50). Next fix comes from the Traffic backlog.
-**Stores below 80% of their own baseline:** Waynesboro, Lexington.
+**Rule that fired:** TRAFFIC — 32 sessions landed on the sell-gold pages (rule: ≥50). Next fix comes from the Traffic backlog.
+**Stores below 80% of their own baseline:** Culpeper, Waynesboro, Roanoke.

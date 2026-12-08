@@ -148,3 +148,23 @@
 - christmas-2026 EMAIL: PASS — #94 scheduled Dec 15 10:00 AM
 - christmas-2026 BANNER: PASS — homepage banner set for Dec 8 to Dec 19
 - christmas-2026 BRIEFS: PASS — social brief present
+
+## 2026-12-06 (native check)
+- black-friday-2026 EMAIL: PASS — #93 sent
+- black-friday-2026 PAGE: PASS — /black-friday/ live
+- black-friday-2026 BRIEFS: PASS — social brief present
+- black-friday-2026 RESULTS: DONE — results file written
+- christmas-2026 EMAIL: PASS — #94 scheduled Dec 15 10:00 AM
+- christmas-2026 BANNER: PASS — homepage banner set for Dec 8 to Dec 19
+- christmas-2026 BRIEFS: PASS — social brief present
+- new-year-2027 EMAIL: SKIP — weekly-chain draft #70, checked after its date
+- new-year-2027 BANNER: PASS — homepage banner set for Dec 27 to Jan 16
+- new-year-2027 BRIEFS: PASS — social brief present
+
+## 2026-12-07 (native check)
+- christmas-2026 EMAIL: PASS — #94 scheduled Dec 15 10:00 AM
+- christmas-2026 BANNER: PASS — homepage banner set for Dec 8 to Dec 19
+- christmas-2026 BRIEFS: FAIL — The social calendar file is missing
+- new-year-2027 EMAIL: SKIP — weekly-chain draft #70, checked after its date
+- new-year-2027 BANNER: PASS — homepage banner set for Dec 27 to Jan 16
+- new-year-2027 BRIEFS: FAIL — The social calendar file is missing

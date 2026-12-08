@@ -114,6 +114,10 @@ GoMain() {
             GoInvBuild(st, false, "C")
         else if (MODE = "stockbuild")
             GoInvBuild(st, true, "C")
+        else if (MODE = "unpdry")
+            GoInvBuild(st, false, "D")
+        else if (MODE = "unpbuild")
+            GoInvBuild(st, true, "D")
         else if (MODE = "invdry")
             GoInvBuildAll(st, false)
         else if (MODE = "invbuild")
@@ -1432,8 +1436,9 @@ GoInvCriteriaValues(label, &out) {
 
 GoInvBuild(st, doSave, which) {
     global DUMP_COUNT
-    name := (which = "A") ? "Claude eBay Sold Today All" : ((which = "C") ? "Claude InStock Detail" : "Claude eBay Listed")
-    layoutWant := (which = "A") ? "Sold inv detail" : ((which = "C") ? "Claude Item Master" : "Inv item detailed")
+    ; which "D" (2026-12-07, one-click packet): "Claude OneClick Unpriced" = Status = UNPRICED on the Claude Item Master layout.
+    name := (which = "A") ? "Claude eBay Sold Today All" : ((which = "C") ? "Claude InStock Detail" : ((which = "D") ? "Claude OneClick Unpriced" : "Claude eBay Listed"))
+    layoutWant := (which = "A") ? "Sold inv detail" : ((which = "C" || which = "D") ? "Claude Item Master" : "Inv item detailed")
     tag := (doSave ? "INVBUILD" : "INVDRY") . which
     out := ""
     outFile := OUT_DIR . "\" . st . "_" . StrLower(tag) . ".txt"
@@ -1513,12 +1518,18 @@ GoInvBuild(st, doSave, which) {
         statusOk := false
         if stc {
             s4 := ";"
-            want := (which = "A") ? ["SOLD"] : ["INVENTORY"]
-            CrPick(stc, want, &s4)
+            want := (which = "A") ? ["SOLD"] : ((which = "D") ? ["UNPRICED"] : ["INVENTORY"])
+            pickedSt := CrPick(stc, want, &s4)
             sv := ""
             try sv := CrAfter("Status", "BravoComboBox").Value
             out .= "status value = '" . sv . "'`r`n"
             statusOk := (which = "A") ? (sv = "ITSSLD") : (sv != "" && sv != "ITSSLD")
+            if (which = "D") {
+                shownSt := ""
+                try shownSt := MerFind(CrAfter("Status", "BravoComboBox"), {ClassName: "TextBlock"}).Name
+                out .= "status picked='" . pickedSt . "' shown='" . shownSt . "'`r`n"
+                statusOk := (pickedSt = "UNPRICED" && shownSt = "UNPRICED" && sv != "")
+            }
         }
         extraOk := false
         if (which = "A") {
@@ -1645,7 +1656,7 @@ GoInvBuild(st, doSave, which) {
                 out .= "StorePickerView not found`r`n"
             ; the Store value is left as Bravo defaults it; the timing run shows whether rows from other stores come back
             extraOk := datesOk && storeOk
-        } else if (which = "C") {
+        } else if (which = "C" || which = "D") {
             extraOk := true   ; 2026-11-27 stockbuild: Status = INVENTORY only, no other criterion
         } else {
             s7 := ";"

@@ -1,0 +1,36 @@
+# Fleet intake — the one place to report a fleet problem
+
+RULE (Joshua, 2026-12-07): fleet fixes happen ONLY in the Claude project "Fleet MGMT Agent".
+Joshua 2026-12-07 (added): this includes ENHANCEMENTS. Any improvement or new idea for the fleet found in another project
+goes here too, as a row with Type = enhancement. Other projects never build fleet changes themselves.
+
+Any other project, session or scheduled run that finds a fleet problem or enhancement does NOT patch or build it. It adds one row here,
+tells Joshua in one plain sentence "That's a fleet item; it's handled in the Fleet MGMT Agent project and I've logged it there",
+and carries on with its own task.
+
+"Fleet" = anything shared by the automations: Valley Pawn OS/bin, Valley Pawn OS/fleet (agents, allow-list, host queue, state),
+Bravo Data Extraction (handlers, watcher, saved Bravo reports), launchd agents, scheduled tasks, the automation browser,
+the Bravo Windows machine, the Mac's disk / iCloud / memory, Vortex's Fleet page.
+Not fleet: a session's own deliverable (a report, a web page, a books entry, an email) and files only that project owns.
+Reading fleet files and logs to answer a question is always fine. If Joshua asks a fleet question in another session,
+answer what can be read, log it here, and point him to Fleet MGMT Agent for the fix.
+
+STABILISE (until the new Mac Studio is in service): no new automations and no redesigns anywhere. Fixes only for a business
+output that is actually missing.
+
+WHO WORKS THIS LIST: the daily scheduled task "Fleet intake + repairs" in the Fleet MGMT Agent project (bound to the Mac Studio)
+reads every OPEN row, fixes problems first, then enhancements (enhancements wait for the new Mac unless they restore a missing output),
+and sets Status to FIXED <date> / IN PROGRESS / NEEDS JOSHUA (and then one line on Life OS/HUMAN_QUEUE.md) / WON'T DO <why>.
+
+IF YOUR SESSION IS NOT LINKED TO THE MAC (cannot write this file): create a Google Doc in Joshua's Drive (jdavis@fcfpawn.com)
+named "FLEET-INTAKE <YYYY-MM-DD> <short topic>" holding the same columns as one row. The daily task copies it here and trashes the doc.
+
+Add rows at the bottom. One row per problem; if it is already listed, add a date to "Seen again" instead of a new row.
+
+| Logged (ET) | Type (problem / enhancement) | From (project / task) | What is wrong or wanted, in plain words | Business output affected | Evidence (file / log) | Seen again | Status |
+|---|---|---|---|---|---|---|---|
+| 2026-12-07 14:20 | problem | Fleet MGMT Agent | Fleet board shows jobs as stopped when they ran fine (books-nightly ran 14:00, disk guard fired 10:34, but board says last run 11/8 and 11/16). Board reads the wrong log, so the red list is not trustworthy. | Fleet page / every report that uses the board | fleet/state/fleet_deck.json vs fleet/state/books_nightly/run.log, CHANGELOG 12/7 11:00 | | OPEN |
+| 2026-12-07 14:20 | problem | Fleet MGMT Agent | Fleet repair agent intermittently cannot open its own files while the Mac re-downloads them (recovered 13:40, will recur until disk pressure ends). | All automatic repairs | ~/Library/Logs/valleypawn/fleet-medic.err.log | | OPEN |
+| 2026-12-07 14:20 | problem | Fleet MGMT Agent | 19 missed weekly/monthly outputs with no automatic re-run: store KPIs (since 11/16), website health audit (since 11/23), content batch, NICS weekly (11/16-11/30), gift card/store credit monthly, staff video chase, comms check, Publer analytics, analytics summary 12/7, loan/layaway manager DMs 12/7, employee canvas 11/16. Make each re-run safe and register it in window_jobs.json, then let window-catchup deliver. | Those reports | fleet/WINDOW_SCORECARD.md | | IN PROGRESS 12/7 14:45 — store KPIs: NO ISSUE, posted every Monday 8:45 by Monday compile (verified in #store-performance); skip now writes a receipt + 4 weeks backfilled. Employee canvas: delivered 11/30 and 12/7. Analytics summary wk ending 12/6: re-run, POSTED 14:44. NICS weekly 12/7 posted; 11/16-11/30 still to verify. Still owed: Nov gift card/store credit (0 of 10 Bravo inputs on disk), content batch 11/30, Publer Friday 12/4, comms drift 12/3 (all stopped on Mac file-lock/disk errors), website health audit (runs, check receipt), staff video chase 12/2, loan/layaway DMs 12/7. |
+| 2026-12-07 14:20 | problem | Fleet MGMT Agent | Jobs that failed their last run: aged/layaway canvases, call week review, CEO week pull, dress code check, FFL guardian, forfeiture winback, jewelry nightly, loan/layaway DMs, supply watch, supply deliveries, weekly analytics summary; eBay monthly markdown not run since Aug. Confirm each against its real output before touching it. | Various | fleet/state/fleet_deck.json attention list 13:24 | | OPEN |
+| 2026-12-07 14:20 | enhancement | Fleet MGMT Agent | 25 tasks write no delivery receipt, so nobody can tell if they worked. Add receipts. | Owed-vs-delivered scorecard | fleet/WINDOW_SCORECARD.md | | OPEN |

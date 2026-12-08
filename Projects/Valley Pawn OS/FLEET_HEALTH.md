@@ -2,6 +2,60 @@
 
 Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). Newest first, last 30 runs kept. DM alerts go to Joshua only when an issue is first detected.
 
+## 2026-12-07 22:30 — ISSUES FOUND
+
+- launchd agent com.valleypawn.loan-layaway-dms last exited with status 1
+- launchd agent com.valleypawn.supply-deliveries last exited with status 1
+- launchd agent com.valleypawn.call-week-review last exited with status 2
+- launchd agent com.valleypawn.fleet-deck last exited with status -15
+- launchd agent com.valleypawn.ceo-week-pull last exited with status 1
+- launchd agent com.valleypawn.supply-watch last exited with status 1
+- launchd agent com.valleypawn.dress-code-check last exited with status 4
+- launchd agent com.valleypawn.layaway-canvas last exited with status 2
+- launchd agent com.valleypawn.weekly-analytics-summary last exited with status 2
+- launchd agent com.valleypawn.aged-canvas last exited with status 2
+- launchd agent com.valleypawn.forfeiture-winback last exited with status 1
+- launchd agent com.valleypawn.taskperms-oneshot is installed but NOT loaded
+
+## 2026-12-07 13:30 — ISSUES FOUND
+
+- launchd agent com.valleypawn.ffl-guardian last exited with status 2
+- launchd agent com.valleypawn.loan-layaway-dms last exited with status 1
+- launchd agent com.valleypawn.supply-deliveries last exited with status 1
+- launchd agent com.valleypawn.call-week-review last exited with status 2
+- launchd agent com.valleypawn.fleet-deck last exited with status -15
+- launchd agent com.valleypawn.ceo-week-pull last exited with status 1
+- launchd agent com.valleypawn.supply-watch last exited with status 1
+- launchd agent com.valleypawn.dress-code-check last exited with status 4
+- launchd agent com.valleypawn.layaway-canvas last exited with status 2
+- launchd agent com.valleypawn.weekly-analytics-summary last exited with status 2
+- launchd agent com.valleypawn.jewelry-nightly last exited with status 1
+- launchd agent com.valleypawn.aged-canvas last exited with status 2
+- launchd agent com.valleypawn.forfeiture-winback last exited with status 1
+- launchd agent com.valleypawn.taskperms-oneshot is installed but NOT loaded
+
+
+## 2026-12-06 22:30 — ISSUES FOUND
+
+- launchd agent com.valleypawn.supply-deliveries last exited with status 1
+- launchd agent com.valleypawn.fleet-deck last exited with status -15
+- launchd agent com.valleypawn.monday-pull last exited with status 1
+- launchd agent com.valleypawn.jewelry-nightly last exited with status 1
+- launchd agent com.valleypawn.taskperms-oneshot is installed but NOT loaded
+
+
+
+## 2026-12-06 13:30 — ISSUES FOUND
+
+- launchd agent com.valleypawn.supply-deliveries last exited with status 1
+- launchd agent com.valleypawn.fleet-deck last exited with status -15
+- launchd agent com.valleypawn.jewelry-nightly last exited with status 1
+- launchd agent com.valleypawn.bravo-vm-window last exited with status 2
+- launchd agent com.valleypawn.taskperms-oneshot is installed but NOT loaded
+
+
+
+
 ## 2026-12-05 22:30 — ISSUES FOUND
 
 - launchd agent com.valleypawn.supply-deliveries last exited with status 1
@@ -10,6 +64,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 - launchd agent com.valleypawn.hiring-autopost last exited with status 1
 - launchd agent com.valleypawn.jewelry-nightly last exited with status 1
 - launchd agent com.valleypawn.bravo-health-watchdog last exited with status 1
+
+
+
+
 
 ## 2026-12-05 13:30 — ISSUES FOUND
 
@@ -35,6 +93,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 - launchd agent com.valleypawn.taskperms-oneshot is installed but NOT loaded
 
 
+
+
+
+
 ## 2026-12-04 22:30 — ISSUES FOUND
 
 - launchd agent com.valleypawn.browser-host last exited with status -15
@@ -51,6 +113,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 - launchd agent com.valleypawn.comms-drift-monthly last exited with status 1
 - launchd agent com.valleypawn.supply-approvals last exited with status 1
 - launchd agent com.valleypawn.taskperms-oneshot is installed but NOT loaded
+
+
+
+
 
 
 
@@ -79,6 +145,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 
 
 
+
+
+
+
 ## 2026-12-03 22:30 — ISSUES FOUND
 
 - launchd agent com.valleypawn.gift-credit last exited with status 1
@@ -101,6 +171,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 - launchd agent com.valleypawn.comms-drift-monthly last exited with status 1
 - launchd agent com.valleypawn.supply-approvals last exited with status 1
 - launchd agent com.valleypawn.taskperms-oneshot is installed but NOT loaded
+
+
+
+
 
 
 
@@ -137,6 +211,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 
 
 
+
+
+
+
 ## 2026-12-02 22:30 — ISSUES FOUND
 
 - launchd agent com.valleypawn.gift-credit last exited with status 1
@@ -159,6 +237,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 - launchd agent com.valleypawn.cloudcover-check last exited with status 4
 - launchd agent com.valleypawn.supply-approvals last exited with status 1
 - launchd agent com.valleypawn.taskperms-oneshot is installed but NOT loaded
+
+
+
+
 
 
 
@@ -196,6 +278,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 
 
 
+
+
+
+
 ## 2026-12-01 22:30 — ISSUES FOUND
 
 - launchd agent com.valleypawn.supply-deliveries last exited with status 1
@@ -217,6 +303,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 - launchd agent com.valleypawn.supply-approvals last exited with status 1
 - launchd agent com.valleypawn.items-to-price last exited with status 1
 - launchd agent com.valleypawn.taskperms-oneshot is installed but NOT loaded
+
+
+
+
 
 
 
@@ -260,6 +350,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 
 
 
+
+
+
+
 ## 2026-11-30 22:30 — ISSUES FOUND
 
 - launchd agent com.valleypawn.supply-deliveries last exited with status 1
@@ -273,6 +367,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 - launchd agent com.valleypawn.cloudcover-check last exited with status 4
 - launchd agent com.valleypawn.supply-approvals last exited with status 1
 - launchd agent com.valleypawn.taskperms-oneshot is installed but NOT loaded
+
+
+
+
 
 
 
@@ -305,6 +403,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 
 
 
+
+
+
+
 ## 2026-11-29 22:30 — ISSUES FOUND
 
 - launchd agent com.valleypawn.supply-deliveries last exited with status 1
@@ -313,6 +415,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 - launchd agent com.valleypawn.cloudcover-check last exited with status 1
 - launchd agent com.valleypawn.supply-approvals last exited with status 1
 - launchd agent com.valleypawn.taskperms-oneshot is installed but NOT loaded
+
+
+
+
 
 
 
@@ -349,6 +455,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 
 
 
+
+
+
+
 ## 2026-11-28 22:30 — ISSUES FOUND
 
 - launchd agent com.valleypawn.supply-deliveries last exited with status 1
@@ -357,6 +467,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 - launchd agent com.valleypawn.cloudcover-check last exited with status 1
 - launchd agent com.valleypawn.supply-approvals last exited with status 1
 - launchd agent com.valleypawn.taskperms-oneshot is installed but NOT loaded
+
+
+
+
 
 
 
@@ -397,6 +511,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 
 
 
+
+
+
+
 ## 2026-11-27 22:30 — ISSUES FOUND
 
 - launchd agent com.valleypawn.supply-deliveries last exited with status 1
@@ -409,6 +527,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 - launchd agent com.valleypawn.cloudcover-check last exited with status 1
 - launchd agent com.valleypawn.supply-approvals last exited with status 1
 - launchd agent com.valleypawn.taskperms-oneshot is installed but NOT loaded
+
+
+
+
 
 
 
@@ -456,6 +578,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 
 
 
+
+
+
+
 ## 2026-11-26 22:30 — ISSUES FOUND
 
 - launchd agent com.valleypawn.supply-deliveries last exited with status 1
@@ -465,6 +591,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 - launchd agent com.valleypawn.cloudcover-check last exited with status 4
 - launchd agent com.valleypawn.supply-approvals last exited with status 1
 - launchd agent com.valleypawn.taskperms-oneshot is installed but NOT loaded
+
+
+
+
 
 
 
@@ -513,6 +643,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 
 
 
+
+
+
+
 ## 2026-11-25 22:30 — ISSUES FOUND
 
 - launchd agent com.valleypawn.supply-deliveries last exited with status 1
@@ -522,6 +656,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 - launchd agent com.valleypawn.cloudcover-check last exited with status 1
 - launchd agent com.valleypawn.supply-approvals last exited with status 1
 - launchd agent com.valleypawn.taskperms-oneshot is installed but NOT loaded
+
+
+
+
 
 
 
@@ -574,6 +712,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 
 
 
+
+
+
+
 ## 2026-11-24 22:30 — ISSUES FOUND
 
 - launchd agent com.valleypawn.supply-deliveries last exited with status 1
@@ -583,6 +725,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 - launchd agent com.valleypawn.cloudcover-check last exited with status 3
 - launchd agent com.valleypawn.supply-approvals last exited with status 1
 - launchd agent com.valleypawn.taskperms-oneshot is installed but NOT loaded
+
+
+
+
 
 
 
@@ -640,6 +786,10 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 
 
 
+
+
+
+
 ## 2026-11-23 22:30 — ISSUES FOUND
 
 - launchd agent com.valleypawn.supply-deliveries last exited with status 1
@@ -672,148 +822,14 @@ Written by `bin/fleet_health_sentinel.py` (native launchd, no Claude usage). New
 
 
 
+
+
+
+
 ## 2026-11-23 13:30 — ISSUES FOUND
 
 - launchd agent com.valleypawn.fleet-deck last exited with status -15
 - launchd agent com.valleypawn.nics-weekly-mtd last exited with status 1
-- launchd agent com.valleypawn.taskperms-oneshot is installed but NOT loaded
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## 2026-11-22 22:30 — ISSUES FOUND
-
-- launchd agent com.valleypawn.fleet-deck last exited with status -15
-- launchd agent com.valleypawn.ceo-week-pull last exited with status 3
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## 2026-11-22 13:30 — ISSUES FOUND
-
-- launchd agent com.valleypawn.fleet-deck last exited with status -15
-- launchd agent com.valleypawn.nics-weekly-mtd last exited with status 1
-- launchd agent com.valleypawn.browser-sessions last exited with status 1
-- launchd agent com.valleypawn.gun-audit-monthly last exited with status 2
-- launchd agent com.valleypawn.employee-canvas last exited with status 1
-- launchd agent com.valleypawn.taskperms-oneshot is installed but NOT loaded
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## 2026-11-21 22:30 — ISSUES FOUND
-
-- launchd agent com.valleypawn.fleet-deck last exited with status -15
-- launchd agent com.valleypawn.nics-weekly-mtd last exited with status 1
-- launchd agent com.valleypawn.gun-audit-monthly last exited with status 2
-- launchd agent com.valleypawn.employee-canvas last exited with status 1
-- launchd agent com.valleypawn.taskperms-oneshot is installed but NOT loaded
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## 2026-11-21 13:30 — ISSUES FOUND
-
-- launchd agent com.valleypawn.supply-deliveries last exited with status 1
-- launchd agent com.valleypawn.fleet-deck last exited with status -15
-- launchd agent com.valleypawn.nics-weekly-mtd last exited with status 1
-- launchd agent com.valleypawn.review-reply last exited with status 3
-- launchd agent com.valleypawn.gun-audit-monthly last exited with status 2
-- launchd agent com.valleypawn.employee-canvas last exited with status 1
 - launchd agent com.valleypawn.taskperms-oneshot is installed but NOT loaded
 
 

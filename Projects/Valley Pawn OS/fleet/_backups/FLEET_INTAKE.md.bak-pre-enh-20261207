@@ -1,0 +1,21 @@
+# Fleet intake — the one place to report a fleet problem
+
+RULE (Joshua, 2026-12-07): fleet fixes happen ONLY in the Claude project "Fleet MGMT Agent".
+Any other project, session or scheduled run that finds a fleet problem does NOT patch it. It adds one row here,
+tells Joshua in one plain sentence "That's a fleet item; it's handled in the Fleet MGMT Agent project and I've logged it there",
+and carries on with its own task.
+
+"Fleet" = anything shared by the automations: Valley Pawn OS/bin, Valley Pawn OS/fleet (agents, allow-list, host queue, state),
+Bravo Data Extraction (handlers, watcher, saved Bravo reports), launchd agents, scheduled tasks, the automation browser,
+the Bravo Windows machine, the Mac's disk / iCloud / memory, Vortex's Fleet page.
+Not fleet: a session's own deliverable (a report, a web page, a books entry, an email) and files only that project owns.
+Reading fleet files and logs to answer a question is always fine. If Joshua asks a fleet question in another session,
+answer what can be read, log it here, and point him to Fleet MGMT Agent for the fix.
+
+STABILISE (until the new Mac Studio is in service): no new automations and no redesigns anywhere. Fixes only for a business
+output that is actually missing.
+
+Add rows at the bottom. One row per problem; if it is already listed, add a date to "Seen again" instead of a new row.
+
+| Logged (ET) | From (project / task) | What is wrong, in plain words | Business output affected | Evidence (file / log) | Seen again | Status |
+|---|---|---|---|---|---|---|
