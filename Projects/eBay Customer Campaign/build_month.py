@@ -367,6 +367,11 @@ def main():
         sys.exit(f"FAIL: only {len(featured)} eligible live items — shop feed looks empty; rerun after the nightly shop refresh")
 
     email_date = nth_weekday(y, m, 1, 1)   # 1st Tuesday
+    # 2026-12-08: when the 1st Tuesday IS the 1st of the month it lands the same morning as the native
+    # monthly Gold & Silver email (com.valleypawn.gold-silver-monthly, day 1 09:00) -- two full-list sends
+    # an hour apart to the same ~11,500 people (12/1/2026: 14 unsubscribes, 4 complaints). Use the 2nd Tuesday then.
+    if email_date.day == 1:
+        email_date = nth_weekday(y, m, 1, 2)   # 2nd Tuesday
     push_date = nth_weekday(y, m, 4, 2)    # 2nd Friday
     sms_date = nth_weekday(y, m, 3, 3)     # 3rd Thursday
 

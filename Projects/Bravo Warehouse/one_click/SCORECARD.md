@@ -1,10 +1,11 @@
 # One-click packet — shadow scorecard
 
-Updated 2026-12-08 01:12. Pass bar: 14 consecutive matching days incl. 2 Mondays, plus a month-end (Dec 31/Jan 1) where month-end affects the workflow.
+Updated 2026-12-09 10:43. Pass bar: 14 consecutive matching days incl. 2 Mondays, plus a month-end (Dec 31/Jan 1) where month-end affects the workflow.
 
 | Workflow | Days compared | Current streak | Mondays in streak | Month-end in streak | Last DIFF | Status |
 |---|---|---|---|---|---|---|
-| jewelry-case-counts | 2 | 2 | 0 | not needed | - | testing |
+| items-to-price | 2 | 2 | 0 | not needed | - | testing |
+| jewelry-case-counts | 4 | 4 | 1 | not needed | - | testing |
 
 Counting starts on the first day after each workflow's rules were fixed.
 

@@ -508,3 +508,25 @@ Note: Projects folder not connected at session start; access re-granted. vp_soci
 - Channel rules: GBP posts have no hashtags, no phone numbers, no emojis. FB posts have no hashtags. No banned terms.
 - Posts edited: 0. Unverifiable: none. Published-wrong: none.
 - Note: Projects folder not connected at start; access re-granted. publer_config.json and publer_accounts.json were cloud-evicted (Errno 35); hydrated by staging, then publer_upcoming.py ran clean.
+
+## 2026-12-08 (run 07:40 ET) — window to 2026-12-09 19:40 ET
+- Posts checked: 46 (publer_upcoming.py --hours 36). Product, MobilePawn app, evergreen history/landmark posts skipped per rules.
+- Claims verified:
+  - Roanoke + GBP_Roanoke (12/9 14:30): City of Roanoke Christmas Parade Fri Dec 11, 6:30 PM, Jefferson St at Elm → Campbell → Williamson Rd, rain or shine; Dickens of a Christmas 44th year, 6–10 PM that night. VERIFIED — https://www.downtownroanoke.org/events/signature-events/dickens-of-a-christmas (2026 page; Night 2 = Dec 11) + https://www.wdbj7.com/2026/12/02/dickens-christmas-returns-roanoke-friday/
+  - Lexington + GBP_Lexington (12/9 14:30): Hull's Drive-In season ~late March–October, quiet now. VERIFIED — https://www.hullsdrivein.com/ ("currently closed until March 2027"); 319 spaces, since 1950, one of two nonprofit drive-ins — https://en.wikipedia.org/wiki/Hull%27s_Drive_In
+  - Culpeper + GBP_Culpeper (12/8 13:30): "this week" = Battle of Great Bridge, Dec 9, 1775. VERIFIED — https://www.battlefields.org/learn/maps/great-bridge-december-9-1775
+  - Brand/BrandIG/BrandTwitter (12/9 14:00, Wednesday): Harrisonburg "open today until 6". VERIFIED against standing hours Mon–Fri 10–6.
+- Posts edited: 0.
+- Unverifiable: none.
+
+## 2026-12-09 (Wed) 07:40 ET — daily fact-check (window: next 36 h, to 12/10 19:40 ET)
+- Posts checked: 36 (publer_upcoming.py --hours 36). Product/price, hiring (Lexington FB + GBP) and evergreen history/landmark posts skipped per rules. Note: Projects folder not connected at start; access re-granted.
+- Claims verified:
+  - Roanoke FB 6b170da7 + GBP_Roanoke 6b170db0 (12/9 14:30): City of Roanoke Christmas Parade Fri Dec 11, 6:30 PM, Jefferson St → Campbell Ave → Williamson Rd, rain or shine; Dickens of a Christmas 44th year, 6–10 PM that night. RE-VERIFIED today, no postponement notice — https://www.downtownroanoke.org/events/signature-events/dickens-of-a-christmas
+  - Lexington FB 6b170d51 + GBP_Lexington 6b170d5a (12/9 14:30): Hull's Drive-In season late March–October, lot quiet now. VERIFIED — https://www.hullsdrivein.com/ ("currently closed until March 2027").
+  - Brand 6b170c0d / BrandIG 6b170c15 / BrandTwitter 6b170c1e (12/9 14:00, Wednesday): Harrisonburg "open today until 6". VERIFIED against standing hours Mon–Fri 10–6.
+  - Harrisonburg FB 6b170d2f (12/10 13:30): "Thursday morning" — 12/10/2026 is a Thursday. VERIFIED.
+  - Roanoke FB 6b170ddc + GBP_Roanoke 6b170de4 (12/10): Grandin Theatre "still a nonprofit cinema" — currently operating with a live shows calendar. VERIFIED — https://www.grandintheatre.com/shows
+  - Store hours in GBP_Culpeper 6b170b38, GBP_Waynesboro 6b170b63, GBP_Roanoke 6b170bbd match canonical hours (Mon-Fri 10-6, Sat 10-5, closed Sun).
+- Channel rules: no hashtags on FB/GBP posts checked; GBP posts ≤1 emoji, no phone numbers; X post under 260 chars. No banned terms.
+- Posts edited: 0. Unverifiable: none. Published-wrong: none.

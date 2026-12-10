@@ -159,6 +159,9 @@ def main():
             # an older missed window is superseded once a newer one is due, never re-run over newer data.
             if status == "owed" and job and job.get("latest_window_only") and any(due < d2 <= NOW for d2, _ in dues):
                 status = "superseded (newer window)"
+            # 2026-12-08: max_age_days = a missed window older than this is not worth sending late (its data has gone stale).
+            if status == "owed" and job and job.get("max_age_days") is not None and NOW - due > dt.timedelta(days=float(job["max_age_days"])):
+                status = "owed (too old to re-send)"
             key = "%s|%s" % (task, due.date().isoformat())
             if status == "owed" and job and (task in safe or job.get("rerun_ok")) and st["attempts"].get(key, "") != NOW.date().isoformat():
                 cmd = fill(job["cmd"], due, kind)

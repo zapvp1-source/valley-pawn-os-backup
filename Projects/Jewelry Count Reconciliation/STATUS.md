@@ -3349,3 +3349,77 @@ Jewelry Count — Monday 12/7 (expected = system on-hand, counted = PM count she
 | WAY | Necklaces | 79 | 79 | 0 |
 | **WAY Total** | | **636** | **636** | **0** |
 
+
+## RUN RECORD — 2026-12-08 (Tuesday) — native jewelry-onhand-nightly-pull
+
+Open: CUL HAR LEX ROA WAY. Bravo freeze-window CSVs: all open stores. Sheets: CUL ok (Sandi-Cole, 18:26); HAR ok (Walker-Tapley, 18:06); LEX ok (Uriah, 18:18); ROA ok (Benjie-Moore, 18:34); WAY ok (Martin-D, 18:33).
+
+Jewelry Count — Tuesday 12/8 (expected = system on-hand, counted = PM count sheet)
+
+| Store | Category | Expected | Counted | Variance |
+|---|---|---|---|---|
+| CUL | Rings | 705 | 705 | 0 |
+| CUL | Bracelets | 132 | 132 | 0 |
+| CUL | Earrings | 177 | 177 | 0 |
+| CUL | Pendants | 237 | 238 | +1 |
+| CUL | Necklaces | 159 | 158 | -1 |
+| **CUL Total** | | **1410** | **1410** | **0** |
+| HAR | Rings | 416 | 416 | 0 |
+| HAR | Bracelets | 46 | 46 | 0 |
+| HAR | Earrings | 55 | 55 | 0 |
+| HAR | Pendants | 96 | 96 | 0 |
+| HAR | Necklaces | 119 | 119 | 0 |
+| **HAR Total** | | **732** | **732** | **0** |
+| LEX | Rings | 312 | 312 | 0 |
+| LEX | Bracelets | 36 | 36 | 0 |
+| LEX | Earrings | 44 | 44 | 0 |
+| LEX | Pendants | 49 | 49 | 0 |
+| LEX | Necklaces | 40 | 40 | 0 |
+| **LEX Total** | | **481** | **481** | **0** |
+| ROA | Rings | 615 | 615 | 0 |
+| ROA | Bracelets | 141 | 141 | 0 |
+| ROA | Earrings | 79 | 78 | -1 |
+| ROA | Pendants | 178 | 178 | 0 |
+| ROA | Necklaces | 158 | 158 | 0 |
+| **ROA Total** | | **1171** | **1170** | **-1** |
+| WAY | Rings | 377 | 377 | 0 |
+| WAY | Bracelets | 50 | 50 | 0 |
+| WAY | Earrings | 60 | 60 | 0 |
+| WAY | Pendants | 70 | 70 | 0 |
+| WAY | Necklaces | 80 | 80 | 0 |
+| **WAY Total** | | **637** | **637** | **0** |
+
+
+## RUN RECORD — 2026-12-09 (Wednesday) — native jewelry-onhand-nightly-pull
+
+Open: CUL HAR ROA WAY. Bravo freeze-window CSVs: all open stores. Sheets: CUL ok (Sandi-Cole, 18:22); HAR ok (Camden-Ahern, 18:33); ROA ok (Joey-Epperly, 18:20); WAY ok (Martin-D, 18:22).
+
+Jewelry Count — Wednesday 12/9 (expected = system on-hand, counted = PM count sheet)
+
+| Store | Category | Expected | Counted | Variance |
+|---|---|---|---|---|
+| CUL | Rings | 711 | 711 | 0 |
+| CUL | Bracelets | 133 | 133 | 0 |
+| CUL | Earrings | 177 | 177 | 0 |
+| CUL | Pendants | 238 | 239 | +1 |
+| CUL | Necklaces | 160 | 158 | -2 |
+| **CUL Total** | | **1419** | **1418** | **-1** |
+| HAR | Rings | 415 | 417 | +2 |
+| HAR | Bracelets | 46 | 46 | 0 |
+| HAR | Earrings | 55 | 55 | 0 |
+| HAR | Pendants | 96 | 96 | 0 |
+| HAR | Necklaces | 120 | 119 | -1 |
+| **HAR Total** | | **732** | **733** | **+1** |
+| ROA | Rings | 615 | 616 | +1 |
+| ROA | Bracelets | 141 | 141 | 0 |
+| ROA | Earrings | 79 | 78 | -1 |
+| ROA | Pendants | 178 | 178 | 0 |
+| ROA | Necklaces | 158 | 158 | 0 |
+| **ROA Total** | | **1171** | **1171** | **0** |
+| WAY | Rings | 373 | 373 | 0 |
+| WAY | Bracelets | 50 | 50 | 0 |
+| WAY | Earrings | 60 | 60 | 0 |
+| WAY | Pendants | 70 | 70 | 0 |
+| WAY | Necklaces | 80 | 80 | 0 |
+| **WAY Total** | | **633** | **633** | **0** |
+

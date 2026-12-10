@@ -21,6 +21,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 
 AGENT = "weekly-loan-layaway-manager-dms"
 OS_DIR = os.environ.get("VP_OS_DIR") or os.path.expanduser("~/Documents/Claude/Projects/Valley Pawn OS")
@@ -87,8 +88,16 @@ def send(user, text):
 
 def main():
     render = "--render" in sys.argv
+    # 2026-12-08 fleet intake: the 12/7 send died on an iCloud file lock (Errno 11) on this read; retry before giving up.
+    data, err = None, None
+    for i in range(6):
+        try:
+            data = json.load(open(RESULTS)); break
+        except (OSError, ValueError) as e:
+            err = e; time.sleep(20)
     try:
-        data = json.load(open(RESULTS))
+        if data is None:
+            raise err
     except (OSError, ValueError) as e:
         print("results file unreadable:", e)
         if not render:
@@ -121,7 +130,7 @@ def main():
         if not s:
             continue
         block, actions = store_block(name, s)
-        text = "Good morning! Here's your store's weekly layaway snapshot for %s:\n\n%s" % (when, block)
+        text = "%s Here's your store's weekly layaway snapshot for %s:\n\n%s" % ("Good morning!" if dt.datetime.now().hour < 12 else "Good afternoon!", when, block)
         if actions:
             text += "\n\n⚠️ *Action needed:* " + " ".join(actions)
         text += "\n\nHave a great week!"

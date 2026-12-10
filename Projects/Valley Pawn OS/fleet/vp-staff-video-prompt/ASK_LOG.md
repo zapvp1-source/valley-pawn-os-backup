@@ -14,3 +14,4 @@ Rotation history and skip audit. One row per week. Dates are ask-post dates (usu
 | 2026-11-17 | "Quick tour of what's new on the jewelry counter this week." | 2026-11-18 2 PM | — | — | native post; 8-week rotation pick (jewelry counter) |
 | 2026-11-24 | "Show us the best deal on your counter right now. Phone video, hold it upright, 20 seconds." | 2026-11-25 2 PM | — | — | native post; 8-week rotation pick (best deal on your counter) |
 | 2026-12-01 | "Show us something that came in that you had to look up." | 2026-12-02 2 PM | — | — | native post; 8-week rotation pick (had to look up) |
+| 2026-12-08 | "What's the one item on your floor right now you'd take home yourself? Show it to us and tell us why." | 2026-12-09 2 PM | — | — | native post; 8-week rotation pick (take home yourself) |

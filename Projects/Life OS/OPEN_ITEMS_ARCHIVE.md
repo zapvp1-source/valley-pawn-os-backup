@@ -1346,3 +1346,8 @@ Patsy Pernia (JM Partners) sent two firm Bald Rock quotes 10/12 9:33pm (thread 1
 ## Archived 2026-11-30 by open_items_groom
 
 | 2026-11-23 | 1 — Valley Pawn (HR / Policy) | **December 2026 Policy Update packet PREPARED and wired in** (policy_bundles/manifests/2026-12.json -> out/2026-12_Policy_Update.pdf, 12 pages). Handbook v2026.9 + P&P v2026.10 rev2 + ack HR-2026-04 Rev3 are DRAFTS; CEO 11/21 ruling applied to Preston's points 2-4. Policy Day Tue 12/1, sign by 12/10. | OPEN - awaiting Joshua | 11/26 preview built from manifests/2026-12.json; Joshua decides Preston's point 1 (verification name + DOB only vs name + DOB + phone) and approves; then manuals become FINAL and the packet goes to Gusto. Academy L6-09 + lesson fixes before 12/1. |
+
+
+## Archived 2026-12-08 by open_items_groom
+
+| 2026-12-01 | 2 — Real Estate (Insurance, Hardinberry) | **insurance-inbox-watch run: 148 Hardinberry DP-3 rewrite bind submitted to Underwriting.** Joshua reversed his own 11/28 hold 11/30 3:52pm ET, telling Steadily to bind the $300K liability / $10,000-$10,000 deductible single-family rewrite at $1,631.00/yr effective 1/9/2027. Steadily (Jason Mulkey) confirmed 12/1 12:01am ET the request is with Underwriting and an invoice will follow once they respond, expected 12/1 morning. Woods Walk liability change remains on hold, unchanged. | OPEN — awaiting underwriting approval + invoice | Watch for Steadily's invoice and bound declarations page; pay/confirm once it arrives. If underwriting declines or nothing arrives, the $977/yr old walls-in-condo renewal auto-binds 1/9/2027 by default. |

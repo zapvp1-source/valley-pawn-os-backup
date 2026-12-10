@@ -1,6 +1,6 @@
 # Bravo warehouse coverage
 
-Built 2026-12-07 09:31. Regenerated on every build.
+Built 2026-12-09 09:29. Regenerated on every build.
 
 | Dataset | Store | Files | First day | Last day | Rows | Partial files |
 |---|---|---|---|---|---|---|
@@ -9,47 +9,47 @@ Built 2026-12-07 09:31. Regenerated on every build.
 | buy_items | LEX | 24 | 2024-05-14 | 2026-04-30 | 3384 | 0 |
 | buy_items | ROA | 23 | 2024-05-14 | 2026-04-30 | 3904 | 0 |
 | buy_items | WAY | 24 | 2024-05-14 | 2026-04-30 | 4678 | 0 |
-| eom | CUL | 127 | 2024-07-01 | 2026-12-06 | 114 | 13 |
-| eom | HAR | 127 | 2024-07-01 | 2026-12-06 | 115 | 12 |
-| eom | LEX | 123 | 2024-07-01 | 2026-12-06 | 114 | 9 |
-| eom | ROA | 124 | 2024-07-01 | 2026-12-06 | 115 | 9 |
-| eom | WAY | 125 | 2024-07-01 | 2026-12-06 | 116 | 9 |
-| intake_items | CUL | 126 | 2026-06-17 | 2026-12-06 | 2682 | 0 |
-| intake_items | HAR | 118 | 2026-06-29 | 2026-12-06 | 1300 | 0 |
-| intake_items | LEX | 120 | 2026-06-29 | 2026-12-06 | 858 | 0 |
-| intake_items | ROA | 120 | 2026-06-29 | 2026-12-06 | 1741 | 0 |
-| intake_items | WAY | 119 | 2026-06-11 | 2026-12-06 | 1735 | 0 |
-| inventory_snapshot | CUL | 11 | 2026-11-24 | 2026-12-05 | 31797 | 0 |
-| inventory_snapshot | HAR | 13 | 2026-11-24 | 2026-12-06 | 27414 | 0 |
-| inventory_snapshot | LEX | 13 | 2026-11-24 | 2026-12-06 | 21952 | 0 |
-| inventory_snapshot | ROA | 12 | 2026-11-24 | 2026-12-06 | 26273 | 0 |
-| inventory_snapshot | WAY | 10 | 2026-11-24 | 2026-12-05 | 34875 | 0 |
-| item_master | CUL | 16 | 2025-08-01 | 2026-11-26 | 16786 | 0 |
-| item_master | HAR | 16 | 2025-08-01 | 2026-11-26 | 11061 | 0 |
-| item_master | LEX | 16 | 2025-08-01 | 2026-11-26 | 8076 | 0 |
-| item_master | ROA | 16 | 2025-08-01 | 2026-11-26 | 11363 | 0 |
-| item_master | WAY | 16 | 2025-08-01 | 2026-11-26 | 14199 | 0 |
-| item_sales | CUL | 114 | 2025-05-17 | 2026-12-06 | 8871 | 0 |
-| item_sales | HAR | 115 | 2025-05-17 | 2026-12-06 | 6260 | 0 |
-| item_sales | LEX | 113 | 2025-05-17 | 2026-12-06 | 1700 | 0 |
-| item_sales | ROA | 113 | 2025-05-17 | 2026-12-06 | 5741 | 0 |
-| item_sales | WAY | 113 | 2025-05-17 | 2026-12-06 | 7156 | 0 |
-| layaway_snapshot | CUL | 16 | 2026-11-21 | 2026-12-06 | 1839 | 0 |
-| layaway_snapshot | HAR | 17 | 2026-10-21 | 2026-12-06 | 1488 | 0 |
-| layaway_snapshot | LEX | 16 | 2026-11-21 | 2026-12-06 | 666 | 0 |
-| layaway_snapshot | ROA | 16 | 2026-11-21 | 2026-12-06 | 984 | 0 |
-| layaway_snapshot | WAY | 16 | 2026-11-21 | 2026-12-06 | 873 | 0 |
+| eom | CUL | 131 | 2024-07-01 | 2026-12-08 | 118 | 13 |
+| eom | HAR | 131 | 2024-07-01 | 2026-12-08 | 119 | 12 |
+| eom | LEX | 127 | 2024-07-01 | 2026-12-08 | 118 | 9 |
+| eom | ROA | 128 | 2024-07-01 | 2026-12-08 | 119 | 9 |
+| eom | WAY | 129 | 2024-07-01 | 2026-12-08 | 120 | 9 |
+| intake_items | CUL | 128 | 2026-06-17 | 2026-12-08 | 2753 | 0 |
+| intake_items | HAR | 120 | 2026-06-29 | 2026-12-08 | 1339 | 0 |
+| intake_items | LEX | 122 | 2026-06-29 | 2026-12-08 | 875 | 0 |
+| intake_items | ROA | 122 | 2026-06-29 | 2026-12-08 | 1766 | 0 |
+| intake_items | WAY | 121 | 2026-06-11 | 2026-12-08 | 1772 | 0 |
+| inventory_snapshot | CUL | 13 | 2026-11-24 | 2026-12-08 | 37695 | 0 |
+| inventory_snapshot | HAR | 15 | 2026-11-24 | 2026-12-08 | 31620 | 0 |
+| inventory_snapshot | LEX | 15 | 2026-11-24 | 2026-12-08 | 25358 | 0 |
+| inventory_snapshot | ROA | 14 | 2026-11-24 | 2026-12-08 | 30792 | 0 |
+| inventory_snapshot | WAY | 12 | 2026-11-24 | 2026-12-08 | 41951 | 0 |
+| item_master | CUL | 18 | 2025-06-01 | 2026-11-26 | 17908 | 0 |
+| item_master | HAR | 18 | 2025-06-01 | 2026-11-26 | 11852 | 0 |
+| item_master | LEX | 18 | 2025-06-01 | 2026-11-26 | 8620 | 0 |
+| item_master | ROA | 18 | 2025-06-01 | 2026-11-26 | 12272 | 0 |
+| item_master | WAY | 18 | 2025-06-01 | 2026-11-26 | 15062 | 0 |
+| item_sales | CUL | 116 | 2025-05-17 | 2026-12-08 | 8900 | 0 |
+| item_sales | HAR | 117 | 2025-05-17 | 2026-12-08 | 6282 | 0 |
+| item_sales | LEX | 115 | 2025-05-17 | 2026-12-08 | 4365 | 0 |
+| item_sales | ROA | 115 | 2025-05-17 | 2026-12-08 | 5771 | 0 |
+| item_sales | WAY | 115 | 2025-05-17 | 2026-12-08 | 7191 | 0 |
+| layaway_snapshot | CUL | 18 | 2026-11-21 | 2026-12-08 | 2065 | 0 |
+| layaway_snapshot | HAR | 19 | 2026-10-21 | 2026-12-08 | 1681 | 0 |
+| layaway_snapshot | LEX | 18 | 2026-11-21 | 2026-12-08 | 752 | 0 |
+| layaway_snapshot | ROA | 18 | 2026-11-21 | 2026-12-08 | 1094 | 0 |
+| layaway_snapshot | WAY | 18 | 2026-11-21 | 2026-12-08 | 1001 | 0 |
 | loan_items:loan-portfolio-2026 | CUL | 5 | 2025-05-21 | 2026-07-15 | 900 | 0 |
 | loan_items:loan-portfolio-2026 | HAR | 3 | 2025-05-21 | 2026-05-20 | 443 | 0 |
 | loan_items:loan-portfolio-2026 | LEX | 3 | 2025-05-21 | 2025-08-20 | 823 | 0 |
 | loan_items:loan-portfolio-2026 | ROA | 3 | 2025-05-21 | 2026-05-20 | 1447 | 0 |
 | loan_items:loan-portfolio-2026 | WAY | 2 | 2025-05-21 | 2026-05-20 | 325 | 0 |
-| loan_items:loan-reminders | CUL | 17 | 2026-11-20 | 2026-12-06 | 29230 | 0 |
-| loan_items:loan-reminders | HAR | 16 | 2026-11-20 | 2026-12-06 | 18554 | 0 |
-| loan_items:loan-reminders | LEX | 16 | 2026-11-21 | 2026-12-06 | 11960 | 0 |
-| loan_items:loan-reminders | ROA | 16 | 2026-11-21 | 2026-12-06 | 27337 | 0 |
-| loan_items:loan-reminders | WAY | 16 | 2026-11-21 | 2026-12-06 | 19872 | 0 |
-| loan_items:pm-loan-growth | CUL | 36 | 2023-10-25 | 2026-10-07 | 9456 | 1 |
+| loan_items:loan-reminders | CUL | 19 | 2026-11-20 | 2026-12-08 | 33699 | 0 |
+| loan_items:loan-reminders | HAR | 18 | 2026-11-20 | 2026-12-08 | 21694 | 0 |
+| loan_items:loan-reminders | LEX | 18 | 2026-11-21 | 2026-12-08 | 13860 | 0 |
+| loan_items:loan-reminders | ROA | 18 | 2026-11-21 | 2026-12-08 | 31668 | 0 |
+| loan_items:loan-reminders | WAY | 18 | 2026-11-21 | 2026-12-08 | 23066 | 0 |
+| loan_items:pm-loan-growth | CUL | 36 | 2023-10-25 | 2026-10-07 | 9456 | 2 |
 | loan_items:pm-loan-growth | HAR | 36 | 2023-10-25 | 2026-10-07 | 8204 | 0 |
 | loan_items:pm-loan-growth | LEX | 36 | 2023-10-25 | 2026-10-07 | 5538 | 0 |
 | loan_items:pm-loan-growth | ROA | 36 | 2023-10-25 | 2026-10-07 | 11476 | 0 |
@@ -64,26 +64,26 @@ Built 2026-12-07 09:31. Regenerated on every build.
 | loan_outcomes_made | LEX | 9 | 2025-01-01 | 2026-11-27 | 4497 | 0 |
 | loan_outcomes_made | ROA | 8 | 2025-01-01 | 2026-11-27 | 6323 | 0 |
 | loan_outcomes_made | WAY | 8 | 2025-01-01 | 2026-11-27 | 7484 | 0 |
-| sales_ledger | CUL | 16 | 2025-08-01 | 2026-11-26 | 8297 | 0 |
-| sales_ledger | HAR | 16 | 2025-08-01 | 2026-11-26 | 5790 | 0 |
-| sales_ledger | LEX | 16 | 2025-08-01 | 2026-11-26 | 3924 | 0 |
-| sales_ledger | ROA | 16 | 2025-08-01 | 2026-11-26 | 5256 | 0 |
-| sales_ledger | WAY | 15 | 2025-08-01 | 2026-11-26 | 7080 | 0 |
-| ticket_items:BUY | CUL | 15 | 2025-09-01 | 2026-11-26 | 6197 | 0 |
-| ticket_items:BUY | HAR | 15 | 2025-09-01 | 2026-11-26 | 3403 | 0 |
-| ticket_items:BUY | LEX | 15 | 2025-09-01 | 2026-11-26 | 2437 | 0 |
-| ticket_items:BUY | ROA | 15 | 2025-09-01 | 2026-11-26 | 3621 | 0 |
-| ticket_items:BUY | WAY | 15 | 2025-09-01 | 2026-11-26 | 4659 | 0 |
-| ticket_items:LOAN | CUL | 15 | 2025-08-01 | 2026-11-26 | 4589 | 0 |
-| ticket_items:LOAN | HAR | 16 | 2025-08-01 | 2026-11-26 | 3581 | 0 |
-| ticket_items:LOAN | LEX | 16 | 2025-08-01 | 2026-11-26 | 2241 | 0 |
-| ticket_items:LOAN | ROA | 16 | 2025-08-01 | 2026-11-26 | 4923 | 0 |
-| ticket_items:LOAN | WAY | 16 | 2025-08-01 | 2026-11-26 | 4222 | 0 |
-| unpriced_snapshot | CUL | 143 | 2026-06-10 | 2026-12-07 | 4581 | 0 |
-| unpriced_snapshot | HAR | 144 | 2026-06-10 | 2026-12-07 | 4719 | 0 |
-| unpriced_snapshot | LEX | 145 | 2026-06-10 | 2026-12-07 | 1872 | 0 |
-| unpriced_snapshot | ROA | 142 | 2026-06-10 | 2026-12-07 | 825 | 0 |
-| unpriced_snapshot | WAY | 142 | 2026-06-10 | 2026-12-07 | 21652 | 0 |
+| sales_ledger | CUL | 18 | 2025-06-01 | 2026-11-26 | 9058 | 0 |
+| sales_ledger | HAR | 18 | 2025-06-01 | 2026-11-26 | 6370 | 0 |
+| sales_ledger | LEX | 18 | 2025-06-01 | 2026-11-26 | 4343 | 0 |
+| sales_ledger | ROA | 18 | 2025-06-01 | 2026-11-26 | 5861 | 0 |
+| sales_ledger | WAY | 18 | 2025-06-01 | 2026-11-26 | 8077 | 0 |
+| ticket_items:BUY | CUL | 18 | 2025-07-01 | 2026-12-06 | 6838 | 0 |
+| ticket_items:BUY | HAR | 18 | 2025-07-01 | 2026-12-06 | 3759 | 0 |
+| ticket_items:BUY | LEX | 18 | 2025-07-01 | 2026-12-06 | 2725 | 0 |
+| ticket_items:BUY | ROA | 18 | 2025-07-01 | 2026-12-06 | 4097 | 0 |
+| ticket_items:BUY | WAY | 18 | 2025-07-01 | 2026-12-06 | 5109 | 0 |
+| ticket_items:LOAN | CUL | 16 | 2025-07-01 | 2026-11-26 | 4824 | 0 |
+| ticket_items:LOAN | HAR | 17 | 2025-07-01 | 2026-11-26 | 3784 | 0 |
+| ticket_items:LOAN | LEX | 17 | 2025-07-01 | 2026-11-26 | 2382 | 0 |
+| ticket_items:LOAN | ROA | 17 | 2025-07-01 | 2026-11-26 | 5183 | 0 |
+| ticket_items:LOAN | WAY | 17 | 2025-07-01 | 2026-11-26 | 4395 | 0 |
+| unpriced_snapshot | CUL | 145 | 2026-06-10 | 2026-12-09 | 4618 | 0 |
+| unpriced_snapshot | HAR | 146 | 2026-06-10 | 2026-12-09 | 4802 | 0 |
+| unpriced_snapshot | LEX | 147 | 2026-06-10 | 2026-12-09 | 1907 | 0 |
+| unpriced_snapshot | ROA | 144 | 2026-06-10 | 2026-12-09 | 838 | 0 |
+| unpriced_snapshot | WAY | 144 | 2026-06-10 | 2026-12-09 | 21686 | 0 |
 
 ## Sales check against End of Month, by store and month
 
@@ -150,22 +150,22 @@ Bravo's End of Month cost of sales less returns, against the sales ledger in the
 | 2025-09 | HAR | 14401.84 | 294 | 14401.84 | 0.0 | ties |
 | 2025-09 | LEX | 10876.43 | 223 | 10876.43 | 0.0 | ties |
 | 2025-09 | ROA | 16025.38 | 405 | 16025.38 | 0.0 | ties |
-| 2025-09 | WAY | 17349.65 |  |  |  | no ledger |
+| 2025-09 | WAY | 17349.65 | 340 | 17349.65 | 0.0 | ties |
 | 2025-08 | CUL | 23877.13 | 551 | 23877.13 | 0.0 | ties |
 | 2025-08 | HAR | 16683.3 | 316 | 16683.3 | 0.0 | ties |
 | 2025-08 | LEX | 10264.25 | 199 | 10264.25 | 0.0 | ties |
 | 2025-08 | ROA | 11392.84 | 267 | 11392.84 | 0.0 | ties |
 | 2025-08 | WAY | 14759.87 | 414 | 14759.87 | 0.0 | ties |
-| 2025-07 | CUL | 21183.9 |  |  |  | no ledger |
-| 2025-07 | HAR | 15139.51 |  |  |  | no ledger |
-| 2025-07 | LEX | 8621.77 |  |  |  | no ledger |
-| 2025-07 | ROA | 10036.19 |  |  |  | no ledger |
-| 2025-07 | WAY | 9875.8 |  |  |  | no ledger |
-| 2025-06 | CUL | 15811.37 |  |  |  | no ledger |
-| 2025-06 | HAR | 17665.78 |  |  |  | no ledger |
-| 2025-06 | LEX | 9185.17 |  |  |  | no ledger |
-| 2025-06 | ROA | 11045.12 |  |  |  | no ledger |
-| 2025-06 | WAY | 22668.14 |  |  |  | no ledger |
+| 2025-07 | CUL | 21183.9 | 385 | 21183.9 | 0.0 | ties |
+| 2025-07 | HAR | 15139.51 | 281 | 15139.51 | 0.0 | ties |
+| 2025-07 | LEX | 8621.77 | 185 | 8621.77 | 0.0 | ties |
+| 2025-07 | ROA | 10036.19 | 249 | 10036.19 | 0.0 | ties |
+| 2025-07 | WAY | 9875.8 | 307 | 9875.8 | 0.0 | ties |
+| 2025-06 | CUL | 15811.37 | 376 | 15811.37 | 0.0 | ties |
+| 2025-06 | HAR | 17665.78 | 299 | 17665.78 | 0.0 | ties |
+| 2025-06 | LEX | 9185.17 | 234 | 9185.17 | 0.0 | ties |
+| 2025-06 | ROA | 11045.12 | 356 | 11045.12 | 0.0 | ties |
+| 2025-06 | WAY | 22668.14 | 350 | 22668.14 | 0.0 | ties |
 | 2025-05 | CUL | 16241.65 |  |  |  | no ledger |
 | 2025-05 | HAR | 15671.12 |  |  |  | no ledger |
 | 2025-05 | LEX | 12843.56 |  |  |  | no ledger |

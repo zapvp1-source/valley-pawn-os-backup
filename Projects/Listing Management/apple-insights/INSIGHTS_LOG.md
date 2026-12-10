@@ -2,6 +2,15 @@
 
 Weekly loop (Tuesdays). Newest week first. Keep 12 weeks in full; roll older weeks into one line each.
 
+## 2026-12-08 (Tue) — weekly run — Part A only
+
+Apple Business signed out — Part A only. (Data week Nov 29–Dec 5 was already read on 12/07; next full week to read is Dec 6–12.) Two Chrome browsers were connected with none selected for this unattended run, so public checks ran in the built-in browser; business.apple.com there was signed out.
+
+- **Public cards (A1):** Culpeper ID5DF383275C32D54, Waynesboro I86C4FD02563DDDF6, Harrisonburg I383D053AE1D31CD6, Roanoke I7CB467B748725A91: name, phone, hours (Mon–Fri 10–6, Sat 10–5, Sun closed), About text and the "We Buy Gold" showcase all correct; HAR shows Ste 22, ROA shows Ste C. Waynesboro's street shows as "1321 US-250" (Apple's road alias for W Broad St; same place, not queued). Lexington I1821625C30C03685: hours correct (Mon/Tue/Thu/Fri/Sat 10–6, Wed and Sun closed) but the card shows "Claim This Place" and none of our managed content (no About, no showcase, no Quote) → queued **LQ-057**; this likely explains Lexington Insights stuck on "being built".
+- **BrightLocal (A2/A3):** regular hours correct on all 5; no changes sent. Special hours: Christmas 12/25 closed on all 5; 12/23 open 10–6 on the four 6-day stores (none for Lexington, correct as it is closed Wed); 1/1/2027 closed on HAR and WAY only (outside the 21-day window, check next run). No past-dated entries to remove. Sync to Google active with no errors.
+- **Duplicates (A4):** both still public. Apple Business emailed 12/07 2:11 PM "Valley Pawn is now verified" for 2362 Peters Creek Rd NW (Roanoke duplicate I9F8A1857E4F231BB) and 1790 E Market St (Harrisonburg duplicate I56B889A9AE1BB9B4). Both are now verified in our org → remove each as a duplicate on the next signed-in run (B3d). LQ-035/036 stay open with that next step. The Harrisonburg duplicate already shows correct hours.
+- **Mail (A5):** Apple Support case 103036331764 acknowledged 12/07 11:19 AM (reply due within 5 business days); no answer yet. Monthly recap arrived 12/04 for Harrisonburg only — November: place-card views 46 (−22% YoY), search taps 38 (−19% YoY), directions 9 (−10%), photos 18, website 3, calls 3 (−40%). No recap emails for the other 4 stores yet (turn on in Preferences, B2). Nothing Apple asked of Joshua.
+
 ## 2026-12-07 (Mon) — week 2 — READ (run a day early; Joshua says the Apple sign-in will not last until Tue 2:41 PM)
 
 Data week Nov 29 – Dec 5, 2026. If the 12/08 scheduled run finds Apple signed out, this week is ALREADY READ: do not add a HUMAN_QUEUE row for it.

@@ -1,6 +1,6 @@
 # VALLEY PAWN OPS AGENT - KNOWLEDGE BASE (Preston Peters' operational knowledge)
 
-AUTO-GENERATED 2026-12-07 22:13 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
+AUTO-GENERATED 2026-12-08 22:11 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
 To change an entry, edit verified.json (status/correction) and rebuild.
 
 Full Circle Finance Inc DBA Valley Pawn - 5 Virginia stores (Culpeper, Waynesboro,
@@ -371,6 +371,12 @@ RULE: Clasps and other non-gold hardware must be weighed out too.
 PRESTON SAID: "Did we weigh with the magnetic clasps? Account for stones?"
 SOURCE: #roanoke-funds (C063K8E02TW) | 2025-07-10 | https://valleypawnworkspace.slack.com/archives/C063K8E02TW/p1752161271308959
 id: stones-excluded-from-gold-we-e0ba5537
+
+### [MEDIUM] appraisal-paperwork-not-used-for-valuation
+RULE: Don't base a loan or buy price on a customer's appraisal paperwork. Appraisals don't reflect what the item is worth to us, are used essentially only for insurance, and vary by appraiser. Value the item off our own estimate.
+PRESTON SAID: "appraisals unfortunately don't mean anything because they They do not translate to what we get or what it's worth. Appraisals are essentially only used for insurance purposes, unfortunately."
+SOURCE: zoom-call:50a80bf3ad6647aa94e1fb5f72dca300 | 2026-12-08 | UNK Uriah Tiglao
+id: appraisal-paperwork-not-used-aac1b13e
 
 ### [MEDIUM] return-verify-stone-not-swapped
 RULE: Before accepting a returned ring for a refund or exchange, confirm the stone is still the original stone and that nothing was switched or altered.
@@ -1443,6 +1449,12 @@ PRESTON SAID: "Remember everyone, guns and gold stick in the loan book but make 
 SOURCE: #general | 2025-09-11 | https://valleypawnworkspace.slack.com/archives/C03BETSS669/p1757599426838289
 id: ebay-costs-20-percent-825cd38e
 
+### [HIGH] ebay-message-response
+RULE: Respond to every eBay message and never leave one on read, because each sender is a potential buyer.
+PRESTON SAID: "Please make sure we are responding to all eBay messages and not leaving anything on read! These are potential buyers."
+SOURCE: #general (Preston Peters, Operations Manager) | 2026-12-08 | https://valleypawnworkspace.slack.com/archives/C03BETSS669/p1796743075779269
+id: ebay-message-response-71c02a7a
+
 ### [HIGH] employee-purchase-metals-restriction
 RULE: Precious metals bullion and coins are named restricted categories under the Employee Purchase Policy Preston authored — they may be denied at management discretion regardless of the 30-day floor rule.
 PRESTON SAID: "8. RESTRICTED CATEGORIES
@@ -1976,6 +1988,12 @@ Remember that the warranty REQUIRES an account with an EMAIL to be qualified.
 New accounts should be setup for our buying customers as well as our loaning customers!"
 SOURCE: #general | 2025-08-19 | https://valleypawnworkspace.slack.com/archives/C03BETSS669/p1755622571690899
 id: warranty-requires-account-wi-4db3aad0
+
+### [HIGH] warranty-sales-pitch
+RULE: Do not pitch the warranty as a way to return the item if the customer changes their mind. Present it as Valley Pawn standing behind its product, and avoid encouraging buyer's remorse returns.
+PRESTON SAID: "Do not sell the warranty as “if you change your mind you can just return it”"
+SOURCE: #general (Preston Peters, Operations Manager) | 2026-12-08 | https://valleypawnworkspace.slack.com/archives/C03BETSS669/p1796760086954489?thread_ts=1796760086.954489&cid=C03BETSS669
+id: warranty-sales-pitch-6dc335dd
 
 ### [HIGH] warranty-used-items-no-indefinite
 RULE: Valley Pawn does not give open-ended warranties on used items. Coverage is limited to the stated return/warranty window.
@@ -2570,6 +2588,18 @@ PRESTON SAID: "If it holds to 14k nice and solid then I think it’s fine"
 SOURCE: #deal-questions (Preston Peters, Operations Manager) | 2026-11-30 | https://valleypawnworkspace.slack.com/archives/C03BWGT5F5X/p1796077562621129
 id: acid-test-14k-hold-c0ae445b
 
+### [LOW] ar-pistol-adjustable-buttstock-policy
+RULE: Valley Pawn has not set a company policy on taking in AR pistols fitted with an adjustable buttstock. Don't treat it as approved until a decision is made.
+PRESTON SAID: "We have not made a decision on that as a company."
+SOURCE: zoom-call:c84531eb7a424269ad079232f17a4574 | 2026-12-08 | UNK Uriah Tiglao
+id: ar-pistol-adjustable-buttsto-28978d0d
+
+### [LOW] ar-pistol-stock-sbr-classification
+RULE: An AR pistol configured with a stock is treated under ATF as a rifle, an SBR if short-barreled, not as a pistol.
+PRESTON SAID: "It is considered an SBR and it's a rifle in the configuration that is with a stock still under the ATF."
+SOURCE: zoom-call:c84531eb7a424269ad079232f17a4574 | 2026-12-08 | UNK Uriah Tiglao
+id: ar-pistol-stock-sbr-classifi-cd7fced6
+
 ### [LOW] assault-firearms-july-clarification-superseded
 RULE: The ban covered by the 2026-07-03 clarification (receivers exempt, rimfire not included, capacity limits still apply) is no longer in effect, so do not rely on that clarification. The restriction on assault weapons for under-21 buyers is still in effect.
 PRESTON SAID: "this ban is no longer in effect, the assault weapons for under 21 however is."
@@ -2881,6 +2911,12 @@ PRESTON SAID: "You can use the passport and probably military ID."
 SOURCE: zoom-call:46fe9514b68a4617ae4faa100b20a8ab | 2026-10-19 | UNK Benjie Moore
 id: id-passport-military-id-fire-1de0b39e
 
+### [LOW] id-work-visa-not-accepted
+RULE: A work visa is generally not used as identification or documentation for a transaction. The answer came from an employee-to-employee call and the speaker's role is not confirmed, so check it against official ID policy.
+PRESTON SAID: "Not generally."
+SOURCE: zoom-call:fd043cca998e46e0b2c66db94fef35b7 | 2026-12-08 | UNK Chadd McClintic
+id: id-work-visa-not-accepted-392eb114
+
 ### [LOW] job-applicant-interview-inquiries
 RULE: When someone calls asking about an interview, the store tells them it will follow up by phone call if it is interested.
 PRESTON SAID: "Told them if we are interested we will follow up via phone call"
@@ -2916,6 +2952,12 @@ RULE: Preston's read is that a $50K pawnbroker bond was taken for Lexington, and
 PRESTON SAID: "It looks like they took the pawnbroker 50 K bond, so I’ll just try to use that one again"
 SOURCE: #preston-goldilocks (Preston Peters, Operations Manager) | 2026-11-20 | https://valleypawnworkspace.slack.com/archives/C0BGXSTT4TY/p1795187883503759
 id: lexington-pawnbroker-bond-0345f0e9
+
+### [LOW] mixed-18k-gold-platinum-ring-estimate
+RULE: For a ring that is part 18k gold and part platinum, enter it in the system at roughly 14k instead of 18k. Platinum is worth less than 18k gold, so 14k evens out the estimate.
+PRESTON SAID: "If you wanted to get an estimate just like kind of to like even it out I would run it closer to like 14 karat or something just to give some difference"
+SOURCE: zoom-call:50a80bf3ad6647aa94e1fb5f72dca300 | 2026-12-08 | UNK Uriah Tiglao
+id: mixed-18k-gold-platinum-ring-9efb156a
 
 ### [LOW] month-end-markdown-audit-split
 RULE: One store splits its month-end work across several people. The manager does the jewelry markdowns, one employee does the gun audit, the manager reviews the gun audit a second time, and another employee does the general merchandise markdowns.
@@ -2970,6 +3012,18 @@ RULE: Past-due texts sent through Bravo are charged per message, roughly 3 to 7 
 PRESTON SAID: "Yeah, we've already paid for those messages. So if you send it through Bravo, it charges, I can't remember, like three to seven cents per message you send. So it's just, you know, better to not send it through there."
 SOURCE: zoom-call:0f6311ec2a8649bbba59d263c82e725c | 2026-12-03 | UNK Benjie Moore
 id: past-due-text-messages-bravo-62601c49
+
+### [LOW] pistol-brace-legal-status-risk
+RULE: Pistol braces are technically legal under ATF, but the company is holding off on a decision because Virginia's governor could reverse the position at any time.
+PRESTON SAID: "I mean, it's like, technically, they're legal based on ATF. We haven't made a decision because it could get flip flop back by the governor at any time for Virginia or something crazy."
+SOURCE: zoom-call:c84531eb7a424269ad079232f17a4574 | 2026-12-08 | UNK Uriah Tiglao
+id: pistol-brace-legal-status-ri-06239298
+
+### [LOW] pistol-brace-stock-review-procedure
+RULE: When it is unclear whether an AR pistol has a brace or a stock, the employee should send a picture to the manager for review before buying.
+PRESTON SAID: "I'd say send me a picture of it."
+SOURCE: zoom-call:c84531eb7a424269ad079232f17a4574 | 2026-12-08 | UNK Uriah Tiglao
+id: pistol-brace-stock-review-pr-1f8dd035
 
 ### [LOW] platinum-magnetic-testing
 RULE: A magnetic reaction does not by itself rule out platinum. Some older platinum pieces were made with alloys that have some magnetism, so keep testing (weights, diamond test) before rejecting the item.
@@ -3197,5 +3251,5 @@ id: past-due-75-day-5-percent-ce-30eeab0b
 
 
 ==============================================================================
-COVERAGE: 454 entries - 35 verified by Preston, 161 high-confidence rules, 136 medium, 120 low, 2 superseded.
+COVERAGE: 463 entries - 35 verified by Preston, 163 high-confidence rules, 137 medium, 126 low, 2 superseded.
 ==============================================================================

@@ -1,0 +1,5 @@
+Pending row for Valley Pawn OS/fleet/FAILURE_LEDGER.md (supersedes FAILURE_LEDGER_PENDING_ROW_preston-assistant_20261208_933am.md; the ledger is read-only to the Drive connector, so append this row on the next Mac-side pass):
+
+| 2026-12-08 16:30 ET | preston-assistant | Bravo report trigger files made from the cloud through the Drive connector (newhire-306090-todate-1796672000 on 12/7, newhire-306090-todate-1796731400 on 12/8) are never picked up by the Mac report runner. Mac-made triggers in the same folder (dailygl-*, ebaydesk-*) run normally. Preston's last four new-hire windows (HAR 11/20–12/6, WAY 11/7–12/6, ROA 11/25–12/6, CUL 11/2–12/1) have still not run, and he was told they'd be posted the morning of 12/9. | NEEDS_HUMAN: no | OPEN |
+
+ASK FOR THE NEXT MAC-SIDE PASS: re-create the request in newhire-306090-todate-1796731400.json (Drive id 1N9kNj2fFT6F0cdvRQi1W7-e0OjCg1ZUr, triggers folder 1hjODCMjHOaAS7S4MbRWK0JGlVXuOes7f) as a locally made trigger so the four reports run before 9 AM ET 12/9, and fix the runner so it accepts trigger files made from the cloud.

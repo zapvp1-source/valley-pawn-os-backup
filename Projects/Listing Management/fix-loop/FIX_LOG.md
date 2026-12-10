@@ -1,5 +1,26 @@
 # Listings Fix Loop — FIX_LOG (newest first)
 
+## 2026-12-09 — daily run + Wednesday search review (scheduled, unattended, built-in browser) — 8 actions
+- **Browser:** Claude in Chrome again had two connected browsers with none selected; an unattended run can't choose, so Joshua's Chrome sessions (Yelp, Facebook, Search Console) were not usable. Built-in browser + BrightLocal connector used. Logged in FAILURE_LEDGER.
+- **Ingest:** no new presence scorecard (latest 12/6) or FFL_DRIFT (12/6) since the 12/7 run; nothing new.
+- **ESCALATED → Joshua (LQ-050, P0):** Bing still shows Harrisonburg closed Wednesdays and open until 6 Saturday; this afternoon (an open Wednesday) the card read "Closed · Opens tomorrow". BrightLocal's description reaches Bing but its hours don't, and the BrightLocal push has been used twice (12/4, 12/7). Now blocked_signin: a Bing Places sign-in (fullcirclepawn@gmail.com) to set the hours directly. [LISTINGS] item 5 rewritten.
+- **NEW LQ-058 (blocked_signin):** the same Bing Harrisonburg card lists service areas around Staunton/Verona (Augusta County). Clear them in the same Bing Places session.
+- **LQ-042:** Wheree Waynesboro still Wed closed / Sat 6 and filed under Antiques. The page loads in the built-in browser, but Suggest an edit needs a Wheree account; next run uses wheree.com/contact. CLOSO still silent.
+- **LQ-032 (categories):** no public defect found. Google and Apple Roanoke and Bing Harrisonburg all show Pawn shop. BrightLocal's Apple primary for Roanoke differs from the other four (public card still correct; not changed).
+- **LQ-056:** BrightLocal services on all 5 confirmed clean (no FFL wording); public check 12/10.
+- **Sign-in probe:** Apple Business ❌, BrightLocal web ❌, Bing Places ❌ (built-in browser); BrightLocal connector ✅.
+- **Search review (week 3):** data not pulled (Search Console asked for a password in the built-in browser; no connector has it). No change made; 12/2 picks carried to 12/16. File: search-review/SEARCH_REVIEW_2026-12-09.md.
+- Fixed 0, submitted 0. Proof: evidence/2026-12-09_live_checks.txt. No Thursday AI check, no Saturday post.
+- search-review: 0 changes
+
+## 2026-12-08 — daily run (scheduled, unattended, built-in browser) — 6 actions
+- **Browser:** Claude in Chrome reported two connected browsers with none selected; an unattended run can't choose, so Yelp/Facebook/Chrome-session work was not possible. Used the built-in browser (public pages) and the BrightLocal connector instead. Logged in FAILURE_LEDGER; the [BROWSER] HUMAN_QUEUE row already asks Joshua to disconnect the extra browser.
+- **Ingest:** no new presence scorecard (latest 12/6) or FFL_DRIFT (12/6) since the 12/7 run; nothing new.
+- **Due today:** only the Apple Business items (LQ-035/036 remove the two now-verified duplicate pins; LQ-057 Lexington place not linked). Apple Business is signed out (Apple Account password page) → LQ-057 set blocked_signin; [LISTINGS] HUMAN_QUEUE item 1 rewritten to ask for an Apple Business sign-in.
+- **Still wrong (early checks):** LQ-050 Bing Harrisonburg still Wed closed / Sat until 6; BrightLocal holds the right hours with Bing sync on and no errors; Bing Places signed out. 12/10 check stands. LQ-035 Apple Roanoke duplicate still public. LQ-020 MapQuest Staunton (817 Richmond Ave) still live, fed by the Yelp Staunton ghost; on 12/10 add it to MapQuest ticket #3229823 (no reply since 12/4).
+- **LQ-056:** BrightLocal side confirmed clean (Free Layaway, no FFL wording); public GBP/Apple check 12/10.
+- Fixed 0, submitted 0. Proof: evidence/2026-12-08_live_checks.txt. No Thursday AI check, no Saturday post, no Wednesday search review (Tuesday).
+
 ## 2026-12-07 — daily run (scheduled, unattended, Joshua's Chrome) — 8 actions
 - **Ingest:** new presence scorecard 12/6 + FFL_DRIFT 12/6 (0 drift / 15 unverified, all gun directories still bot-blocked; nothing new to queue). Scorecard items mapped to existing rows: Gemini "formerly Dixie Pawn" (12/4 AI-visibility) → LQ-033 note; MapQuest 410128854 description → LQ-019 note; BBB Harrisonburg 404 → verified below. YouTube, ATF renewal date, task-prompt $100,000 and review-gap items are not listing fixes.
 - **FIXED (proved live):** LQ-004 BBB "Dixie Pawn" Harrisonburg profile is gone; BBB now lists Harrisonburg as a Valley Pawn branch with Ste 22 and the right phone. LQ-048 Bing Harrisonburg description no longer says "more than 30 years". LQ-049 Bing shows Thursday open at all 5 stores.

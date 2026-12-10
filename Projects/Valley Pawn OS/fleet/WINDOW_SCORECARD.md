@@ -2,17 +2,14 @@
 
 _Written by bin/window_catchup.py (native agent com.valleypawn.window-catchup, daily). Source: fleet/expected_outputs.json + fleet/receipts. A missed window with a registered safe re-run (fleet/window_jobs.json) is re-run automatically; the rest are listed here and carried once into the fleet-guardian digest._
 
-Updated 2026-12-07 17:20 ET — **161 delivered, 16 owed, 0 pending (inside grace)**, 25 tasks not verifiable yet (no receipt file).
+Updated 2026-12-09 17:20 ET — **165 delivered, 10 owed, 0 pending (inside grace)**, 25 tasks not verifiable yet (no receipt file).
 
 ## Owed (missed, not yet delivered)
 
 | Task | Cadence | Due | Safe re-run registered |
 |---|---|---|---|
-| weekly-employee-perf-canvas-refresh | weekly-monday-0924et | Mon 11/16 09:24 | no |
 | nics-weekly-mtd-ranking | weekly-monday-0930et | Mon 11/16 09:30 | no |
-| weekly-website-health-audit | weekly-monday-0515et | Mon 11/23 05:15 | no |
 | nics-weekly-mtd-ranking | weekly-monday-0930et | Mon 11/23 09:30 | no |
-| weekly-website-health-audit | weekly-monday-0515et | Mon 11/30 05:15 | no |
 | nics-weekly-mtd-ranking | weekly-monday-0930et | Mon 11/30 09:30 | no |
 | vp-content-batch-weekly | weekly-monday-1340et | Mon 11/30 13:40 | no |
 | vp-content-batch-weekly | weekly-monday-1430et | Mon 11/30 14:30 | no |
@@ -20,30 +17,26 @@ Updated 2026-12-07 17:20 ET — **161 delivered, 16 owed, 0 pending (inside grac
 | vp-staff-video-chase | weekly-wednesday-1115et | Wed 12/02 11:15 | no |
 | vp-comms-drift-monthly-check | monthly-day3-0800et | Thu 12/03 08:00 | no |
 | vp-publer-analytics-friday | weekly-friday-1600et | Fri 12/04 16:00 | no |
-| weekly-website-health-audit | weekly-monday-0515et | Mon 12/07 05:15 | no |
-| weekly-loan-layaway-manager-dms | weekly-monday-0900et | Mon 12/07 09:00 | no |
-| weekly-layaway-review-canvas-refresh | weekly-monday-0922et | Mon 12/07 09:22 | no |
-| weekly-aged-inventory-canvas-refresh | weekly-monday-0926et | Mon 12/07 09:26 | no |
+| weekly-loan-layaway-manager-dms | weekly-monday-0900et | Mon 12/07 09:00 | yes |
 
 ## Delivered
 
 | Task | Cadence | Due | Status |
 |---|---|---|---|
-| bonus-month-close | monthly-day10-0900et | Tue 11/10 | delivered |
 | bonus-month-close-pull | monthly-day1-1130et | Tue 12/01 | delivered |
 | bonus-pace-monday | weekly-monday-0935et | Mon 11/16 | delivered |
 | bonus-pace-monday | weekly-monday-0935et | Mon 11/23 | delivered |
 | bonus-pace-monday | weekly-monday-0935et | Mon 11/30 | delivered |
 | bonus-pace-monday | weekly-monday-0935et | Mon 12/07 | delivered |
 | ceo-monthly-scorecard | monthly-day3-1200et | Thu 12/03 | delivered |
-| chekkit-weekly-review-requests | weekly-tuesday-0900et | Tue 11/10 | delivered |
-| chekkit-weekly-review-requests | weekly-tuesday-1640et | Tue 11/10 | delivered |
 | chekkit-weekly-review-requests | weekly-tuesday-0900et | Tue 11/17 | delivered |
 | chekkit-weekly-review-requests | weekly-tuesday-1640et | Tue 11/17 | delivered |
 | chekkit-weekly-review-requests | weekly-tuesday-0900et | Tue 11/24 | delivered |
 | chekkit-weekly-review-requests | weekly-tuesday-1640et | Tue 11/24 | delivered |
 | chekkit-weekly-review-requests | weekly-tuesday-0900et | Tue 12/01 | delivered |
 | chekkit-weekly-review-requests | weekly-tuesday-1640et | Tue 12/01 | delivered |
+| chekkit-weekly-review-requests | weekly-tuesday-0900et | Tue 12/08 | delivered |
+| chekkit-weekly-review-requests | weekly-tuesday-1640et | Tue 12/08 | delivered |
 | compliance-brief | weekly-monday-0730et | Mon 11/16 | delivered |
 | compliance-brief | weekly-monday-0730et | Mon 11/23 | delivered |
 | compliance-brief | weekly-monday-0730et | Mon 11/30 | delivered |
@@ -138,13 +131,13 @@ Updated 2026-12-07 17:20 ET — **161 delivered, 16 owed, 0 pending (inside grac
 | vp-publer-analytics-friday | weekly-friday-1600et | Fri 11/13 | delivered |
 | vp-publer-analytics-friday | weekly-friday-1600et | Fri 11/20 | delivered |
 | vp-publer-analytics-friday | weekly-friday-1600et | Fri 11/27 | delivered |
-| vp-staff-video-chase | weekly-wednesday-1115et | Wed 11/11 | delivered |
 | vp-staff-video-chase | weekly-wednesday-1115et | Wed 11/18 | delivered |
 | vp-staff-video-chase | weekly-wednesday-1115et | Wed 11/25 | delivered |
-| vp-staff-video-prompt | weekly-tuesday-0900et | Tue 11/10 | delivered |
+| vp-staff-video-chase | weekly-wednesday-1115et | Wed 12/09 | delivered |
 | vp-staff-video-prompt | weekly-tuesday-0900et | Tue 11/17 | delivered |
 | vp-staff-video-prompt | weekly-tuesday-0900et | Tue 11/24 | delivered |
 | vp-staff-video-prompt | weekly-tuesday-0900et | Tue 12/01 | delivered |
+| vp-staff-video-prompt | weekly-tuesday-0900et | Tue 12/08 | delivered |
 | vp-website-shop-weekly-report | weekly-monday-0740et | Mon 11/16 | delivered |
 | vp-website-shop-weekly-report | weekly-monday-0740et | Mon 11/23 | delivered |
 | vp-website-shop-weekly-report | weekly-monday-0740et | Mon 11/30 | delivered |
@@ -152,6 +145,7 @@ Updated 2026-12-07 17:20 ET — **161 delivered, 16 owed, 0 pending (inside grac
 | weekly-aged-inventory-canvas-refresh | weekly-monday-0926et | Mon 11/16 | delivered |
 | weekly-aged-inventory-canvas-refresh | weekly-monday-0926et | Mon 11/23 | delivered |
 | weekly-aged-inventory-canvas-refresh | weekly-monday-0926et | Mon 11/30 | delivered |
+| weekly-aged-inventory-canvas-refresh | weekly-monday-0926et | Mon 12/07 | delivered |
 | weekly-analytics-summary | weekly-monday-0900et | Mon 11/16 | delivered |
 | weekly-analytics-summary | weekly-monday-0900et | Mon 11/23 | delivered |
 | weekly-analytics-summary | weekly-monday-0900et | Mon 11/30 | delivered |
@@ -162,6 +156,7 @@ Updated 2026-12-07 17:20 ET — **161 delivered, 16 owed, 0 pending (inside grac
 | weekly-layaway-review-canvas-refresh | weekly-monday-0922et | Mon 11/16 | delivered |
 | weekly-layaway-review-canvas-refresh | weekly-monday-0922et | Mon 11/23 | delivered |
 | weekly-layaway-review-canvas-refresh | weekly-monday-0922et | Mon 11/30 | delivered |
+| weekly-layaway-review-canvas-refresh | weekly-monday-0922et | Mon 12/07 | delivered |
 | weekly-loan-layaway-manager-dms | weekly-monday-0900et | Mon 11/16 | delivered |
 | weekly-loan-layaway-manager-dms | weekly-monday-0900et | Mon 11/23 | delivered |
 | weekly-loan-layaway-manager-dms | weekly-monday-0900et | Mon 11/30 | delivered |
@@ -190,6 +185,9 @@ Updated 2026-12-07 17:20 ET — **161 delivered, 16 owed, 0 pending (inside grac
 | weekly-store-perf-canvas-refresh | weekly-monday-0928et | Mon 11/30 | delivered |
 | weekly-store-perf-canvas-refresh | weekly-monday-0928et | Mon 12/07 | delivered |
 | weekly-website-health-audit | weekly-monday-0515et | Mon 11/16 | delivered |
+| weekly-website-health-audit | weekly-monday-0515et | Mon 11/23 | delivered |
+| weekly-website-health-audit | weekly-monday-0515et | Mon 11/30 | delivered |
+| weekly-website-health-audit | weekly-monday-0515et | Mon 12/07 | delivered |
 
 ## Held on purpose (hold file present)
 

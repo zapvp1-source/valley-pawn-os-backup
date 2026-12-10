@@ -2,11 +2,11 @@
 
 Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guard`, every 5 min, zero Claude usage). Newest first, last 40 event entries kept. Heartbeats go to ~/Library/Logs/valleypawn/registry-guard.log.
 
-## 2026-12-07 19:53 — GREEN
+## 2026-12-09 21:12 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 494076 bytes, mtime 2026-12-07 19:50:46
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 512950 bytes, mtime 2026-12-09 21:09:46
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -22,16 +22,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 2 min ago; app up 963 min
+- Registry last written 2 min ago; app up 161 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-195326.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-211202.json
 
-## 2026-12-07 19:43 — GREEN
+## 2026-12-09 21:07 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 494076 bytes, mtime 2026-12-07 19:42:25
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 512950 bytes, mtime 2026-12-09 21:06:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -47,16 +47,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 953 min
+- Registry last written 0 min ago; app up 156 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-194325.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-210702.json
 
-## 2026-12-07 19:38 — GREEN
+## 2026-12-09 21:02 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 493914 bytes, mtime 2026-12-07 19:37:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 512545 bytes, mtime 2026-12-09 21:01:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -72,16 +72,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 948 min
+- Registry last written 0 min ago; app up 151 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-193824.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-210202.json
 
-## 2026-12-07 19:33 — GREEN
+## 2026-12-09 20:57 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 493509 bytes, mtime 2026-12-07 19:32:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 512140 bytes, mtime 2026-12-09 20:56:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -97,16 +97,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 943 min
+- Registry last written 0 min ago; app up 146 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-193324.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-205701.json
 
-## 2026-12-07 19:28 — GREEN
+## 2026-12-09 20:52 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 493104 bytes, mtime 2026-12-07 19:27:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 511735 bytes, mtime 2026-12-09 20:51:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -122,16 +122,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 938 min
+- Registry last written 0 min ago; app up 141 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-192824.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-205201.json
 
-## 2026-12-07 19:23 — GREEN
+## 2026-12-09 20:47 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 492699 bytes, mtime 2026-12-07 19:22:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 511330 bytes, mtime 2026-12-09 20:46:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -147,16 +147,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 933 min
+- Registry last written 0 min ago; app up 136 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-192323.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-204700.json
 
-## 2026-12-07 19:18 — GREEN
+## 2026-12-09 20:42 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 492294 bytes, mtime 2026-12-07 19:17:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 510925 bytes, mtime 2026-12-09 20:41:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -172,16 +172,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 928 min
+- Registry last written 0 min ago; app up 131 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-191823.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-204200.json
 
-## 2026-12-07 19:13 — GREEN
+## 2026-12-09 20:36 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 491889 bytes, mtime 2026-12-07 19:12:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 510520 bytes, mtime 2026-12-09 20:36:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -197,16 +197,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 923 min
+- Registry last written 0 min ago; app up 126 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-191322.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-203659.json
 
-## 2026-12-07 19:08 — GREEN
+## 2026-12-09 20:31 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 491484 bytes, mtime 2026-12-07 19:07:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 510115 bytes, mtime 2026-12-09 20:31:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -222,16 +222,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 918 min
+- Registry last written 0 min ago; app up 121 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-190822.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-203159.json
 
-## 2026-12-07 19:03 — GREEN
+## 2026-12-09 20:26 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 491079 bytes, mtime 2026-12-07 19:02:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 509710 bytes, mtime 2026-12-09 20:26:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -247,16 +247,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 913 min
+- Registry last written 0 min ago; app up 116 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-190322.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-202659.json
 
-## 2026-12-07 18:58 — GREEN
+## 2026-12-09 20:21 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 490674 bytes, mtime 2026-12-07 18:57:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 509305 bytes, mtime 2026-12-09 20:21:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -272,16 +272,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 908 min
+- Registry last written 0 min ago; app up 111 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-185821.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-202158.json
 
-## 2026-12-07 18:53 — GREEN
+## 2026-12-09 20:16 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 490269 bytes, mtime 2026-12-07 18:52:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 508900 bytes, mtime 2026-12-09 20:16:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -297,16 +297,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 903 min
+- Registry last written 0 min ago; app up 106 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-185321.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-201658.json
 
-## 2026-12-07 18:48 — GREEN
+## 2026-12-09 20:11 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 489864 bytes, mtime 2026-12-07 18:47:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 508495 bytes, mtime 2026-12-09 20:11:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -322,16 +322,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 898 min
+- Registry last written 0 min ago; app up 101 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-184820.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-201157.json
 
-## 2026-12-07 18:43 — GREEN
+## 2026-12-09 20:06 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 489459 bytes, mtime 2026-12-07 18:42:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 508090 bytes, mtime 2026-12-09 20:06:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -347,16 +347,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 893 min
+- Registry last written 0 min ago; app up 96 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-184320.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-200657.json
 
-## 2026-12-07 18:38 — GREEN
+## 2026-12-09 20:01 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 489054 bytes, mtime 2026-12-07 18:37:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 507685 bytes, mtime 2026-12-09 20:01:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -372,16 +372,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 888 min
+- Registry last written 0 min ago; app up 91 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-183819.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-200157.json
 
-## 2026-12-07 18:33 — GREEN
+## 2026-12-09 19:56 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 488649 bytes, mtime 2026-12-07 18:32:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 507280 bytes, mtime 2026-12-09 19:56:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -397,16 +397,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 883 min
+- Registry last written 0 min ago; app up 86 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-183319.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-195656.json
 
-## 2026-12-07 18:28 — GREEN
+## 2026-12-09 19:51 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 488244 bytes, mtime 2026-12-07 18:27:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 506875 bytes, mtime 2026-12-09 19:51:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -422,16 +422,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 878 min
+- Registry last written 0 min ago; app up 81 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-182819.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-195156.json
 
-## 2026-12-07 18:23 — GREEN
+## 2026-12-09 19:46 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 487839 bytes, mtime 2026-12-07 18:22:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 506470 bytes, mtime 2026-12-09 19:46:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -447,16 +447,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 873 min
+- Registry last written 0 min ago; app up 76 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-182318.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-194655.json
 
-## 2026-12-07 18:18 — GREEN
+## 2026-12-09 19:41 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 487434 bytes, mtime 2026-12-07 18:17:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 506065 bytes, mtime 2026-12-09 19:41:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -472,16 +472,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 868 min
+- Registry last written 0 min ago; app up 71 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-181818.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-194155.json
 
-## 2026-12-07 18:13 — GREEN
+## 2026-12-09 19:36 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 487029 bytes, mtime 2026-12-07 18:12:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 505660 bytes, mtime 2026-12-09 19:36:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -497,16 +497,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 863 min
+- Registry last written 0 min ago; app up 66 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-181318.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-193655.json
 
-## 2026-12-07 18:08 — GREEN
+## 2026-12-09 19:31 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 486624 bytes, mtime 2026-12-07 18:07:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 505255 bytes, mtime 2026-12-09 19:31:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -522,16 +522,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 858 min
+- Registry last written 0 min ago; app up 61 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-180817.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-193154.json
 
-## 2026-12-07 18:03 — GREEN
+## 2026-12-09 19:26 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 486219 bytes, mtime 2026-12-07 18:02:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 504850 bytes, mtime 2026-12-09 19:26:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -547,16 +547,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 853 min
+- Registry last written 0 min ago; app up 56 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-180317.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-192654.json
 
-## 2026-12-07 17:58 — GREEN
+## 2026-12-09 19:21 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 485814 bytes, mtime 2026-12-07 17:57:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 504445 bytes, mtime 2026-12-09 19:21:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -572,16 +572,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 848 min
+- Registry last written 0 min ago; app up 51 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-175817.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-192153.json
 
-## 2026-12-07 17:53 — GREEN
+## 2026-12-09 19:16 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 485409 bytes, mtime 2026-12-07 17:52:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 504040 bytes, mtime 2026-12-09 19:16:49
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -597,16 +597,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 843 min
+- Registry last written 0 min ago; app up 46 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-175316.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-191651.json
 
-## 2026-12-07 17:48 — GREEN
+## 2026-12-09 19:06 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 485004 bytes, mtime 2026-12-07 17:47:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 503878 bytes, mtime 2026-12-09 19:03:38
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -622,16 +622,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 838 min
+- Registry last written 3 min ago; app up 36 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-174816.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-190650.json
 
-## 2026-12-07 17:38 — GREEN
+## 2026-12-09 18:51 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 484761 bytes, mtime 2026-12-07 17:36:50
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 503878 bytes, mtime 2026-12-09 18:49:58
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -647,16 +647,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 1 min ago; app up 828 min
+- Registry last written 1 min ago; app up 21 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-173815.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-185149.json
 
-## 2026-12-07 17:33 — GREEN
+## 2026-12-09 18:36 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 10384, started 2026-12-09 18:30:12)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 484518 bytes, mtime 2026-12-07 17:32:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 503878 bytes, mtime 2026-12-09 18:35:19
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -672,16 +672,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 823 min
+- Registry last written 1 min ago; app up 6 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-173315.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-183647.json
 
-## 2026-12-07 17:28 — GREEN
+## 2026-12-09 18:21 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 47504, started 2026-12-09 14:14:18)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 484113 bytes, mtime 2026-12-07 17:27:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 503877 bytes, mtime 2026-12-09 18:20:08
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -697,16 +697,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 818 min
+- Registry last written 1 min ago; app up 247 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-172815.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-182146.json
 
-## 2026-12-07 17:23 — GREEN
+## 2026-12-09 18:06 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 47504, started 2026-12-09 14:14:18)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 483708 bytes, mtime 2026-12-07 17:22:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 503877 bytes, mtime 2026-12-09 18:05:08
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -722,16 +722,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 813 min
+- Registry last written 1 min ago; app up 232 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-172314.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-180645.json
 
-## 2026-12-07 17:18 — GREEN
+## 2026-12-09 17:51 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 47504, started 2026-12-09 14:14:18)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 483303 bytes, mtime 2026-12-07 17:17:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 503877 bytes, mtime 2026-12-09 17:50:00
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -747,16 +747,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 808 min
+- Registry last written 1 min ago; app up 217 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-171814.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-175143.json
 
-## 2026-12-07 17:13 — GREEN
+## 2026-12-09 17:36 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 47504, started 2026-12-09 14:14:18)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 482898 bytes, mtime 2026-12-07 17:12:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 503877 bytes, mtime 2026-12-09 17:34:55
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -772,16 +772,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 803 min
+- Registry last written 1 min ago; app up 202 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-171314.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-173642.json
 
-## 2026-12-07 17:08 — GREEN
+## 2026-12-09 17:21 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 47504, started 2026-12-09 14:14:18)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 482493 bytes, mtime 2026-12-07 17:07:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 503877 bytes, mtime 2026-12-09 17:19:35
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -797,16 +797,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 797 min
+- Registry last written 2 min ago; app up 187 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-170813.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-172141.json
 
-## 2026-12-07 17:03 — GREEN
+## 2026-12-09 17:06 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 47504, started 2026-12-09 14:14:18)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 482088 bytes, mtime 2026-12-07 17:02:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 503877 bytes, mtime 2026-12-09 17:04:56
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -822,16 +822,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 792 min
+- Registry last written 1 min ago; app up 172 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-170313.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-170640.json
 
-## 2026-12-07 16:58 — GREEN
+## 2026-12-09 16:51 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 47504, started 2026-12-09 14:14:18)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 481683 bytes, mtime 2026-12-07 16:57:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 503877 bytes, mtime 2026-12-09 16:49:11
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -847,16 +847,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 787 min
+- Registry last written 2 min ago; app up 157 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-165813.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-165139.json
 
-## 2026-12-07 16:53 — GREEN
+## 2026-12-09 16:36 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 47504, started 2026-12-09 14:14:18)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 481278 bytes, mtime 2026-12-07 16:52:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 503877 bytes, mtime 2026-12-09 16:34:23
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -872,16 +872,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 782 min
+- Registry last written 2 min ago; app up 142 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-165312.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-163638.json
 
-## 2026-12-07 16:48 — GREEN
+## 2026-12-09 16:21 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 47504, started 2026-12-09 14:14:18)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 480873 bytes, mtime 2026-12-07 16:47:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 503877 bytes, mtime 2026-12-09 16:19:40
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -897,16 +897,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 777 min
+- Registry last written 1 min ago; app up 127 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-164812.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-162137.json
 
-## 2026-12-07 16:43 — GREEN
+## 2026-12-09 16:06 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 47504, started 2026-12-09 14:14:18)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 480468 bytes, mtime 2026-12-07 16:42:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 503877 bytes, mtime 2026-12-09 16:04:00
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -922,16 +922,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 772 min
+- Registry last written 2 min ago; app up 112 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-164312.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-160636.json
 
-## 2026-12-07 16:38 — GREEN
+## 2026-12-09 15:51 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 47504, started 2026-12-09 14:14:18)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 480063 bytes, mtime 2026-12-07 16:37:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 503877 bytes, mtime 2026-12-09 15:49:53
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -947,16 +947,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 767 min
+- Registry last written 1 min ago; app up 97 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-163811.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-155134.json
 
-## 2026-12-07 16:33 — GREEN
+## 2026-12-09 15:36 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 47504, started 2026-12-09 14:14:18)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 479658 bytes, mtime 2026-12-07 16:32:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 503877 bytes, mtime 2026-12-09 15:34:58
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -972,16 +972,16 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 762 min
+- Registry last written 1 min ago; app up 82 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-163311.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-153633.json
 
-## 2026-12-07 16:28 — GREEN
+## 2026-12-09 15:21 — GREEN
 
-- App running: True (pid 27746, started 2026-12-07 03:50:14)
+- App running: True (pid 47504, started 2026-12-09 14:14:18)
 - Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 479253 bytes, mtime 2026-12-07 16:27:49
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 503877 bytes, mtime 2026-12-09 15:19:12
 - ZodError lines in app logs: 0 (since app start: None)
 - Scheduler-related log lines (last 12):
     - `main1.log`:     "name": "scheduled-tasks",
@@ -997,7 +997,7 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
     - `main1.log`:     "name": "scheduled-tasks",
     - `main1.log`:       "name": "scheduled-tasks",
 - Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 757 min
+- Registry last written 2 min ago; app up 67 min
 
 **Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261207-162811.json
+- snapshot saved (232 tasks) -> scheduled-tasks-20261209-152132.json

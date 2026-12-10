@@ -306,6 +306,19 @@ def sessions():
         prev = json.load(open(SESSIONS))
     except Exception:
         prev = {}
+    # 2026-12-09 fleet intake: when the host is switched OFF (config enabled=false, since 12/7) this check used to
+    # start the host Chrome and leave it running, which blocked every exclusive browser job (Gusto keeper, clock-in,
+    # dress code, Cloud Cover, supply orders, review replies) all day 12/8-12/9. Remember who started it; if the host
+    # is disabled and this run started it, close it again (graceful CDP close, cookies kept) before returning.
+    host_was_up = vb.host_alive()
+    try:
+        return _sessions_check(sites, prev)
+    finally:
+        if not vb.host_config().get("enabled") and not host_was_up:
+            print("host disabled; closing the copy this check started:", stop(), flush=True)
+
+
+def _sessions_check(sites, prev):
     if ensure() != "UP":
         print("host not up; nothing checked")
         return 1

@@ -344,6 +344,9 @@ def collect_agents(expect):
             status, why = "disabled", "plist marked Disabled"
         elif not loaded:
             status, why = "notloaded", "installed but not loaded in launchd"
+        elif os.path.exists(os.path.join(FLEET, "state/native_paused_until_newmac", label.replace("com.valleypawn.", ""))):
+            # 2026-12-08 fleet intake: parked on purpose until the new Mac Studio is in service — never "missed".
+            status, why = "parked", "paused on purpose until the new Mac"
         elif dormant:
             status, why = "dormant", "installed dormant (vp_live gate '%s' not switched on)" % info["gate"]
         elif running:
@@ -881,9 +884,9 @@ footer h3{margin:0 0 4px;font-family:var(--mono);font-size:10px;letter-spacing:.
 </div>
 <div id="drawer"><div class="hd"><span class="x" onclick="closeDrawer()">×</span><b id="d-title">—</b><dl id="d-meta"></dl></div><pre id="d-log">loading…</pre></div>
 <script>
-const STATUS_LABEL={ok:"OK",running:"RUN",error:"ERR",notloaded:"OFF",stale:"STALE",quiet:"QUIET",dormant:"DORMANT",disabled:"DISABLED"};
-const STATUS_ORDER=["error","notloaded","stale","running","quiet","ok","dormant","disabled"];
-const STATUS_COLOR={ok:"var(--ok)",running:"var(--info)",error:"var(--bad)",notloaded:"var(--bad)",stale:"var(--warn)",quiet:"var(--violet)",dormant:"var(--muted)",disabled:"var(--muted)"};
+const STATUS_LABEL={ok:"OK",running:"RUN",error:"ERR",notloaded:"OFF",stale:"STALE",quiet:"QUIET",dormant:"DORMANT",parked:"PARKED",disabled:"DISABLED"};
+const STATUS_ORDER=["error","notloaded","stale","running","quiet","ok","dormant","parked","disabled"];
+const STATUS_COLOR={ok:"var(--ok)",running:"var(--info)",error:"var(--bad)",notloaded:"var(--bad)",stale:"var(--warn)",quiet:"var(--violet)",dormant:"var(--muted)",disabled:"var(--muted)",parked:"var(--muted, #888)"};
 let S=null, filter="all", query="", failures=0;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

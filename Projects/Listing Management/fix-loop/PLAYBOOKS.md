@@ -60,7 +60,8 @@
 
 ## CLOSO / Wheree / Buya (added 2026-11-21)
 - CLOSO registry pages have no edit link; email support@closo.co.
-- Wheree (*.wheree.com) sits behind Cloudflare; use a support email.
+- Wheree (*.wheree.com) sits behind Cloudflare in Claude in Chrome; use a support email.
+- *2026-12-09:* Wheree pages load in the built-in browser. "Suggest an edit" (wheree.com/suggest/<brandId>, WAY = 1482195) needs a Wheree login (don't create one). Rung 3 = wheree.com/contact.
 - Buya store profile (buya.com/StoreProfile/About/VALLEY-PAWN-WAYNESBORO/1557) is correct as of 11/21.
 
 ## FFLs.com (added 2026-11-23)

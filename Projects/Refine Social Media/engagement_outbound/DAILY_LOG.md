@@ -1,5 +1,25 @@
 # Outbound engagement — daily log (newest first)
 
+## 2026-12-09 (daily PREP run, 12:57–13:00 ET by the Mac clock, Wednesday) — STOPPED before opening Chrome: two Chrome browsers connected, none selected; nothing browsed, nothing published
+- Claude in Chrome again reported "Browser 1" and "Browser 2" (both macOS) with none selected. Per the 12/6 note the unattended run did not pick one; Facebook was never opened.
+- Folders were not connected at start; device_request_folder_access was granted unattended (per the 11/10 note).
+- HUMAN_QUEUE: the existing 12/6 [BROWSER] row got a "recurred 12/9 12:57 PM" note (no duplicate row). No messages were sent to anyone.
+- No POST chat since 12/7 13:35 (ledger still 111 rows); WATCHLIST.json left unchanged and valid.
+- QUEUE cleaned: all 8 picks from 12/7 lapsed unposted (expiries 12/8 16:30 – 12/9 11:30) and were dropped. QUEUE is now empty; no new picks (needs Facebook).
+- Ramp: all pages hold level 1 (no page warnings).
+- Needs a person (carried over): Valley Pawn- Harrisonburg Va page city showing "Virginia Beach" in page search; reply/follow-back candidates (Mark Lyon on Culpeper; "Synster Gates Fan" mention on Valley Pawn; Lexington new followers).
+- Totals this run: comments 0, shares 0, replies 0, follows 0, new pages resolved 0.
+
+## 2026-12-08 (daily PREP run, 12:41–12:45 ET by the Mac clock, Tuesday) — STOPPED before opening Chrome: two Chrome browsers connected, none selected; nothing browsed, nothing published
+- Claude in Chrome again reported two connected browsers ("Browser 1" and "Browser 2", both macOS) with none selected and required the person to choose. Per the 12/6 note an unattended run does not pick one, so Facebook was never opened. The 12/7 runs got through only because a browser had been chosen in that session; the choice does not carry over to a new scheduled run.
+- Folders were not connected at start; device_request_folder_access was granted unattended (per the 11/10 note).
+- HUMAN_QUEUE: the existing 12/6 [BROWSER] row got a "recurred 12/8" note (no duplicate row). No messages were sent to anyone.
+- No POST chat since 12/7 13:35 (ledger still 111 rows); WATCHLIST.json left unchanged and valid.
+- QUEUE: nothing lapsed yet, so all 8 picks from 12/7 stay. Harrisonburg MRL Northern Lights comment expires TODAY 16:30; Roanoke share, Culpeper comment and Waynesboro comment expire 12/9 07:30; Brand SNP comment and Culpeper CRI share 12/9 10:30; Roanoke RVSPCA comment and Lexington church open house share 12/9 11:30. No new picks (needs Facebook).
+- Ramp: all pages hold level 1 (no page warnings).
+- Needs a person (carried over): Valley Pawn- Harrisonburg Va page city showing "Virginia Beach" in page search; reply/follow-back candidates (Mark Lyon on Culpeper; "Synster Gates Fan" mention on Valley Pawn; Lexington new followers).
+- Totals this run: comments 0, shares 0, replies 0, follows 0, new pages resolved 0.
+
 ## 2026-12-07 (daily PREP run, 12:41–13:00 ET by the Mac clock, Monday) — 8 picks queued for the next POST-mode chat; this run published nothing
 - Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt (the 12/6 [BROWSER] block did not recur). facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks. Tab closed.
 - Folders were not connected at start; device_request_folder_access was granted unattended (per the 11/10 note).

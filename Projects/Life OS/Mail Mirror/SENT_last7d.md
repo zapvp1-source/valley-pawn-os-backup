@@ -1,6 +1,112 @@
 # Sent mail — last 7 days (iCloud + all other Mail accounts)
 
-_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-08 00:09 EST._
+_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-10 00:11 EST._
+
+**[zapvp1@me.com]** ### 2026-12-09 13:20 EST — Your order WD-qUX2bjsGQM encountered a delivery exception
+- From: Joshua Davis <zapvp1@me.com>
+- To: help@casedrops.com
+
+It came but repacked and damaged, I’ll let you know once him back home which bottles were missing or damaged. I won’t be home till Friday
+Joshua Davis
+
+> On Dec 9, 2026, at 1:18 PM, help@casedrops.com wrote:
+> 
+> Hi Joshua,
+> 
+> Sorry, just checking if the bottles are still missing or have been received.
+> 
+> Thanks,
+> Joan Joh
+> Customer Care
+> On Thu, 3 Dec at 1:20 PM , Joshua Davis <zapvp1@me.com> wrote:
+> Yes. 
+> Sent from my iPhone
+> 
+> On Dec 3, 2026, at 1:42 AM, help@casedrops.com wrote:
+> 
+> ﻿
+> Hi Joshua,
+> 
+> sorry about that. Let me review on this. To confirm you are missing these bottles?
+> 
+> 
+> BENMAR, Sand Dunes Chardonnay, 2023
+> La Follette, Sun Chase Vineyard Chardonnay, 2022
+> Bodegas Olarra, Otonal Seleccion Especial Reserva, 2019
+> KHK, Cabernet Sauvignon, 2023
+> Seven Stones, The Collection Napa Valley Cabernet Sauvignon, 2022
+> Drive, Canihan Vineyard Syrah, 2021
+> Ecluse Wines, Improv, 2022
+> Tilth, Reserve Napa Cabernet Sauvignon, 2023
+> Hawk and Horse, Cabernet Sauvignon Red Hills, 2022
+> Sequoia Grove, Rutherford Bench Reserve Cabernet Sauvignon
+> Dylan's Ghost, SLD Proprietary Red, 2023
+> Shipyard Acres, Cabernet Sauvignon, 2022
+> 
+> 
+> 
+> Joan Joh
+> Cus
+
+**[zapvp1@me.com]** ### 2026-12-08 13:57 EST — [EXTERNAL] 1st Follow Up: Proper Insurance | 282 Bald Rock Rd - PIV20260922140051
+- From: Joshua Davis <zapvp1@me.com>
+- To: Rikki Vallance <rikki@proper.insure>
+
+Here are the minute sensor screen shots and this Moen auto shut off will be installed Thursday. How do we get the discounts.  
+
+ Best 
+ Joshua 
+
+ Sent from my iPhone
+
+ On Dec 8, 2026, at 12:06 PM, Vallance, Rikki <rikki@proper.insure> wrote:
+
+ ﻿
+
+ Vallance, Rikki 
+reacted to your message: 
+
+ From: Joshua Davis <zapvp1@me.com>
+
+ Sent: Monday, 07 December 2026 22:02:02
+
+ To: Vallance, Rikki <rikki@proper.insure>
+
+ Cc: Newman, Reed <reed@proper.insure>; Proper Account Services <account.services@proper.insure>
+
+ Subject: Re: [EXTERNAL] RE: 1st Follow Up: Proper Insurance | 282 Bald Rock Rd - PIV20260922140051 
+
+ I’ll send you Minut sensors later this week and the moen autovalve installed also.  
+ Sent from my iPhone
+
+ On Dec 7, 2026, at 4:50 PM, Vallance, Rikki <rikki@proper.insure> wrote:
+
+ ﻿
+
+ Great, thank you Joshua! 
+
+ <image001.png>
+
+ Rikki Vallance 
+
+Account Executive, Proper Insurance® 
+
+ P   888-631-6680  
+
+ E   rikki@proper.insure  
+
+ W   www.proper.insure 
+
+ Coverholder:  Lloyd's of London | Concert Specialty 
+
+ My Digital Business Card: 
+ Click to Save and Share My Contact 
+
+ From: Joshua Davis <zapvp1@me.com>
+
+ Sent: Monday, December 7, 2026 1:59 PM
+
+ To: Newman, Reed <reed
 
 **[zapvp1@me.com]** ### 2026-12-07 17:02 EST — [EXTERNAL] 1st Follow Up: Proper Insurance | 282 Bald Rock Rd - PIV20260922140051
 - From: Joshua Davis <zapvp1@me.com>
@@ -356,416 +462,4 @@ Sorry for the delays in your delivery. 
  While this is still in transit and expected on the 3rd. You can continue to track here, manage or if you need to redirect your delivery here:
 
  fedex.com/wtrk/track/?tracknumbers=545749848852&cntr
-
-**[zapvp1@me.com]** ### 2026-12-02 19:47 EST — Pool depth markers - 282 Bald Rock Rd - PIV301688
-- From: Joshua Davis <zapvp1@me.com>
-- To: reed@proper.insure
-- Cc: account.services@proper.insure
-
-> Hi Reed,
-> 
-> Attached are photos of the pool depth markers at 282 Bald Rock Rd for the underwriting confirmation on PIV301688 (due 12/17). Markers are on all four sides and show the maximum depth, with a No Diving marker as well.
-> 
-> Let me know if the underwriter needs anything else.
-> 
-> Thanks,
-> Joshua Davis
-> (804) 930-4221
->
-
-**[zapvp1@me.com]** ### 2026-12-02 19:46 EST — Flood quote - 844 Cypress Crossing Trl, St. Augustine FL 32095
-- From: Joshua Davis <zapvp1@me.com>
-- To: ppernia@jmpartners.com
-- Cc: hbaker@jmpartners.com
-
-> Hi Patsy,
-> 
-> Please quote flood insurance on our home at 844 Cypress Crossing Trl, St. Augustine, FL 32095.
-> 
-> - FEMA Zone A (SFHA), map 12109C0195J
-> - Single family, primary residence, built 2004
-> - Dwelling (Kin Coverage A) $635,000
-> - No elevation certificate on file that I know of
-> - Mortgagee: ServiceMac ISAOA ATIMA, PO Box 29411, Phoenix AZ 85038-9411
-> - Named insureds: Joshua C. Davis and Hillary D. Davis
-> 
-> I'd like to see:
-> 1. NFIP: $250K building / $100K contents
-> 2. Private flood at full replacement cost ($635K building), with contents options
-> 3. Excess flood over NFIP if that's cheaper than option 2
-> 
-> Highest deductible options too, please.
-> 
-> Thanks,
-> Joshua Davis
-> (804) 930-4221
->
-
-**[zapvp1@me.com]** ### 2026-12-02 19:46 EST — 844 Cypress Crossing
-- From: Joshua Davis <zapvp1@me.com>
-- To: Brian@hewittsells.com
-
-> Brian,
-
-Full Release
-> 
-> 
-> Appreciate you making this right.
-> 
-> Joshua
-> 
-￼
-
-**[zapvp1@me.com]** ### 2026-12-02 14:02 EST — 844 Cypress Crossing
-- From: Joshua Davis <zapvp1@me.com>
-- To: Brian@hewittsells.com
-
-> Brian,
-> 
-> Thanks again for working with us on this. Confirming what we agreed: $6,650.86 for what we spent on mold testing and cleanup, itemized on the last page.
-> 
-> The release is attached. Sign it and send it back, and pay within 3 days by cashier's check to Joshua C. Davis or Zelle to my number. Hillary and I will sign as soon as the funds clear and you're fully released.
-> 
-> Appreciate you making this right. Figured you wanted some documentation to protect yourself as a formality.
-> 
-
-I appreciate you being a stand up guy. Hard to find most days. Get your money back from that owner….
-> Joshua
-> 
-￼
-
-**[zapvp1@me.com]** ### 2026-12-02 13:22 EST — Flood quote - 844 Cypress Crossing Trl, St. Augustine FL 32095
-- From: Joshua Davis <zapvp1@me.com>
-- To: ppernia@jmpartners.com
-- Cc: hbaker@jmpartners.com
-
-> Hi Patsy,
-> 
-> Please quote flood insurance on our home at 844 Cypress Crossing Trl, St. Augustine, FL 32095.
-> 
-> - FEMA Zone A (SFHA), map 12109C0195J
-> - Single family, primary residence, built 2004
-> - Dwelling (Kin Coverage A) $635,000
-> - No elevation certificate on file that I know of
-> - Mortgagee: ServiceMac ISAOA ATIMA, PO Box 29411, Phoenix AZ 85038-9411
-> - Named insureds: Joshua C. Davis and Hillary D. Davis
-> 
-> I'd like to see:
-> 1. NFIP: $250K building / $100K contents
-> 2. Private flood at full replacement cost ($635K building), with contents options
-> 3. Excess flood over NFIP if that's cheaper than option 2
-> 
-> Highest deductible options too, please.
-> 
-> Thanks,
-> Joshua Davis
-> (804) 930-4221
->
-
-**[zapvp1@me.com]** ### 2026-12-01 18:39 EST — Your order WD-qUX2bjsGQM encountered a delivery exception
-- From: Joshua Davis <zapvp1@me.com>
-- To: help@casedrops.com
-
-Says it’s damaged.  Sent from my iPhone
-
- On Dec 1, 2026, at 6:37 PM, help@casedrops.com wrote:
-
- ﻿ 
-
- Hi Joshua,
-
-Sorry for the delays in your delivery. 
-
- While this is still in transit and expected on the 3rd. You can continue to track here, manage or if you need to redirect your delivery here:
-
- fedex.com/wtrk/track/?tracknumbers=545749848852&cntry_code=US 
-
- I have also raised this with the warehouse team to track and monitor. 
-
- Thanks, ​ 
-
- Joan Joh
-
- Customer Care
-
- On
- Tue, 1 Dec at 9:57 PM
- , <help@casedrops.com> wrote:
-
- Dear Joshua,
-
-Thanks for your email!
-
-We will respond to you within 24 hours, Monday to Friday. Please see below for some FAQs in case it helps!
-
-Thanks so much for your patience,
-
-Casedrops Customer Care
-
-FAQs
-
-Why have I been charged? Casedrops has an annual membership fee, which is charged after the completion of your free trial.
-
-Why was I charged instantly for a wine I added? Our stock sells out fast. If we had a ‘cart’ like everyone else, your wine would sell out before you have a chance to pay for it! That’s why we reserve your wine for you as soon as you hit ‘Buy’. In case you made a mistake, we can get those purchases cancelled and refunded.
-
- C
-
-**[zapvp1@me.com]** ### 2026-12-01 16:56 EST — Your order WD-qUX2bjsGQM encountered a delivery exception
-- From: Joshua Davis <zapvp1@me.com>
-- To: Jonny at Casedrops <help@casedrops.com>
-
-Ok, now what?
-
-Joshua Davis
-
-> On Dec 1, 2026, at 4:06 PM, Jonny at Casedrops <help@casedrops.com> wrote:
-> 
->  
-> <https://url5265.as-notify1.com/ls/click?upn=u001.jrcr867tGdl4Q2-2BhBRb2J1kKCA8gbsMHQkYLf21VHoX4QzAPg8nCzrxiiP50UZZHYfcieWsDBl15ll4nm9EXtKzfkKz7asK9CXyvfXfJEcO5n4tFKw0uc6JvvJVSiHKsGkkGser7pKXWZ6BiTqFgzufHGWRtfT-2FieD4InAjpcLtlxnCfmm7-2BTOlLUlxmM9bCt2TkQ9F5Tlleo8OaO89WtIoI7RIArXhLxUOgRXDkWLsB86DzRVN6bv1X9W4CkJX6o6OhEc59af3D2jSZAqupoMDnBr3aRhX5Ehh29f51zbs-3DeTbT_-2BgjLIkXp-2FRX5Q82FCvkHOpOJ0iHwHkoh3VVl42wZM4twV4FlZDgOvhRUptT1DvOq6yDFFWrW2F8Unsvw5B0qYJ5LwGy4BxytTnIk7daXsNPqX91WlbEblIR5NhzByV1Uda0jsD1hE-2B72ggYOGt-2BL5Rt9tgfQrdHv5G1RyzUoslahIHlEjPTXQkBzdOrvWyGczBYW5Afh0AqPyTnDV4Zk3J-2FYgAy-2Fg-2BIY-2FHcPCxw2fI2B78uaSVyV5ns2DoRov9YpT0aGMr7r7F06seHVdQYx7HcXi7YuucVEuiC8zThG-2BNqsiq0nRjvsPG58iMendTVpuuCH7GWJVTAl1RaJTxe38Q-3D-3D>
-> A shipment exception occurred
-> 
-> Hi Joshua, 
-> The carrier has said there is a potential problem with your shipment. 
-> Check the carrier message below to see if there is anything you need to do.
-> Track order status <https://url5265.as-notify1.com/ls/click?upn=u001.jrcr867tGdl4Q2-2BhBRb2JwN5wvI6b4j-2FZAWPjYRRWCqErghEH2DSg-2F-2Fcv46aiyP56naxOc-2FMy
-
-**[zapvp1@me.com]** ### 2026-12-01 14:33 EST — 844 Cypress Crossing
-- From: Joshua Davis <zapvp1@me.com>
-- To: Brian <Brian@HewittSells.com>
-
-Brian, 
-
-She just sent me a bunch of text messages between your wife and her , just briefly reading through some of them. your wife said the owner just wanted the mold killed and carpet laid back down.
-
-￼
-
-Let me know what the plan is here. 
-Joshua
-
-> On Dec 1, 2026, at 1:52 PM, Brian <Brian@HewittSells.com> wrote:
-> 
-> I don't carry E&O 
-> 
-> VR,
-> <image.png>
-> 
-> Brian Hewitt
-> Broker / Owner
-> Sales / Property Mgmt / Repairs
-> 20+ Years Experience
-> Hewitt Realty LLC
-> FL/ GA / WI Broker 904-505-7651
-> https://hewittsells.com/
-> 
-> 
-> Under Florida law, e-mail addresses are public records. If you do not want your e-mail address released in response to a public-records request, do not send electronic mail to this entity. Instead, contact this office by phone or in writing. This email and any files transmitted with it are confidential and intended solely for the use of the individual or entity to which it is addressed. If you have received this email in error please delete it and notify the originator of the message
-> 
-> 
-> From: Brian <Brian@HewittSells.com>
-> Sent: Tuesday, December 1, 2026 12:51 PM
-> To: Joshua Davis <zapvp1@me.com>
-> Subject: Re: 844 Cypress Crossing
-> 
-> Rec
-
-**[zapvp1@me.com]** ### 2026-12-01 13:37 EST — 844 Cypress Crossing
-- From: Joshua Davis <zapvp1@me.com>
-- To: Brian@hewittsells.com
-
-This is the inspection report showing black mold, lab report to follow here shortly.
-
-Joshua
-
-> On Dec 1, 2026, at 1:34 PM, Joshua Davis <zapvp1@me.com> wrote:
-> 
-> 
->> Brian, thanks for calling back today. Attached is the September 28, 2024 mold assessment I mentioned so you and the owner can see it. Please share it with your E&O carrier as well.
->> 
->> Let's touch base again by Monday the 8th.
->> 
->> Joshua
->> 804-930-4221
->> 
-> <2024-09-28 Green Check Mold Assessment (tenant Jodi Gillman) - 844 Cypress.pdf>
-> 
-> 
-> Joshua Davis
-> 
-> 
-> 
-> 
->
-
-**[zapvp1@me.com]** ### 2026-12-01 13:34 EST — 844 Cypress Crossing
-- From: Joshua Davis <zapvp1@me.com>
-- To: Brian@hewittsells.com
-
-> Brian, thanks for calling back today. Attached is the September 28, 2024 mold assessment I mentioned so you and the owner can see it. Please share it with your E&O carrier as well.
-> 
-> Let's touch base again by Monday the 8th.
-> 
-> Joshua
-> 804-930-4221
-> 
-￼
-
-Joshua Davis
-
-**[zapvp1@me.com]** ### 2026-12-01 13:33 EST — Mold Report
-- From: Joshua Davis <zapvp1@me.com>
-- To: thegillmanfamily@icloud.com
-
-> Hi Jodi,
-> 
-> Thank you again for the mold report. It says the lab results were attached, but they weren't in the PDF. Could you send those when you get a chance? Green Check (Mike Baker, mike@checkfl.com) would have emailed them to you separately, probably in early October 2024. If you can't find them, could you ask Mike to send them to you?
-> 
-> Thanks so much,
-> Joshua
-> 804-930-4221
-> 
-
-Joshua Davis
-
-**[zapvp1@me.com]** ### 2026-12-01 12:43 EST — 282 Bald Rock Road Verona VA 24482
-- From: Joshua Davis <zapvp1@me.com>
-- To: atek.soils@gmail.com
-
-> Hi Aaron,
-> 
-> Checking back as you asked. You offered to look at the property. Can you get out there in the next week or two, and what's your fee? We're weighing your idea of more lines in the reserve with an alternative reserve, against a treatment unit on the existing field. The full septic file is in my email from 11/18.
-> 
-> Thanks,
-> Joshua Davis
-> (804) 930-4221
->
-
-**[zapvp1@me.com]** ### 2026-12-01 11:28 EST — Thanks for the winery tips!
-- From: Joshua Davis <zapvp1@me.com>
-- To: Daniel O’Donnell <DanO@BarrettFinancial.com>
-
-Gald you got to roll around, like I said we have a house about 45 minutes west over the mountain there if you ever need a place to stay!!
-
-Yes, Wine soon, I need to stop thinking about this house and socialize!!:)
-Joshua 
-
-> On Nov 30, 2026, at 4:11 PM, Daniel O’Donnell <DanO@BarrettFinancial.com> wrote:
-> 
-> Hi Joshua,
-> 
-> Thanks for the suggestions! We made it to Blenheim and Jefferson, and tried Trump too, but it was closed. We loved seeing all the American flags on every fence post around the property, and we spent a lot of time at the apple orchard.
-> 
-> Blenheim was our favorite. Thanks again for the tip! We need to get together for some wine soon!
-> <img.png>
-> <img.png>
-> Daniel O’Donnell
-> Senior Loan Originator
-> |
-> NMLS #1962262
-> Located in St. Augustine, Florida
-> Barrett Financial Group, L.L.C. | Corp NMLS #181106
-> (904) 813-6370 <tel:(904) 813-6370> 
-> Mobile
-> (904) 867-4900 <tel:(904) 867-4900> 
-> Office
-> dano@barrettfinancial.com <mailto:dano@barrettfinancial.com>
-> <img.png> <https://181106.my1003app.com/1962262/register?time=1781567801543>
-> Corporate Address:
-> 2701 East Insight Way, Suite 150, Chandler, AZ 85286 <https://share.google/ruNsaIbAWiFjsVTzQ>
-> W
-
-**[zapvp1@me.com]** ### 2026-12-01 11:26 EST — Manual Identity Verification Required
-- From: Joshua Davis <zapvp1@me.com>
-- To: Action1 Support <support@action1.com>
-
-Hi, where are we on this?
-
-Best
-Joshua Davis
-
-> On Nov 28, 2026, at 1:32 PM, Action1 Support <support@action1.com> wrote:
-> 
-> Hello Joshua,
-> 
-> Thank you for completing the automated Onfido identity verification process. Unfortunately, the automated verification was not completed successfully.
-> 
-> To protect your account and confirm that we are working with an authorized individual, Action1 will now complete an additional review.
-> 
-> In some cases, we may be able to complete the verification manually without any further action from you. If that is possible, your account will be verified within three business days.
-> 
-> In other cases, we may need to conduct a short video call with you. If a video call is required, an Action1 Support Engineer will contact you within three business days to schedule the call. Verification calls are conducted during your normal local business hours.
-> 
-> Please do not send identity documents or sensitive personal information by email.
-> 
-> Thank you for your cooperation.
-> 
-> Best regards,
-> Action1 Technical Support
-> 1-346-444-8530
-> 708 Main St, 10th FL, Houston, TX 77002
-> _____________________ _______________________________
-> www.action1.com 
-
-**[zapvp1@me.com]** ### 2026-12-01 11:25 EST — VT10i – lost keys, safe won't open (Amazon order 113-1778907-9113030) #T100190022
-- From: Joshua Davis <zapvp1@me.com>
-- To: Vaultek Support <support@vaulteksafe.com>
-
-No we bought this a while ago, any other solution besides a hacksaw?
-
-Best
-Joshua Davis
-
-> On Nov 28, 2026, at 3:11 PM, Vaultek Support <support@vaulteksafe.com> wrote:
-> 
-> Update to Ticket #T100190022
-> 
-> Hi Joshua,
-> 
-> Thank you for reaching out!
-> 
-> We are sorry to hear that you are in this situation. We are more than willing to help you to overcome this issue.
-> 
-> Unfortunately without access to the safe electronically, our only option at this point is to get you new keys.
-> 
-> In order to get keys out to you we need the units P/N number. The P/N number is ONLY located in three places:
-> 
-> 1. The interior of the battery cover door inside the safe.
-> 
-> 2. The jacket of the owners manual.
-> 
-> 3. The original product box. 
-> 
-> Do you have access to any of these instances of the P/N?
-> 
-> We look forward to hearing back from you and getting this resolved.
-> 
-> Best regards,
-> Morgan and the Vaultek Support Team 
-> 
-> 
-> 
-> 
-> Vaultek Team:
-> Customer Support <>
-> (407) 329-4164
-> 
-> Vaultek Safe, Inc. USA
-> Headquarters: 
-> 1150 Emma Oaks Trail
-> Suite 120
-> Lake Mary, FL 32746 
-> www.vaulteksafe.com <http://www.vaulteksafe.com/>
-
-**[zapvp1@me.com]** ### 2026-12-01 10:12 EST — 844 Cypress Crossing
-- From: Joshua Davis <zapvp1@me.com>
-- To: Brian@hewittsells.com
-
-> Hi Brian,
-
-I hope all is well. I wanted to bring something to you attention that I think needs to be addressed. By fate, the old tenent came by yesterday to pick up a Christmas gift she accidentally got shipped here. Well, she let me have it all and I am little disappointed. 
-
-It seems by all the emails, test results, and conversations I have gained access to, you and the seller hid known issues with the house that were not visible to me and my family nor part of the inspection report.
-> 
-> Since we moved into 844 Cypress Crossing we've found mold in the ducts, the hallway walls, kitchen, and high amounts in the air overall causing my 9 year old daughter, my wife, and myself to have several health issues. We’ve paid for testing and remediation, and my family and I have been to the doctor several times relating to this since we moved in. 
-> 
-> I've since learned the house had known mold problems before we bought it. The tenant told you about mold in the back bathroom and the roof leaks starting in early 2024. A mold assessment was done on the house September 28, 2024, the day before our offer, and it found microbial growth on the air handler and mold on a bathroom ceiling. She als
 

@@ -9,6 +9,7 @@ casual-video-inbox/.collected_file_ids.txt:
     as <Store>__<YYYYMMDD>__<fileid>.<ext>
   - write <same>.json: store, staff first name, slack ts, the staff member's own message text, the week's ask
   - append the file id to the collected list
+  - hand the clip to casual-video-inbox/ (hard link + .txt title) for the nightly publisher (2026-12-09)
 Never posts anything. Prints one JSON summary line. --dry lists what it would fetch.
 """
 import datetime as dt, json, os, re, sys, time, urllib.request
@@ -34,6 +35,26 @@ def people():
     except Exception:
         pass
     return out
+
+
+def handoff(fname, first, store):
+    """2026-12-09 fleet intake: the nightly publisher (Refine Social Media/casual_video_processor.py, vp-casual-video-daily)
+    reads only casual-video-inbox/, so collected clips never reached it. Put a hard link (no extra disk) of each NEW clip
+    there with the .txt title sidecar the publisher reads ("<Staff> (<Store>)"). The staff-video-inbox copy stays as the
+    archive. Never raises; a failed hand-off is printed and the clip stays collectable by hand."""
+    try:
+        dst_dir = os.path.dirname(SEEN)
+        src, dst = os.path.join(INBOX, fname), os.path.join(dst_dir, fname)
+        if os.path.exists(dst) or os.path.exists(os.path.join(dst_dir, "processed", fname)):
+            return
+        try:
+            os.link(src, dst)
+        except OSError:
+            import shutil; shutil.copy2(src, dst)
+        with open(os.path.splitext(dst)[0] + ".txt", "w") as h:
+            h.write("%s (%s)\n" % (first or "Our team", store))
+    except Exception as e:
+        print(json.dumps({"handoff_failed": fname, "why": str(e)[:160]}))
 
 
 def main():
@@ -78,6 +99,7 @@ def main():
                 with open(os.path.join(INBOX, base + ext), "wb") as h: h.write(data)
                 json.dump(row, open(os.path.join(INBOX, base + ".json"), "w"), indent=1)
                 with open(SEEN, "a") as h: h.write(f["id"] + "\n")
+                handoff(base + ext, first, store)
                 row["bytes"] = len(data); got.append(row)
             except Exception as e:
                 failed.append({"file": f["id"], "why": str(e)[:160]})

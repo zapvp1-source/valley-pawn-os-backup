@@ -2,7 +2,7 @@
 
 <!-- LIVE-STATE:BEGIN - machine generated, do not hand-edit -->
 
-# LIVE STATE - auto-refreshed 2026-12-07
+# LIVE STATE - auto-refreshed 2026-12-09
 
 This block is regenerated daily from the machine itself. It is the ONLY
 section of this document guaranteed current. If a hand-written section
@@ -17,7 +17,7 @@ below disagrees with this block, THIS BLOCK WINS.
 | Enabled (will fire) | 2 |
 | Registered but disabled | 230 |
 | On disk but never registered | 4 |
-| Recorded skips, last 7d (3-slot queue wait, NOT a usage cap — see SCHEDULED_TASK_RELIABILITY_PLAN.md) | 561 |
+| Recorded skips, last 7d (3-slot queue wait, NOT a usage cap — see SCHEDULED_TASK_RELIABILITY_PLAN.md) | 1248 |
 
 ### Enabled tasks
 
@@ -69,6 +69,7 @@ below disagrees with this block, THIS BLOCK WINS.
 | `com.valleypawn.chekkit-assign-stale.plist` | installed | YES |
 | `com.valleypawn.chekkit-customer-tags.plist` | installed | YES |
 | `com.valleypawn.chekkit-review-alert.plist` | installed | YES |
+| `com.valleypawn.chekkit-review-invites-retry.plist` | installed | YES |
 | `com.valleypawn.chekkit-review-invites.plist` | installed | YES |
 | `com.valleypawn.chekkit-reviews-owed.plist` | installed | YES |
 | `com.valleypawn.chekkit-roster-check.plist` | installed | YES |
@@ -162,6 +163,7 @@ below disagrees with this block, THIS BLOCK WINS.
 | `com.valleypawn.jewelry-catchup.plist` | installed | YES |
 | `com.valleypawn.jewelry-nightly.plist` | installed | YES |
 | `com.valleypawn.jewelry-pull-watchdog.plist` | installed | YES |
+| `com.valleypawn.joshua-chrome-up.plist` | installed | YES |
 | `com.valleypawn.joshua-text-alert.plist` | installed | YES |
 | `com.valleypawn.knowledge-harvest.plist` | installed | YES |
 | `com.valleypawn.layaway-canvas.plist` | installed | YES |
@@ -193,7 +195,9 @@ below disagrees with this block, THIS BLOCK WINS.
 | `com.valleypawn.nics-monthly.plist` | installed | YES |
 | `com.valleypawn.nics-weekly-mtd.plist` | installed | YES |
 | `com.valleypawn.northwest-check.plist` | installed | YES |
+| `com.valleypawn.oneclick-probe.plist` | installed | YES |
 | `com.valleypawn.oneclick-shadow.plist` | installed | YES |
+| `com.valleypawn.oneclick-unpriced.plist` | installed | YES |
 | `com.valleypawn.online-store-audit.plist` | installed | YES |
 | `com.valleypawn.open-items-groom.plist` | installed | YES |
 | `com.valleypawn.oura-import-check.plist` | installed | YES |
@@ -238,6 +242,7 @@ below disagrees with this block, THIS BLOCK WINS.
 | `com.valleypawn.taskperms-oneshot.plist` | installed | no |
 | `com.valleypawn.texting-scorecard.plist` | installed | YES |
 | `com.valleypawn.thursday-email-watchdog.plist` | installed | YES |
+| `com.valleypawn.usearch-cal.plist` | installed | YES |
 | `com.valleypawn.usearch-msgs.plist` | installed | YES |
 | `com.valleypawn.usearch-refresh.plist` | installed | YES |
 | `com.valleypawn.usearch-verify.plist` | installed | YES |
@@ -254,6 +259,7 @@ below disagrees with this block, THIS BLOCK WINS.
 | `com.valleypawn.weekly-call-email.plist` | installed | YES |
 | `com.valleypawn.wh-backfill.plist` | installed | YES |
 | `com.valleypawn.winback-texts.plist` | installed | YES |
+| `com.valleypawn.window-catchup.plist` | installed | YES |
 | `com.valleypawn.zoom-missed-alert.plist` | installed | YES |
 | `com.valleypawn.zoom-missed-eod.plist` | installed | YES |
 | `com.valleypawn.ebay-photo-upscale.plist` | DISABLED | no |
@@ -274,46 +280,46 @@ below disagrees with this block, THIS BLOCK WINS.
 
 | Last touched | Project | Status file |
 |---|---|---|
-| 2026-12-07 | Zoom Call Pipeline | - |
-| 2026-12-07 | Valley Pawn OS | - |
-| 2026-12-07 | Unified Search | - |
-| 2026-12-07 | Quickbooks Set UP | - |
-| 2026-12-07 | Loan Reminder Texts | STATUS.md |
-| 2026-12-07 | Life OS | - |
+| 2026-12-09 | Zoom Call Pipeline | - |
+| 2026-12-09 | Valley Pawn OS | - |
+| 2026-12-09 | Unified Search | - |
+| 2026-12-09 | Refine Social Media | - |
+| 2026-12-09 | Quickbooks Set UP | - |
+| 2026-12-09 | Loan Reminder Texts | STATUS.md |
+| 2026-12-09 | Life OS | - |
+| 2026-12-09 | Business Dashboard Website | - |
+| 2026-12-09 | Bravo Warehouse | STATUS.md |
+| 2026-12-09 | Bravo Data Extraction | STATUS.md |
+| 2026-12-08 | eBay Customer Campaign | - |
+| 2026-12-08 | eBay | - |
+| 2026-12-08 | Website | - |
+| 2026-12-08 | Valuation Core | README.md |
+| 2026-12-08 | Store Conduct Watch | STATUS.md |
+| 2026-12-08 | Sold Margin Review | STATUS.md |
+| 2026-12-08 | Seasonal Campaigns | STATUS.md |
+| 2026-12-08 | Preston Knowledge Base | - |
+| 2026-12-08 | Pawn Walks | STATUS.md |
+| 2026-12-08 | Listing Management | STATUS.md |
+| 2026-12-08 | Jewelry Count Reconciliation | STATUS.md |
+| 2026-12-08 | Human Resources | - |
+| 2026-12-08 | Health Optimization | STATUS.md |
+| 2026-12-08 | Email Refinement | - |
+| 2026-12-08 | Discount Outlier Review | STATUS.md |
+| 2026-12-08 | Daily Funds Verification | - |
+| 2026-12-08 | Compliance | - |
+| 2026-12-08 | Business Continuity | - |
+| 2026-12-07 | _tmp_markers | - |
+| 2026-12-07 | Gold and Silver Markeitng | - |
+| 2026-12-07 | Communcations | - |
 | 2026-12-07 | Call Analysis | - |
-| 2026-12-07 | Bravo Warehouse | STATUS.md |
-| 2026-12-07 | Bravo Data Extraction | STATUS.md |
-| 2026-12-06 | eBay | - |
-| 2026-12-06 | Website | - |
-| 2026-12-06 | Valuation Core | README.md |
-| 2026-12-06 | Store Conduct Watch | STATUS.md |
-| 2026-12-06 | Sold Margin Review | STATUS.md |
-| 2026-12-06 | Seasonal Campaigns | STATUS.md |
-| 2026-12-06 | Refine Social Media | - |
-| 2026-12-06 | Pawn Walks | STATUS.md |
-| 2026-12-06 | Listing Management | STATUS.md |
-| 2026-12-06 | Health Optimization | STATUS.md |
-| 2026-12-06 | Discount Outlier Review | STATUS.md |
-| 2026-12-06 | Daily Funds Verification | - |
-| 2026-12-06 | Compliance | - |
-| 2026-12-06 | Communcations | - |
-| 2026-12-06 | Business Dashboard Website | - |
+| 2026-12-07 | Ask Valley Pawn | STATUS.md |
 | 2026-12-06 | Ai Optimized Marketing | - |
-| 2026-12-05 | Jewelry Count Reconciliation | STATUS.md |
-| 2026-12-05 | Ask Valley Pawn | STATUS.md |
 | 2026-12-04 | Valley Pawn Studios | STATUS.md |
-| 2026-12-04 | Preston Knowledge Base | - |
 | 2026-12-04 | Precious Metals Settlements | - |
-| 2026-12-04 | Human Resources | - |
-| 2026-12-04 | Email Refinement | - |
-| 2026-12-04 | Business Continuity | - |
 | 2026-12-03 | Short Term Rental Optimization | - |
 | 2026-12-03 | Sales Tax | STATUS.md |
 | 2026-12-03 | MobilePawn Participation | README.md |
 | 2026-12-03 | Claude outputs | - |
-| 2026-12-03 | 844 Cypress Mold Claim | - |
-| 2026-12-02 | Bonus Program | - |
-| 2026-11-30 | _scratch | - |
 
 <!-- LIVE-STATE:END -->
 
