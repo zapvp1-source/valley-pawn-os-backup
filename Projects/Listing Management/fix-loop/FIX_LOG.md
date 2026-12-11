@@ -1,5 +1,17 @@
 # Listings Fix Loop — FIX_LOG (newest first)
 
+## 2026-12-10 — daily run + Thursday AI answer check (scheduled, unattended, Joshua's Chrome) — 8 actions
+- **Browser:** Claude in Chrome connected and usable today (no two-browser problem).
+- **Ingest:** no new presence scorecard (latest 12/6) or FFL_DRIFT (12/6); nothing new.
+- **AI answer check (week 4):** Valley Pawn named in 20 of 20 (Copilot Roanoke back, #2). 4 wrong facts: ChatGPT Harrisonburg Wed closed + Sat 6 (x2 answers counted as 2), Copilot Culpeper "since 1988" (pawnshopatlas, LQ-040), Copilot Waynesboro "Wednesday closed on some directories" (gunexpos). Google and Perplexity now right for Harrisonburg. Detail: AI_ANSWERS.md.
+- **FIXED (proved live):** LQ-059 our own /ffl-transfer/ page still had Harrisonburg's old hours (closed Wed, Sat 6) — the only stale line in a scan of all 118 site URLs; corrected through the WordPress connector and re-submitted to Bing and Google. LQ-056 no FFL wording on Apple or Google for Harrisonburg.
+- **SUBMITTED:** new LQ-060 GunExpos — wrong hours on 4 stores, other stores' phones on Waynesboro/Culpeper, and a "Valley Pawn" Salem page with Family Pawn's details → email to support@gunexpos.com; re-check 12/24. LQ-020 MapQuest Staunton ghost added to ticket #3229823; re-check 12/24. LQ-005 BBB Waynesboro still shows Lexington's phone; follow-up in Joshua's 11/30 thread (last try on rung 3); re-check 12/20. LQ-051 ChatGPT still stale; re-check on 12/17 AI check.
+- **Moved up:** LQ-042 Wheree contact form needs a Wheree login and captcha → rung 4 (aggregators), re-check 2027-01-09.
+- **Still wrong:** LQ-050 Bing Harrisonburg (Wed closed / Sat 6) — still waiting on the Bing Places sign-in on the Joshua row.
+- **Sign-in probe:** Bing Places ❌, Apple Business ❌, BrightLocal web not permitted, Yelp Staunton needs Preston's login. [LISTINGS] HUMAN_QUEUE row dates refreshed.
+- **Playbook change:** Wheree contact form now requires login + captcha; GunExpos path added.
+- Proof: evidence/2026-12-10_live_checks.txt. No Saturday post, no Wednesday search review.
+
 ## 2026-12-09 — daily run + Wednesday search review (scheduled, unattended, built-in browser) — 8 actions
 - **Browser:** Claude in Chrome again had two connected browsers with none selected; an unattended run can't choose, so Joshua's Chrome sessions (Yelp, Facebook, Search Console) were not usable. Built-in browser + BrightLocal connector used. Logged in FAILURE_LEDGER.
 - **Ingest:** no new presence scorecard (latest 12/6) or FFL_DRIFT (12/6) since the 12/7 run; nothing new.

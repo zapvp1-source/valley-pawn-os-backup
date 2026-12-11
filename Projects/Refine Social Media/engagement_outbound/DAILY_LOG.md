@@ -1,5 +1,23 @@
 # Outbound engagement — daily log (newest first)
 
+## 2026-12-10 (daily PREP run, 12:41–12:52 ET by the Mac clock, Thursday) — 7 picks queued for the next POST-mode chat; this run published nothing
+- Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt today (the two-browser block of 12/6, 12/8 and 12/9 did not recur). facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks. Tab closed.
+- Folders were not connected at start; device_request_folder_access was granted unattended (per the 11/10 note).
+- Caps: no ledger rows dated 12/10 and no shares this week (Mon 12/7) for any page, so the picks fit level 1 (1 comment/day, 1 share/week per page).
+- New picks (each permalink opened and key phrase / document.title confirmed):
+  - Roanoke comment → RVSPCA, Kibble the elf on the shelter tree (12/9 ~19:45; to 12/11 19:30).
+  - Roanoke share → Downtown Roanoke, Inc. reel, Night One look-back / Night Two of Dickens of a Christmas on Dec 11 with the City's Christmas Parade (12/9 10:00; to 12/11 09:45). No start time in this post, so none in the caption.
+  - Culpeper comment → Culpeper County High School, football All-Region honors (12/10 08:09; to 12/12 08:00). Players unnamed.
+  - Waynesboro comment → Waynesboro Public Schools' share of On The Road Collaborative's WHS career courses (K9 training, Onshape CAD) (12/9 12:07; to 12/11 12:00).
+  - Waynesboro share → Waynesboro Public Library, Gift Wrapping Party Tue Dec 22, 4pm – 7pm (12/10 ~07:50; to 12/12 07:30).
+  - Harrisonburg comment → Harrisonburg Downtown Renaissance, Gingerburg gingerbread winners / 772 voters (12/10 11:18; to 12/12 11:00).
+  - Lexington comment → Main Street Lexington, 2026 Christmas Parade winners (12/9 10:25; to 12/11 10:15).
+- Skipped: Downtown Roanoke gift guide (shopping promo); Culpeper Parks & Rec program promos (prices); Culpeper Library tree contest (passed 48 h during the run) and craft closet (2 days old); Brand — Shenandoah National Park newest is 12/8 and Blue Ridge Parkway 12/3, nothing inside 48 h, so no Brand pick. Culpeper, Harrisonburg, Lexington and Brand shares left open this week.
+- Watchlist: 11 pages' last_checked / last_post_seen updated. No new pages resolved, no status changes. Follow sweep not run this PREP (follows are posted in POST mode; no new candidates gathered).
+- Ramp: all pages hold level 1 (no page warnings).
+- Needs a person (carried over): Valley Pawn- Harrisonburg Va page city showing "Virginia Beach" in page search; reply/follow-back candidates (Mark Lyon on Culpeper; "Synster Gates Fan" mention on Valley Pawn; Lexington new followers).
+- Totals this run: comments 0, shares 0, replies 0, follows 0, new pages resolved 0.
+
 ## 2026-12-09 (daily PREP run, 12:57–13:00 ET by the Mac clock, Wednesday) — STOPPED before opening Chrome: two Chrome browsers connected, none selected; nothing browsed, nothing published
 - Claude in Chrome again reported "Browser 1" and "Browser 2" (both macOS) with none selected. Per the 12/6 note the unattended run did not pick one; Facebook was never opened.
 - Folders were not connected at start; device_request_folder_access was granted unattended (per the 11/10 note).

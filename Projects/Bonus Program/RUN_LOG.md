@@ -274,3 +274,10 @@ CUL $78,232 · HAR $59,320 · ROA $50,476 · LEX $29,484 · WAY $50,612 (company
 
 ## 2026-12-02 10:06 ET — December targets POSTED to #bonus-goals by Joshua
 CUL $78,232 · HAR $59,320 · ROA $50,476 · LEX $29,484 · WAY $50,612. Recorded in data/2026-12/targets.json published block.
+
+## 2026-12-10 09:00 ET — November 2026 close (native bonus-month-close)
+- roster: 18 current staff from the Gusto active roster dated 2026-12-10
+- reviews {'CUL': 5, 'HAR': 8, 'LEX': 5, 'ROA': 28, 'WAY': 16}
+- collect exit 0
+- close exit 0
+DM sent to Joshua; nothing posted to the field.

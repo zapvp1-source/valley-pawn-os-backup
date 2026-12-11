@@ -1,6 +1,6 @@
 # VALLEY PAWN OPS AGENT - KNOWLEDGE BASE (Preston Peters' operational knowledge)
 
-AUTO-GENERATED 2026-12-08 22:11 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
+AUTO-GENERATED 2026-12-10 22:12 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
 To change an entry, edit verified.json (status/correction) and rebuild.
 
 Full Circle Finance Inc DBA Valley Pawn - 5 Virginia stores (Culpeper, Waynesboro,
@@ -651,6 +651,12 @@ PRESTON SAID: "Roughly $70-75k I would based on the them paying 85% and factorin
 SOURCE: DM Joshua<->Preston (D03C7RBGY56) | 2026-04-15 | https://valleypawnworkspace.slack.com/archives/D03C7RBGY56/p1776263249009429
 id: silver-lot-valuation-6081e7bd
 
+### [MEDIUM] pearl-necklace-scrap-clasp-if-unsold
+RULE: If a pearl necklace sits unsold too long, cut the clasp off and melt it down for scrap.
+PRESTON SAID: "if they sit here too long you just cut the clasp off them Melt it down."
+SOURCE: zoom-call:074451fc499148f0bad87b0764160435 | 2026-12-10 | CUL Walker Tapley
+id: pearl-necklace-scrap-clasp-i-faabd22d
+
 ### [MEDIUM] scrap-lot-value-benchmarks
 RULE: Preston's rough dwt-to-dollar melt conversions on monthly shipments (useful as sanity checks): 532.32 dwt ≈ $70k melt (Jan 2026); 666.29 dwt ≈ $65k (Nov 2025); 591.24 dwt ≈ $50k (Aug 2025); 792.06 dwt ≈ $65k (Jun 2025); 474.24 dwt ≈ $38k (Jul 2025); 376 dwt ≈ $30k (Mar 2025).
 PRESTON SAID: "Gold no stone - 203.9 dwt
@@ -817,6 +823,12 @@ RULE: Coin and Gift is a buyer the store asks for a quote on a coin it wants to 
 PRESTON SAID: "Anyways, see what they can do for us at the coin and gift on that."
 SOURCE: zoom-call:f8f2d4ad8beb4967af60af0995c3b887 | 2026-11-20 | UNK Walker Tapley
 id: coin-and-gift-coin-buyer-9b09780d
+
+### [LOW] loan-percentage-silver-bullion
+RULE: On a large silver bullion loan, the advisor expects the loan to come in near 50% of value rather than 60%, citing the recent direction of the silver market. This was said about a single deal and the speaker's role is not confirmed.
+PRESTON SAID: "Tom will probably be closer to 50% alone just because of where the silver market's been going"
+SOURCE: zoom-call:184c9d1251664fb194761f690fb1252b | 2026-12-10 | UNK Walker Tapley
+id: loan-percentage-silver-bulli-a8ecf224
 
 
 ==============================================================================
@@ -1098,6 +1110,12 @@ PRESTON SAID: "Reactivated and redeemed yeah That means it would have been on th
 SOURCE: zoom-call:022312bc19c14943a76fffe5b3bd67a7 | 2026-10-26 | UNK Walker Tapley
 id: loan-history-reactivated-red-44c3efb9
 
+### [MEDIUM] loan-impaired-customer
+RULE: Do not make a loan to a customer who appears impaired. If you suspect impairment, the loan is off the table.
+PRESTON SAID: "First of all if he is impaired we cannot do alone currently anyways, you know, we suspect him to be impaired"
+SOURCE: zoom-call:184c9d1251664fb194761f690fb1252b | 2026-12-10 | UNK Walker Tapley
+id: loan-impaired-customer-156a709f
+
 ### [MEDIUM] loan-increase-interest-coverage
 RULE: When a loan is bumped up after the original loan date, interest must be covered for the whole gap. There can be no days with no interest.
 PRESTON SAID: "I'm just making sure you can't go through days with no interest."
@@ -1169,6 +1187,12 @@ RULE: Walker raised a loan or pay percentage to 60% for a customer he considered
 PRESTON SAID: "Bumped to 60% bullet proof customer"
 SOURCE: #harrisonburg-funds (Walker Tapley, Harrisonburg manager) | 2026-11-06 | https://valleypawnworkspace.slack.com/archives/C03BWRKEDUZ/p1793981780016469
 id: loan-percentage-trusted-cust-6e2e2d54
+
+### [LOW] old-theft-flag-on-customer-account
+RULE: A customer account flagged for a theft from the store in 2005 had the flag unchecked, and the store went ahead and did business with him. This was one case, so no age cutoff for old flags is established.
+PRESTON SAID: "You just unchecked it a lot and do business."
+SOURCE: zoom-call:0c3e9114c8894744aa8f2a0e688c1286 | 2026-12-10 | UNK Walker Tapley
+id: old-theft-flag-on-customer-a-6bce1067
 
 ### [LOW] reloan-bump-example-harrisonburg
 RULE: Harrisonburg bumped a solid repeat customer's reloan by $500. This is a single-deal example of the top-customer reloan bump.
@@ -2381,6 +2405,12 @@ PRESTON SAID: "It's like hundreds of dollars on top just to lose a dispute."
 SOURCE: zoom-call:2026-09-22_CUL_Preston-to-store_1m57s.txt | 2026-09-22 | store<->Preston (transcribed 2026-10-01)
 id: payment-reversal-dont-disput-b63550d0
 
+### [MEDIUM] pearl-necklace-buy-clasp-only
+RULE: Valley Pawn generally doesn't buy pearl necklaces for the pearls. The offer is based only on the clasp (check whether it is gold or silver), which is usually worth about $10-15.
+PRESTON SAID: "So we only pay like 10 $15 for that clasp."
+SOURCE: zoom-call:074451fc499148f0bad87b0764160435 | 2026-12-10 | CUL Walker Tapley
+id: pearl-necklace-buy-clasp-onl-7a761d50
+
 ### [MEDIUM] photo-required-every-item
 RULE: Every intake item requires a photo of the actual item, and photos must reflect the actual items and quantities taken in.
 PRESTON SAID: "Aventon Pace 500 - No photo of item - Why are we not getting photos? 2 yesterday and one today."
@@ -2947,6 +2977,12 @@ PRESTON SAID: "Don't need sheet unless $1500+"
 SOURCE: #lex-funds (Preston Peters, Operations Manager) | 2026-11-12 | https://valleypawnworkspace.slack.com/archives/C03B3K5DL6T/p1794517903977039
 id: lex-funds-sheet-threshold-2b09a606
 
+### [LOW] lexington-job-application-process
+RULE: Lexington job applicants are to be told, via the automated Chekkit messages, to bring in their resume instead of picking up an application at the store. The instruction to email Preston@fcfpawn.com stays in the message.
+PRESTON SAID: "The automated messages on Chekkit for applying for the job in Lexington, can you change it from telling them to pickup an application at the store to bringing in their resume? Keep the part about emailing <mailto:Preston@fcfpawn.com|Preston@fcfpawn.com>"
+SOURCE: #preston-goldilocks (Preston Peters, Operations Manager) | 2026-12-10 | https://valleypawnworkspace.slack.com/archives/C0BGXSTT4TY/p1796928494509489?thread_ts=1796928494.509489&cid=C0BGXSTT4TY
+id: lexington-job-application-pr-cfd914d7
+
 ### [LOW] lexington-pawnbroker-bond
 RULE: Preston's read is that a $50K pawnbroker bond was taken for Lexington, and he plans to reuse it. This is not confirmed, and it is unclear who "they" are.
 PRESTON SAID: "It looks like they took the pawnbroker 50 K bond, so I’ll just try to use that one again"
@@ -3012,6 +3048,18 @@ RULE: Past-due texts sent through Bravo are charged per message, roughly 3 to 7 
 PRESTON SAID: "Yeah, we've already paid for those messages. So if you send it through Bravo, it charges, I can't remember, like three to seven cents per message you send. So it's just, you know, better to not send it through there."
 SOURCE: zoom-call:0f6311ec2a8649bbba59d263c82e725c | 2026-12-03 | UNK Benjie Moore
 id: past-due-text-messages-bravo-62601c49
+
+### [LOW] pearl-necklace-keep-small-stock
+RULE: One speaker keeps one or two nice pearl strands in the case for graduation and wedding buyers, and scraps the rest.
+PRESTON SAID: "I try to keep at least one or two nice pair in there just for that reason. But after that, scrap them off."
+SOURCE: zoom-call:074451fc499148f0bad87b0764160435 | 2026-12-10 | CUL Walker Tapley
+id: pearl-necklace-keep-small-st-3b001f30
+
+### [LOW] pearl-necklace-resale-value
+RULE: Pearl necklaces sell slowly, mostly for graduations or weddings, and bring only about $40-50 at resale.
+PRESTON SAID: "People only look for them for graduations or weddings. You can only get about 40 50 bucks for them."
+SOURCE: zoom-call:074451fc499148f0bad87b0764160435 | 2026-12-10 | CUL Walker Tapley
+id: pearl-necklace-resale-value-a03e0989
 
 ### [LOW] pistol-brace-legal-status-risk
 RULE: Pistol braces are technically legal under ATF, but the company is holding off on a decision because Virginia's governor could reverse the position at any time.
@@ -3251,5 +3299,5 @@ id: past-due-75-day-5-percent-ce-30eeab0b
 
 
 ==============================================================================
-COVERAGE: 463 entries - 35 verified by Preston, 163 high-confidence rules, 137 medium, 126 low, 2 superseded.
+COVERAGE: 471 entries - 35 verified by Preston, 163 high-confidence rules, 140 medium, 131 low, 2 superseded.
 ==============================================================================

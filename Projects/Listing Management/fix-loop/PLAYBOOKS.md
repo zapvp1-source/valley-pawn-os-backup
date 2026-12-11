@@ -61,8 +61,14 @@
 ## CLOSO / Wheree / Buya (added 2026-11-21)
 - CLOSO registry pages have no edit link; email support@closo.co.
 - Wheree (*.wheree.com) sits behind Cloudflare in Claude in Chrome; use a support email.
+- *2026-12-10:* wheree.com/contact "Send form" redirects to a Wheree login page with reCAPTCHA — not usable unattended. Wheree = rung 4 (aggregators) only.
 - *2026-12-09:* Wheree pages load in the built-in browser. "Suggest an edit" (wheree.com/suggest/<brandId>, WAY = 1482195) needs a Wheree login (don't create one). Rung 3 = wheree.com/contact.
 - Buya store profile (buya.com/StoreProfile/About/VALLEY-PAWN-WAYNESBORO/1557) is correct as of 11/21.
 
 ## FFLs.com (added 2026-11-23)
 - FFLs.com keeps a page for every ATF license ever issued, including expired ones (marked "This FFL is Expired"). Harrisonburg's old "DIXIE PAWN INC" pages (/ffl/154660029m39381, /ffl/154660022m39381, expired 2019) are historical — never treat them as a defect. Check the active record on /directory/va/<city> (HAR = VALLEY PAWN, 1-54-165-02-7M-26284). "Claim this FFL" needs a new account.
+
+## GunExpos.com (added 2026-12-10)
+- Dealer pages: gunexpos.com/dealers/va/va-<city>-full-circle-finance-inc-<last5 of FFL> (CUL 25407, WAY 24709, HAR 26284, LEX 26584, ROA 27330; ghost Salem 27258). Site search box on the homepage finds them ("Valley Pawn").
+- No edit form; "Claim Your Listing" needs a new account (don't create). Rung 3 = email support@gunexpos.com (incorrect dealer info) cc dealers@gunexpos.com, per gunexpos.com/contact.
+- Roanoke shows 2362 Peters Creek Rd without the suite — ATF-derived, leave it (2362-D rule).

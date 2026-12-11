@@ -1,6 +1,30 @@
 # Sent mail — last 7 days (iCloud + all other Mail accounts)
 
-_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-10 00:11 EST._
+_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-11 00:06 EST._
+
+**[zapvp1@me.com]** ### 2026-12-10 11:51 EST — Airbnb Luxe Walkthrough | 282 Bald Rock Road
+- From: Joshua Davis <zapvp1@me.com>
+- To: pearson.consulting.services.llc@gmail.com
+
+I’ll have to circle back and check schedule. Stay tuned 
+
+ Joshua Sent from my iPhone
+
+ On Dec 10, 2026, at 11:49 AM, Pearson Consulting Services LLC <pearson.consulting.services.llc@gmail.com> wrote:
+
+ ﻿ Hello!
+
+My name is Chris Pearson, and I’m a Home Consultant with Airbnb Luxe. I have been assigned to complete a walkthrough of your Mountain Valley Luxury with Pool and Hot Tub  Airbnb listing, and I’m hoping we can start scheduling the walkthrough together. I realize you had requested today between 10 am and noon, but I can't accommodate that request. Would any of the following work for you?
+
+Option 1: Friday December 11th from 3 pm to 5 pm
+Option 2: Saturday December 12th between 10 am and 2 pm
+Option 3: Friday December 18th between 10 am to 12 pm
+
+If these dates don’t work, could you please provide a few options? Please note that I will need at most an hour and a half to complete the walkthrough.
+
+Please ensure that listing is tidy and there are no guest bookings for the chosen walkthrough date. If there are any gate codes or other information I will need to enter the property, please let me know.
+
+If you have any questions, feel free to reply to this email or text my mobile n
 
 **[zapvp1@me.com]** ### 2026-12-09 13:20 EST — Your order WD-qUX2bjsGQM encountered a delivery exception
 - From: Joshua Davis <zapvp1@me.com>
@@ -342,124 +366,4 @@ Joshua
 > Pay online <https://links.steadily.com/u/click?_t=9baebee90819466e8475decc036af746&_m=8fa19e9fddb1471ba75d627769ea6f41&_e=mxGkkKo9ROR6DFCY_lDnSOlmJDClUHOaacdunLS0UG8f_aG0IREuTrTZxUI5K_v3ziEPO8Rzy8K_4tQrZ5W9tn691QRxqAPRqB5h3jflO8B8WPafj6iSaKPFNIFwn3jAKc8_IUs4gHQNe_oQi6lqB5oqyM0Dc4KPC0VfqD0WoGwz3mAorSxibzuc-zRxOkWTbtd09OTkAHXL6IwnoaiOqiNpoYorghKAOhZtWonp-MifdP4gM44vl5MxVsauIdPbrAo6duEwc1wjWVWi0_ExMEIIQ9xzygx4AxZaVn6eP8P9dlAyCbikKVuaVt_df6UTpqb-D569hLdPXhP4vlZoQNkhhd8y_Jco1v3mA5xiYeGuTowicj5c2TQY4iejDmNWnpKF-cBE7wsqZbkdKQe4UngXtrLNmqOq5LMi_UBDCMMhKl-KgRe6et8qKvQjHGY5>
 > 
 > If payment is not received, your policy will be cancelled. To avoid a lapse in coverage, we may automatically reattempt this charge. You can
-
-**[zapvp1@me.com]** ### 2026-12-03 11:24 EST — 844 Cypress Crossing Seller Property Disclose - Seller Signed
-- From: Joshua Davis <zapvp1@me.com>
-- To: Brian <Brian@HewittSells.com>
-- Cc: Brian <Brian@HewittSells.com>
-
-Ty
-Sent from my iPhone
-
-> On Dec 3, 2026, at 11:21 AM, Brian <Brian@hewittsells.com> wrote:
-> 
-> ﻿
-> Here is the link you mentioned where you signed the Seller Property Disclosure. For some reason, we don't have the document in the signing. The signing system has gone through upgrades and changes. 
-> 
-> I will check with Form Simplicity 
-> 
-> VR,
-> 
-> 
-> 
-> From: Brian <Brian@HewittSells.com>
-> Sent: Tuesday, October 1, 2024 6:13 AM
-> To: Brian <Brian@HewittSells.com>
-> Subject: Spd 844
-> 
-> 
-> https://fs2.esignonline.net/signingsessions/4bad9458-b7fa-444d-97f7-ddda1401b73e/d002dc7d-3298-443c-8b80-6542d6820d5e/a4550749-b6ea-49e2-ac7c-97a9c334560f/ebae047f-ae97-4ad3-bfe4-862cb0e424c4_v2.pdf
-> 
-> 
-> 
-> Brian Hewitt
-> Owner / Broker
-> Hewitt Realty LLC
-> Cell 904-505-7651
-> Hewittrealtyllc.com
-> 
-> <SellersPropertyDisclosure.pdf>
-
-**[zapvp1@me.com]** ### 2026-12-03 09:44 EST — 844 Cypress Crossing
-- From: Joshua Davis <zapvp1@me.com>
-- To: Brian@hewittsells.com
-
-￼￼ Here are the invoices. 
-Joshua 
-
-> On Dec 2, 2026, at 7:46 PM, Joshua Davis <zapvp1@me.com> wrote:
-> 
-> 
->> Brian,
-> 
-> Full Release
->> 
->> 
->> Appreciate you making this right.
->> 
->> Joshua
->> 
-> <844 Cypress - Release - Hewitt.pdf>
-
-**[zapvp1@me.com]** ### 2026-12-03 08:19 EST — Your order WD-qUX2bjsGQM encountered a delivery exception
-- From: Joshua Davis <zapvp1@me.com>
-- To: help@casedrops.com
-
-Yes.  Sent from my iPhone
-
- On Dec 3, 2026, at 1:42 AM, help@casedrops.com wrote:
-
- ﻿ 
-
- Hi Joshua,
-
- sorry about that. Let me review on this.  To confirm you are missing these bottles?
-
- BENMAR, Sand Dunes Chardonnay, 2023
-
- La Follette, Sun Chase Vineyard Chardonnay, 2022
-
- Bodegas Olarra, Otonal Seleccion Especial Reserva, 2019
-
- KHK, Cabernet Sauvignon, 2023
-
- Seven Stones, The Collection Napa Valley Cabernet Sauvignon, 2022
-
- Drive, Canihan Vineyard Syrah, 2021
-
- Ecluse Wines, Improv, 2022
-
- Tilth, Reserve Napa Cabernet Sauvignon, 2023
-
- Hawk and Horse, Cabernet Sauvignon Red Hills, 2022
-
- Sequoia Grove, Rutherford Bench Reserve Cabernet Sauvignon
-
- Dylan's Ghost, SLD Proprietary Red, 2023
-
- Shipyard Acres, Cabernet Sauvignon, 2022
-
- Joan Joh
-
- Customer Care
-
- On
- Tue, 1 Dec at 11:40 PM
- , Joshua Davis <zapvp1@me.com> wrote:
-
- Says it’s damaged.  
-
- Sent from my iPhone
-
- On Dec 1, 2026, at 6:37 PM, help@casedrops.com wrote:
-
- ﻿ 
-
- Hi Joshua,
-
-Sorry for the delays in your delivery. 
-
- While this is still in transit and expected on the 3rd. You can continue to track here, manage or if you need to redirect your delivery here:
-
- fedex.com/wtrk/track/?tracknumbers=545749848852&cntr
 

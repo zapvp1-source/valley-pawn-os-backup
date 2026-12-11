@@ -544,9 +544,9 @@ def main():
         # run for 4 days before it is accepted as no-activity.
         for s in ops:
             r3 = drec.get(s, {})
-            if r3.get("status") == "no-activity" and "not offered" in r3.get("note", "") and (yday - d).days < 4:
+            if r3.get("status") == "no-activity" and "not offered" in r3.get("note", "") and (yday - d).days < 10:   # 2026-12-10: was 4; HAR 12/5 took 3 days, HAR 12/7 still waiting on day 3
                 r3["status"] = "pending"
-                r3["last_error"] = "store not offered by Bravo GL yet - rechecking for 4 days"
+                r3["last_error"] = "store not offered by Bravo GL yet - rechecking for 10 days"
                 summary.append("%s %s not offered yet - recheck" % (d, s))
         save_state(st)
     # month proof for any closed month since START not yet proven

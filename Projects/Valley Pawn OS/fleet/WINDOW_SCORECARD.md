@@ -2,7 +2,7 @@
 
 _Written by bin/window_catchup.py (native agent com.valleypawn.window-catchup, daily). Source: fleet/expected_outputs.json + fleet/receipts. A missed window with a registered safe re-run (fleet/window_jobs.json) is re-run automatically; the rest are listed here and carried once into the fleet-guardian digest._
 
-Updated 2026-12-09 17:20 ET — **165 delivered, 10 owed, 0 pending (inside grace)**, 25 tasks not verifiable yet (no receipt file).
+Updated 2026-12-10 17:20 ET — **165 delivered, 10 owed, 0 pending (inside grace)**, 25 tasks not verifiable yet (no receipt file).
 
 ## Owed (missed, not yet delivered)
 
@@ -23,6 +23,7 @@ Updated 2026-12-09 17:20 ET — **165 delivered, 10 owed, 0 pending (inside grac
 
 | Task | Cadence | Due | Status |
 |---|---|---|---|
+| bonus-month-close | monthly-day10-0900et | Thu 12/10 | delivered |
 | bonus-month-close-pull | monthly-day1-1130et | Tue 12/01 | delivered |
 | bonus-pace-monday | weekly-monday-0935et | Mon 11/16 | delivered |
 | bonus-pace-monday | weekly-monday-0935et | Mon 11/23 | delivered |
@@ -55,7 +56,6 @@ Updated 2026-12-09 17:20 ET — **165 delivered, 10 owed, 0 pending (inside grac
 | email-analytics-weekly | weekly-friday-0900et | Fri 12/04 | delivered |
 | entity-compliance-check | monthly-day1-0900et | Tue 12/01 | delivered |
 | eom-bravo-gl-export | monthly-day1-0600et | Tue 12/01 | delivered |
-| forfeiture-winback-texts-weekly | weekly-thursday-1033et | Thu 11/12 | delivered |
 | forfeiture-winback-texts-weekly | weekly-thursday-1033et | Thu 11/19 | delivered |
 | health-weekly-digest | weekly-sunday-0900et | Sun 11/15 | delivered |
 | health-weekly-digest | weekly-sunday-0900et | Sun 11/22 | delivered |
@@ -87,7 +87,6 @@ Updated 2026-12-09 17:20 ET — **165 delivered, 10 owed, 0 pending (inside grac
 | review-obtained-last-week | weekly-monday-0900et | Mon 11/30 | delivered |
 | review-obtained-last-week | weekly-monday-0900et | Mon 12/07 | delivered |
 | sales-tax-monthly-update | monthly-day1-0800et | Tue 12/01 | delivered |
-| valley-pawn-blog-publisher | weekly-thursday-0130et | Thu 11/12 | delivered |
 | valley-pawn-blog-publisher | weekly-monday-0130et | Mon 11/16 | delivered |
 | valley-pawn-blog-publisher | weekly-thursday-0130et | Thu 11/19 | delivered |
 | valley-pawn-blog-publisher | weekly-monday-0130et | Mon 11/23 | delivered |
@@ -95,6 +94,7 @@ Updated 2026-12-09 17:20 ET — **165 delivered, 10 owed, 0 pending (inside grac
 | valley-pawn-blog-publisher | weekly-monday-0130et | Mon 11/30 | delivered |
 | valley-pawn-blog-publisher | weekly-thursday-0130et | Thu 12/03 | delivered |
 | valley-pawn-blog-publisher | weekly-monday-0130et | Mon 12/07 | delivered |
+| valley-pawn-blog-publisher | weekly-thursday-0130et | Thu 12/10 | delivered |
 | vp-ai-search-health-check | weekly-monday-0610et | Mon 11/16 | delivered |
 | vp-ai-search-health-check | weekly-monday-0610et | Mon 11/23 | delivered |
 | vp-ai-search-health-check | weekly-monday-0610et | Mon 11/30 | delivered |
@@ -193,6 +193,7 @@ Updated 2026-12-09 17:20 ET — **165 delivered, 10 owed, 0 pending (inside grac
 
 - forfeiture-winback-texts-weekly — due Thu 11/26
 - forfeiture-winback-texts-weekly — due Thu 12/03
+- forfeiture-winback-texts-weekly — due Thu 12/10
 
 ## Not verifiable yet (task writes no receipt — add vp_receipt to make it count)
 

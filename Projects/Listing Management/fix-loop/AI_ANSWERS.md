@@ -6,6 +6,45 @@ Canonical facts: see RUNBOOK.md. Culpeper, Roanoke, Waynesboro and Harrisonburg 
 
 ---
 
+## Week of 2026-12-10 (Thu)
+
+**Named in 20 of 20 city/engine checks (Copilot Roanoke named again, #2). 4 wrong facts: ChatGPT still gives Harrisonburg's old hours (2), Copilot repeats "since 1988" for Culpeper (1) and says Waynesboro is closed Wednesday on "some directories" (1). Google and Perplexity now have Harrisonburg right. Every engine had the right name, address (Suite C / Ste 22) and phone. No Dixie Pawn, Gold-N-Pawn, Salem or Staunton store in any answer.**
+
+Cell = named in "best pawn shop" answer (position) · wrong facts across the 3 answers.
+
+| City | Google (AI Overview / local) | Perplexity | ChatGPT | Copilot (Bing AI Mode) |
+|---|---|---|---|---|
+| Culpeper | Yes (#1, AIO) · 0 | Yes (#1) · 0 | Yes (#1) · 0 | Yes (#1) · **1** |
+| Waynesboro | Yes (#1, AIO) · 0 | Yes (#1) · 0 | Yes (#1) · 0 | Yes (#1) · **1** |
+| Harrisonburg | Yes (#1 local pack; AIO names us first) · 0 | Yes (#1) · 0 | Yes (#1) · **2** | Yes (#1) · 0 |
+| Lexington | Yes (#1, AIO) · 0 | Yes (#1) · 0 | Yes (#1) · 0 | Yes (#1) · 0 |
+| Roanoke | Yes (#2 local pack behind The PawnShop; AIO names The PawnShop first) · 0 | Yes (#2, alongside The PawnShop) · 0 | Yes (#2 behind The PawnShop - 9th St) · 0 | Yes (#2 behind The PawnShop) · 0 |
+
+Wednesday answers: 19 of 20 correct. Wrong: ChatGPT Harrisonburg ("No... listed as closed on Wednesdays").
+
+### Wrong facts → FIX_QUEUE
+1. **ChatGPT, Harrisonburg Wednesday + hours (2 answers):** "Wednesday: Closed, Saturday 10 AM–6 PM", source "Official Valley Pawn hours". A scan of all 118 site URLs found one live stale line: the Harrisonburg card on **/ffl-transfer/**. Fixed today (**LQ-059**), re-submitted to Bing and Google; **LQ-051** re-check 12/17.
+2. **Copilot, Culpeper "best":** "Established: Since 1988, the longest-running pawn shop in Culpeper", citing pawnshopatlas.com → **LQ-040** (PawnAtlas correction pending, re-check 12/11).
+3. **Copilot, Waynesboro hours:** "Wednesday: Closed (listed on some directories)", citing gunexpos.com. GunExpos shows Wed closed / Sat 6 on 4 stores, other stores' phones, and a Salem ghost → new **LQ-060** (email to GunExpos support).
+
+### Not counted as wrong
+- Google HAR Wednesday answer is right but adds "a couple of pages and posts mention Wednesday closures" (old Facebook page posts / the /ffl-transfer/ line fixed today).
+- Perplexity HAR answers are right but mention a Nov-19 copy of the silver-buying page (live page correct). Perplexity WAY mentions "one third-party directory" with Wed closed (GunExpos/Wheree).
+- Perplexity Lexington: "some older directory listings show 439 E Nelson St" (YellowPages, LQ-028); the answer gives 125 Walker St.
+- Copilot Roanoke "best" lists 2362 Peters Creek Rd without Suite C (pawnspots); Roanoke hours/address answers include Suite C.
+- Google/Copilot/Perplexity mention our $25 FFL transfers and "gun shop" — true, from our site; the no-firearms rule covers GBP/Apple/social content, not AI answers.
+
+### Sources the engines cited
+- Google AIO: thevalleypawn.com (location, contact, FAQ, sell-silver), Yelp, MapQuest 278218193 (correct), Facebook (old valleypawnharrisonburg page).
+- Perplexity: thevalleypawn.com, gunmade, henryusa, Google listing data.
+- ChatGPT: thevalleypawn.com, pawnstores.net.
+- Copilot: thevalleypawn.com, Loc8NearMe, pawnspots.com, pawnshopatlas.com, gunexpos.com, Yellow Pages, openingtimes.co.
+
+### Method notes
+- Same as last week: Google signed in (#rcnt text); Perplexity /search?q= in Joshua's session; ChatGPT guest (?q=…&hints=search); Copilot via bing.com/copilotsearch signed out (iframe text).
+
+---
+
 ## Week of 2026-12-03 (Thu)
 
 **Named in 19 of 20 city/engine checks (first miss: Copilot, Roanoke). 5 wrong facts, all Harrisonburg's old hours (closed Wednesday / Saturday until 6) — the first week since the 11/29 change. Every engine had the right name, address (Suite C / Ste 22) and phone. No Dixie Pawn, Gold-N-Pawn, Salem or Staunton store in any answer.**
