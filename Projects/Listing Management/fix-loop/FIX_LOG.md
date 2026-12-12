@@ -1,5 +1,15 @@
 # Listings Fix Loop — FIX_LOG (newest first)
 
+## 2026-12-11 — daily run (scheduled, unattended, Joshua's Chrome) — 7 actions
+- **Browser:** Claude in Chrome connected and usable. Projects folder had to be re-attached at the start (granted).
+- **Ingest:** no new presence scorecard (latest 12/6) or FFL_DRIFT (12/6); nothing new.
+- **FIXED (proved live):** LQ-040 pawnshopatlas now correct on every store page: "Family-owned since 2014", current hours (Harrisonburg open Wed, Ste 22; Lexington closed Wed), Roanoke added, and the Staunton/Salem/640 N Lee phantoms gone. This was the source of Copilot's "since 1988" answer for Culpeper on 12/10. Facebook and Pawn Spots were already clean.
+- **SUBMITTED:** new LQ-061 (split from LQ-040): BaseLocal's Roanoke list still says "Family owned since 1988". No reply to the 11/20 email; follow-up sent in the same thread (check-replies clean). Last try on rung 3; re-check 12/25.
+- **ESCALATED → Joshua:** LQ-055 GunMade Harrisonburg hours. GunMade's founder replied 12/3 that they won't edit and we must claim the page (new account). Added to the owner-accounts decision (HUMAN_QUEUE [LISTINGS] item 4) next to GunNook.
+- **Still wrong:** LQ-050/LQ-058 Bing Harrisonburg (Wed closed, Sat 6, Staunton-area service areas); LQ-035/LQ-036 Apple duplicate pins (Roanoke, Harrisonburg) still public.
+- **Sign-in probe:** Apple Business ❌, Bing Places ❌, BrightLocal web not permitted, Yelp Staunton needs Preston's login. [LISTINGS] HUMAN_QUEUE row updated in place.
+- Proof: evidence/2026-12-11_live_checks.txt. No Thursday AI check, no Saturday post, no Wednesday search review (Friday).
+
 ## 2026-12-10 — daily run + Thursday AI answer check (scheduled, unattended, Joshua's Chrome) — 8 actions
 - **Browser:** Claude in Chrome connected and usable today (no two-browser problem).
 - **Ingest:** no new presence scorecard (latest 12/6) or FFL_DRIFT (12/6); nothing new.

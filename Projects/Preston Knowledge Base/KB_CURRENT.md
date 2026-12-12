@@ -1,6 +1,6 @@
 # VALLEY PAWN OPS AGENT - KNOWLEDGE BASE (Preston Peters' operational knowledge)
 
-AUTO-GENERATED 2026-12-10 22:12 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
+AUTO-GENERATED 2026-12-11 22:11 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
 To change an entry, edit verified.json (status/correction) and rebuild.
 
 Full Circle Finance Inc DBA Valley Pawn - 5 Virginia stores (Culpeper, Waynesboro,
@@ -1935,6 +1935,12 @@ PRESTON SAID: "yes, if it can be sold for parts for a profit then we need to do 
 SOURCE: #preston-goldilocks (Preston Peters, Operations Manager) | 2026-11-23 | https://valleypawnworkspace.slack.com/archives/C0BGXSTT4TY/p1795463474632929?thread_ts=1795463474.632929&cid=C0BGXSTT4TY
 id: returns-unsellable-parts-fir-de8a30c0
 
+### [HIGH] roc-acknowledgment-checkmark
+RULE: When a ROC is posted in the channel for your store after Preston's visit, reply to it with a :white_check_mark: to acknowledge it. Any ROCs not yet acknowledged should be read and checked off.
+PRESTON SAID: "When there is a ROC posted in the channel for your store after my visit to the store, please reply to it with a :white_check_mark: to acknowledge it. Read through any and all ROCs you haven't acknowledged now and get those checked off please."
+SOURCE: #general (Preston Peters, Operations Manager) | 2026-12-11 | https://valleypawnworkspace.slack.com/archives/C03BETSS669/p1797009268045129
+id: roc-acknowledgment-checkmark-3b209a2d
+
 ### [HIGH] routers
 RULE: The only router we should take is a high-end gaming router; standard routers don't sell in store and don't bring enough to sell online.
 PRESTON SAID: "Arris Router - $6.50 - Not really an item worth taking in. Doesn't sell in-store and doesn't bring enough to sell online. Only router we should take is a high-end gaming one."
@@ -3025,6 +3031,12 @@ PRESTON SAID: "Put 18k acid on the scratch test."
 SOURCE: #deal-questions (Preston Peters, Operations Manager) | 2026-11-30 | https://valleypawnworkspace.slack.com/archives/C03BWGT5F5X/p1796077509297329
 id: odd-color-gold-scratch-test--e5c0a46b
 
+### [LOW] old-tag-scan-redirects-to-current-tag
+RULE: If an item was previously priced or put out for sale and the old tag was left on, scanning or typing the old tag number redirects to the item's newest tag number. A mismatch between the printed tag and the scanned number is expected system behavior, not a sign of a problem.
+PRESTON SAID: "it's the same item it just redirects it to the current newest tag."
+SOURCE: zoom-call:80fc79084a5b4f129599bfec1fd9f45d | 2026-12-11 | UNK Benjie Moore
+id: old-tag-scan-redirects-to-cu-04e9d340
+
 ### [LOW] out-of-policy-defective-buyback-offer
 RULE: When an item is outside the return policy and the store still wants to help, the fallback is to buy it back. Look up the market value of that item with the defect and make an offer, rather than refunding or swapping it.
 PRESTON SAID: "I mean, the very least we can do is look up what one that has that defect has and make an offer and purchase it back."
@@ -3150,6 +3162,12 @@ RULE: Before giving a customer back a firearm he traded in after he was denied o
 PRESTON SAID: "We've got to make some phone calls to make sure we're legally allowed to do so"
 SOURCE: zoom-call:ab47ea2963e049ba9c8bfb3457265572 | 2026-10-13 | UNK Uriah Tiglao
 id: return-traded-firearm-after--74d6a3d8
+
+### [LOW] roc-sheet-acknowledgement
+RULE: Staff must acknowledge each published ROC sheet by replying to the sheet with a check mark, including all previous sheets. The transcript spells it "rock sheets," and the speaker's role is unclear.
+PRESTON SAID: "I need you and everybody to acknowledge those rock sheets I published."
+SOURCE: zoom-call:135e8037d7314fb2bc93e7da3199a213 | 2026-12-11 | UNK Chadd McClintic
+id: roc-sheet-acknowledgement-dd00d3e6
 
 ### [LOW] rush-deal-red-flags-hold-off
 RULE: A rushed deal on a high-value watch, especially when the seller can't produce paperwork, is a red flag beyond whether the watch is authentic. In that case hold off on the deal rather than buying on the spot.
@@ -3299,5 +3317,5 @@ id: past-due-75-day-5-percent-ce-30eeab0b
 
 
 ==============================================================================
-COVERAGE: 471 entries - 35 verified by Preston, 163 high-confidence rules, 140 medium, 131 low, 2 superseded.
+COVERAGE: 474 entries - 35 verified by Preston, 164 high-confidence rules, 140 medium, 133 low, 2 superseded.
 ==============================================================================

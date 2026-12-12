@@ -1,6 +1,109 @@
 # Sent mail — last 7 days (iCloud + all other Mail accounts)
 
-_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-11 00:06 EST._
+_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-12 00:10 EST._
+
+**[zapvp1@me.com]** ### 2026-12-11 09:38 EST — Farming Infinity, LLC JM77940 Commercial Package Renewal Invoice Payment Reminder
+- From: Joshua Davis <zapvp1@me.com>
+- To: Angie Fajardo <afajardo@jmpartners.com>
+- Cc: Yuliet Arevalo <yarevalo@jmpartners.com>
+
+Sent from my iPhone
+
+ On Dec 11, 2026, at 9:08 AM, Angie Fajardo <afajardo@jmpartners.com> wrote:
+
+ ﻿
+
+ Great, thank you for the quick response.
+
+ Angie Fajardo
+
+ A/R, Collections & Finance Supervisor 
+
+ JM Insurance Agency Partners, Inc. 
+
+ CA Agency License: 0D99224
+
+ o: 800-339-9124 Ext: 4438 | d: 786.433.4438 
+
+ afajardo@jmpartners.com 
+
+ jmpartners.com 
+
+ Please note: Coverage cannot be bound from emails, faxes or voicemails unless confirmed in writing by a licensed agent. 
+
+ From: Joshua Davis <zapvp1@me.com>
+
+ Sent: Friday, December 11, 2026 9:07 AM
+
+ To: Angie Fajardo <afajardo@jmpartners.com>
+
+ Cc: Yuliet Arevalo <yarevalo@jmpartners.com>
+
+ Subject: Re: Farming Infinity, LLC JM77940 Commercial Package Renewal Invoice Payment Reminder
+
+ Paying today. Ty 
+
+ Sent from my iPhone 
+
+ On Dec 11, 2026, at 9:05   AM, Angie Fajardo < afajardo@jmpartners.com > wrote: 
+
+ ﻿ 
+
+ Hello, 
+
+ I wanted to kindly remind you that a premium payment is currently past due. The amount is
+ $3,505.31. 
+
+ If you have mailed your payment, please disregard this email.  
+
+ Attached please find a copy of our invoice/statement of account for the premium due.
+
+If you haven’t already mailed your payment to o
+
+**[zapvp1@me.com]** ### 2026-12-11 09:07 EST — Farming Infinity, LLC JM77940 Commercial Package Renewal Invoice Payment Reminder
+- From: Joshua Davis <zapvp1@me.com>
+- To: Angie Fajardo <afajardo@jmpartners.com>
+- Cc: Yuliet Arevalo <yarevalo@jmpartners.com>
+
+Paying today. Ty Sent from my iPhone
+
+ On Dec 11, 2026, at 9:05 AM, Angie Fajardo <afajardo@jmpartners.com> wrote:
+
+ ﻿
+
+ Hello, 
+
+ I wanted to kindly remind you that a premium payment is currently past due. The amount is
+ $3,505.31. 
+
+ If you have mailed your payment, please disregard this email.  
+
+ Attached please find a copy of our invoice/statement of account for the premium due.
+
+If you haven’t already mailed your payment to our office, for your convenience, below is the link to our online payment portal should you prefer to use this quick and easy method of payment. You can retrieve our invoice by entering your
+ account number ,  zip code  and click on the green “ Pay Now/Add”  to manually input the amount due. 
+
+ https://jmpartners.epaypolicy.com 
+
+ If you have any questions, please feel free to contact our office. 
+
+ Thank you for your prompt attention to this matter.   
+
+ Angie Fajardo
+
+ A/R, Collections & Finance Supervisor 
+
+ JM Insurance Agency Partners, Inc. 
+
+ CA Agency License: 0D99224
+
+ o: 800-339-9124 Ext: 4438 | d: 786.433.4438 
+
+ afajardo@jmpartners.com 
+
+ jmpartners.com 
+
+ Please note: Coverage cannot be bound from emails, faxes or voicemails unless confirmed in
 
 **[zapvp1@me.com]** ### 2026-12-10 11:51 EST — Airbnb Luxe Walkthrough | 282 Bald Rock Road
 - From: Joshua Davis <zapvp1@me.com>
@@ -341,29 +444,4 @@ To: jcd3navy@gmail.com < jcd3navy@gmail.com >
  We’d love your help spreading the word about The Neuron Academy , where we teach people how to build things they’ll actually use, from apps to agents to automations. 
  You’ll get free access to try the courses yourself, plus a cut of the sales you send our way. 
  Intere
-
-**[zapvp1@me.com]** ### 2026-12-04 10:26 EST — Payment failed: 148 Hardinberry St
-- From: Joshua Davis <zapvp1@me.com>
-- To: support@steadily.com
-
-Hi, I cant find this invoice and it look like there are three active polices for 148 hardiberry right now. Please advise
-
-Best
-Joshua
-
-> On Dec 3, 2026, at 9:36 PM, Steadily Insurance <reply@support.steadily.com> wrote:
-> 
-> Payment for your insurance policy has failed!
-> 
-> Policy number: SP3-TN-34499700-00
-> Primary insured: Joshua Davis
-> Property address: 148 Hardinberry St
-> 
-> Payment method: DUPONT COMMUNITY CREDIT UNION
-> Account number: x0951
-> Amount due: $186.50
-> 
-> Pay online <https://links.steadily.com/u/click?_t=9baebee90819466e8475decc036af746&_m=8fa19e9fddb1471ba75d627769ea6f41&_e=mxGkkKo9ROR6DFCY_lDnSOlmJDClUHOaacdunLS0UG8f_aG0IREuTrTZxUI5K_v3ziEPO8Rzy8K_4tQrZ5W9tn691QRxqAPRqB5h3jflO8B8WPafj6iSaKPFNIFwn3jAKc8_IUs4gHQNe_oQi6lqB5oqyM0Dc4KPC0VfqD0WoGwz3mAorSxibzuc-zRxOkWTbtd09OTkAHXL6IwnoaiOqiNpoYorghKAOhZtWonp-MifdP4gM44vl5MxVsauIdPbrAo6duEwc1wjWVWi0_ExMEIIQ9xzygx4AxZaVn6eP8P9dlAyCbikKVuaVt_df6UTpqb-D569hLdPXhP4vlZoQNkhhd8y_Jco1v3mA5xiYeGuTowicj5c2TQY4iejDmNWnpKF-cBE7wsqZbkdKQe4UngXtrLNmqOq5LMi_UBDCMMhKl-KgRe6et8qKvQjHGY5>
-> 
-> If payment is not received, your policy will be cancelled. To avoid a lapse in coverage, we may automatically reattempt this charge. You can
 

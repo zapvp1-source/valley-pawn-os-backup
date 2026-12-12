@@ -26,5 +26,5 @@ for ((w=WEEKS-1; w>=0; w--)); do
   if [ $RC -ne 0 ]; then vlog "retry: $KEY still has no Bravo data (rc=$RC) — will try again tomorrow"; exit 0; fi
   DONE=$((DONE+1)); vlog "retry: $KEY sent"
 done
-[ $DONE -gt 0 ] && vlog "retry: caught up $DONE window(s)"
+if [ $DONE -gt 0 ]; then vlog "retry: caught up $DONE window(s)"; else vlog "retry: all of the last $WEEKS windows already sent - nothing owed"; fi  # heartbeat for the fleet board (2026-12-11)
 exit 0

@@ -545,3 +545,15 @@ Note: Projects folder not connected at session start; access re-granted. vp_soci
   - GBP_Harrisonburg 6b170d15 + Harrisonburg FB 6b170d0d: "regular market ran through Thanksgiving on Nov. 26" → "regular Tuesday and Saturday season wrapped up at Thanksgiving"; added verified location (Turner Pavilion, S. Liberty St.).
   - GBP_Lexington 6b170d6b + Lexington FB 6b170d62: vague "Barracks Hunter Jumper" with no venue → "The Barracks December hunter/jumper show at the Virginia Horse Center"; dropped "We don't have the daily schedule" line on FB.
 - Unverifiable: none left in posts. Published-wrong: none.
+
+## 2026-12-11 07:45 ET — daily fact-check (window: next 36 h)
+Posts checked: 20 (11 with dated/time-sensitive claims; 9 product/brand/evergreen skipped: BrandPinterest necklace, Brand + BrandTwitter family-owned, Dewalt x3, weekly deals x4).
+Edited: 0 — every dated claim verified true and specific for 2026.
+Verified:
+- Roanoke FB + GBP_Roanoke: City of Roanoke Christmas Parade Fri 12/11 6:30 PM, Jefferson@Elm → Campbell → Williamson, rain or shine; Dickens of a Christmas 44th year, 6–10 PM. https://www.theroanokestar.com/?p=100619 ; https://www.downtownroanoke.org/events/signature-events/dickens-of-a-christmas ; https://www.wdbj7.com/2026/12/08/dickens-christmas-continues-downtown-roanoke-next-two-fridays/
+- Lexington FB + GBP_Lexington: The Barracks December show at Virginia Horse Center Dec 10–13 (organizer's current season list). https://www.thebarracksfarm.com/horseshows
+- Harrisonburg FB + GBP_Harrisonburg: Holiday Market Sat Dec 5, 12, 19 2026, 9–1, Turner Pavilion 228 S. Liberty; regular Tue/Sat season April–November. https://www.harrisonburgfarmersmarket.com/events ; https://rocktownnow.com/news/218812-eight-new-vendors-join-harrisonburg-farmers-market-for-holiday-market/
+- Culpeper FB + GBP_Culpeper: Culpeper County at Eastern View Fri 12/11 — girls 5:30 PM, boys 7:00 PM, EV home. https://www.maxpreps.com/va/culpeper/eastern-view-cyclones/basketball/girls/schedule/ ; https://www.maxpreps.com/va/culpeper/eastern-view-cyclones/basketball/ ; https://fan.hudl.com/easternviewcyclones
+- Waynesboro FB + GBP_Waynesboro: Waynesboro @ Turner Ashby 7:00 PM (no postponement, page updated 12/10); Wilson Memorial hosts Rockbridge County 7:30 PM; Stuarts Draft @ Riverheads 7:30 PM. https://www.maxpreps.com/va/waynesboro/waynesboro-little-giants/basketball/schedule/ ; https://www.maxpreps.com/news/AnHkKDSoXESGE9WYs_jFFQ/basketball-recap-wilson-memorial-shuts-out-stuarts-draft--how-to-watch.htm ; https://www.maxpreps.com/va/staunton/riverheads-gladiators/basketball/
+- Weather: only an older NWS point forecast (issued 12/5) was found, showing Friday mostly sunny; no current-morning weather check was done. The Roanoke parade and the Harrisonburg market are rain-or-shine per their organizers, and the basketball games are indoors.
+Unverifiable: none. Published-wrong: none.
