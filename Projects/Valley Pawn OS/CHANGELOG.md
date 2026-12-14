@@ -1,3 +1,84 @@
+## 2026-12-13 ~8:35 PM ET (alarm health check moved to ADT)
+
+- com.valleypawn.alarm-health-check now checks ADT Control (control.adt.com, login Jdavis@fcfpawn.com, Keychain vp-adtcontrol, Mac 2FA-trusted) instead of the old Security Team Alarm.com account; dry run PASS on Culpeper, Harrisonburg, Roanoke, Waynesboro; Lexington is not under that login (reported in last_run.json, not alerted); group-notification check dropped; January 4 run live. Backups fleet/_backups/*.bak-adt-20261213. Bald Rock untouched.
+
+## 2026-12-13 (review replies, native)
+
+- nightly-chekkit-review-responses (native review_reply.py): 1 replies posted (CUL 1, WAY 0, HAR 0, LEX 0, ROA 0); 0 low-star review(s) sent to Joshua as drafts.
+
+## 2026-12-13 ~9:20 PM ET (fleet intake run — Joshua's 10-item list, Fleet MGMT)
+- Shop page: bin/../Website/analytics/bin/shop_refresh.py falls back to each store's eBay API ActiveList when the storefront answers 403 (backup shop_refresh.py.bak-pre-apifallback-20261213); dry run 390 items, 5 stores. Allow-list += shop_nightly.sh.
+- Staff videos: NEW native agent com.valleypawn.casual-video-daily (19:20, bin/casual_video_daily.sh, Homebrew PATH) runs Refine Social Media/casual_video_processor.py; brand vocabulary prompt + caption fixes + Whisper small; one clip per evening (.scheduled_slots.json). Backup casual_video_processor.py.bak-pre-brandfix-20261213. 3 waiting clips scheduled Mon/Tue/Wed 6 PM. One-off bin/casual_video_reschedule.py (allow-listed).
+- One browser: bin/vp_signin_front.sh retired (refuses to run). NEW bin/google_session_sync.py (profiles/sync/verify/restore/count): cookie copy Work -> pw-vp does NOT work (v10 vs v11 encryption); pw-vp cookies restored from backup 20:48. dress_code_check.py no longer tells anyone to run vp_signin_front. Google Home asks a passkey even in the Work profile -> Joshua.
+- Board: log_triage_expectations.json evidence for disk-guard(+report) -> disk_guard.log; NEW retired_labels (taskperms-oneshot); fleet_deck.py honours it (restarted). ebay_takedown_watch.sh logs closed days.
+- Indeed: listings need paid sponsorship to show; Lexington reopened then re-paused within 2 min, $0 spent -> Joshua.
+- QuickBooks bank feeds: tools live only in the new 'Intuit QuickBooks' connector (not connected) -> Joshua.
+- Checks scheduled: Mon 07:45 (Time Machine first backup, shop 07:00 run, Monday 05:30 pull) and Mon 11:40 (November gold closeout GC-2026-11 posted).
+- NEW read-only bin/chrome_profile_audit.py (allow-listed): only Work profile in use.
+
+## 2026-12-13 ~3:25 PM ET (gold closeout: Joshua's POST reply was never being seen — fixed)
+- bin/scrap_closeout_monthly.py find_reply(): Apple Mail stores subjects without the "Re:" prefix, so the startswith("re") test rejected every reply; Joshua's POST for [GC-2026-11] (12/10 11:19 PM) sat unread and the November closeout ($62,320.26) never posted. A reply is now a message from Joshua that quotes the approval email. Backup fleet/_backups/scrap_closeout_monthly.py.bak-replyfix-20261213. Read-only test (bin/mail_reply_diag.py, allow-listed) returns verdict "post". Next run Mon 12/14 11:05 posts in store hours. Not caused by the Mac move.
+- fleet/expected_outputs.json: removed precious-metals-settlement-handler (cloud task retired 12/4; it was showing a false MISSED every day). Backup fleet/_backups/expected_outputs.json.bak-pmsh-20261213.
+
+# Valley Pawn - Enterprise Changelog
+
+Newest first. Material changes to the business operating system. Read this BEFORE any build, fix or diagnosis.
+
+## 2026-12-13
+
+- Native agent removed: com.valleypawn.conductwatch-culpeper.plist
+- Native agent removed: com.valleypawn.conductwatch-harrisonburg.plist
+- Native agent removed: com.valleypawn.conductwatch-lexington.plist
+- Native agent removed: com.valleypawn.conductwatch-nightly.plist
+- Native agent removed: com.valleypawn.conductwatch-report.plist
+- Native agent removed: com.valleypawn.conductwatch-roanoke.plist
+- Native agent removed: com.valleypawn.conductwatch-waynesboro.plist
+- Native agent removed: com.valleypawn.storetraffic-culpeper.plist
+- Native agent removed: com.valleypawn.storetraffic-culpeperb.plist
+- Native agent removed: com.valleypawn.storetraffic-harrisonburg.plist
+- Native agent removed: com.valleypawn.storetraffic-lexington.plist
+- Native agent removed: com.valleypawn.storetraffic-nightly.plist
+- Native agent removed: com.valleypawn.storetraffic-roanoke.plist
+- Native agent removed: com.valleypawn.storetraffic-waynesboro.plist
+- Native agent STOOD DOWN: com.valleypawn.conductwatch-culpeper
+- Native agent STOOD DOWN: com.valleypawn.conductwatch-harrisonburg
+- Native agent STOOD DOWN: com.valleypawn.conductwatch-lexington
+- Native agent STOOD DOWN: com.valleypawn.conductwatch-nightly
+- Native agent STOOD DOWN: com.valleypawn.conductwatch-report
+- Native agent STOOD DOWN: com.valleypawn.conductwatch-roanoke
+- Native agent STOOD DOWN: com.valleypawn.conductwatch-waynesboro
+- Native agent STOOD DOWN: com.valleypawn.storetraffic-culpeper
+- Native agent STOOD DOWN: com.valleypawn.storetraffic-culpeperb
+- Native agent STOOD DOWN: com.valleypawn.storetraffic-harrisonburg
+- Native agent STOOD DOWN: com.valleypawn.storetraffic-lexington
+- Native agent STOOD DOWN: com.valleypawn.storetraffic-nightly
+- Native agent STOOD DOWN: com.valleypawn.storetraffic-roanoke
+- Native agent STOOD DOWN: com.valleypawn.storetraffic-waynesboro
+
+## 2026-12-12 ~2:10 PM ET (camera agents: paused indefinitely — Joshua)
+- Joshua 12/12: keep all 14 camera agents (storetraffic-* door counters, conductwatch-*) PAUSED INDEFINITELY. They stay held in ~/Library/LaunchAgents.frozen-20261212/ on the new Mac and their markers stay in fleet/state/native_paused_until_newmac/. Do NOT restore them after the 7-day proof. Joshua's direction: if they come back, they run on the OLD Mac (M1 Max) as its job, not on the new host. No plan written for that yet.
+
+## 2026-12-12 ~1:55 PM ET (new Mac — restart at ~13:45, self-recovered)
+- New Mac restarted ~13:44-13:46 (cause not confirmed). Fleet came back on its own: agents reloaded, own Chrome relaunched by joshua-chrome-up 13:46:49, Windows VM + Bravo up (checked 13:53). "Background Items Added (vp-runner)" notifications re-fire in bulk on each login - needs a permanent fix (Fleet MGMT).
+- Open on new Mac: Backblaze + bzbmenu are OFF in Privacy > Full Disk Access (Backblaze only sees 108 GB); Time Machine NAS not connected (last backup 12/5); fullcirclepawn@gmail.com not yet signed into the Work Chrome profile. Added bin/open_google_addsession.sh (allow-listed) to bring that sign-in page to the front.
+
+## 2026-12-12 ~1:20 PM ET (NEW MAC STUDIO IS THE LIVE HOST)
+- Fleet back up on the new Mac Studio M5 Ultra in 3 waves via bin/newmac_bringup.sh (allow-listed; backup fleet/host_queue_allowlist.txt.bak-pre-newmac-20261212): wave1 44 guards/watchers 13:08, wave2 109 reports/pulls 13:13, wave3 63 customer-facing 13:17. 216 agents loaded = exactly the 230 loaded on the old Mac at freeze minus 14 parked camera agents (still held in ~/Library/LaunchAgents.frozen-20261212). Only non-zero exit: community-share-autopost (exit 1, same as on the old Mac before freeze).
+- Parallels Pro (2 yr, renews 12/12/2028 $239.98) activated; Windows 11 VM running; Bravo watcher started and polling the shared trig folder. Memory 41/96 GB, swap 0.
+- Old Mac stays frozen (rollback = freeze_old_mac.sh unfreeze). Old crontab (2 eBay rankings lines) NOT restored on the new Mac yet: launchd agent ebay-weekly-rankings already covers it; decide in Fleet MGMT.
+
+## 2026-12-12 ~12:35 PM ET (NEW MAC STUDIO — host migration in progress)
+- Old Mac (M1 Max) frozen 10:30: all 231 com.valleypawn agents + com.healthos.oura-import unloaded and held in ~/Library/LaunchAgents.frozen-20261212/, crontab saved (fleet/newmac/SNAPSHOT_20261212/crontab_saved.txt) and cleared, Bravo VM stopped. Rollback: fleet/newmac/freeze_old_mac.sh unfreeze (on the old Mac).
+- Migration Assistant old -> new Mac Studio M5 Ultra (96GB, 2TB, macOS 27.2) completed ~12:25. New Mac checked 12:32: 0 agents loaded, 232 held, all paths/secrets/apps present, 0 iCloud-evicted files, FileVault on, never sleeps. Bravo VM shows "suspended". Fleet NOT yet running on either Mac. Plan: Tech Stack Agent doc "New Mac Studio Migration — PLAN + STATUS".
+
+## 2026-12-12 ~8:40 AM ET (disk-full eviction stopped Bravo 04:08-08:33)
+
+- Free disk hit 14 GB at 02:54; macOS evicted ~59k files (58,879 dataless at 06:53). Seven Bravo handler files (lib/SsrsProbe.ps1, reports/ChekkitInvites, FpdCohort, InStockAll, JewelryCaseCountV3, ScrapBucketReadOpen, ScrapRefiningGold .ahk) were dataless, so the watcher could not load: no Bravo results 04:08-08:33; the 06:50 morning pull sat unclaimed. Hydrated them (device_stage_files), validate+restart 08:31 OK, morning pull claimed. bin/icloud_keep_local.py: Bravo lib/ and reports/ now healed right after bin/ (backup .bak-pre-bravofirst-20261212). Root cause (disk) still open on HUMAN_QUEUE.
+
+## 2026-12-12 05:40 ET (books-feed-keeper — fifth run with no bank-feed tools)
+
+- books-feed-keeper posted nothing again: session still has only the retiring reports-only Intuit QuickBooks connector (no bank_feed_* / transactions_* tools). Book balances moved since 12/11 (Amex 0.00 → 1,250.81; Lowe's 405.28 → 782.28) from activity posted outside the task. HUMAN_QUEUE 12/08 [BOOKS] line still OPEN; no duplicate added. Snapshot: Quickbooks Set UP/snapshots/FEED_KEEPER_LATEST.md.
+
 ## 2026-12-11 ~7:49 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
 - Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge (cloud-only; Projects folder reachable via mounted working directory). Scope per HIRING_SWITCH.md: Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF. Indeed checked live via Claude in Chrome (fullcirclepawn@gmail.com): Candidates dashboard — All 298, New 2, Reviewing 16, Contacting 249, Interviewing 31, Rejected 216, Hired 0 (unchanged); New tab confirmed both New candidates are Cristina Castaneda-Olsen and Sean Nolan, Store Manager/Saint Augustine FL, out of scope; no in-scope new applicant. Messages inbox (full list): newest thread still Robert Wilson (Waynesboro) Nov 27, our message last; no new threads. Jobs dashboard: Lexington/Waynesboro/Harrisonburg/Roanoke all Paused, 0 New each (unchanged) — same standing issue as the ~2:22 PM run (listings auto-paused by Indeed, needs a human click to resume), already surfaced today via `fleet/FAILURE_LEDGER_PENDING_ROW_vp-hiring-pipeline_20261211_222pm.md`, not re-flagged per Quiet Rule. Gmail `subject:"New Message from" after:2026/12/11` — zero results. Slack #employee-prospects re-read — last hiring post still 12/3 9:05 AM "no interviews booked". DM re-read — nothing hiring-related since 12/10 2:20 PM. Calendar (jdavis@fcfpawn.com, search "Interview Preston phone screen Sales Loan Associate") — newest booked event still Patrick Hensley, Harrisonburg, 11/25. No no-shows, no felony disqualifications, no new applicants, no replies, no bookings needed. Quiet Rule: nothing changed — no Slack post, no DM.
 
@@ -12063,3 +12144,19 @@ Newest first. Material changes to the business operating system. Read this BEFOR
 - **Mail scan:** carrier/broker-domain + keyword queries over newer_than:2d. One new item: routine Steadily installment payment confirmation ($150.30, Amex x3001) on the current Woods Walk policy SP3-VA-33470384-00 — no coverage change, registry updated (RE-WOODSWALK-LL last_verified → 2026-12-11), portfolio regenerated. GAP-UMBRELLA and the Woods Walk Southlake $1,370.21 bind decision remain open and unchanged, both awaiting Joshua (not re-flagged per Rule 17). Discarded: Joshua's own Morning Brief outbound emails, a Guardian/Gusto group-life welcome notice (not insurance-registry material).
 - **Silence sweep:** `list_drafts` checked first per the dedupe guard — all standing nudge-candidate threads (Howard Baker x3 incl. 817 Richmond Loc-5 removal, Ford/Kyler, ULCAccounts loss-runs) still carry an unsent draft from a prior run, skipped. WeShop/Leigh remain excluded per Joshua's 9/12/26 consolidation decision. No thread crossed the 5-business-day-silent threshold today without an existing draft. **Zero new nudges created (0 of 3 cap used).**
 - **Result:** registry updated (1 policy: RE-WOODSWALK-LL); portfolio regenerated cleanly; no new Open Items Register row (payment confirmation needs no decision); no new nudge draft; no Slack DM (nothing time-critical).
+
+## 2026-12-12 ~6:17 AM ET (roster-refresh, Cowork scheduled run, LINKED via device bridge)
+- Pulled Gusto list_employees(terminated=false): 18 active employees, identical headcount/UUIDs to the 2026-12-11 ROSTER.json (no hires/terms). Re-ran Slack email matching for all 18 — every match identical to the existing roster; Joshua Davis (U03BB52MDSA) and Preston Peters (U03BWMEM9GR) confirmed via slack_read_user_profile per the no-email-match fallback (names match). Madison Davis and Savannah Davis remain unmatched on Slack (null), same as before.
+- BLOCKED at write: bin/roster_write.py and fleet/FAILURE_LEDGER.md are both iCloud dataless placeholders (0 blocks, OSError 35 Resource deadlock avoided on every read/append from this session) — the same disk-pressure condition flagged 12/3-12/4 (DISK_HEALTH.md, icloud_keep_local agent). hr/roster_candidate.json (leftover from 12/11) is dataless too, so it could not be overwritten either. Per the task's own Failure Policy v3, no partial roster was written — ROSTER.json (5303 bytes, real local file, verified intact) is untouched and consumers keep using it.
+- Could not complete the mandated ledger append either (FAILURE_LEDGER.md itself unreadable/unwritable) — logged instead to fleet/FAILURE_LEDGER_PENDING_roster-refresh_2026-12-12.md (new file, not touching the locked one) with the exact row to merge in once the file rehydrates. Flagging to Joshua directly since the standard failure-recording path is itself broken this run (not patched here — Fleet Rule, belongs to Fleet MGMT Agent project).
+
+## 2026-12-12 ~6:44 AM ET (insurance-inbox-watch, Cowork scheduled run, LINKED via device bridge)
+- **BLOCKED — registry/pipeline unwritable this run:** INSURANCE_REGISTRY.json, BROKER_PIPELINE.md, CLAIMS.md, and fleet/FAILURE_LEDGER.md are all iCloud dataless placeholders (0 blocks, OSError 35 "Resource deadlock avoided" on every read, confirmed on repeated retries) — the same disk-pressure condition the 06:17 AM roster-refresh run hit today and already logged (DISK_HEALTH.md / icloud_keep_local agent — Fleet MGMT Agent territory per the FLEET RULE, not touched here). Could not update the registry or regenerate the portfolio. Logged this run's own blocker to fleet/FAILURE_LEDGER_PENDING_insurance-inbox-watch_2026-12-12.md (exact row to merge in once the file rehydrates) instead of appending directly to FAILURE_LEDGER.md, per Failure Policy v3.
+- **Mail scan (Gmail is independent of the file block — this part ran normally):** carrier/broker-domain + keyword queries over newer_than:2d.
+  - **Woods Walk (RE-WOODSWALK-LL):** new JM/Obie policy signed+paid 12/11. Joshua separately asked Steadily to cancel the old policy SP3-VA-33470384-00 — Steadily is holding that request pending confirmation from the email on file (zapvp1@me.com, not jdavis@fcfpawn.com who sent it). Logged to OPEN_ITEMS_REGISTER as a Joshua action item; could not update the registry record (blocked).
+  - **Hardinberry (RE-HARDINBERRY-LL):** the 12/9-flagged "possible duplicate billing" is resolved, not a duplicate. Steadily confirmed (Jason Mulkey, 12/11 5:10pm): the Dec 4 $186.50 charge was the down payment on the NEW policy SP3-TN-34499700-00 (DP-3 rewrite, eff. 1/9/27); the Dec 9 $80 charge was the FINAL payment zeroing out the OLD policy OB3-TN-22196824-01/-02. Next installment $131.31 on 2/9/27. Could not update the registry note (blocked).
+  - **817 Richmond / Farming Infinity LLC — new standalone commercial package JM77940:** a past-due premium reminder ($3,505.31, 12/11 9:05am) was paid by Joshua the same morning (JM confirmed receipt 9:40am) — first confirmation the standalone policy JM was setting up is actually in force. Could not create/update its registry record (blocked).
+  - **817 Richmond Loc-5 removal / pawn policy IK29P109337:** Joshua personally followed up with Yuliet/JM on 12/11 (not a Claude nudge) thanking them for completing the removal and asking for the adjusted premium + endorsement. The standing nudge draft on this thread is now superseded by Joshua's own message; left unsent, not re-created.
+  - Discarded as non-insurance: an "RE: Deal" thread with Ash Properties (FL commercial lease negotiation; keyword false-positive on "policy").
+- **Silence sweep:** `list_drafts` checked first (dedupe guard) — every standing nudge-candidate thread (Howard Baker x3 incl. 817 Richmond, Ford/Kyler lessor's-risk, ULCAccounts loss-runs) still carries an unsent draft from a prior run; WeShop/Leigh remain excluded per the 9/12/26 consolidation decision. **Zero new nudges created (0 of 3 cap).**
+- **Result:** registry/portfolio NOT updated this run (file-access blocker above); 1 row added to OPEN_ITEMS_REGISTER (Woods Walk Steadily confirmation needed); no new nudge draft; no Slack DM (nothing met the time-critical bar — replacement coverage already in force, no lapse/denial/carrier-initiated cancellation).

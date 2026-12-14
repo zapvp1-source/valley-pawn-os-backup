@@ -2,7 +2,7 @@
 
 _Written by bin/window_catchup.py (native agent com.valleypawn.window-catchup, daily). Source: fleet/expected_outputs.json + fleet/receipts. A missed window with a registered safe re-run (fleet/window_jobs.json) is re-run automatically; the rest are listed here and carried once into the fleet-guardian digest._
 
-Updated 2026-12-11 17:20 ET — **165 delivered, 10 owed, 0 pending (inside grace)**, 25 tasks not verifiable yet (no receipt file).
+Updated 2026-12-13 17:20 ET — **164 delivered, 10 owed, 1 pending (inside grace)**, 25 tasks not verifiable yet (no receipt file).
 
 ## Owed (missed, not yet delivered)
 
@@ -57,10 +57,10 @@ Updated 2026-12-11 17:20 ET — **165 delivered, 10 owed, 0 pending (inside grac
 | entity-compliance-check | monthly-day1-0900et | Tue 12/01 | delivered |
 | eom-bravo-gl-export | monthly-day1-0600et | Tue 12/01 | delivered |
 | forfeiture-winback-texts-weekly | weekly-thursday-1033et | Thu 11/19 | delivered |
-| health-weekly-digest | weekly-sunday-0900et | Sun 11/15 | delivered |
 | health-weekly-digest | weekly-sunday-0900et | Sun 11/22 | delivered |
 | health-weekly-digest | weekly-sunday-0900et | Sun 11/29 | delivered |
 | health-weekly-digest | weekly-sunday-0900et | Sun 12/06 | delivered |
+| health-weekly-digest | weekly-sunday-0900et | Sun 12/13 | delivered |
 | layaway-yield-weekly | weekly-monday-1115et | Mon 11/16 | delivered |
 | layaway-yield-weekly | weekly-monday-1115et | Mon 11/23 | delivered |
 | layaway-yield-weekly | weekly-monday-1115et | Mon 11/30 | delivered |
@@ -124,7 +124,6 @@ Updated 2026-12-11 17:20 ET — **165 delivered, 10 owed, 0 pending (inside grac
 | vp-hr-policy-monthly-sync | monthly-day1-0835et | Tue 12/01 | delivered |
 | vp-knowledge-harvest-monthly | monthly-day22-0630et | Sun 11/22 | delivered |
 | vp-new-customer-report | monthly-day3-0700et | Thu 12/03 | delivered |
-| vp-presence-audit-weekly | weekly-sunday-1620et | Sun 11/15 | delivered |
 | vp-presence-audit-weekly | weekly-sunday-1620et | Sun 11/22 | delivered |
 | vp-presence-audit-weekly | weekly-sunday-1620et | Sun 11/29 | delivered |
 | vp-presence-audit-weekly | weekly-sunday-1620et | Sun 12/06 | delivered |
@@ -168,10 +167,10 @@ Updated 2026-12-11 17:20 ET — **165 delivered, 10 owed, 0 pending (inside grac
 | weekly-markdown-verification-review | weekly-monday-0935et | Mon 11/23 | delivered |
 | weekly-markdown-verification-review | weekly-monday-0935et | Mon 11/30 | delivered |
 | weekly-markdown-verification-review | weekly-monday-0935et | Mon 12/07 | delivered |
-| weekly-online-store-audit | weekly-sunday-0800et | Sun 11/15 | delivered |
 | weekly-online-store-audit | weekly-sunday-0800et | Sun 11/22 | delivered |
 | weekly-online-store-audit | weekly-sunday-0800et | Sun 11/29 | delivered |
 | weekly-online-store-audit | weekly-sunday-0800et | Sun 12/06 | delivered |
+| weekly-online-store-audit | weekly-sunday-0800et | Sun 12/13 | delivered |
 | weekly-social-media-recap | weekly-monday-0940et | Mon 11/16 | delivered |
 | weekly-social-media-recap | weekly-monday-0940et | Mon 11/23 | delivered |
 | weekly-social-media-recap | weekly-monday-0940et | Mon 11/30 | delivered |

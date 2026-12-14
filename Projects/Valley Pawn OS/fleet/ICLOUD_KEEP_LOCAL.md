@@ -750,3 +750,174 @@ Native agent com.valleypawn.icloud-keep-local (bin/icloud_keep_local.py). Re-dow
 - 2026-12-11 23:39 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 16 GB, 1s — disk guard: thinned local snapshots, free 16 -> 16 GB
 - 2026-12-11 23:54 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 16 GB, 1s — disk guard: thinned local snapshots, free 16 -> 16 GB
 - 2026-12-12 00:09 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 16 GB, 3s — disk guard: thinned local snapshots, free 16 -> 16 GB
+- 2026-12-12 00:24 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 16 GB, 1s — disk guard: thinned local snapshots, free 16 -> 16 GB
+- 2026-12-12 00:39 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 16 GB, 1s — disk guard: thinned local snapshots, free 16 -> 16 GB
+- 2026-12-12 00:54 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 15 GB, 23s — disk guard: thinned local snapshots, free 14 -> 15 GB
+- 2026-12-12 01:09 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 15 GB, 1s — disk guard: thinned local snapshots, free 15 -> 15 GB
+- 2026-12-12 01:24 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 15 GB, 1s — disk guard: thinned local snapshots, free 15 -> 15 GB
+- 2026-12-12 01:39 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 15 GB, 1s — disk guard: thinned local snapshots, free 15 -> 15 GB
+- 2026-12-12 01:54 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 15 GB, 1s — disk guard: thinned local snapshots, free 15 -> 15 GB
+- 2026-12-12 02:09 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 15 GB, 1s — disk guard: thinned local snapshots, free 15 -> 15 GB
+- 2026-12-12 02:24 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 15 GB, 1s — disk guard: thinned local snapshots, free 15 -> 15 GB
+- 2026-12-12 02:39 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 15 GB, 1s — disk guard: thinned local snapshots, free 15 -> 15 GB
+- 2026-12-12 02:54 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 14 GB, 7s — disk guard: thinned local snapshots, free 14 -> 14 GB
+- 2026-12-12 03:09 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 16 GB, 2s — disk guard: thinned local snapshots, free 16 -> 16 GB
+- 2026-12-12 03:24 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 18 GB, 1s — disk guard: thinned local snapshots, free 18 -> 18 GB
+- 2026-12-12 03:39 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 19 GB, 3s — disk guard: thinned local snapshots, free 19 -> 19 GB
+- 2026-12-12 03:54 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 19 GB, 2s — disk guard: thinned local snapshots, free 19 -> 19 GB
+- 2026-12-12 04:10 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 18 GB, 5s — disk guard: thinned local snapshots, free 18 -> 18 GB
+- 2026-12-12 04:25 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 18 GB, 1s — disk guard: thinned local snapshots, free 18 -> 18 GB
+- 2026-12-12 04:40 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 17 GB, 2s — disk guard: thinned local snapshots, free 17 -> 17 GB
+- 2026-12-12 04:55 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 17 GB, 38s — disk guard: thinned local snapshots, free 16 -> 17 GB
+- 2026-12-12 05:10 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 20 GB, 1s — disk guard: thinned local snapshots, free 20 -> 20 GB
+- 2026-12-12 05:25 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 21 GB, 1s — disk guard: thinned local snapshots, free 21 -> 21 GB
+- 2026-12-12 05:40 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 21 GB, 2s — disk guard: thinned local snapshots, free 21 -> 21 GB
+- 2026-12-12 06:53 — HEAL: dataless found 58879, downloaded 1850 (12 MB), failed 142, left 57029, free 59 GB, 783s — e.g. Projects/Valley Pawn OS/fleet/com.valleypawn.monthly-employee-rankings.plist: Documents/Claude/Projects/Valley Pawn OS/fleet/com.valleypawn.monthly-employee-r; Projects/Valley Pawn OS/fleet/MARKETING_RESTART_PLAN_2026-10-05.md: shuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/MARKETING_RESTART_PLAN_; Projects/Valley Pawn OS/fleet/com.valleypawn.connector-health-register-oneshot.plist: s/Claude/Projects/Valley Pawn OS/fleet/com.valleypawn.connector-health-register-; Projects/Valley Pawn OS/fleet/com.valleypawn.cpu-guard.plist: ers/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/com.valleypawn.cp; Projects/Valley Pawn OS/fleet/com.valleypawn.open-items-groom.plist: huadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/com.valleypawn.open-item
+- 2026-12-12 07:21 — HEAL: dataless found 53344, downloaded 1922 (4 MB), failed 85, left 51422, free 54 GB, 783s — e.g. Projects/Valley Pawn OS/fleet/test_output/_stale_mobilepawn_render_20261019/2026-09/HOLD.txt: /Projects/Valley Pawn OS/fleet/test_output/_stale_mobilepawn_render_20261019/202; Projects/Valley Pawn OS/fleet/test_output/scrap_render_2026-09_094351/2025_ROA_scrap-refining-gold.RAW_LAST_TRIGGER.csv: eet/test_output/scrap_render_2026-09_094351/2025_ROA_scrap-refining-gold.RAW_LAS; Projects/Valley Pawn OS/fleet/test_output/waywed_20261014/2026-10-07.json: is/Documents/Claude/Projects/Valley Pawn OS/fleet/test_output/waywed_20261014/20; Projects/Valley Pawn OS/fleet/test_output/scrap_render_2026-09_094351/2025_CUL_scrap-refining-gold.csv: Valley Pawn OS/fleet/test_output/scrap_render_2026-09_094351/2025_CUL_scrap-refi; Projects/Valley Pawn OS/fleet/test_output/mobilepawn_render/2026-09-095829/slack_post.txt: ude/Projects/Valley Pawn OS/fleet/test_output/mobilepawn_render/2026-09-095829/s
+- 2026-12-12 07:50 — HEAL: dataless found 47798, downloaded 1897 (32 MB), failed 110, left 45901, free 49 GB, 782s — e.g. Projects/Valley Pawn OS/fleet/host_queue/done/20261118-1410-tail6.sh: uadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/host_queue/done/20261118-; Projects/Valley Pawn OS/fleet/host_queue/done/20261030-2329-backfill-2026-10-29.sh: nts/Claude/Projects/Valley Pawn OS/fleet/host_queue/done/20261030-2329-backfill-; Projects/Valley Pawn OS/fleet/host_queue/done/20261007-2245-pmlg-m02-LEX.sh: /Documents/Claude/Projects/Valley Pawn OS/fleet/host_queue/done/20261007-2245-pm; Projects/Valley Pawn OS/fleet/host_queue/done/20260924-2157-jewelry-LEX-retry.sh: ments/Claude/Projects/Valley Pawn OS/fleet/host_queue/done/20260924-2157-jewelry; Projects/Valley Pawn OS/fleet/texting_scorecard/2026-10-15.json: /joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/texting_scorecard/20
+- 2026-12-12 08:18 — HEAL: dataless found 42782, downloaded 1637 (37 MB), failed 360, left 41145, free 44 GB, 782s — e.g. Projects/Bravo Data Extraction/triggers/failed/jewelry-onhand-2026-11-21-CUL.json: ents/Claude/Projects/Bravo Data Extraction/triggers/failed/jewelry-onhand-2026-1; Projects/Bravo Data Extraction/triggers/failed/pawn-walk-2026-10-09T07-40-29.json: ents/Claude/Projects/Bravo Data Extraction/triggers/failed/pawn-walk-2026-10-09T; Projects/Bravo Data Extraction/triggers/failed/jewelry-onhand-2026-09-26-ROA-retry.json: laude/Projects/Bravo Data Extraction/triggers/failed/jewelry-onhand-2026-09-26-R; Projects/Bravo Data Extraction/output/2026-09-01_to_2026-09-01_CUL_sold-discount-detail.csv: e/Projects/Bravo Data Extraction/output/2026-09-01_to_2026-09-01_CUL_sold-discou; Projects/Bravo Data Extraction/output/2026-06-08_ROA_aged-inventory-summary.csv: uments/Claude/Projects/Bravo Data Extraction/output/2026-06-08_ROA_aged-inventor
+- 2026-12-12 08:46 — HEAL: dataless found 38237, downloaded 1077 (35 MB), failed 904, left 37160, free 40 GB, 783s — e.g. Projects/Bravo Data Extraction/output/uia-pta-CUL-20260706-132509.txt: adavis/Documents/Claude/Projects/Bravo Data Extraction/output/uia-pta-CUL-202607; Projects/Bravo Data Extraction/output/2026-07-31_HAR_forfeiture-winback-comparison-contacts.csv: ojects/Bravo Data Extraction/output/2026-07-31_HAR_forfeiture-winback-comparison; Projects/Bravo Data Extraction/output/2026-11-15_CUL_items-to-price.csv: avis/Documents/Claude/Projects/Bravo Data Extraction/output/2026-11-15_CUL_items; Projects/Bravo Data Extraction/output/2026-08-30_to_2026-08-30_CUL_markdown-verification.csv: /Projects/Bravo Data Extraction/output/2026-08-30_to_2026-08-30_CUL_markdown-ver; Projects/Bravo Data Extraction/output/2026-06-16_ROA_items-to-price.csv: avis/Documents/Claude/Projects/Bravo Data Extraction/output/2026-06-16_ROA_items
+- 2026-12-12 09:14 — HEAL: dataless found 34780, downloaded 937 (24 MB), failed 872, left 33843, free 48 GB, 783s — disk guard: thinned local snapshots, free 37 -> 48 GB — e.g. Projects/Bravo Data Extraction/output/2026-05-28_ROA_transfers.csv: shuadavis/Documents/Claude/Projects/Bravo Data Extraction/output/2026-05-28_ROA_; Projects/Bravo Data Extraction/output/2026-10-31_CUL_buys-written.csv: adavis/Documents/Claude/Projects/Bravo Data Extraction/output/2026-10-31_CUL_buy; Projects/Bravo Data Extraction/output/2025-11-09_CUL_end-of-month.xlsx: davis/Documents/Claude/Projects/Bravo Data Extraction/output/2025-11-09_CUL_end-; Projects/Bravo Data Extraction/output/2026-09-28_to_2026-09-28_CUL_sold-discount-detail.csv: e/Projects/Bravo Data Extraction/output/2026-09-28_to_2026-09-28_CUL_sold-discou; Projects/Bravo Data Extraction/output/2026-10-31_LEX_sold-inventory.csv: avis/Documents/Claude/Projects/Bravo Data Extraction/output/2026-10-31_LEX_sold-
+- 2026-12-12 09:42 — HEAL: dataless found 31638, downloaded 1187 (5 MB), failed 779, left 30451, free 43 GB, 783s — e.g. Projects/Bravo Data Extraction/output/2026-11-30_LEX_items-to-price.csv: avis/Documents/Claude/Projects/Bravo Data Extraction/output/2026-11-30_LEX_items; Projects/Bravo Data Extraction/output/2026-09-05_to_2026-09-05_LEX_intake-detail.csv: s/Claude/Projects/Bravo Data Extraction/output/2026-09-05_to_2026-09-05_LEX_inta; Projects/Bravo Data Extraction/output/2026-03-01_to_2026-03-31_HAR_item-master.tsv: nts/Claude/Projects/Bravo Data Extraction/output/2026-03-01_to_2026-03-31_HAR_it; Projects/Bravo Data Extraction/output/2026-09-18_HAR_items-to-price.csv: avis/Documents/Claude/Projects/Bravo Data Extraction/output/2026-09-18_HAR_items; Projects/Bravo Data Extraction/output/2026-10-12_ROA_jewelry-case-counts.csv: Documents/Claude/Projects/Bravo Data Extraction/output/2026-10-12_ROA_jewelry-ca
+- 2026-12-12 10:10 — HEAL: dataless found 28647, downloaded 1090 (1 MB), failed 805, left 27557, free 41 GB, 783s — disk guard: thinned local snapshots, free 38 -> 43 GB — e.g. Projects/Bravo Data Extraction/results/dailygl-gl-20261006-C-20261104T021138.result.json: aude/Projects/Bravo Data Extraction/results/dailygl-gl-20261006-C-20261104T02113; Projects/Bravo Data Extraction/results/dailygl-gl-20261110-L-20261112T033139.result.json: aude/Projects/Bravo Data Extraction/results/dailygl-gl-20261110-L-20261112T03313; Projects/Bravo Data Extraction/results/dailygl-gl-20261119-L-20261120T080543.result.json: aude/Projects/Bravo Data Extraction/results/dailygl-gl-20261119-L-20261120T08054; Projects/Bravo Data Extraction/results/jewelry-onhand-2026-10-30-ROA-retry.result.json: Claude/Projects/Bravo Data Extraction/results/jewelry-onhand-2026-10-30-ROA-retr; Projects/Bravo Data Extraction/results/wh-test-lost-damaged-v2-LEX-2026-10.result.json: Claude/Projects/Bravo Data Extraction/results/wh-test-lost-damaged-v2-LEX-2026-1
+- 2026-12-12 13:08 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1603 GB, 1s
+- 2026-12-12 13:23 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1610 GB, 0s
+- 2026-12-12 13:38 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1605 GB, 1s
+- 2026-12-12 13:46 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1605 GB, 5s
+- 2026-12-12 14:01 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1601 GB, 1s
+- 2026-12-12 14:16 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1580 GB, 1s
+- 2026-12-12 14:31 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1567 GB, 1s
+- 2026-12-12 14:46 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1586 GB, 0s
+- 2026-12-12 15:01 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1585 GB, 1s
+- 2026-12-12 15:16 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1569 GB, 0s
+- 2026-12-12 15:31 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1567 GB, 1s
+- 2026-12-12 15:46 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1565 GB, 0s
+- 2026-12-12 16:01 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1564 GB, 0s
+- 2026-12-12 16:16 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1564 GB, 0s
+- 2026-12-12 16:32 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1563 GB, 0s
+- 2026-12-12 16:47 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1562 GB, 1s
+- 2026-12-12 17:02 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1560 GB, 0s
+- 2026-12-12 17:17 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1559 GB, 1s
+- 2026-12-12 17:32 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1559 GB, 0s
+- 2026-12-12 17:47 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1558 GB, 0s
+- 2026-12-12 18:02 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1559 GB, 1s
+- 2026-12-12 18:17 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1558 GB, 1s
+- 2026-12-12 18:32 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1558 GB, 0s
+- 2026-12-12 18:47 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1557 GB, 1s
+- 2026-12-12 19:02 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1557 GB, 1s
+- 2026-12-12 19:17 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1558 GB, 1s
+- 2026-12-12 19:32 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1557 GB, 1s
+- 2026-12-12 19:47 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1555 GB, 1s
+- 2026-12-12 20:02 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1555 GB, 1s
+- 2026-12-12 20:17 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1553 GB, 1s
+- 2026-12-12 20:32 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1552 GB, 1s
+- 2026-12-12 20:47 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1550 GB, 1s
+- 2026-12-12 21:02 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1550 GB, 1s
+- 2026-12-12 21:17 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1549 GB, 1s
+- 2026-12-12 21:32 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1548 GB, 0s
+- 2026-12-12 21:47 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1547 GB, 0s
+- 2026-12-12 22:02 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1547 GB, 1s
+- 2026-12-12 22:17 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1546 GB, 1s
+- 2026-12-12 22:32 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1545 GB, 0s
+- 2026-12-12 22:47 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1544 GB, 1s
+- 2026-12-12 23:02 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1544 GB, 1s
+- 2026-12-12 23:17 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1543 GB, 1s
+- 2026-12-12 23:32 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1543 GB, 1s
+- 2026-12-12 23:47 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1542 GB, 1s
+- 2026-12-13 00:02 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1528 GB, 1s
+- 2026-12-13 00:17 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1522 GB, 1s
+- 2026-12-13 00:32 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1522 GB, 1s
+- 2026-12-13 00:47 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1521 GB, 0s
+- 2026-12-13 01:02 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1521 GB, 0s
+- 2026-12-13 01:17 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1520 GB, 1s
+- 2026-12-13 01:32 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1519 GB, 0s
+- 2026-12-13 01:47 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1515 GB, 1s
+- 2026-12-13 02:03 — HEAL: dataless found 130, downloaded 130 (11 MB), failed 0, left 0, free 1514 GB, 55s
+- 2026-12-13 02:18 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1509 GB, 2s
+- 2026-12-13 02:33 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1510 GB, 2s
+- 2026-12-13 02:48 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1509 GB, 1s
+- 2026-12-13 03:03 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1509 GB, 1s
+- 2026-12-13 03:18 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1508 GB, 1s
+- 2026-12-13 03:33 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1504 GB, 1s
+- 2026-12-13 03:48 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1501 GB, 1s
+- 2026-12-13 04:03 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1502 GB, 1s
+- 2026-12-13 04:18 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1501 GB, 1s
+- 2026-12-13 04:33 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1500 GB, 1s
+- 2026-12-13 04:48 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1564 GB, 1s
+- 2026-12-13 05:03 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1563 GB, 1s
+- 2026-12-13 05:18 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1563 GB, 1s
+- 2026-12-13 05:33 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1561 GB, 1s
+- 2026-12-13 05:48 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1554 GB, 1s
+- 2026-12-13 06:03 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1550 GB, 1s
+- 2026-12-13 06:18 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1548 GB, 1s
+- 2026-12-13 06:33 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1548 GB, 1s
+- 2026-12-13 06:48 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1547 GB, 1s
+- 2026-12-13 07:03 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1546 GB, 1s
+- 2026-12-13 07:18 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1545 GB, 1s
+- 2026-12-13 07:33 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1544 GB, 1s
+- 2026-12-13 07:48 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1544 GB, 1s
+- 2026-12-13 08:03 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1543 GB, 1s
+- 2026-12-13 08:18 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1542 GB, 1s
+- 2026-12-13 08:33 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1537 GB, 1s
+- 2026-12-13 08:48 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1528 GB, 1s
+- 2026-12-13 09:03 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1522 GB, 1s
+- 2026-12-13 09:18 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1521 GB, 1s
+- 2026-12-13 09:33 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1520 GB, 1s
+- 2026-12-13 09:48 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1519 GB, 1s
+- 2026-12-13 10:03 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1519 GB, 1s
+- 2026-12-13 10:18 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1518 GB, 1s
+- 2026-12-13 10:33 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1518 GB, 1s
+- 2026-12-13 10:49 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1515 GB, 2s
+- 2026-12-13 11:04 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1515 GB, 1s
+- 2026-12-13 11:19 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1515 GB, 1s
+- 2026-12-13 11:34 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1514 GB, 1s
+- 2026-12-13 11:49 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1514 GB, 1s
+- 2026-12-13 12:04 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1514 GB, 1s
+- 2026-12-13 12:19 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1513 GB, 1s
+- 2026-12-13 12:34 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1512 GB, 1s
+- 2026-12-13 12:49 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1511 GB, 1s
+- 2026-12-13 13:04 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1511 GB, 1s
+- 2026-12-13 13:19 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1509 GB, 1s
+- 2026-12-13 13:34 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1508 GB, 1s
+- 2026-12-13 13:49 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1508 GB, 1s
+- 2026-12-13 14:04 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1507 GB, 1s
+- 2026-12-13 14:19 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1506 GB, 1s
+- 2026-12-13 14:34 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1507 GB, 1s
+- 2026-12-13 14:49 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1506 GB, 1s
+- 2026-12-13 15:04 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1506 GB, 1s
+- 2026-12-13 15:19 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1504 GB, 1s
+- 2026-12-13 15:34 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1504 GB, 1s
+- 2026-12-13 15:49 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1504 GB, 1s
+- 2026-12-13 16:04 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1504 GB, 1s
+- 2026-12-13 16:19 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1503 GB, 1s
+- 2026-12-13 16:34 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1502 GB, 1s
+- 2026-12-13 16:49 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1500 GB, 1s
+- 2026-12-13 17:04 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1500 GB, 1s
+- 2026-12-13 17:19 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1499 GB, 1s
+- 2026-12-13 17:34 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1500 GB, 1s
+- 2026-12-13 17:49 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1499 GB, 1s
+- 2026-12-13 18:04 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1497 GB, 1s
+- 2026-12-13 18:19 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1498 GB, 1s
+- 2026-12-13 18:34 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1497 GB, 1s
+- 2026-12-13 18:49 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1497 GB, 1s
+- 2026-12-13 19:04 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1497 GB, 1s
+- 2026-12-13 19:19 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1495 GB, 1s
+- 2026-12-13 19:34 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1494 GB, 1s
+- 2026-12-13 19:49 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1493 GB, 1s
+- 2026-12-13 20:04 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1493 GB, 1s
+- 2026-12-13 20:19 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1492 GB, 1s
+- 2026-12-13 20:34 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1491 GB, 1s
+- 2026-12-13 20:49 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1490 GB, 1s
+- 2026-12-13 21:04 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1489 GB, 1s
+- 2026-12-13 21:19 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1488 GB, 1s
+- 2026-12-13 21:34 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1486 GB, 1s
+- 2026-12-13 21:49 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1485 GB, 1s
+- 2026-12-13 22:04 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1505 GB, 1s
+- 2026-12-13 22:19 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1504 GB, 2s
+- 2026-12-13 22:34 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1503 GB, 1s
+- 2026-12-13 22:49 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1503 GB, 1s
+- 2026-12-13 23:04 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1502 GB, 1s
+- 2026-12-13 23:19 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1500 GB, 2s
+- 2026-12-13 23:34 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1500 GB, 1s
+- 2026-12-13 23:49 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1499 GB, 1s
+- 2026-12-14 00:04 — HEAL: dataless found 0, downloaded 0 (0 MB), failed 0, left 0, free 1498 GB, 1s

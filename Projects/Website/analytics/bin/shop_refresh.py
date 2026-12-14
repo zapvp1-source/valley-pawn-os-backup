@@ -154,6 +154,57 @@ def fetch_store(name: str, slug: str) -> list[dict]:
     return [{"t": i["t"], "p": i["p"], "u": i["u"], "img": i["img"], "s": name} for i in out]
 
 
+def fetch_store_api(name: str) -> list[dict]:
+    """2026-12-13 fallback: eBay storefront pages answer 403 to the scraper (WAY since 12/10, CUL 12/13).
+    Read the same active listings through the store's own eBay API token (Trading GetMyeBaySelling, ActiveList),
+    the read every other eBay script already uses. Same output shape as fetch_store()."""
+    import xml.etree.ElementTree as ET
+    home = os.path.expanduser("~")
+    sys.path.insert(0, os.path.join(home, ".vp_secrets"))
+    from ebay_store_tokens import STORES as TOK, APP_ID, DEV_ID, CERT_ID
+    tok = {s["name"].lower(): s["token"] for s in TOK}.get(name.lower())
+    if not tok:
+        log(f"  {name} api: no token")
+        return []
+    NS = "urn:ebay:apis:eBLBaseComponents"
+    q = lambda t: "{%s}%s" % (NS, t)
+    out, page, pages = [], 1, 1
+    while page <= pages and page <= 20:
+        inner = ("<ActiveList><Include>true</Include><Pagination><EntriesPerPage>200</EntriesPerPage>"
+                 "<PageNumber>%d</PageNumber></Pagination></ActiveList><DetailLevel>ReturnAll</DetailLevel>" % page)
+        body = ('<?xml version="1.0" encoding="utf-8"?><GetMyeBaySellingRequest xmlns="%s"><RequesterCredentials>'
+                '<eBayAuthToken>%s</eBayAuthToken></RequesterCredentials>%s</GetMyeBaySellingRequest>' % (NS, tok, inner)).encode()
+        h = {"X-EBAY-API-SITEID": "0", "X-EBAY-API-COMPATIBILITY-LEVEL": "1193", "X-EBAY-API-CALL-NAME": "GetMyeBaySelling",
+             "X-EBAY-API-APP-NAME": APP_ID, "X-EBAY-API-DEV-NAME": DEV_ID, "X-EBAY-API-CERT-NAME": CERT_ID,
+             "X-EBAY-API-IAF-TOKEN": tok, "Content-Type": "text/xml"}
+        try:
+            root = ET.fromstring(urllib.request.urlopen(urllib.request.Request(
+                "https://api.ebay.com/ws/api.dll", data=body, headers=h), timeout=90).read().decode("utf-8"))
+        except Exception as e:
+            log(f"  {name} api page {page}: {e}")
+            return []
+        al = root.find(q("ActiveList"))
+        if al is None:
+            log(f"  {name} api: no ActiveList ({(root.findtext('.//' + q('LongMessage')) or '')[:120]})")
+            return []
+        tp = al.findtext(q("PaginationResult") + "/" + q("TotalNumberOfPages"))
+        pages = int(tp) if tp and tp.isdigit() else 1
+        for it in al.iter(q("Item")):
+            iid = it.findtext(q("ItemID"))
+            title = it.findtext(q("Title"))
+            cp = it.find(q("SellingStatus") + "/" + q("CurrentPrice"))
+            if cp is None:
+                cp = it.find(".//" + q("BuyItNowPrice"))
+            if not (iid and title and cp is not None and cp.text):
+                continue
+            img = it.findtext(q("PictureDetails") + "/" + q("GalleryURL")) or ""
+            out.append({"t": re.sub(r"\s+", " ", title).strip(), "p": "${:,.2f}".format(float(cp.text)),
+                        "u": f"https://www.ebay.com/itm/{iid}", "img": img, "s": name})
+        page += 1
+    log(f"  {name} api: {len(out)} active listings")
+    return out
+
+
 def load_part(name: str) -> tuple[list[dict] | None, float]:
     p = PARTS / f"{name}.json"
     if not p.exists():
@@ -173,6 +224,10 @@ def gather() -> tuple[list[dict], dict, list[str]]:
         prev_n = len(prev) if prev else 0
         log(f"fetch {name} (last-good {prev_n}, {prev_age:.1f} h old)")
         got = fetch_store(name, slug)
+        if (not got) or (prev_n and len(got) < prev_n * MIN_STORE_FRACTION):
+            api = fetch_store_api(name)   # 2026-12-13: storefront 403 -> same listings via the store API token
+            if api and (not prev_n or len(api) >= prev_n * MIN_STORE_FRACTION):
+                got = api
         bad = (not got) or (prev_n and len(got) < prev_n * MIN_STORE_FRACTION)
         if bad:
             if prev and prev_age < PART_MAX_AGE_H:

@@ -2,7 +2,7 @@
 
 <!-- LIVE-STATE:BEGIN - machine generated, do not hand-edit -->
 
-# LIVE STATE - auto-refreshed 2026-12-11
+# LIVE STATE - auto-refreshed 2026-12-13
 
 This block is regenerated daily from the machine itself. It is the ONLY
 section of this document guaranteed current. If a hand-written section
@@ -17,7 +17,7 @@ below disagrees with this block, THIS BLOCK WINS.
 | Enabled (will fire) | 2 |
 | Registered but disabled | 230 |
 | On disk but never registered | 4 |
-| Recorded skips, last 7d (3-slot queue wait, NOT a usage cap — see SCHEDULED_TASK_RELIABILITY_PLAN.md) | 1368 |
+| Recorded skips, last 7d (3-slot queue wait, NOT a usage cap — see SCHEDULED_TASK_RELIABILITY_PLAN.md) | 1031 |
 
 ### Enabled tasks
 
@@ -85,13 +85,6 @@ below disagrees with this block, THIS BLOCK WINS.
 | `com.valleypawn.comms-drift-monthly.plist` | installed | YES |
 | `com.valleypawn.community-share-autopost.plist` | installed | YES |
 | `com.valleypawn.compliance-brief.plist` | installed | YES |
-| `com.valleypawn.conductwatch-culpeper.plist` | installed | YES |
-| `com.valleypawn.conductwatch-harrisonburg.plist` | installed | YES |
-| `com.valleypawn.conductwatch-lexington.plist` | installed | YES |
-| `com.valleypawn.conductwatch-nightly.plist` | installed | YES |
-| `com.valleypawn.conductwatch-report.plist` | installed | YES |
-| `com.valleypawn.conductwatch-roanoke.plist` | installed | YES |
-| `com.valleypawn.conductwatch-waynesboro.plist` | installed | YES |
 | `com.valleypawn.continuity-selftest.plist` | installed | YES |
 | `com.valleypawn.cpu-guard.plist` | installed | YES |
 | `com.valleypawn.daily-audit-digest.plist` | installed | YES |
@@ -226,13 +219,6 @@ below disagrees with this block, THIS BLOCK WINS.
 | `com.valleypawn.staff-video-prompt.plist` | installed | YES |
 | `com.valleypawn.store-canvas.plist` | installed | YES |
 | `com.valleypawn.store-kpis-weekly.plist` | installed | YES |
-| `com.valleypawn.storetraffic-culpeper.plist` | installed | YES |
-| `com.valleypawn.storetraffic-culpeperb.plist` | installed | YES |
-| `com.valleypawn.storetraffic-harrisonburg.plist` | installed | YES |
-| `com.valleypawn.storetraffic-lexington.plist` | installed | YES |
-| `com.valleypawn.storetraffic-nightly.plist` | installed | YES |
-| `com.valleypawn.storetraffic-roanoke.plist` | installed | YES |
-| `com.valleypawn.storetraffic-waynesboro.plist` | installed | YES |
 | `com.valleypawn.stuck-alert.plist` | installed | YES |
 | `com.valleypawn.supply-approvals.plist` | installed | YES |
 | `com.valleypawn.supply-deliveries.plist` | installed | YES |
@@ -280,34 +266,35 @@ below disagrees with this block, THIS BLOCK WINS.
 
 | Last touched | Project | Status file |
 |---|---|---|
-| 2026-12-11 | Valley Pawn OS | - |
-| 2026-12-11 | Unified Search | - |
-| 2026-12-11 | Quickbooks Set UP | - |
-| 2026-12-11 | Loan Reminder Texts | STATUS.md |
-| 2026-12-11 | Life OS | - |
+| 2026-12-13 | eBay | - |
+| 2026-12-13 | Valley Pawn OS | - |
+| 2026-12-13 | Unified Search | - |
+| 2026-12-13 | Quickbooks Set UP | - |
+| 2026-12-13 | Loan Reminder Texts | STATUS.md |
+| 2026-12-13 | Life OS | - |
+| 2026-12-13 | Health Optimization | STATUS.md |
+| 2026-12-13 | Daily Funds Verification | - |
+| 2026-12-13 | Compliance | - |
+| 2026-12-13 | Business Dashboard Website | - |
+| 2026-12-13 | Bravo Warehouse | STATUS.md |
+| 2026-12-13 | Bravo Data Extraction | STATUS.md |
+| 2026-12-12 | Zoom Call Pipeline | - |
+| 2026-12-12 | Website | - |
+| 2026-12-12 | Valuation Core | README.md |
+| 2026-12-12 | Sold Margin Review | STATUS.md |
+| 2026-12-12 | Refine Social Media | - |
+| 2026-12-12 | Pawn Walks | STATUS.md |
+| 2026-12-12 | Jewelry Count Reconciliation | STATUS.md |
+| 2026-12-12 | Human Resources | - |
+| 2026-12-12 | Discount Outlier Review | STATUS.md |
+| 2026-12-12 | Business Continuity | - |
+| 2026-12-12 | Ask Valley Pawn | STATUS.md |
+| 2026-12-11 | Store Conduct Watch | STATUS.md |
+| 2026-12-11 | Seasonal Campaigns | STATUS.md |
+| 2026-12-11 | Preston Knowledge Base | - |
+| 2026-12-11 | Listing Management | STATUS.md |
 | 2026-12-11 | Email Refinement | - |
-| 2026-12-11 | Business Dashboard Website | - |
-| 2026-12-11 | Business Continuity | - |
-| 2026-12-11 | Bravo Warehouse | STATUS.md |
-| 2026-12-11 | Bravo Data Extraction | STATUS.md |
-| 2026-12-10 | eBay | - |
-| 2026-12-10 | Zoom Call Pipeline | - |
-| 2026-12-10 | Website | - |
-| 2026-12-10 | Valuation Core | README.md |
-| 2026-12-10 | Store Conduct Watch | STATUS.md |
-| 2026-12-10 | Sold Margin Review | STATUS.md |
-| 2026-12-10 | Seasonal Campaigns | STATUS.md |
-| 2026-12-10 | Refine Social Media | - |
-| 2026-12-10 | Preston Knowledge Base | - |
 | 2026-12-10 | Precious Metals Settlements | - |
-| 2026-12-10 | Pawn Walks | STATUS.md |
-| 2026-12-10 | Listing Management | STATUS.md |
-| 2026-12-10 | Jewelry Count Reconciliation | STATUS.md |
-| 2026-12-10 | Human Resources | - |
-| 2026-12-10 | Health Optimization | STATUS.md |
-| 2026-12-10 | Discount Outlier Review | STATUS.md |
-| 2026-12-10 | Daily Funds Verification | - |
-| 2026-12-10 | Compliance | - |
 | 2026-12-10 | Bonus Program | - |
 | 2026-12-09 | Valley Pawn Studios | STATUS.md |
 | 2026-12-09 | Ai Optimized Marketing | - |
@@ -316,9 +303,8 @@ below disagrees with this block, THIS BLOCK WINS.
 | 2026-12-07 | Gold and Silver Markeitng | - |
 | 2026-12-07 | Communcations | - |
 | 2026-12-07 | Call Analysis | - |
-| 2026-12-07 | Ask Valley Pawn | STATUS.md |
 | 2026-12-03 | Short Term Rental Optimization | - |
-| 2026-12-03 | Sales Tax | STATUS.md |
+| 2026-12-03 | Sales Tax | - |
 | 2026-12-03 | MobilePawn Participation | README.md |
 
 <!-- LIVE-STATE:END -->

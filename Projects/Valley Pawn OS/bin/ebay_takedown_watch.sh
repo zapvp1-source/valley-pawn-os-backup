@@ -8,7 +8,7 @@ AGENT="ebay-takedown-watch"; . "$HOME/Documents/Claude/Projects/Valley Pawn OS/b
 vp_live_gate "$AGENT"
 vp_lock "$AGENT" 18
 TODAY=$(date +%Y-%m-%d)
-[ -z "$(open_stores "$TODAY")" ] && exit 0
+[ -z "$(open_stores "$TODAY")" ] && { vlog "skip: no store open today"; exit 0; }
 H=$((10#$(date +%H))); { [ $H -lt 10 ] || [ $H -ge 18 ]; } && exit 0
 if bravo_busy 3 || [ -n "$(ls "$BRAVO"/triggers/*.json 2>/dev/null | head -1)" ] || ! bash "$BRAVO/_bravo_foreground_guard.sh" check >/dev/null 2>&1; then
   vlog "skip: Bravo busy"; exit 0

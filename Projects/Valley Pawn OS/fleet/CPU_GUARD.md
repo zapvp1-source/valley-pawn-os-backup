@@ -1,43 +1,41 @@
-# CPU Guard — 2026-12-12 00:11 EST
+# CPU Guard — 2026-12-14 00:13 EST
 
 Native agent com.valleypawn.cpu-guard (bin/cpu_guard.sh), every 5 min. See header of the script.
 
 ## Load
-0:11  up 6 days,  9:45, 1 user, load averages: 9.16 10.49 10.78
+0:13  up 1 day, 10:29, 1 user, load averages: 4.75 5.00 5.39
 
 ## Process states (R=running, U=waiting on disk)
 ```
-   9 R  683 S    1 U 
+   3 R 1020 S    3 U 
+2 awk
 1 ps
-1 head
-1 /usr/libexec/dasd
-1 /System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd
-1 /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd
-1 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
-1 /Applications/Parallels
-1 /Applications/Google
+1 /usr/libexec/diskimagesiod
+1 /bin/bash
+1 /System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService
+1 /System/Library/CoreServices/TimeMachine/backupd
 ```
 
 ## Top CPU right now
 ```
  %CPU NI   PID COMM
-128.3  0   983 /System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd
-124.4  0  1133 /Applications/Parallels Desktop.app/Contents/MacOS//Parallels VM.app/Contents/MacOS/prl_vm_app
- 58.9  0 92794 /Applications/Google Drive.app/Contents/MacOS/Google Drive
- 50.8  0 43534 /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd
- 42.7  0 92803 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent
- 18.3  0   844 /usr/libexec/rtcreportingd
- 17.0  0   669 /usr/libexec/dasd
- 13.3  0   691 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
-  6.7  0  1052 /System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/Contents/MacOS/WallpaperAerialsExtension
-  6.2  0   616 /usr/libexec/logd
-  3.6  0 60462 /System/Library/PrivateFrameworks/IntelligencePlatformCompute.framework/Versions/A/XPCServices/IntelligencePlatformComputeService.xpc/Contents/MacOS/IntelligencePlatformComputeService
+ 30.9  0   552 /System/Library/CoreServices/TimeMachine/backupd
+ 27.1  0  1331 /Applications/Parallels Desktop.app/Contents/MacOS//Parallels VM.app/Contents/MacOS/prl_vm_app
+ 19.3  0  3287 /System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService
+ 16.6  0   448 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+ 11.2  0   803 /System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/Contents/MacOS/WallpaperAerialsExtension
+  7.0  0  3583 /System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService
+  5.3  0   860 /System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService
+  4.8  0   716 /System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/Versions/A/modelcatalogd
+  4.5  0   651 /usr/libexec/sysmond
+  3.4  0 70598 /bin/bash
+  2.8  0   855 /usr/libexec/modelmanagerd
 ```
 
 ## Memory
 ```
-total = 10240.00M  used = 9130.81M  free = 1109.19M  (encrypted)
-System-wide memory free percentage: 62%
+total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
+System-wide memory free percentage: 89%
 ```
 
 ## Camera agents (nice should be 10)
@@ -69,9 +67,9 @@ drwxr-xr-x@ 8 joshuadavis  staff  256 Nov  7 13:26 evidence
 drwxr-xr-x@ 9 joshuadavis  staff  288 Nov  7 13:25 tracks
 
 /Users/joshuadavis/.vp-studio/offsync/unified-search:
-total 15987656
-drwxr-xr-x@ 5 joshuadavis  staff         160 Dec 11 05:21 .
+total 16013368
+drwxr-xr-x@ 5 joshuadavis  staff         160 Dec 13 05:17 .
 drwxr-xr-x@ 4 joshuadavis  staff         128 Nov  7 13:23 ..
--rw-r--r--@ 1 joshuadavis  staff  8185647104 Dec 12 00:01 index.db
--rw-r--r--@ 1 joshuadavis  staff       32768 Dec 12 00:01 index.db-shm
+-rw-r--r--@ 1 joshuadavis  staff  8185647104 Dec 13 23:52 index.db
+-rw-r--r--  1 joshuadavis  staff       32768 Dec 13 23:52 index.db-shm
 ```

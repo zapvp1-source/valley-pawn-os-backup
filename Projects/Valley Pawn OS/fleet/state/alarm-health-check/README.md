@@ -1,16 +1,32 @@
-# Alarm.com monthly health check — runbook
+# Store alarm monthly health check (ADT Control since 2026-12-13) — runbook
 
 Native agent `com.valleypawn.alarm-health-check` (built 2026-11-30). Runs without Claude.
 
+## ADT since 2026-12-13
+All 5 Valley Pawn stores moved from Security Team (Alarm.com login `valleypawnculpeper`) to ADT on 2026-12-13. The
+check now reads **ADT Control**, ADT's Alarm.com-based portal:
+- Site + API: `https://control.adt.com` (Alarm.com's own `/web/api/...` under ADT's name). `www.adtcontrol.com` does
+  NOT exist (adtcontrol.com is only ADT's mail domain, e.g. notifications@adtcontrol.com). The login page is
+  `https://www.adt.com/control-login` (bot-blocked for scripts); it posts to `control.adt.com/login.asp`, which the
+  script calls directly.
+- Login `Jdavis@fcfpawn.com` = multi-system login, one "system" per store. Seen 2026-12-13: Culpeper, Harrisonburg,
+  Roanoke, Waynesboro. **Lexington is NOT under this login** (reported in `last_run.json` `missing_stores`, never
+  alerted). When ADT adds it, it is picked up automatically. Per-system logins (jdavis4200, VAVALLE48, Jdavis4221,
+  praslin34220) are not used.
+- Device / activity / trouble calls only answer for the selected system, so the script switches system per store
+  (`systems/availableSystemItems/<id>/selectSystemOrGroup`, the website's own switcher; read-only otherwise).
+- Bald Rock stays with Security Team and is not part of this check.
+- Old Alarm.com session kept in `session.json` (unused); ADT session in `session-adt.json`.
+
 ## What it checks
-For EVERY location in the Alarm.com group "Valley Pawn" (login `valleypawnculpeper`, group admin). New stores added
-to the group are picked up automatically; nothing to change here.
-1. Every door, motion and safe sensor had activity (open/close/motion/shock) in the last 7 days. Panic buttons,
-   smoke/CO/water/temperature devices are out of scope.
-2. System status reads "System OK" (no active trouble issues for the location).
+For every store system under the ADT login:
+1. Every door, motion and safe sensor (contact, motion, and safe shock / "SHK") had activity in the last 7 days.
+   ADT names seen: Front Door, Back Door, Storage Door, Safe / Safe Door, Safe SHK / Safe Door Shock, Front Motion
+   (L/R), Back Motion, Cash Motion, Safe Motion, Storage Motion. Panic zones, "Panel Camera" and "System" are out
+   of scope, as are smoke/CO/water/temperature devices.
+2. System OK: no trouble conditions, and the panel does not report a sensor in trouble / issues to clear.
 3. No low battery, tamper, malfunction, communication loss or bypass on any device.
-4. Group notifications "Alarm", "Store open/close problems", "System trouble" exist, are ON and send to
-   jdavis@fcfpawn.com and preston@fcfpawn.com.
+(The Security Team group-notification check was dropped: ADT has no group notifications page for this login.)
 
 ## Schedule
 launchd fires 9:00, 9:30, 10:30 AM and 4:00 PM on days 1-4 of every month. The script runs only on the first Mon-Fri of the
@@ -32,18 +48,19 @@ back door or safe sensor before Joshua hears about it.
   `Life OS/HUMAN_QUEUE.md` and the DM "Couldn't run this month's alarm check, I'm on it."
 
 ## How it gets in
-- A: Alarm.com web JSON API (`/web/api/...`, same calls as the website / pyalarmdotcomajax) with a saved session
-  (`session.json`, chmod 600; includes the 2FA trusted-device cookie). Expired session -> automatic re-login.
+- A: ADT Control / Alarm.com web JSON API (`/web/api/...`, same calls as the website / pyalarmdotcomajax) with a saved
+  session (`session-adt.json`, chmod 600; includes the 2FA trusted-device cookie). Expired session -> automatic re-login.
 - B (fallback): Playwright on Google Chrome, dedicated profile `~/Library/Application Support/valleypawn/pw-alarm`,
-  signs in on the real login page and hands its cookies to the same reader.
-- Password: macOS Keychain, service `vp-alarmcom-password`, account `valleypawnculpeper` (saved 2026-12-01 from a
+  signs in on the real ADT login page (www.adt.com/control-login) and hands its cookies to the same reader.
+- Password: macOS Keychain, service `vp-adtcontrol`, account `Jdavis@fcfpawn.com` (saved 2026-12-13 from a
   private System Events dialog popped by Claude; never on disk, never in a log). To replace it, have Claude pop the
   same box (osascript `display dialog ... with hidden answer` -> `security -i add-generic-password -U`). Do NOT rely
   on a Desktop .command file: the nightly desktop-cleanup agent moves loose Desktop files away.
-- 2FA for this login is SMS to (804) 930-4221. The script requests the code, reads it from Messages on this Mac
-  (needs vp-runner's Full Disk Access, so a first sign-in must run through the agent: write `run_now` here and
+- 2FA for the ADT login is SMS to (804) 930-4221. The script requests the code, reads it from Messages on this Mac
+  (needs vp-runner's Full Disk Access, so a first sign-in must run through the agent: write `--login-only` into
+  `run_now` here (or leave it empty for a full no-notify test) and
   `launchctl kickstart gui/$UID/com.valleypawn.alarm-health-check`), posts it to `verifyTwoFactorCode` and marks the
-  Mac trusted. Trusted since 2026-12-01; re-logins keep the trusted-device cookie, so normal months need no code.
+  Mac trusted. ADT login trusted since 2026-12-13; re-logins keep the trusted-device cookie, so normal months need no code.
 
 ## Files / logs
 - Logic `bin/alarm-health-check.py`, wrapper `bin/alarm-health-check.sh`, plist `fleet/com.valleypawn.alarm-health-check.plist`
@@ -54,6 +71,7 @@ back door or safe sensor before Joshua hears about it.
 - Off switch: delete `fleet/state/native_live/alarm-health-check`
 
 ## Adding a store
-Nothing to do in this agent: add the location to the "Valley Pawn" group in Alarm.com and it is checked next month.
+Nothing to do in this agent: once ADT adds the store's system to the Jdavis@fcfpawn.com login it is checked next
+month (Lexington is expected; until then it shows in `missing_stores`).
 If a new store has a sensor type that should be checked but is not named door/motion/safe/shock, extend
 `SENSOR_TYPES` / `SENSOR_NAME_RX` in the .py.

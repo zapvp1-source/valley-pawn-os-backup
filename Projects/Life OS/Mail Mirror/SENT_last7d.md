@@ -1,6 +1,63 @@
 # Sent mail — last 7 days (iCloud + all other Mail accounts)
 
-_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-12 00:10 EST._
+_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-14 00:14 EST._
+
+**[zapvp1@me.com]** ### 2026-12-13 17:21 EST — Scheduled visit reminder by Courtesy Screening - Dec 14, 2026
+- From: Joshua Davis <zapvp1@me.com>
+- To: Courtesy Screening <courtesyscreening@gmail.com>
+
+Team, 
+
+ Need to talk to someone before we start back to work. 
+
+ Thanks
+ Joshua Sent from my iPhone
+
+ On Dec 13, 2026, at 1:32 PM, Courtesy Screening <notification@msg.getjobber.com> wrote:
+
+ ﻿
+
+ Courtesy Screening - Appointment Reminder
+
+ Courtesy Screening 
+
+ Appointment Reminder
+
+ Scheduled visit reminder by Courtesy Screening - Dec 14, 2026 
+
+ Hi Joshua Davis,
+
+Just a friendly reminder that we have an upcoming appointment.
+
+Date: Dec 14, 2026
+
+Where: 844 Cypress Crossing Trail / St. Johns County, Florida 32095
+
+If you have any questions or concerns, please don't hesitate to get in touch with us at courtesyscreening@gmail.com .
+
+CLICK LINK BELOW TO VIEW YOUR APPOINTMENT:
+
+ View Appointment 
+
+Sincerely,
+
+Courtesy Screening
+
+ Courtesy Screening 
+
+ 3867932815
+
+ courtesyscreening@gmail.com
+
+ 2550 North State Street
+
+Unit 10
+
+Bunnell, Florida 32110
+
+ Powered by Jobber 
+
+ Copyright © 2026, Octopusapp, Inc.
 
 **[zapvp1@me.com]** ### 2026-12-11 09:38 EST — Farming Infinity, LLC JM77940 Commercial Package Renewal Invoice Payment Reminder
 - From: Joshua Davis <zapvp1@me.com>
@@ -420,28 +477,4 @@ Joshua Davis
 > 9049903430
 > support@coastalgas.co
 > 4423 Horseshoe B
-
-**[zapvp1@me.com]** ### 2026-12-05 16:17 EST — Are you the person who shows everyone what AI can actually do?
-- From: Joshua Davis <zapvp1@me.com>
-- To: Cliff Davis <jcd3navy@gmail.com>
-
-Saved me 55k in next 12 months  Sent from my iPhone
-
- On Dec 5, 2026, at 6:16 AM, Cliff Davis <jcd3navy@gmail.com> wrote:
-
- ﻿ Interesting 
-
- ---------- Forwarded message ---------
-From: The Neuron < theneuron@newsletter.theneurondaily.com > 
-Date: Sat, Dec 5, 2026 at 5:31 AM
-Subject: Are you the person who shows everyone what AI can actually do?
-To: jcd3navy@gmail.com < jcd3navy@gmail.com >
-
- We’re looking for people who like showing others what they can build with AI.  ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ 
-
- We’re looking for people who like showing others what they can build with AI. 
- Maybe you post demos for your followers, write about AI for your subscribers, or show your coworkers how you got an agent to do the thing nobody wanted to do on Mondays. 
- We’d love your help spreading the word about The Neuron Academy , where we teach people how to build things they’ll actually use, from apps to agents to automations. 
- You’ll get free access to try the courses yourself, plus a cut of the sales you send our way. 
- Intere
 

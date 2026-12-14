@@ -204,3 +204,12 @@
 - new-year-2027 EMAIL: SKIP — weekly-chain draft #70, checked after its date
 - new-year-2027 BANNER: PASS — homepage banner set for Dec 27 to Jan 16
 - new-year-2027 BRIEFS: PASS — social brief present
+
+## 2026-12-13 (native check)
+- christmas-2026 EMAIL: PASS — #94 scheduled Dec 15 10:00 AM
+- christmas-2026 PAGE: FAIL — could not read website page /christmas-sale/ ([Errno 2] No such file or directory: '/Users/joshuadavis/Documents/Claude/Projec)
+- christmas-2026 BANNER: FAIL — could not read the homepage ([Errno 2] No such file or directory: '/Users/joshuadavis/Documents/Claude/Projec)
+- christmas-2026 BRIEFS: PASS — social brief present
+- new-year-2027 EMAIL: SKIP — weekly-chain draft #70, checked after its date
+- new-year-2027 BANNER: FAIL — could not read the homepage ([Errno 2] No such file or directory: '/Users/joshuadavis/Documents/Claude/Projec)
+- new-year-2027 BRIEFS: PASS — social brief present

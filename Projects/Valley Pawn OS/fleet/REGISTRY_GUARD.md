@@ -2,6 +2,93 @@
 
 Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guard`, every 5 min, zero Claude usage). Newest first, last 40 event entries kept. Heartbeats go to ~/Library/Logs/valleypawn/registry-guard.log.
 
+## 2026-12-13 08:52 — GREEN
+
+- App running: True (pid 46706, started 2026-12-13 03:50:16)
+- Registries found: 1
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 485654 bytes, mtime 2026-12-13 08:50:32
+- ZodError lines in app logs: 0 (since app start: None)
+- Scheduler-related log lines (last 7):
+    - `main.log`: 2026-12-12 12:15:27 [info] [wake-scheduler] registered claim id=scheduled-tasks
+    - `main.log`: 2026-12-12 13:05:33 [info] [wake-scheduler] registered claim id=scheduled-tasks
+    - `main.log`: 2026-12-12 13:46:48 [info] [wake-scheduler] registered claim id=scheduled-tasks
+    - `main.log`: 2026-12-13 02:25:52 [info] [wake-scheduler] registered claim id=scheduled-tasks
+    - `main.log`: 2026-12-13 03:50:17 [info] [wake-scheduler] registered claim id=scheduled-tasks
+    - `main.log`:     "name": "scheduled-tasks",
+    - `main.log`:       "name": "scheduled-tasks",
+- Force-relaunch flag present: False
+- Registry last written 2 min ago; app up 302 min
+
+**Events**
+- snapshot saved (232 tasks) -> scheduled-tasks-20261213-085236.json
+
+## 2026-12-13 02:27 — GREEN
+
+- App running: True (pid 95780, started 2026-12-13 02:25:51)
+- Registries found: 1
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 432050 bytes, mtime 2026-12-13 02:25:53
+- ZodError lines in app logs: 0 (since app start: None)
+- Scheduler-related log lines (last 4):
+    - `main.log`: 2026-12-12 12:15:27 [info] [wake-scheduler] registered claim id=scheduled-tasks
+    - `main.log`: 2026-12-12 13:05:33 [info] [wake-scheduler] registered claim id=scheduled-tasks
+    - `main.log`: 2026-12-12 13:46:48 [info] [wake-scheduler] registered claim id=scheduled-tasks
+    - `main.log`: 2026-12-13 02:25:52 [info] [wake-scheduler] registered claim id=scheduled-tasks
+- Force-relaunch flag present: False
+- Registry last written 1 min ago; app up 1 min
+
+**Events**
+- snapshot saved (232 tasks) -> scheduled-tasks-20261213-022721.json
+
+## 2026-12-12 08:56 — GREEN
+
+- App running: True (pid 91226, started 2026-12-12 03:50:15)
+- Registries found: 1
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 485654 bytes, mtime 2026-12-12 08:51:50
+- ZodError lines in app logs: 0 (since app start: None)
+- Scheduler-related log lines (last 12):
+    - `main1.log`:       "name": "scheduled-tasks",
+    - `main1.log`:     "name": "scheduled-tasks",
+    - `main1.log`:       "name": "scheduled-tasks",
+    - `main1.log`:     "name": "scheduled-tasks",
+    - `main1.log`:       "name": "scheduled-tasks",
+    - `main1.log`:     "name": "scheduled-tasks",
+    - `main1.log`:       "name": "scheduled-tasks",
+    - `main1.log`:     "name": "scheduled-tasks",
+    - `main1.log`:       "name": "scheduled-tasks",
+    - `main1.log`:     "name": "scheduled-tasks",
+    - `main1.log`:       "name": "scheduled-tasks",
+    - `main1.log`: 2026-12-10 14:01:47 [info] [wake-scheduler] registered claim id=scheduled-tasks
+- Force-relaunch flag present: False
+- Registry last written 4 min ago; app up 306 min
+
+**Events**
+- snapshot saved (232 tasks) -> scheduled-tasks-20261212-085637.json
+
+## 2026-12-12 08:51 — GREEN
+
+- App running: True (pid 91226, started 2026-12-12 03:50:15)
+- Registries found: 1
+- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 485654 bytes, mtime 2026-12-12 08:50:01
+- ZodError lines in app logs: 0 (since app start: None)
+- Scheduler-related log lines (last 12):
+    - `main1.log`:       "name": "scheduled-tasks",
+    - `main1.log`:     "name": "scheduled-tasks",
+    - `main1.log`:       "name": "scheduled-tasks",
+    - `main1.log`:     "name": "scheduled-tasks",
+    - `main1.log`:       "name": "scheduled-tasks",
+    - `main1.log`:     "name": "scheduled-tasks",
+    - `main1.log`:       "name": "scheduled-tasks",
+    - `main1.log`:     "name": "scheduled-tasks",
+    - `main1.log`:       "name": "scheduled-tasks",
+    - `main1.log`:     "name": "scheduled-tasks",
+    - `main1.log`:       "name": "scheduled-tasks",
+    - `main1.log`: 2026-12-10 14:01:47 [info] [wake-scheduler] registered claim id=scheduled-tasks
+- Force-relaunch flag present: False
+- Registry last written 1 min ago; app up 301 min
+
+**Events**
+- snapshot saved (232 tasks) -> scheduled-tasks-20261212-085136.json
+
 ## 2026-12-11 19:50 — GREEN
 
 - App running: True (pid 92848, started 2026-12-11 03:50:15)
@@ -901,103 +988,3 @@ Written by `bin/registry_guard.py` (native launchd `com.valleypawn.registry-guar
 
 **Events**
 - snapshot saved (232 tasks) -> scheduled-tasks-20261211-135005.json
-
-## 2026-12-11 13:45 — GREEN
-
-- App running: True (pid 92848, started 2026-12-11 03:50:15)
-- Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 502745 bytes, mtime 2026-12-11 13:44:52
-- ZodError lines in app logs: 0 (since app start: None)
-- Scheduler-related log lines (last 12):
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`:     "name": "scheduled-tasks",
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`:     "name": "scheduled-tasks",
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`:     "name": "scheduled-tasks",
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`:     "name": "scheduled-tasks",
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`:     "name": "scheduled-tasks",
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`: 2026-12-10 14:01:47 [info] [wake-scheduler] registered claim id=scheduled-tasks
-- Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 594 min
-
-**Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261211-134504.json
-
-## 2026-12-11 13:40 — GREEN
-
-- App running: True (pid 92848, started 2026-12-11 03:50:15)
-- Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 502745 bytes, mtime 2026-12-11 13:39:52
-- ZodError lines in app logs: 0 (since app start: None)
-- Scheduler-related log lines (last 12):
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`:     "name": "scheduled-tasks",
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`:     "name": "scheduled-tasks",
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`:     "name": "scheduled-tasks",
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`:     "name": "scheduled-tasks",
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`:     "name": "scheduled-tasks",
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`: 2026-12-10 14:01:47 [info] [wake-scheduler] registered claim id=scheduled-tasks
-- Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 589 min
-
-**Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261211-134004.json
-
-## 2026-12-11 13:35 — GREEN
-
-- App running: True (pid 92848, started 2026-12-11 03:50:15)
-- Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 502745 bytes, mtime 2026-12-11 13:34:52
-- ZodError lines in app logs: 0 (since app start: None)
-- Scheduler-related log lines (last 12):
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`:     "name": "scheduled-tasks",
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`:     "name": "scheduled-tasks",
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`:     "name": "scheduled-tasks",
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`:     "name": "scheduled-tasks",
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`:     "name": "scheduled-tasks",
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`: 2026-12-10 14:01:47 [info] [wake-scheduler] registered claim id=scheduled-tasks
-- Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 584 min
-
-**Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261211-133503.json
-
-## 2026-12-11 13:30 — GREEN
-
-- App running: True (pid 92848, started 2026-12-11 03:50:15)
-- Registries found: 1
-- `~/Library/Application Support/Claude/local-agent-mode-sessions/823f6874-6252-4031-ae4e-a3c22d37598e/f6b75d02-cca9-4943-ad6e-88390a3f201d/scheduled-tasks.json` — 232 tasks / 2 enabled, 0 null value(s), 502745 bytes, mtime 2026-12-11 13:29:52
-- ZodError lines in app logs: 0 (since app start: None)
-- Scheduler-related log lines (last 12):
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`:     "name": "scheduled-tasks",
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`:     "name": "scheduled-tasks",
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`:     "name": "scheduled-tasks",
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`:     "name": "scheduled-tasks",
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`:     "name": "scheduled-tasks",
-    - `main1.log`:       "name": "scheduled-tasks",
-    - `main1.log`: 2026-12-10 14:01:47 [info] [wake-scheduler] registered claim id=scheduled-tasks
-- Force-relaunch flag present: False
-- Registry last written 0 min ago; app up 579 min
-
-**Events**
-- snapshot saved (232 tasks) -> scheduled-tasks-20261211-133003.json

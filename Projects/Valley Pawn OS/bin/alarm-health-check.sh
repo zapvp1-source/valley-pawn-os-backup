@@ -13,9 +13,10 @@ vp_live_gate "$AGENT"
 vp_lock "$AGENT" 60
 ST="$OS_DIR/fleet/state/alarm-health-check"
 if [ -f "$ST/run_now" ]; then
+  RN_ARGS=$(head -c 200 "$ST/run_now" | tr -cd 'a-z -')   # optional extra flags, e.g. "--login-only" (2026-12-13)
   rm -f "$ST/run_now"
-  vlog "run-now test requested"
-  "$PY" "$BIN/alarm-health-check.py" --force --no-notify --clear-session >> "$VLOG/$AGENT.out.log" 2>&1
+  vlog "run-now test requested ${RN_ARGS}"
+  "$PY" "$BIN/alarm-health-check.py" --force --no-notify --clear-session $RN_ARGS >> "$VLOG/$AGENT.out.log" 2>&1
   echo "$? $(date +%s)" > "$ST/run_now.done"
   exit 0
 fi

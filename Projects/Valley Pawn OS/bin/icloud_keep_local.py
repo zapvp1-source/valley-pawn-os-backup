@@ -40,6 +40,10 @@ PRIORITY = [
     # 2026-12-03 evening: a mass eviction left the agents' own scripts dataless (bin/ wrappers, vp_lib.sh) and the
     # whole fleet stopped while this walk spent its time cap on old Bravo output files. Code and config go first.
     os.path.join(OS_DIR, 'bin'),
+    # 2026-12-12: 59k-file eviction at ~04:00 left 7 Bravo handler files dataless; the watcher could not load and
+    # Bravo pulls were down 04:08-08:33 while this walk worked through fleet/. Bravo code goes right after bin/.
+    os.path.join(ROOT, 'Projects', 'Bravo Data Extraction', 'lib'),
+    os.path.join(ROOT, 'Projects', 'Bravo Data Extraction', 'reports'),
     os.path.join(OS_DIR, 'fleet'),
     os.path.join(ROOT, 'Projects', 'Bravo Warehouse'),
     os.path.join(ROOT, 'Projects', 'Business Dashboard Website', 'vortex'),

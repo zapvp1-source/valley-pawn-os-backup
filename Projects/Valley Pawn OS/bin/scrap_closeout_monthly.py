@@ -214,8 +214,6 @@ def find_reply(token, after_ts):
     env, rows = mail_rows("s.subject like ? and m.date_received > ?", (f"%{token}%", int(after_ts)))
     verdict = None
     for rowid, subj, addr, ts in rows:
-        if not (subj or "").lower().startswith("re"):
-            continue
         if (addr or "").lower() not in JOSHUA:
             continue
         p = emlx_path(env, rowid)
@@ -224,6 +222,13 @@ def find_reply(token, after_ts):
         b = parse_emlx(p).get_body(preferencelist=("plain", "html"))
         txt = b.get_content() if b else ""
         txt = re.sub(r"<[^>]+>", " ", txt)
+        # 2026-12-13: Apple Mail stores the subject WITHOUT its "Re:" prefix, so the old startswith("re") test
+        # rejected every reply (Joshua's POST of 12/10 was never seen). A reply is now a message that quotes the
+        # approval email ("On ... wrote:" or ">" lines); the approval email itself never does, so it cannot match.
+        is_reply = (subj or "").lower().startswith("re") or bool(
+            re.search(r"(?m)^\s*On .+wrote:\s*$", txt) or re.search(r"(?m)^\s*>", txt) or re.search(r"\bwrote:", txt))
+        if not is_reply:
+            continue
         top = []
         for ln in txt.splitlines():
             if ln.strip().startswith(">") or re.match(r"\s*On .+wrote:\s*$", ln) or "Gold closeout" in ln:

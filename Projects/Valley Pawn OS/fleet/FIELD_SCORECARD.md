@@ -1,6 +1,6 @@
 # Field Scorecard — Tier-1 publications
 
-## TODAY (Friday 2026-12-11) — read THIS before saying anything is broken
+## TODAY (Sunday 2026-12-13) — read THIS before saying anything is broken
 
 **A task is NOT broken until its window has closed.** `NOT DUE YET` and `IN GRACE` mean nothing is wrong — it simply has not run yet. Only `MISSED TODAY` is a real miss. The table below this one is the HISTORICAL ledger (it shows each task's most recent expected instance, which for a daily task is often YESTERDAY) — never quote it as today's health.
 
@@ -8,28 +8,22 @@
 
 | Task | Today | Scheduled | Note |
 |---|---|---|---|
-| precious-metals-settlement-handler | MISSED TODAY | 09:00 | window closed 13:00, nothing found |
-| daily-dress-code-check | MISSED TODAY | 10:30 | window closed 14:30, nothing found |
+| fleet-guardian | MISSED TODAY | 12:45 | window closed 14:45, nothing found |
+| fleet-guardian | MISSED TODAY | 21:45 | window closed 23:45, nothing found |
 | bald-rock-15-day-contract | UNVERIFIED | 04:08 | no receipts yet — becomes measurable on the next run |
 | backup-health-watchdog | POSTED | 07:00 | seen in receipt |
 | pawn-walk | POSTED | 07:15 | seen in slack:#pawn-walks |
 | sold-review | POSTED | 07:45 | seen in slack:#sold-review |
-| chekkit-unanswered-alert | POSTED | 08:00 | seen in receipt |
 | daily-items-to-price | POSTED | 08:00 | seen in slack:#items-to-price |
 | discount-review | POSTED | 08:25 | seen in slack:#discount-review |
 | oura-daily-import | POSTED | 08:30 | seen in receipt |
 | health-episode-capture | POSTED | 09:15 | seen in receipt |
-| daily-clockin-check | POSTED | 10:15 | seen in slack:#general |
-| daily-cloudcover-check | POSTED | 10:25 | seen in slack:#general |
-| fleet-guardian | POSTED | 12:45 | seen in file |
 | zoom-voicemail-eod-review | POSTED | 17:45 | seen in receipt |
 | daily-funds-verification | POSTED | 18:00 | seen in slack:#daily-funds-reconcilation |
 | daily-unopened-email-eval | POSTED | 18:00 | seen in receipt |
-| chekkit-unanswered-eod-followup | POSTED | 19:00 | seen in receipt |
+| weekly-markdown-verification-pull | POSTED | 19:00 | seen in receipt |
 | zoom-voicemail-alert | POSTED | 19:00 | seen in receipt |
-| jewelry-onhand-nightly-pull | POSTED | 20:30 | seen in slack:#jewlery-counts |
 | health-records-intake | POSTED | 21:00 | seen in receipt |
-| fleet-guardian | POSTED | 21:45 | seen in file |
 
 ---
 
@@ -37,11 +31,12 @@
 
 |---|---|---|---|
 | daily-dress-code-check | MISSED | Fri 12/11 10:30 |  |
+| fleet-guardian | MISSED | Sun 12/13 12:45 | file missing: ~/Documents/Claude/Projects/Valley Pawn OS/fleet/guardian_runs/2026-12-13-*.json |
+| fleet-guardian | MISSED | Sun 12/13 21:45 | file missing: ~/Documents/Claude/Projects/Valley Pawn OS/fleet/guardian_runs/2026-12-13-*.json |
 | monthly-gun-audit-report | MISSED | Mon 11/16 02:30 |  |
-| precious-metals-settlement-handler | MISSED | Fri 12/11 09:00 | file stale (mtime 2026-12-04 09:04:34.709492, expected since 2026-12-11 09:00:00) |
 | weekly-loan-layaway-manager-dms | MISSED | Mon 12/07 09:00 | no receipt since 12/07 09:00 (last 11/30 09:00) |
-| backup-health-watchdog | OK | Fri 12/11 07:00 |  |
-| bald-rock-15-day-contract | UNVERIFIED | Fri 12/11 04:08 | no receipts yet — becomes measurable on the next run |
+| backup-health-watchdog | OK | Sun 12/13 07:00 |  |
+| bald-rock-15-day-contract | UNVERIFIED | Sun 12/13 04:08 | no receipts yet — becomes measurable on the next run |
 | bonus-month-close | OK | Thu 12/10 09:00 |  |
 | bonus-month-close-pull | OK | Tue 12/01 11:30 |  |
 | bonus-pace-monday | OK | Mon 12/07 09:35 |  |
@@ -54,24 +49,22 @@
 | ceo-mail-brief | INFRA | — | infrastructure task — no field publication to score (registry-guard/fleet-health cover its health) |
 | ceo-monthly-scorecard | OK | Thu 12/03 12:00 |  |
 | ceo-weekly-scorecard | NO COVERAGE | — | Tier-1 publication with no expected_outputs.json entry yet — add one verified against a real post (additive-only) |
-| chekkit-unanswered-alert | OK | Fri 12/11 08:00 |  |
-| chekkit-unanswered-eod-followup | OK | Fri 12/11 19:00 |  |
+| chekkit-unanswered-alert | OK | Sat 12/12 08:00 |  |
+| chekkit-unanswered-eod-followup | OK | Sat 12/12 19:00 |  |
 | daily-clockin-check | OK | Fri 12/11 10:15 |  |
-| daily-cloudcover-check | OK | Fri 12/11 10:25 |  |
-| daily-funds-verification | OK | Fri 12/11 18:00 |  |
-| daily-items-to-price | OK | Fri 12/11 08:00 |  |
-| daily-unopened-email-eval | OK | Fri 12/11 18:00 |  |
-| discount-review | OK | Fri 12/11 08:25 |  |
+| daily-cloudcover-check | OK | Sat 12/12 10:25 |  |
+| daily-funds-verification | OK | Sun 12/13 18:00 |  |
+| daily-items-to-price | OK | Sun 12/13 08:00 |  |
+| daily-unopened-email-eval | OK | Sun 12/13 18:00 |  |
+| discount-review | OK | Sun 12/13 08:25 |  |
 | eom-bravo-gl-export | OK | Tue 12/01 06:00 |  |
 | eom-bravo-gl-export-watchdog | NO COVERAGE | — | Tier-1 publication with no expected_outputs.json entry yet — add one verified against a real post (additive-only) |
-| fleet-guardian | OK | Fri 12/11 12:45 |  |
-| fleet-guardian | OK | Fri 12/11 21:45 |  |
 | funds-verification-watchdog | NO COVERAGE | — | Tier-1 publication with no expected_outputs.json entry yet — add one verified against a real post (additive-only) |
 | google-reviews-post-watchdog | NO COVERAGE | — | Tier-1 publication with no expected_outputs.json entry yet — add one verified against a real post (additive-only) |
-| health-episode-capture | OK | Fri 12/11 09:15 |  |
-| health-records-intake | PENDING | Fri 12/11 21:00 | due 01:00, grace not yet elapsed |
+| health-episode-capture | OK | Sun 12/13 09:15 |  |
+| health-records-intake | PENDING | Sun 12/13 21:00 | due 01:00, grace not yet elapsed |
 | jewelry-onhand-catchup | NO COVERAGE | — | Tier-1 publication with no expected_outputs.json entry yet — add one verified against a real post (additive-only) |
-| jewelry-onhand-nightly-pull | PENDING | Fri 12/11 20:30 | due 00:30, grace not yet elapsed |
+| jewelry-onhand-nightly-pull | OK | Sat 12/12 20:30 |  |
 | jewelry-pull-watchdog | NO COVERAGE | — | Tier-1 publication with no expected_outputs.json entry yet — add one verified against a real post (additive-only) |
 | layaway-yield-weekly | OK | Mon 12/07 11:15 |  |
 | monday-bravo-cell-gapfill | SKIPPED | — | retired, quarterly-not-yet-due, or unparseable cadence (retired-2026-10-23) |
@@ -88,11 +81,12 @@
 | monthly-scrap-rankings | OK | Tue 12/01 04:30 |  |
 | nics-monthly-ranking | OK | Tue 12/01 09:30 |  |
 | nics-weekly-mtd-ranking | OK | Mon 12/07 09:30 |  |
-| oura-daily-import | OK | Fri 12/11 08:30 |  |
-| pawn-walk | OK | Fri 12/11 07:15 |  |
+| oura-daily-import | OK | Sun 12/13 08:30 |  |
+| pawn-walk | OK | Sun 12/13 07:15 |  |
+| precious-metals-settlement-handler | NO COVERAGE | — | Tier-1 publication with no expected_outputs.json entry yet — add one verified against a real post (additive-only) |
 | review-obtained-last-week | OK | Mon 12/07 09:00 |  |
 | sales-tax-monthly-update | OK | Tue 12/01 08:00 |  |
-| sold-review | OK | Fri 12/11 07:45 |  |
+| sold-review | OK | Sun 12/13 07:45 |  |
 | sunday-checklist-summary | NO COVERAGE | — | Tier-1 publication with no expected_outputs.json entry yet — add one verified against a real post (additive-only) |
 | unified-search-index-refresh | INFRA | — | infrastructure task — no field publication to score (registry-guard/fleet-health cover its health) |
 | unified-search-verify | INFRA | — | infrastructure task — no field publication to score (registry-guard/fleet-health cover its health) |
@@ -102,11 +96,11 @@
 | weekly-employee-perf-canvas-refresh | OK | Mon 12/07 09:24 |  |
 | weekly-layaway-review-canvas-refresh | OK | Mon 12/07 09:22 |  |
 | weekly-loan-review-canvas-refresh | SKIPPED | — | retired, quarterly-not-yet-due, or unparseable cadence (retired-2026-10-14) |
-| weekly-markdown-verification-pull | OK | Sun 12/06 19:00 |  |
+| weekly-markdown-verification-pull | OK | Sun 12/13 19:00 |  |
 | weekly-markdown-verification-review | OK | Mon 12/07 09:35 |  |
 | weekly-returns-summary | OK | Mon 12/07 09:00 |  |
 | weekly-store-kpis | OK | Mon 12/07 08:45 |  |
 | weekly-store-perf-canvas-refresh | OK | Mon 12/07 09:28 |  |
 | weekly-timekeeping-analysis | OK | Mon 12/07 09:00 |  |
-| zoom-voicemail-alert | OK | Fri 12/11 19:00 |  |
-| zoom-voicemail-eod-review | OK | Fri 12/11 17:45 |  |
+| zoom-voicemail-alert | OK | Sun 12/13 19:00 |  |
+| zoom-voicemail-eod-review | OK | Sun 12/13 17:45 |  |

@@ -69,13 +69,35 @@ def which(name: str) -> str | None:
 
 # ---------------- transcription ----------------
 
+import re as _re
+# 2026-12-13: brand vocabulary + fixes so burned captions never say "Valley Pond" or "$3.29.99".
+BRAND_PROMPT = ("Hi, I'm with Valley Pawn in Culpeper, Waynesboro, Harrisonburg, Lexington and Roanoke, Virginia. "
+                "This is Uriah, Chadd, Benjie, Sandi, Walker or Preston. Pawn loans, gold, silver, jewelry, electronics, tools.")
+_FIXES = [(_re.compile(r"\bvalley\s+(pond|pon|pound|pawns?|pon\'s|palm)\b", _re.I), "Valley Pawn"),
+          (_re.compile(r"\bpond\s+shop\b", _re.I), "pawn shop")]
+
+
+def _fix_text(t: str) -> str:
+    for rx, rep in _FIXES:
+        t = rx.sub(rep, t)
+    # "$3.29.99" / "$5.49.99" -> "$329.99" / "$549.99" (Whisper splits hundreds with a stray dot)
+    t = _re.sub(r"\$(\d)\.(\d{2})\.(\d{2})\b", r"$\1\2.\3", t)
+    return t
+
+
 def transcribe(video: Path, workdir: Path) -> tuple[str, Path | None]:
+    text, segs = _transcribe_raw(video, workdir)
+    segs = [dict(s, text=_fix_text(s["text"])) for s in segs]
+    return _fix_text(text), segs
+
+
+def _transcribe_raw(video: Path, workdir: Path) -> tuple[str, Path | None]:
     """Return (plain_text, segments list of {start,end,text}). Tries faster-whisper, openai-whisper."""
     # 1) faster-whisper (installed 2026-07-06)
     try:
         from faster_whisper import WhisperModel  # type: ignore
-        model = WhisperModel("base", compute_type="int8")
-        segments, _ = model.transcribe(str(video))
+        model = WhisperModel("small", compute_type="int8")
+        segments, _ = model.transcribe(str(video), initial_prompt=BRAND_PROMPT)
         segs = [{"start": s.start, "end": s.end, "text": s.text.strip()} for s in segments]
         return " ".join(s["text"] for s in segs), segs
     except ImportError:
@@ -86,7 +108,7 @@ def transcribe(video: Path, workdir: Path) -> tuple[str, Path | None]:
     try:
         import whisper  # type: ignore
         model = whisper.load_model("base")
-        result = model.transcribe(str(video))
+        result = model.transcribe(str(video), initial_prompt=BRAND_PROMPT)
         segs = [{"start": s["start"], "end": s["end"], "text": s["text"].strip()}
                 for s in result.get("segments", [])]
         return result["text"].strip(), segs
@@ -278,11 +300,30 @@ def build_captions(title: str, transcript: str, sidecar_caption: str) -> tuple[s
     return main, x[:270]
 
 
+SLOTS_FILE = INBOX / ".scheduled_slots.json"   # 2026-12-13: one staff clip per evening (Publer needs a gap per account)
+
+
+def _claimed_slots() -> set:
+    try:
+        return set(json.loads(SLOTS_FILE.read_text()))
+    except Exception:
+        return set()
+
+
+def claim_slot(slot: datetime) -> None:
+    c = _claimed_slots()
+    c.add(slot.date().isoformat())
+    SLOTS_FILE.write_text(json.dumps(sorted(c)))
+
+
 def next_evening_slot(now: datetime | None = None) -> datetime:
-    """Next 5-8 PM ET slot: today 18:00 if >45 min away, else tomorrow 18:00."""
+    """Next free 18:00 ET evening (today if >45 min away), skipping evenings already holding a staff clip."""
     now = now or datetime.now(ET)
     slot = now.replace(hour=18, minute=0, second=0, microsecond=0)
     if slot <= now + timedelta(minutes=45):
+        slot += timedelta(days=1)
+    taken = _claimed_slots()
+    while slot.date().isoformat() in taken:
         slot += timedelta(days=1)
     return slot
 
@@ -378,7 +419,9 @@ def process_one(video: Path, p: PublerClient | None, dry_run: bool) -> dict:
         else:
             media_id = publer_upload_media(p, final)
             if media_id:
-                res = schedule(p, media_id, main_caption, x_caption, next_evening_slot())
+                when = next_evening_slot()
+                res = schedule(p, media_id, main_caption, x_caption, when)
+                claim_slot(when)
                 if res["all_ok"]:
                     status.update({"scheduled": True, "status": "scheduled", **res})
                 else:

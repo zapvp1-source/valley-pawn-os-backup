@@ -1603,3 +1603,103 @@
 | 2026-12-11 17:35 ET (native) | supply-deliveries | Last scheduled run ended with an error (exit 1). Last log: /bin/bash: /Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/bin/supply_deliveries.sh: Interrupted system call [medic] | NEEDS_HUMAN: no | OPEN |
 | 2026-12-11 17:35 ET (native) | supply-run | Last scheduled run ended with an error (exit 1). Last log: /bin/bash: /Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/bin/supply_run.sh: Interrupted system call [medic] | NEEDS_HUMAN: no | OPEN |
 | 2026-12-11 17:35 ET (native) | supply-watch | Last scheduled run ended with an error (exit 1). Last log: RuntimeError: AMAZON_SIGNIN [medic] | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 00:57 ET | preston-assistant | A request from Preston has been waiting 90 minutes without an answer. | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 02:10 ET (native) | fleet-doctor | Nightly check found: 8 background job(s) logged errors this week. 32 background job(s) have gone quiet for longer than their own schedule allows, which usually means they have stopped running.  | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 02:48 ET (native) | instock-nightly | Item-level inventory list for 2026-12-11 was not published; the last good list is still in Drive. | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 04:11 ET | bald-rock-15-day-contract | Could not send the DocuSign rental agreement to Martin Lowery (HMZW9EERW3, Airbnb, check-in Dec 27, newly in the 15-day window today) -- DocuSign account remains on the free plan with envelope sending blocked (same block first found 12/10; also still blocks Chloe Wong, HM4DHQ5NC9, Dec 24). Age/ID verification request was sent to Martin via Guesty thread independent of the contract block (pending reply); Chloe Wong remains VERIFIED from 12/10. | NEEDS_HUMAN: yes, reactivate/pay for the DocuSign subscription at apps.docusign.com (Buy Now / Upgrade) so sending works again | QUEUED 2026-12-10, resurfaced 2026-12-12 (see Life OS/HUMAN_QUEUE.md) |
+| 2026-12-12 06:50 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 06:50 ET (native) | hiring-autopost | could not read the hiring switch table, so no hiring posts were checked this run ([Errno 11] Resource deadlock avoided) | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 06:50 ET (native) | fleet-medic | Safety brake: more than 8 agents needed repair in one pass — something system-wide is wrong (Mac just restarted, permissions, disk). Stopped after 8 repairs. | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 07:15 ET (native) | ffl-guardian | Last scheduled run ended with an error (exit 2). Last log: 2026-12-12 07:15:05 FATAL roster missing or unreadable: /Users/joshuadavis/Documents/Claude/Projects/Compliance/ffl_vendors.json [medic] | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 07:20 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 07:20 ET (native) | hiring-autopost | could not read the hiring switch table, so no hiring posts were checked this run ([Errno 11] Resource deadlock avoided) | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 07:20 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 07:20 ET (native) | hiring-autopost | could not read the hiring switch table, so no hiring posts were checked this run ([Errno 11] Resource deadlock avoided) | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 07:35 ET (native) | stuck-alert | Dress code check has been missing since 2026-12-04; Joshua was told by DM. Fix forward. | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 07:35 ET (native) | claude-keepalive | Last scheduled run ended with an error (exit 1). Last log: (none) [medic] | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 07:50 ET (native) | hiring-autopost | could not read the hiring switch table, so no hiring posts were checked this run ([Errno 11] Resource deadlock avoided) | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 07:50 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 07:51 ET (native) | bravo-daily-gl | Last scheduled run ended with an error (exit 120). Last log: /bin/bash: /Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/bin/bravo_daily_gl.sh: Interrupted system call [medic] | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 07:51 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 07:51 ET (native) | hiring-autopost | could not read the hiring switch table, so no hiring posts were checked this run ([Errno 11] Resource deadlock avoided) | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 08:21 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 08:21 ET (native) | hiring-autopost | could not read the hiring switch table, so no hiring posts were checked this run ([Errno 11] Resource deadlock avoided) | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 08:40 ET (native) | hae-ingest | apple_health/hae_ingest.py source copy does not compile — kept the installed runtime. | NEEDS_HUMAN: yes, fix the source file | OPEN |
+| 2026-12-12 08:50 ET (native) | sold-review | Sold review for 2026-12-11 is on hold — Bravo did not return data for CUL HAR LEX ROA WAY and I didn't want to post half a picture. | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 08:51 ET (native) | hiring-autopost | could not read the hiring switch table, so no hiring posts were checked this run ([Errno 11] Resource deadlock avoided) | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 08:51 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 08:52 ET (native) | daily-report-sold | Last scheduled run ended with an error (exit 1). Last log: 2026-12-12 08:50:36 LEDGER: sold-review — Sold review for 2026-12-11 is on hold — Bravo did not return data for CUL HAR LEX ROA WAY and I didn't want to post ha [medic] | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 08:59 ET (native) | sold-review | Sold review for 2026-12-11 did not compile (no summary written, exit 0). | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 09:14 ET (native) | sold-review | Sold review for 2026-12-11 did not compile (no summary written, exit 0). | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 09:17 ET (native) | daily-report-sold | REPEAT FAILURE: failed on 3 runs in a row — needs a code fix, not a rerun. Logs: daily-report-sold.out.log, daily-report-sold.err.log, daily-report-sold.log [medic-repeat] | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 09:21 ET (native) | hiring-autopost | could not read the hiring switch table, so no hiring posts were checked this run ([Errno 11] Resource deadlock avoided) | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 09:21 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 09:29 ET (native) | sold-review | Sold review for 2026-12-11 did not compile (no summary written, exit 0). | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 09:45 ET (native) | sold-review | Sold review for 2026-12-11 did not compile (no summary written, exit 0). | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 09:48 ET (native) | missed-call-text | The Zoom missed-call check could not read today's call log (URLError). | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 09:51 ET (native) | hiring-autopost | could not read the hiring switch table, so no hiring posts were checked this run ([Errno 11] Resource deadlock avoided) | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 09:51 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 09:53 ET (native) | daily-audit-digest | Last scheduled run ended with an error (exit 1). Last log: urllib.error.URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known> [medic] | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 09:53 ET (native) | shop-refresh | Last scheduled run ended with an error (exit 2). Last log: 2026-12-12 09:47:26 WITHHOLD — Culpeper: fetch returned 0 and no usable last-good part [medic] | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 09:59 ET (native) | sold-review | Sold review for 2026-12-11 did not compile (no summary written, exit 0). | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 10:14 ET (native) | sold-review | Sold review for 2026-12-11 did not compile (no summary written, exit 0). | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 10:21 ET (native) | hiring-autopost | could not read the hiring switch table, so no hiring posts were checked this run ([Errno 11] Resource deadlock avoided) | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 10:21 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 10:26 ET (native) | daily-cloudcover-check | The Cloud Cover music check posted without speaker volumes because Google Home needs a one-time sign-in in the automation browser | NEEDS_HUMAN: yes, run bin/vp_signin_front.sh and sign in to Google as fullcirclepawn@gmail.com once in that window, then quit it | OPEN |
+| 2026-12-12 13:08 ET (native) | usearch-people | Contacts/call-log index has not refreshed in 6h+ (peopleindex.py rc=2; see usearch-people.out.log) | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 13:08 ET (native) | usearch-mailrecent | Same-day mail has not been added to the index in 6h+ (mailrecent.py rc=1; see usearch-mailrecent.out.log) | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 13:17 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 13:29 ET (native) | daily-dress-code-check | Google Home needs a one-time sign-in in the automation browser | NEEDS_HUMAN: yes, run bin/vp_signin_front.sh and sign in to Google Home as fullcirclepawn@gmail.com once, then quit that window | OPEN |
+| 2026-12-12 13:46 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 14:16 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 14:46 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 14:56 ET (native) | cpu-guard | mediaanalysisd has been using about 235.2% CPU for over 30 minutes and is slowing the Mac Studio. | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 15:16 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 15:17 ET (native) | shop-refresh | REPEAT FAILURE: failed on 3 runs in a row — needs a code fix, not a rerun. Logs: vp-website-shop-nightly.out.log, vp-website-shop-nightly.err.log, vp-website-shop-nightly.log [medic-repeat] | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 15:46 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 16:16 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 16:46 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 17:16 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 17:20 ET (native) | window-catchup | forfeiture-winback-texts-weekly: the weekly report for the window ending 2026-12-03 was never published (no safe re-run registered). | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 17:20 ET (native) | window-catchup | forfeiture-winback-texts-weekly: the weekly report for the window ending 2026-12-10 was never published (no safe re-run registered). | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 17:33 ET (native) | supply-deliveries | Last scheduled run ended with an error (exit 1). Last log: RuntimeError: AMAZON_SIGNIN [medic] | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 17:46 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 18:16 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 18:46 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 19:15 ET (native) | asset-recovery-daily-refresh | Could not read the Asset Recovery artifact file to refresh it (FileNotFoundError). | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 19:16 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 19:16 ET (native) | usearch-people | Contacts/call-log index has not refreshed in 6h+ (peopleindex.py rc=2; see usearch-people.out.log) | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 19:16 ET (native) | usearch-mailrecent | Same-day mail has not been added to the index in 6h+ (mailrecent.py rc=1; see usearch-mailrecent.out.log) | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 19:46 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 20:16 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 20:46 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 21:16 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 21:46 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 22:16 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 22:46 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 23:16 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-12 23:46 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-13 00:16 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-13 00:46 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-13 00:57 ET (native) | cpu-guard | mediaanalysisd has been using about 311.6% CPU for over 30 minutes and is slowing the Mac Studio. | NEEDS_HUMAN: no | OPEN |
+| 2026-12-13 01:16 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-13 01:46 ET (native) | community-share-autopost | QUEUE.json unreadable — no community shares scheduled this run | NEEDS_HUMAN: no | OPEN |
+| 2026-12-13 02:10 ET (native) | fleet-doctor | Nightly check found: 8 background job(s) logged errors this week. 4 background job(s) have gone quiet for longer than their own schedule allows, which usually means they have stopped running.  | NEEDS_HUMAN: no | OPEN |
+| 2026-12-13 02:40 ET (native) | browser-sessions | [SIGN-IN] Cloud Cover is signed out in the always-on automation browser (found by the nightly session check, before any task failed). Sign in once with bin/vp_signin_front.sh and tick remember this device. | NEEDS_HUMAN: yes | OPEN |
+| 2026-12-13 03:10 ET (native) | continuity-selftest | The nightly copy of the Claude cloud scheduled tasks is missing or more than 3 days old. (age_h=336.5 tasks=138) | NEEDS_HUMAN: no | OPEN |
+| 2026-12-13 07:03 ET (native) | shop-refresh | Last scheduled run ended with an error (exit 2). Last log: 2026-12-13 07:00:49 WITHHOLD — Culpeper: fetch returned 0 and no usable last-good part [medic] | NEEDS_HUMAN: no | OPEN |
+| 2026-12-13 07:23 ET (native) | disk-guard-report | Did not run on schedule: missed its Sun 12/13 04:20 run — last activity Sat 12/12 13:08. Check the agent's own log on the Mac and why launchd did not start it or it exited silently. [medic-missed] | NEEDS_HUMAN: no | OPEN |
+| 2026-12-13 08:50 ET | northwest-registered-agent-daily-check | No saved Chrome session for the Northwest Registered Agent portal; login page required email/password with none available (no credential source for this account, and password-manager use is disabled for sign-ins), so the portal could not be checked today. | NEEDS_HUMAN: yes — sign in to northwestregisteredagent.com once in the automation browser (or confirm/restore the saved session) so future runs can proceed. | OPEN |
+| 2026-12-13 09:30 ET (native) | wh-backfill | History pull buys-written 2025-03-01..2025-03-31 (CUL,HAR,LEX,ROA,WAY) failed three times and was parked; the rest of the backfill continues. | NEEDS_HUMAN: no | OPEN |
+| 2026-12-13 09:49 ET (native) | wh-backfill | History pull item-master 2025-02-01..2025-02-28 (CUL,HAR,LEX,ROA,WAY) failed three times and was parked; the rest of the backfill continues. | NEEDS_HUMAN: no | OPEN |
+| 2026-12-13 13:09 ET (native) | ebay-takedown-watch | Did not run on schedule: missed its Sun 12/13 10:07 run — last activity Sat 12/12 17:48. Check the agent's own log on the Mac and why launchd did not start it or it exited silently. [medic-missed] | NEEDS_HUMAN: no | OPEN |
+| 2026-12-13 13:50 ET (native) | bravo-daily-gl | Daily Bravo posting for Culpeper 2026-12-12 has failed 3 runs in a row (Bravo day not posted to accounting yet (store not offered)); it keeps retrying each night. | NEEDS_HUMAN: no | OPEN |
+| 2026-12-13 13:50 ET (native) | bravo-daily-gl | Daily Bravo posting for Harrisonburg 2026-12-12 has failed 3 runs in a row (Bravo day not posted to accounting yet (store not offered)); it keeps retrying each night. | NEEDS_HUMAN: no | OPEN |
+| 2026-12-13 13:50 ET (native) | bravo-daily-gl | Daily Bravo posting for Lexington 2026-12-12 has failed 3 runs in a row (Bravo day not posted to accounting yet (store not offered)); it keeps retrying each night. | NEEDS_HUMAN: no | OPEN |
+| 2026-12-13 13:50 ET (native) | bravo-daily-gl | Daily Bravo posting for Roanoke 2026-12-12 has failed 3 runs in a row (Bravo day not posted to accounting yet (store not offered)); it keeps retrying each night. | NEEDS_HUMAN: no | OPEN |
+| 2026-12-13 13:50 ET (native) | bravo-daily-gl | Daily Bravo posting for Waynesboro 2026-12-12 has failed 3 runs in a row (Bravo day not posted to accounting yet (store not offered)); it keeps retrying each night. | NEEDS_HUMAN: no | OPEN |
+| 2026-12-13 15:35 ET (native) | wh-backfill | History pull item-master 2025-01-01..2025-01-31 (CUL,HAR,LEX,ROA,WAY) failed three times and was parked; the rest of the backfill continues. | NEEDS_HUMAN: no | OPEN |
+| 2026-12-13 17:34 ET (native) | supply-deliveries | Last scheduled run ended with an error (exit 1). Last log: RuntimeError: AMAZON_SIGNIN [medic] | NEEDS_HUMAN: no | OPEN |
+| 2026-12-13 18:42 ET (native) | monday-pull | Sunday prep pull for Monday's reports came back incomplete ( layaways employee-activity). Monday's affected reports will hold rather than post partial numbers. | NEEDS_HUMAN: no | OPEN |
+| 2026-12-14 00:00 ET (native) | shop-refresh | REPEAT FAILURE: failed on 36 runs in a row — needs a code fix, not a rerun. Logs: vp-website-shop-nightly.out.log, vp-website-shop-nightly.err.log, vp-website-shop-nightly.log [medic-repeat] | NEEDS_HUMAN: no | OPEN |
+| 2026-12-14 00:00 ET (native) | supply-deliveries | REPEAT FAILURE: failed on 3 runs in a row — needs a code fix, not a rerun. Logs: supply-deliveries.out.log, supply-deliveries.err.log, supply-order.log [medic-repeat] | NEEDS_HUMAN: no | OPEN |

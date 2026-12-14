@@ -1,6 +1,6 @@
 # VALLEY PAWN OPS AGENT - KNOWLEDGE BASE (Preston Peters' operational knowledge)
 
-AUTO-GENERATED 2026-12-11 22:11 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
+AUTO-GENERATED 2026-12-13 22:08 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
 To change an entry, edit verified.json (status/correction) and rebuild.
 
 Full Circle Finance Inc DBA Valley Pawn - 5 Virginia stores (Culpeper, Waynesboro,
@@ -3061,6 +3061,12 @@ PRESTON SAID: "Yeah, we've already paid for those messages. So if you send it th
 SOURCE: zoom-call:0f6311ec2a8649bbba59d263c82e725c | 2026-12-03 | UNK Benjie Moore
 id: past-due-text-messages-bravo-62601c49
 
+### [LOW] pawn-renewal-increase-vs-additional-collateral
+RULE: When a customer asks to increase a loan on renewal, the speaker prefers that the customer bring in additional collateral to "clean up the load" instead of increasing the loan on the existing item. The speaker is not 100% against increases and is wary of training customers to expect them. The speaker's role is not identified, and this may be a preference on one deal rather than a firm policy.
+PRESTON SAID: "I hate doing this type of thing, because I'd rather them bring in something additional if they have it and they clean up the load, you know, like, I'm not 100% against it. But it's one of those things that if we train them to bring us more stuff, we would add more stuff in a new load and even more safe, you know"
+SOURCE: zoom-call:5ed89f1808c34916ab051eb7f8566b11 | 2026-12-12 | UNK Chadd McClintic
+id: pawn-renewal-increase-vs-add-c54cd768
+
 ### [LOW] pearl-necklace-keep-small-stock
 RULE: One speaker keeps one or two nice pearl strands in the case for graduation and wedding buyers, and scraps the rest.
 PRESTON SAID: "I try to keep at least one or two nice pair in there just for that reason. But after that, scrap them off."
@@ -3317,5 +3323,5 @@ id: past-due-75-day-5-percent-ce-30eeab0b
 
 
 ==============================================================================
-COVERAGE: 474 entries - 35 verified by Preston, 164 high-confidence rules, 140 medium, 133 low, 2 superseded.
+COVERAGE: 475 entries - 35 verified by Preston, 164 high-confidence rules, 140 medium, 134 low, 2 superseded.
 ==============================================================================

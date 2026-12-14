@@ -319,8 +319,8 @@ def read_live(day, stores):
                         os.makedirs(TEST_OUT, exist_ok=True)
                         page.screenshot(path=os.path.join(TEST_OUT, "%s-%s-%s.png" % (day, name, st)))
                     if once_per_day("signin-google"):
-                        ledger("Google Home needs a one-time sign-in in the automation browser",
-                               "yes, run bin/vp_signin_front.sh and sign in to Google Home as fullcirclepawn@gmail.com once, then quit that window")
+                        # 2026-12-13 Joshua: ONE browser only; never ask him to sign in to a second window.
+                        ledger("Google Home is not signed in for the native dress code check; the check runs from the Work Chrome profile instead (Fleet MGMT)")
                     return None, notes
                 else:
                     caps[name] = None

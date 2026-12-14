@@ -557,3 +557,12 @@ Verified:
 - Waynesboro FB + GBP_Waynesboro: Waynesboro @ Turner Ashby 7:00 PM (no postponement, page updated 12/10); Wilson Memorial hosts Rockbridge County 7:30 PM; Stuarts Draft @ Riverheads 7:30 PM. https://www.maxpreps.com/va/waynesboro/waynesboro-little-giants/basketball/schedule/ ; https://www.maxpreps.com/news/AnHkKDSoXESGE9WYs_jFFQ/basketball-recap-wilson-memorial-shuts-out-stuarts-draft--how-to-watch.htm ; https://www.maxpreps.com/va/staunton/riverheads-gladiators/basketball/
 - Weather: only an older NWS point forecast (issued 12/5) was found, showing Friday mostly sunny; no current-morning weather check was done. The Roanoke parade and the Harrisonburg market are rain-or-shine per their organizers, and the basketball games are indoors.
 Unverifiable: none. Published-wrong: none.
+
+## 2026-12-12 07:45 ET — daily fact-check (window: next 36 h)
+Posts checked: 17 (2 with dated/time-sensitive claims; 15 skipped: 7 product/weekly-deals posts — Roanoke Dewalt x3, weekly deals x4 — and 8 evergreen history/landmark posts — Lexington Millinery mural x2, Roanoke/Big Lick x2, Harrisonburg Chesapeake Western x2, Waynesboro Rockfish Gap x2).
+Verified:
+- Culpeper FB 6b170c73 + GBP_Culpeper 6b170c7c (12/13 3 PM): Wreaths Across America Sat Dec 19 2026, ceremony 12:00 PM, Culpeper National Cemetery (Annex), 501 E Chandler St; wreath placement right after; E. Chandler St closed East St to Kings Brook Ave; public parking Culpeper Technology Education Center, 17441 Frank Turnage Dr, shuttle 10 AM–2 PM. VERIFIED (2026 location page) — https://wreathsacrossamerica.org/vacncc ; https://www.wreathsacrossamerica.org/pages/24156/Overview ; national date https://wreathsacrossamerica.org/
+Edited (both APPLIED, true but vague → specific):
+- GBP_Culpeper 6b170c7c + Culpeper FB 6b170c73: "noon in Culpeper ... confirm the exact location and parking with the local organizers" → "noon at Culpeper National Cemetery, 501 E. Chandler St.; E. Chandler closed; park at Culpeper Technology Education Center (Frank Turnage Dr.), shuttle 10–2".
+Unverifiable: none. Published-wrong: none.
+Run note: most files in Refine Social Media were cloud-only (evicted) and unreadable from the bridge ("Resource deadlock avoided"); staging them downloaded them and the run continued. Logged as a fleet item.

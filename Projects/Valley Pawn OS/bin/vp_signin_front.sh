@@ -1,4 +1,9 @@
 #!/bin/bash
+
+# 2026-12-13 Joshua: ONE browser only. Never open a second Chrome window/profile on him for sign-ins.
+# Retired: this launcher refuses to run. Sign-in-dependent checks use his Work Chrome profile instead (Fleet MGMT).
+echo "vp_signin_front.sh is retired (Joshua 12/13: one browser only). Nothing opened." >&2
+exit 0
 # vp_signin_front.sh — THE one sign-in window for every native browser check (2026-10-19).
 # Opens ONE Google Chrome window IN FRONT of the user on the single automation profile
 #   ~/Library/Application Support/valleypawn/pw-vp     (separate from Joshua's everyday Chrome)

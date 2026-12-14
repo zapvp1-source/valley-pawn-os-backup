@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """alarm-health-check.py — monthly Alarm.com health check for every Valley Pawn location (built 2026-11-30).
 
+2026-12-13: REPOINTED TO ADT CONTROL (control.adt.com, multi-system login Jdavis@fcfpawn.com, Keychain vp-adtcontrol).
+The Security Team / enterprise-group text below is history; see the runbook README for the ADT details.
+
 Native agent com.valleypawn.alarm-health-check (wrapper bin/alarm-health-check.sh). No Claude at run time.
 
 WHAT IT CHECKS (Alarm.com customer site, login "valleypawnculpeper" = admin of the multi-location group
@@ -61,15 +64,19 @@ HOME = os.path.expanduser("~")
 OS_DIR = os.path.join(HOME, "Documents/Claude/Projects/Valley Pawn OS")
 BIN = os.path.join(OS_DIR, "bin")
 STATE = os.path.join(OS_DIR, "fleet/state/alarm-health-check")
-SESSION_FILE = os.path.join(STATE, "session.json")
+SESSION_FILE = os.path.join(STATE, "session-adt.json")    # ADT Control (2026-12-13); session.json = old Alarm.com
 LAST_RUN = os.path.join(STATE, "last_run.json")
 HUMAN_QUEUE = os.path.join(HOME, "Documents/Claude/Projects/Life OS/HUMAN_QUEUE.md")
 LOG = os.path.join(HOME, "Library/Logs/valleypawn", AGENT + ".log")
 PROFILE = os.path.join(HOME, "Library/Application Support/valleypawn/pw-alarm")
 ET = ZoneInfo("America/New_York")
 
-USERNAME = "valleypawnculpeper"
-KEYCHAIN_SVC = "vp-alarmcom-password"
+# 2026-12-13: all 5 stores moved from Security Team (Alarm.com login valleypawnculpeper) to ADT. ADT Control is
+# ADT's Alarm.com-based portal: web login page www.adt.com/control-login posts to control.adt.com/login.asp, and
+# the site + JSON API are Alarm.com's own under control.adt.com (www.adtcontrol.com does not exist; adtcontrol.com
+# is only ADT's mail domain). Jdavis@fcfpawn.com is a multi-system login (one "system" per store).
+USERNAME = "Jdavis@fcfpawn.com"
+KEYCHAIN_SVC = "vp-adtcontrol"
 JOSHUA_SLACK = "U03BB52MDSA"          # the VP OPS bot opens its own DM with Joshua (D03BHQH5VGT is another app's DM)
 JOSHUA_PHONE = "+18049304221"
 REQUIRED_EMAILS = ("jdavis@fcfpawn.com", "preston@fcfpawn.com")
@@ -78,18 +85,22 @@ ACTIVITY_DAYS = 7
 LAST_ATTEMPT_AFTER = (15, 55)          # the 4:00 PM ET attempt is the day's last (walk-test window; 2026-11-30)
 FAIL_DM = "Couldn't run this month's alarm check, I'm on it."
 
-BASE = "https://www.alarm.com"
+BASE = "https://control.adt.com"
+LOGIN_PAGE = "https://www.adt.com/control-login"
+COOKIE_DOMAIN = "control.adt.com"
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/131.0.0.0 Safari/537.36")
-SENSOR_TYPES = {1: "contact", 2: "motion"}                     # Alarm.com deviceType ids seen on this account
-SENSOR_NAME_RX = re.compile(r"door|motion|safe|vault|shock|vibrat", re.I)
-EXCLUDE_NAME_RX = re.compile(r"panic|smoke|co detector|carbon|heat|flood|water|freeze|temp", re.I)
+SENSOR_TYPES = {1: "contact", 2: "motion", 54: "shock"}       # deviceType ids seen on ADT (54 = safe shock "Safe SHK")
+SENSOR_NAME_RX = re.compile(r"door|motion|safe|vault|shock|shk|vibrat", re.I)
+EXCLUDE_NAME_RX = re.compile(r"panic|smoke|co detector|carbon|heat|flood|water|freeze|temp|panel camera|^system$", re.I)
+EXPECTED_STORES = ("Culpeper", "Harrisonburg", "Lexington", "Roanoke", "Waynesboro")   # missing one = reported, not alerted
 ACTIVITY_EVENT_RX = re.compile(r"open|close|motion|activ|idle|shock|vibrat|glass", re.I)
 
 ARGS = sys.argv[1:]
 FORCE = "--force" in ARGS
 NO_NOTIFY = "--no-notify" in ARGS
 SHOW = "--show" in ARGS
+LOGIN_ONLY = "--login-only" in ARGS
 METHOD = ARGS[ARGS.index("--method") + 1] if "--method" in ARGS else "auto"
 
 
@@ -199,7 +210,7 @@ def sms_code_since(since_utc, timeout_s=300):
             if when < since_utc:
                 break
             body = text or (blob.decode("utf-8", "ignore") if blob else "")
-            if re.search(r"alarm\.com|alarm com|verification|security team|code", body, re.I):
+            if re.search(r"alarm\.com|alarm com|adt|verification|security team|code", body, re.I):
                 m = rx_code.search(body)
                 if m:
                     return m.group(1)
@@ -220,7 +231,7 @@ class Adc:
         try:
             with open(SESSION_FILE) as f:
                 for c in json.load(f).get("cookies", []):
-                    self.s.cookies.set(c["name"], c["value"], domain=c.get("domain") or ".alarm.com",
+                    self.s.cookies.set(c["name"], c["value"], domain=c.get("domain") or COOKIE_DOMAIN,
                                        path=c.get("path") or "/")
         except FileNotFoundError:
             pass
@@ -240,7 +251,7 @@ class Adc:
     # -- raw calls
     def _headers(self):
         return {"ajaxrequestuniquekey": self.afg(), "Accept": "application/vnd.api+json",
-                "Referer": BASE + "/web/system/enterprise/locations/summary"}
+                "Referer": BASE + "/web/system/home"}
 
     def get(self, path, allow_403=False):
         try:
@@ -284,37 +295,28 @@ class Adc:
 
     # -- login
     def login_form(self, password):
+        """ADT Control: the adt.com login page posts to control.adt.com/login.asp, which redirects through
+        /web/Default.aspx to the landing page. Followed by hand so we never touch www.adt.com (bot-blocked)."""
         try:
-            page = self.s.get(BASE + "/login.aspx", timeout=40)
+            r = self.s.post(BASE + "/login.asp", timeout=40, allow_redirects=False,
+                            data={"login": USERNAME, "password": password, "JavaScriptTest": "1", "cookieTest": "1",
+                                  "loginFolder": LOGIN_PAGE, "remember_me": "on"})
+            for _ in range(8):
+                loc = r.headers.get("Location") or ""
+                if re.search(r"m=login_fail|m=LockedOut", loc, re.I):
+                    raise NeedsHuman("ADT Control rejected the stored password (%s)" % loc.split("?")[-1][:60])
+                if r.status_code not in (301, 302, 303) or not loc:
+                    break
+                if loc.startswith("/"):
+                    loc = BASE + loc
+                if not loc.startswith(BASE):
+                    break
+                r = self.s.get(loc, timeout=40, allow_redirects=False)
         except requests.RequestException as e:
-            raise TechError("network: %s on login page" % type(e).__name__)
-        fields = {}
-        for m in re.finditer(r'<input[^>]+>', page.text):
-            tag = m.group(0)
-            n = re.search(r'name="([^"]+)"', tag)
-            if not n:
-                continue
-            v = re.search(r'value="([^"]*)"', tag)
-            fields[html.unescape(n.group(1))] = html.unescape(v.group(1)) if v else ""
-        if "__VIEWSTATE" not in fields:
-            raise TechError("login page changed (no __VIEWSTATE)")
-        for k in ("ctl00$ContentPlaceHolder1$loginform$chkRememberMe", "ctl00$ContentPlaceHolder1$loginform$chkShowPassword"):
-            fields.pop(k, None)
-        fields.update({"ctl00$ContentPlaceHolder1$loginform$txtUserName": USERNAME, "txtPassword": password,
-                       "IsFromNewSite": "1", "JavaScriptTest": "1"})
-        last = None
-        for target in ("/web/Default.aspx", "/login.aspx"):
-            try:
-                r = self.s.post(BASE + target, data=fields, timeout=40, allow_redirects=True)
-            except requests.RequestException as e:
-                last = "network: %s on login post" % type(e).__name__
-                continue
-            if re.search(r"m=login_fail|m=LockedOut|login_fail", r.url, re.I):
-                raise NeedsHuman("Alarm.com rejected the stored password (%s)" % r.url.split("?")[-1][:60])
-            if self.afg() and self.alive():
-                return
-            last = "login post to %s landed on %s without a session" % (target, r.url.split("?")[0])
-        raise TechError(last or "login failed")
+            raise TechError("network: %s on login" % type(e).__name__)
+        if not self.afg():
+            raise TechError("login did not give a session (no afg cookie)")
+        self.alive()
 
     def two_factor(self):
         """If Alarm.com wants 2FA for this device: SMS code -> verify -> trust this Mac."""
@@ -351,6 +353,7 @@ class Adc:
 
     def ensure(self, relogin=False):
         if not relogin and self.alive():
+            self.two_factor()                   # ADT answers 409 TwoFactorAuthenticationRequired until trusted
             return "reused"
         for c in list(self.s.cookies):          # keep only the trusted-device cookie across a re-login
             if c.name != "twoFactorAuthenticationId":
@@ -383,20 +386,20 @@ def browser_login(adc):
             args=["--no-first-run", "--no-default-browser-check", "--disable-blink-features=AutomationControlled",
                   "--window-position=-2400,-2400", "--window-size=1280,900"])
         try:
-            trusted = [{"name": c.name, "value": c.value, "domain": c.domain or ".alarm.com", "path": c.path or "/"}
+            trusted = [{"name": c.name, "value": c.value, "domain": c.domain or COOKIE_DOMAIN, "path": c.path or "/"}
                        for c in adc.s.cookies if c.name == "twoFactorAuthenticationId"]
             if trusted:
                 ctx.add_cookies(trusted)            # same trusted-device cookie as the API path -> no new 2FA
             page = ctx.pages[0] if ctx.pages else ctx.new_page()
-            page.goto(BASE + "/login.aspx", timeout=60000)
+            page.goto(BASE + "/web/Default.aspx", timeout=60000)      # -> www.adt.com/control-login if signed out
             page.wait_for_load_state("domcontentloaded", timeout=60000)
-            user = page.locator("input[name='ctl00$ContentPlaceHolder1$loginform$txtUserName']")
+            user = page.locator("#loginForm #username")
             if user.count():
                 user.fill(USERNAME, timeout=30000)
-                page.fill("input[name=txtPassword]", pw, timeout=30000)
-                page.press("input[name=txtPassword]", "Enter")
+                page.fill("#loginForm #password", pw, timeout=30000)
+                page.press("#loginForm #password", "Enter")
                 try:
-                    page.wait_for_url(lambda u: "login.aspx" not in u.lower(), timeout=60000)
+                    page.wait_for_url(lambda u: u.startswith(BASE + "/web"), timeout=60000)
                 except Exception:
                     pass
                 time.sleep(3)
@@ -411,22 +414,18 @@ def browser_login(adc):
 
 # --------------------------------------------------------------------------------- the checks
 def list_locations(adc):
-    locs, start = {}, 0
-    while True:
-        q = ("/web/api/enterprise/locations/locations?batchSize=50&filtersString=%7B%7D&groupBatchSize=10"
-             "&groupedLocationsBatchSize=20&id=&locationDataType=0&searchKeyword=&searchString=&startIndex=" + str(start))
-        j = adc.get(q)
-        batch = [d for d in (j.get("data") or []) + (j.get("included") or [])
-                 if d.get("type") == "enterprise/locations/location"]
-        for d in batch:
-            locs[str(d["id"])] = d["attributes"].get("description") or str(d["id"])
-        total = (j.get("meta") or {}).get("totalLocationsInGroup") or (j.get("meta") or {}).get("locationsCount") or 0
-        start += 50
-        if len(j.get("data") or []) < 50 or start >= max(total, 1):
-            break
+    """ADT multi-system login: one "system" per store, {systemId: name}."""
+    j = adc.get("/web/api/systems/availableSystemItems")
+    locs = {str(d["id"]): (d.get("attributes") or {}).get("name") or str(d["id"])
+            for d in (j.get("data") or []) if not str(d.get("id", "")).startswith("group-")}
     if not locs:
-        raise TechError("location list came back empty (API change?)")
+        raise TechError("system list came back empty (API change?)")
     return locs
+
+
+def select_system(adc, sid):
+    """Device / activity / trouble calls only answer for the selected system (website's own context switch)."""
+    adc.post("/web/api/systems/availableSystemItems/%s/selectSystemOrGroup" % sid, {})
 
 
 def activity_last_seen(adc, since, until):
@@ -522,38 +521,43 @@ def run_checks(adc):
     t_until = dt.datetime.now(dt.timezone.utc)
     t_since = t_until - dt.timedelta(days=ACTIVITY_DAYS)
     locs = list_locations(adc)
-    log("locations: %s" % ", ".join("%s (%s)" % (v, k) for k, v in locs.items()))
-    last, nevents = activity_last_seen(adc, t_since, t_until)
-    log("activity: %d events read for the last %d days" % (nevents, ACTIVITY_DAYS))
-    stores, problems = [], []
+    log("systems: %s" % ", ".join("%s (%s)" % (v, k) for k, v in locs.items()))
+    seen_names = " | ".join(locs.values()).lower()
+    missing = [st for st in EXPECTED_STORES if st.lower() not in seen_names]
+    if missing:
+        log("stores NOT visible under %s: %s (reported in last_run.json, not alerted)" % (USERNAME, ", ".join(missing)))
+    stores, problems, nevents = [], [], 0
     for lid, lname in locs.items():
         store = short_store(lname)
-        rep = {"location_id": lid, "name": lname, "sensors": [], "troubles": [], "status": "System OK"}
-        dev = adc.get("/web/api/enterprise/locations/summaryPageDeviceInfos/%s" % lid)
-        rel = ((dev.get("data") or {}).get("relationships") or {})
+        select_system(adc, lid)
+        last, n = activity_last_seen(adc, t_since, t_until)
+        nevents += n
+        rep = {"system_id": lid, "name": lname, "sensors": [], "troubles": [], "status": "System OK", "events_read": n}
+        sysd = adc.get("/web/api/systems/systems/%s" % lid).get("data") or {}
+        rel = sysd.get("relationships") or {}
         sids = [x["id"] for x in ((rel.get("sensors") or {}).get("data") or [])]
         pids = [x["id"] for x in ((rel.get("partitions") or {}).get("data") or [])]
         if not sids:
-            problems.append("%s: no sensors visible in Alarm.com" % store)
+            problems.append("%s: no sensors visible in ADT Control" % store)
         sensors = []
         for i in range(0, len(sids), 40):
-            q = "&".join("ids%5B%5D=" + s for s in sids[i:i + 40])
+            q = "&".join("ids%5B%5D=" + x for x in sids[i:i + 40])
             sensors += adc.get("/web/api/devices/sensors?" + q).get("data") or []
-        # 2 + 3: trouble issues (location) + device conditions
-        ti = adc.get("/web/api/enterprise/locations/enterpriseTroubleIssuesInfos/%s-0" % lid)
-        issues = ((ti.get("data") or {}).get("attributes") or {}).get("troubleIssues") or []
-        for it in issues:
-            desc = it if isinstance(it, str) else (it.get("description") or it.get("troubleDescription")
-                                                   or it.get("name") or json.dumps(it)[:120])
-            dname = "" if isinstance(it, str) else (it.get("deviceDescription") or it.get("deviceName") or "")
+        # 2 + 3: trouble conditions (system) + device conditions
+        tc = adc.get("/web/api/troubleConditions/troubleConditions?forceRefresh=false")
+        for it in tc.get("data") or []:
+            a = it.get("attributes") or {}
+            desc = (a.get("description") or a.get("troubleConditionTypeDescription") or a.get("name")
+                    or json.dumps(a)[:120])
+            dname = a.get("deviceDescription") or a.get("deviceName") or ""
             rep["troubles"].append(("%s: %s" % (dname, desc)) if dname else str(desc))
         for pid in pids:
             pa = (adc.get("/web/api/devices/partitions/%s" % pid).get("data") or {}).get("attributes") or {}
-            if pa.get("needsClearIssuesPrompt"):
-                rep["troubles"].append("%s: issues waiting to be cleared" % (pa.get("description") or "Panel"))
-        for s in sensors:
-            a = s.get("attributes") or {}
-            nm = a.get("description") or s.get("id")
+            if pa.get("needsClearIssuesPrompt") or pa.get("hasSensorInTroubleCondition"):
+                rep["troubles"].append("%s: panel shows a sensor trouble / issues to clear" % (pa.get("description") or "Panel"))
+        for x in sensors:
+            a = x.get("attributes") or {}
+            nm = a.get("description") or x.get("id")
             if a.get("isMalfunctioning"):
                 rep["troubles"].append("%s: malfunction" % nm)
             if a.get("isBypassed"):
@@ -567,11 +571,11 @@ def run_checks(adc):
             # 1: activity in 7 days for door / motion / safe sensors
             dtp = a.get("deviceType")
             in_scope = (dtp in SENSOR_TYPES or SENSOR_NAME_RX.search(nm or "")) and not EXCLUDE_NAME_RX.search(nm or "")
-            seen = last.get(s.get("id"))
-            row = {"id": s.get("id"), "name": nm, "type": SENSOR_TYPES.get(dtp, str(dtp)), "state": st,
-                   "checked": bool(in_scope), "last_activity": seen[0] if seen else None,
-                   "last_event": seen[1] if seen else None, "battery": bl, "malfunction": a.get("isMalfunctioning")}
-            rep["sensors"].append(row)
+            seen = last.get(x.get("id"))
+            rep["sensors"].append({"id": x.get("id"), "name": nm, "type": SENSOR_TYPES.get(dtp, str(dtp)), "state": st,
+                                   "checked": bool(in_scope), "last_activity": seen[0] if seen else None,
+                                   "last_event": seen[1] if seen else None, "battery": bl,
+                                   "malfunction": a.get("isMalfunctioning")})
         if rep["troubles"]:
             rep["status"] = "Trouble"
             for t in rep["troubles"]:
@@ -581,9 +585,10 @@ def run_checks(adc):
         for nm in stale:
             problems.append("%s %s no activity in %d days" % (store, nm, ACTIVITY_DAYS))
         stores.append(rep)
-    notif, nprob = check_notifications(adc)
-    problems += ["Group: " + p for p in nprob]
-    return {"stores": stores, "notifications": notif, "problems": problems, "events_read": nevents}
+    # Group notification check (Security Team era) dropped 2026-12-13: ADT Control has no enterprise
+    # notifications page for this login; alarm signals go to ADT's central station.
+    return {"stores": stores, "notifications": "not checked on ADT", "problems": problems, "events_read": nevents,
+            "missing_stores": missing, "portal": BASE, "login": USERNAME}
 
 
 # ----------------------------------------------------------------------------------- notify
@@ -623,12 +628,12 @@ def human_queue_row(month, needs_password=False):
                 return
         with open(HUMAN_QUEUE, "a") as f:
             if needs_password:
-                what = ("needs the Alarm.com password saved again on the Mac (~1 min): tell Claude \"save the "
-                        "Alarm.com password\" and type it into the private box that pops up (Keychain item "
-                        "vp-alarmcom-password). Claude then reruns the check.")
+                what = ("needs the ADT Control password saved again on the Mac (~1 min): tell Claude \"save the "
+                        "ADT Control password\" and type it into the private box that pops up (Keychain item "
+                        "vp-adtcontrol). Claude then reruns the check.")
             else:
                 what = "could not run. Claude is on it; nothing to do unless asked."
-            f.write("\n- %s — This month's Alarm.com store check (sensors, system status, alert settings) %s %s\n"
+            f.write("\n- %s — This month's ADT store alarm check (sensors, system status) %s %s\n"
                     % (now_et().strftime("%Y-%m-%d"), what, tag))
     except Exception as e:
         log("HUMAN_QUEUE write failed: %s" % e)
@@ -674,6 +679,15 @@ def main():
         if os.path.exists(done):
             log("already done for %s - exit" % month)
             return 0
+    if LOGIN_ONLY:                              # first sign-in / 2FA trust (run through the agent for Messages access)
+        try:
+            adc = Adc()
+            how = adc.ensure(relogin="--clear-session" in ARGS)
+            log("login-only: %s, session saved" % how)
+            return 0
+        except Exception as e:
+            log("login-only failed: %s: %s" % (type(e).__name__, e))
+            return 1
     last_attempt = (t.hour, t.minute) >= LAST_ATTEMPT_AFTER
     log("start (force=%s notify=%s method=%s last_attempt=%s)" % (FORCE, not NO_NOTIFY, METHOD, last_attempt))
     methods = ["api", "browser"] if METHOD == "auto" else [METHOD]
@@ -720,6 +734,8 @@ def main():
             log("   %-26s %-8s %-10s last=%s %s%s" % (r["name"], r["type"], r["state"], (r["last_activity"] or "NONE")[:16],
                                                     r["last_event"] or "", "" if r["checked"] else " (not in scope)"))
     log("notifications: %s" % json.dumps(res["notifications"]))
+    if res.get("missing_stores"):
+        log("missing stores (not alerted): %s" % ", ".join(res["missing_stores"]))
     if hold:
         log("problems found, held until the 4:00 PM attempt (walk test may clear them): %s" % "; ".join(res["problems"]))
         write_json(LAST_RUN, status)
@@ -735,7 +751,7 @@ def main():
         with open(done, "w") as f:
             f.write(t.isoformat() + " " + status["result"] + "\n")
     if SHOW:
-        print(json.dumps({k: status[k] for k in ("result", "access", "problems", "notifications")}, indent=2))
+        print(json.dumps({k: status.get(k) for k in ("result", "access", "problems", "missing_stores")}, indent=2))
     log("done: %s via %s, %d problem(s)" % (status["result"], res["access"], len(res["problems"])))
     return 0
 

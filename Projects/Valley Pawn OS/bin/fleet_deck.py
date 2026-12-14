@@ -342,6 +342,9 @@ def collect_agents(expect):
         status, why = "ok", ""
         if info["disabled"]:
             status, why = "disabled", "plist marked Disabled"
+        elif label in (expect.get("retired_labels") or {}):
+            # 2026-12-13: stood down on purpose (one-shots, retired agents) — not a failure
+            status, why = "dormant", "stood down on purpose: %s" % (expect.get("retired_labels") or {}).get(label, "")
         elif not loaded:
             status, why = "notloaded", "installed but not loaded in launchd"
         elif os.path.exists(os.path.join(FLEET, "state/native_paused_until_newmac", label.replace("com.valleypawn.", ""))):
