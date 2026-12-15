@@ -1,8 +1,9 @@
 #!/bin/bash
 # alarm-health-check.sh — native agent com.valleypawn.alarm-health-check (built 2026-11-30).
-# Monthly Alarm.com health check for every Valley Pawn location: sensor activity in the last 7 days, "System OK",
-# device troubles, and the three group notifications. launchd fires 09:00 / 09:30 / 10:30 / 16:00 on days 1-4; the
-# .py exits unless today is the first business day of the month and this month is not already done.
+# WEEKLY ADT Control store alarm check (since 2026-12-14; monthly before): sensor activity in the last 7 days,
+# "System OK", device troubles. launchd fires Mon + Tue 09:00 / 09:30 / 10:30 / 16:00 ET; the .py runs on Monday
+# (Tuesday after a Monday federal holiday, or to catch up a failed Monday) once per ISO week (done-YYYY-Www), and
+# emails Joshua every week FROM GOLDILOCKS via bin/goldilocks_mail.py.
 # RUN-NOW: if fleet/state/alarm-health-check/run_now exists (written by the Desktop "Save Alarm.com Password.command"
 # before it kickstarts this agent), it runs one test (--force --no-notify --clear-session) and exits. Runs under
 # vp-runner so it can read the 2FA text from Messages (Terminal itself has no Full Disk Access).

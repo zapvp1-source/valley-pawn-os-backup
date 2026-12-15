@@ -41,7 +41,7 @@ PY
   touch "$RETIRED"
 fi
 # ---- Vortex app in the Dock (2026-12-03, Joshua: "put in my app bar on my mac so i can always access") ----
-VXVER=2
+VXVER=3
 VX="/Applications/Vortex.app"; mkdir -p "$VX/Contents" 2>/dev/null || VX="$HOME/Applications/Vortex.app"
 if [ "$(cat "$VX/Contents/Resources/.ver" 2>/dev/null)" != "$VXVER" ]; then
   mkdir -p "$VX/Contents/MacOS" "$VX/Contents/Resources"
@@ -65,8 +65,8 @@ URL="https://vortex-wq2.pages.dev/?open=$(date +%s)"
 PROFILE="$HOME/.vp-studio/vortex-chrome"; mkdir -p "$PROFILE"
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 if [ -x "$CHROME" ]; then
-  exec "$CHROME" --user-data-dir="$PROFILE" --app="$URL" --window-size=1500,980 --window-position=60,40 --no-first-run \
-       --no-default-browser-check --disable-sync --hide-crash-restore-bubble --disable-session-crashed-bubble --disable-features=TranslateUI
+  exec "$CHROME" --user-data-dir="$PROFILE" --new-window --window-size=1500,980 --window-position=60,40 --no-first-run \
+       --no-default-browser-check --disable-sync --hide-crash-restore-bubble --disable-session-crashed-bubble --disable-features=TranslateUI "$URL"
 else
   exec /usr/bin/open "$URL"
 fi
@@ -90,10 +90,12 @@ LA
   fi
   vlog "Vortex app installed: $VX (icon $( [ -f "$VX/Contents/Resources/icon.icns" ] && echo ok || echo none ))"
 fi
+# 2026-12-14 (Joshua: opening a program hid Vortex with no way back): Vortex now opens as a normal tabbed window (was --app),
+# so programs open as tabs beside it. VXFRESH=2 swaps the open app-style window once.
 # 2026-12-04 (Joshua: "profit and loss went away and i still dont see fleet"): a Vortex window opened before the Owner/Fleet
 # versions keeps its old menu. Once per VXFRESH: close only the Vortex windows (their own Chrome profile) and reopen fresh.
 # From v20 on, open windows update themselves (owner.js checks every 5 minutes).
-VXFRESH=1
+VXFRESH=2
 if [ "$(cat "$HOME/.vp-studio/.vortex_fresh" 2>/dev/null)" != "$VXFRESH" ]; then
   if pgrep -f "vp-studio/vortex-chrome" >/dev/null; then
     pkill -f "user-data-dir=$HOME/.vp-studio/vortex-chrome"; sleep 3

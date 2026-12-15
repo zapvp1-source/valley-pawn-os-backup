@@ -1,6 +1,6 @@
 # VALLEY PAWN OPS AGENT - KNOWLEDGE BASE (Preston Peters' operational knowledge)
 
-AUTO-GENERATED 2026-12-13 22:08 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
+AUTO-GENERATED 2026-12-14 22:10 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
 To change an entry, edit verified.json (status/correction) and rebuild.
 
 Full Circle Finance Inc DBA Valley Pawn - 5 Virginia stores (Culpeper, Waynesboro,
@@ -699,6 +699,30 @@ PRESTON SAID: "Silver was about 6oz off of what I estimated. I'll make sure to u
 SOURCE: DM Joshua<->Preston (D03C7RBGY56) | 2026-05-27 | https://valleypawnworkspace.slack.com/archives/D03C7RBGY56/p1779907615742359
 id: silver-weighing-accuracy-8240a2a4
 
+### [LOW] scrap-candidate-selection-slow-gold
+RULE: When pulling extra gold from inventory to scrap, choose pieces unlikely to sell, such as heavier pieces or gaudy ones. This was given as direction for one cash-raising push, not stated as a standing rule.
+PRESTON SAID: "just when you're going through it, just try to pick out pieces that you don't think are going to sell and I've got some weight to them or just gaudy"
+SOURCE: zoom-call:437a2f5327574017baffe0220a516192 | 2026-12-14 | UNK Benjie Moore
+id: scrap-candidate-selection-sl-a36519aa
+
+### [LOW] scrap-reporting-extra-over-normal
+RULE: When scrapping extra items beyond the normal amount, tell Preston roughly the cost or weight added on top of normal. Weight is more accurate than cost.
+PRESTON SAID: "Just let me know roughly if you can keep track of like a cost or weight rather actually probably a little bit more accurate and let me know what you added on top of your normal that way I can calculate."
+SOURCE: zoom-call:06c6d235ff084196a6df56d84f24aab5 | 2026-12-14 | UNK Sandi Cole
+id: scrap-reporting-extra-over-n-0683be88
+
+### [LOW] scrap-second-bag-procedure
+RULE: If more scrap is pulled after the first bag is sealed, put it in a second bag and scan it into the same scrap record. The two bags are combined when the scrap is processed.
+PRESTON SAID: "just do another bag and I'll put it all together when I process it but but scan it into the same thing. Just have two bags."
+SOURCE: zoom-call:437a2f5327574017baffe0220a516192 | 2026-12-14 | UNK Benjie Moore
+id: scrap-second-bag-procedure-7217a451
+
+### [LOW] scrap-target-december
+RULE: In December the stores needed roughly another $20K in cost of scrap. The stores with the most to scrap are this one, Roanoke, and Harrisonburg.
+PRESTON SAID: "we need about another 20-ish thousand in cost between the stores. So, but the stores that have the most is you and Roanoke and then Harrisonburg."
+SOURCE: zoom-call:06c6d235ff084196a6df56d84f24aab5 | 2026-12-14 | UNK Sandi Cole
+id: scrap-target-december-67a40eef
+
 ### [LOW] silver-scrap-keep-sellable-pieces
 RULE: When silver is being scrapped, a store may hold back a few pieces such as pendants that are good enough to sell through the holiday season, and does not need to send everything to melt. Clean up the kept pieces, and the rest goes out in a later scrap round.
 PRESTON SAID: "I'm not actively sending it out to melt so if you wanted to keep a few of the pendants and stuff you know I still clean it up because we don't want it bad but you know if there's some good stuff in there you think you'll sell through Christmas so you can leave them in there for now"
@@ -1056,6 +1080,18 @@ PRESTON SAID: "Can you send me pictures of the items and customer loyalty report
 SOURCE: #preston-claude (Preston Peters, Operations Manager) | 2026-11-05 | https://valleypawnworkspace.slack.com/archives/C0BGXSTT4TY/p1793900129616829?thread_ts=1793900129.616829&cid=C0BGXSTT4TY
 id: deal-approval-required-docum-aaefaca6
 
+### [MEDIUM] deceased-customer-death-certificate
+RULE: When a pawn customer has died, require a death certificate before proceeding with the item or loan. A verbal report alone is not enough.
+PRESTON SAID: "I've just always been if somebody passes I would tell him I need the death certificate."
+SOURCE: zoom-call:06c6d235ff084196a6df56d84f24aab5 | 2026-12-14 | UNK Sandi Cole
+id: deceased-customer-death-cert-c5dc5829
+
+### [MEDIUM] deceased-customer-death-certificate-deadline
+RULE: Give the family 30 days to provide the death certificate for a deceased customer's pawned item. Preston considers 30 days enough time.
+PRESTON SAID: "tell him he had 30 days to provide the best certificate Um, some people can't afford a funeral, but 30 days should be ample enough time to get that together."
+SOURCE: zoom-call:06c6d235ff084196a6df56d84f24aab5 | 2026-12-14 | UNK Sandi Cole
+id: deceased-customer-death-cert-fa20dd28
+
 ### [MEDIUM] designer-handbag-loan-judgment
 RULE: Example of Preston's designer handbag LTV: $600-700 loan against ~$1,300 used resale with box, papers and original receipt (~46-54%), against a customer asking $1,000.
 PRESTON SAID: "Have the lady with the LV handbag looking to come in and do a loan. I have her an estimate of $600-700 on it. She's wanting the $700 ideally (was looking for $1000 originally). Bag sells used with what she has for around $1300. Has box, papers, original receipt. We will have to do another look over of everything when it comes in but want to make sure we have cash to do the loan."
@@ -1127,6 +1163,12 @@ RULE: Photos on a loan must show the actual items being taken in.
 PRESTON SAID: "Pictures should reflect the actual items."
 SOURCE: #preston-claude (Preston Peters, Operations Manager) | 2026-11-09 | https://valleypawnworkspace.slack.com/archives/C0BGXSTT4TY/p1794233493723639?thread_ts=1794233493.723639&cid=C0BGXSTT4TY
 id: loan-photos-match-items-973af2aa
+
+### [MEDIUM] phone-priority-with-customer-present
+RULE: If the customer in the store is spending money, stay with them rather than answering the phone. If the customer in the store is getting money, answer the phone.
+PRESTON SAID: "If we're with a customer who's spending money, we should stay with that customer. If we're with a customer who's getting money, we should answer their phone."
+SOURCE: zoom-call:cbbe9b40b30a4d0890fd1470d4fd4029 | 2026-12-14 | UNK Walker Tapley
+id: phone-priority-with-customer-8dbc8b2e
 
 ### [MEDIUM] tv-loan-ratio
 RULE: Don't loan retail on a TV — a 40" TCL we'd sell for $110 should be a ~$60 loan (roughly 55%).
@@ -1752,6 +1794,18 @@ PRESTON SAID: "Good morning!!! I sent out another policy that needs a signature 
 SOURCE: #policy-announcements (C03BHQ9RLR0) | 2026-02-26 | https://valleypawnworkspace.slack.com/archives/C03BHQ9RLR0/p1772117100970139
 id: metals-policy-signoff-f777a443
 
+### [HIGH] missed-call-follow-up
+RULE: When a call is missed, reach back out to the caller and follow up. Missed calls are lost leads.
+PRESTON SAID: "in the case that we missed the call, we need to reach back out to them and follow up"
+SOURCE: zoom-call:cbbe9b40b30a4d0890fd1470d4fd4029 | 2026-12-14 | UNK Walker Tapley
+id: missed-call-follow-up-668aa32d
+
+### [HIGH] missed-call-text-reply-response
+RULE: Customers who miss a call get an automatic message from us. If they reply to it, we must respond.
+PRESTON SAID: "if they do miss a call, they get a message from us. And then if they reply to that, we need to make sure we're responding."
+SOURCE: zoom-call:cbbe9b40b30a4d0890fd1470d4fd4029 | 2026-12-14 | UNK Walker Tapley
+id: missed-call-text-reply-respo-5dc1f35c
+
 ### [HIGH] must-test-or-dont-take
 RULE: If an item can't be tested, we don't take it. If you want the item, find a way to test it.
 PRESTON SAID: "Our policy is if we can't test it then we don't take it. If you want to take it then find a way to test it."
@@ -1885,6 +1939,12 @@ PRESTON SAID: "Call-ins on accounts over the phone need to be verified with name
 SOURCE: #general (Preston Peters, Operations Manager) | 2026-11-16 | https://valleypawnworkspace.slack.com/archives/C03BETSS669/p1794842384049029
 id: phone-account-verification-8228c12a
 
+### [HIGH] phone-greeting-standard
+RULE: Answer every call with the same greeting: the store name, your own name, and an offer to help. Tell callers who they've reached and who is speaking every time.
+PRESTON SAID: "tell them who they're calling and who's talking to him every single time."
+SOURCE: zoom-call:cbbe9b40b30a4d0890fd1470d4fd4029 | 2026-12-14 | UNK Walker Tapley
+id: phone-greeting-standard-5af8a314
+
 ### [HIGH] pre-open-30-minutes
 RULE: The 30 minutes before opening is the most productive block of the day and has a defined task list.
 PRESTON SAID: "30 minutes before we are opening. How are you using that time? Open store, ship items, pricing list, respond to eBay, chekkit, bravo messages, expire loans that are past due/make phone calls to customers, set goals for the day with your team, pawn walk to review items from previous day, etc. This should be the most productive 30 minutes of your day!"
@@ -1970,6 +2030,12 @@ RULE: Same thread — his caution on blanket eBay markdowns touching gold.
 PRESTON SAID: "I'd be careful with that. Some of it is gold and I'm not sure what it's priced at already to factor in fees."
 SOURCE: DM Joshua<->Preston (D03C7RBGY56) | 2026-07-04 | https://valleypawnworkspace.slack.com/archives/D03C7RBGY56/p1783194679205429
 id: selling-gold-below-melt-bb7d764b
+
+### [HIGH] take-name-number-for-item-inquiries
+RULE: When a caller asks about an item we don't have (e.g. a PS5), take down their name and number so we can contact them if something changes or we get the item.
+PRESTON SAID: "the goal should be to take down a name and number and That way we can reach out to them if something changes or we get what they're looking for"
+SOURCE: zoom-call:cbbe9b40b30a4d0890fd1470d4fd4029 | 2026-12-14 | UNK Walker Tapley
+id: take-name-number-for-item-in-e7f3e009
 
 ### [HIGH] text-message-unsubscribe-requests
 RULE: If a customer asks to stop receiving messages, unsubscribe them from the messaging list.
@@ -2099,6 +2165,12 @@ PRESTON SAID: "take a picture of of it bypass that zone for now and arm it to th
 SOURCE: zoom-call:1f669b5757ca442cba5c739549d4ad64 | 2026-11-05 | UNK Chadd McClintic
 id: alarm-wont-arm-zone-fault-5a6dea93
 
+### [MEDIUM] assign-goals-to-trainees
+RULE: While training new staff, managers should still assign them goals, get those goals done, and check in on them.
+PRESTON SAID: "make sure we're assigning goals for them and getting them done and checking in on it."
+SOURCE: zoom-call:cbbe9b40b30a4d0890fd1470d4fd4029 | 2026-12-14 | UNK Walker Tapley
+id: assign-goals-to-trainees-54065499
+
 ### [MEDIUM] authenticity-verification-required
 RULE: High-counterfeit-risk brands must be verified before intake — Preston names Benchmade knives and Gibson guitars specifically and asks what steps were taken.
 PRESTON SAID: "Gibson ES 135 - $400 - Are we sure this is not a counterfeit? What steps did we take to verify authenticity?"
@@ -2171,6 +2243,12 @@ PRESTON SAID: "Has been set to 40% it could probably be less now though since we
 SOURCE: DM Joshua<->Preston | 2026-08-24 | https://valleypawnworkspace.slack.com/archives/D03C7RBGY56/p1787574469297889
 id: clearance-markdown-percentag-59d4b2c6
 
+### [MEDIUM] counters-clear-presentable-storefront
+RULE: Keep the counters cleared of clutter so the store looks as presentable as possible to customers coming in, even while the store is under construction or being painted.
+PRESTON SAID: "get everything cleaned up off the counters. We don't want a bunch of crap on the counters. We want to look as presentable as possible for the people coming through the door, even though we're under construction."
+SOURCE: zoom-call:3544c78d41c24213b302dab3937bba4f | 2026-12-14 | WAY Joshua Davis
+id: counters-clear-presentable-s-d80870cd
+
 ### [MEDIUM] credit-card-reconciliation
 RULE: Credit card transactions run through Bravo and sync automatically, so daily reconciliation is normally a non-issue. Only weird transactions need a manual look, usually reviewed together with the manager.
 PRESTON SAID: "now if you have a weird transaction you should be looking at that stuff which we usually do kind of go over it together I feel like but beyond your daily daily stuff it's it's all transacted through Bravo should all automatically sync up"
@@ -2188,6 +2266,12 @@ RULE: Any employee should be able to help any customer, so business doesn't depe
 PRESTON SAID: "Sandy's great and all but we want everybody to be able to help everybody."
 SOURCE: zoom-call:2026-10-08_1225_Preston-to-JoshuaBurnett_8m57s.txt | 2026-10-08 | store<->Preston (transcribed 2026-10-01)
 id: cross-training-staff-help-al-d14a9c4c
+
+### [MEDIUM] delegation-review-after-posting
+RULE: Managers should not hold up posting while waiting to review staff work. Have staff post before the deadline, then add a revision note under the post if the review turns up corrections.
+PRESTON SAID: "just get them to post it. And then if you review it and you find a couple other things, you can add a little revision note or something under the, post and leave it at that. Don't be the bottleneck."
+SOURCE: zoom-call:06c6d235ff084196a6df56d84f24aab5 | 2026-12-14 | UNK Sandi Cole
+id: delegation-review-after-post-b6b07467
 
 ### [MEDIUM] disclosed-defect-sold-as-tested
 RULE: If a known defect is disclosed to the buyer and the item is tested in store at the time of sale, the store treats the sale as final and does not owe a refund or swap later.
@@ -2459,6 +2543,12 @@ PRESTON SAID: "3 total NIB Bissel products, 2 being the exact same. -  What was 
 SOURCE: #loans-and-buys | 2024-03-07 | https://valleypawnworkspace.slack.com/archives/C03GBDKSLRE/p1709821800000000
 id: red-flag-bulk-new-in-box-8daad58d
 
+### [MEDIUM] report-missing-unscanned-items-asap
+RULE: If an item turns up missing, unscanned, or otherwise off during audits, markdowns, or scrap, notify Preston right away. The concern is possible theft.
+PRESTON SAID: "If you ever have anything like that come up, could you just let me know ASAP."
+SOURCE: zoom-call:06c6d235ff084196a6df56d84f24aab5 | 2026-12-14 | UNK Sandi Cole
+id: report-missing-unscanned-ite-4d3b60b3
+
 ### [MEDIUM] report-sales-by-associate
 RULE: To see each associate's sales, run the report: go to Reports, choose Sold Inventory, and group by associate. This lets you compare associates over the same time period.
 PRESTON SAID: "I would run the report, you know, where you go to reports, sold inventory and you group by associate."
@@ -2721,6 +2811,12 @@ RULE: A manufacturer's or dealer's certificate of origin is not a title, and we 
 PRESTON SAID: "it's a certificate of origin and essentially lets you go and get a actual title for it, but we can't use, no one else can get this titled for them because it came from the dealer to them."
 SOURCE: zoom-call:aa6245b7edfd483f8bfbd1987429620d | 2026-11-18 | UNK Chadd McClintic
 id: certificate-of-origin-not-va-febdeef1
+
+### [LOW] christmas-season-sales-focus
+RULE: During the Christmas season, staff should concentrate on selling. That means getting out from behind the counter and talking to customers who come in, even when disruptions such as painting are going on.
+PRESTON SAID: "we want to make sure that we're focused in on selling and getting out from behind the counter and talking to people to come through the door."
+SOURCE: zoom-call:3544c78d41c24213b302dab3937bba4f | 2026-12-14 | WAY Joshua Davis
+id: christmas-season-sales-focus-4722ca0d
 
 ### [LOW] clearout-seller-company-documentation
 RULE: For clear-out company sellers, ask whether they have anything showing the company's name, such as paperwork or a card. This helps confirm the story behind the items.
@@ -3043,6 +3139,12 @@ PRESTON SAID: "I mean, the very least we can do is look up what one that has tha
 SOURCE: zoom-call:2026-08-29_HAR_store-to-Preston_14m42s.txt | 2026-08-29 | store<->Preston (transcribed 2026-10-01)
 id: out-of-policy-defective-buyb-185524bf
 
+### [LOW] out-of-state-firearm-double-check
+RULE: Double-check out-of-state firearm transactions with Preston before completing them.
+PRESTON SAID: "No, I prefer a double check would be on a state deal just to be safe."
+SOURCE: zoom-call:06c6d235ff084196a6df56d84f24aab5 | 2026-12-14 | UNK Sandi Cole
+id: out-of-state-firearm-double--393fd307
+
 ### [LOW] out-the-door-offer-tax-netting
 RULE: When a customer offers a price "out the door," sales tax comes out of it. An $1,800 out-the-door offer nets roughly $1,700 for the store, so judge the offer on that net figure.
 PRESTON SAID: "it's like overnight 90 dollars in tax and we need yeah it's a lot so we're selling it for 17 essentially"
@@ -3323,5 +3425,5 @@ id: past-due-75-day-5-percent-ce-30eeab0b
 
 
 ==============================================================================
-COVERAGE: 475 entries - 35 verified by Preston, 164 high-confidence rules, 140 medium, 134 low, 2 superseded.
+COVERAGE: 492 entries - 35 verified by Preston, 168 high-confidence rules, 147 medium, 140 low, 2 superseded.
 ==============================================================================

@@ -1,9 +1,61 @@
 # Hiring Outreach — Indeed Applicant Triple-Contact Process
 
+### Run log — 2026-12-14 #5 (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet, blocker unresolved)
+
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge on probe — cloud-only; Projects folder read directly.
+- Checked Slack DM (D03BHQH5VGT) first: the pause/billing blocker DM from run #3 (~17:51 ET) still has no reply from Joshua — most recent DM in the channel is still that one. Holding, per prior runs — reopening touches paid sponsorship, left for his decision.
+- Jobs dashboard re-checked live via Claude in Chrome: all 5 listings (Lexington, Waynesboro, Harrisonburg, Roanoke, Saint Augustine FL) still Paused, 0 New on the 4 in-scope stores (Saint Augustine FL 2 New, out of scope, unchanged).
+- Indeed Messages inbox checked live: newest thread still Robert Wilson (Waynesboro) Nov 27, our message last — unchanged.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: not a batch window (9:30/1:00/6:00) and no computer-use/full-screen control available anyway (cloud-only session).
+- **Changed this run:** 0 Indeed messages sent, 0 calendar events, 0 texts, 0 rejections, 0 Slack messages (blocker already reported and unchanged — Quiet Rule applies).
+
 > **UPDATE 2026-10-23 (Joshua): INTERVIEWER = PRESTON PETERS, CALLING FROM ZOOM (540) 202-4200.** Every candidate-facing message (first contact, confirmation, no-show reschedule, texts) names Preston and (540) 202-4200. Never give candidates (540) 836-4200 (Preston's personal cell) or (804) 930-4221. Older templates below that show 836-4200 or 930-4221 are SUPERSEDED. Source of truth: the `vp-hiring-pipeline` skill.
 
 
 **Created:** 2026-08-15 · **Owner:** Joshua (execution: Claude scheduled task `indeed-applicant-outreach`)
+
+### Run log — 2026-12-14 #4 (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet, blocker unresolved)
+
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge on probe — cloud-only; Projects folder read directly.
+- Checked Slack DM (D03BHQH5VGT) first: the pause/billing blocker DM sent earlier today (~17:51 ET, run #3) has no reply yet from Joshua. Per that DM, reopening touches paid sponsorship and was left for his decision — still holding, did not click Reopen/Yes/No on any listing.
+- Jobs dashboard re-checked live via Claude in Chrome: all 5 listings (Lexington, Waynesboro, Harrisonburg, Roanoke, Saint Augustine FL) still Paused, 0 New on the 4 in-scope stores (Saint Augustine FL shows 2 New, out of scope, unchanged — Cristina Castaneda-Olsen, Sean Nolan). Waynesboro/Harrisonburg "Did you hire someone? Yes/No" prompt still showing; Roanoke still "Sponsorship ended — Reopen/Close Job." Attempted to open Billing (billing.indeed.com) to add diagnostic detail for Joshua's decision — navigation was blocked by browser-tool site policy, so left it as previously flagged rather than guessing at a cause.
+- Indeed Messages inbox checked live, full list top to bottom: unchanged — newest thread still Robert Wilson (Waynesboro) Nov 27, our message last. No unanswered in-scope candidate reply, no new booking request, no reschedule, no no-show report.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: not a batch window (9:30/1:00/6:00) and no computer-use/full-screen control available anyway (cloud-only session).
+- **Changed this run:** 0 Indeed messages sent, 0 calendar events, 0 texts, 0 rejections, 0 Slack messages (blocker already reported and unchanged — Quiet Rule applies to a repeat of the same unresolved item).
+
+### Run log — 2026-12-14 #3 (vp-hiring-pipeline, Cowork scheduled run, cloud-only — BLOCKER FOUND)
+
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge — cloud-only; Projects folder read directly. Scope per HIRING_SWITCH.md (authoritative, STATE: ON): Waynesboro, Harrisonburg, Lexington, Roanoke ON.
+- **Root cause of the 17-day "quiet" streak found:** checked each in-scope job's own detail page (not just the Candidates dashboard / Messages inbox that prior runs checked) — Waynesboro, Harrisonburg, Lexington and Roanoke are all **Paused** on Indeed, each with 0 New candidates and $0.00 Sponsored Job spend since December 1. Store Manager/Saint Augustine FL (out of scope) is also Paused. Waynesboro/Harrisonburg/Lexington show Indeed's "Your job has been paused. Did you hire someone? Yes/No" prompt; Roanoke shows "Sponsorship ended — Reopen / Close Job."
+- No new applicants can reach any in-scope listing while paused, which fully explains why Messages/Candidates have shown nothing new since Robert Wilson (Nov 27).
+- Did NOT click Reopen/No on any listing — reopening touches the existing paid Sponsored Job plan ($10/day) and `indeed-access`/hard-rule guidance treats reactivating sponsorship as a real-money action needing Joshua's confirmation. Also did not open Billing (browser connection dropped mid-check); flagged instead of guessing at a payment-method cause.
+- Sent one Slack DM to Joshua (D03BHQH5VGT) describing the finding and asking whether to reopen the free listings or whether he/Preston wants to check Indeed billing for an account-wide payment lapse first (all 5 listings paused at once points that way).
+- No in-scope new applicant, no unanswered candidate reply, no new booking/reschedule/no-show report this run (consistent with prior quiet runs) — the only action-worthy item is the pause itself.
+- **Changed this run:** 0 Indeed messages sent, 0 calendar events, 0 texts, 0 rejections. 1 Slack DM sent (blocker, not routine status — Quiet Rule does not apply).
+
+### Run log — 2026-12-14 #2 (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge on probe — cloud-only; Projects folder read directly. Scope re-read from HIRING_SWITCH.md (authoritative): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates dashboard checked live via Claude in Chrome: All applications 298, New 2 (Cristina Castaneda-Olsen, Sean Nolan — both Store Manager/Saint Augustine FL, out of scope, unchanged). Reviewing 16 opened in full: the one in-scope row (Christopher Crammer, Harrisonburg) still "Interviewed under waynesboro" — already handled. No in-scope new applicant.
+- Indeed Messages inbox checked live, full list top to bottom: unchanged — newest thread still Robert Wilson (Waynesboro) Nov 27, our message last. Every other visible thread ends "You:" or an already-answered candidate pleasantry. Checked the Edgar Alvarez Alvira (Harrisonburg) thread specifically since its preview showed a raw Zoom link with no "You:" prefix: it's a separate second-round Zoom interview Preston is running personally with the owner (outside this phone-screen pipeline) — last message in the thread is already Preston's (Nov 16 6:50 PM), nothing pending from our side. No unanswered in-scope candidate reply, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com, search_events "Interview Preston phone screen"): newest booked event still Patrick Hensley 11/25 — nothing booked since.
+- Slack DM (D03BHQH5VGT) and #employee-prospects (C0BQDRXRPEJ) re-read: last hiring-related post either channel still 2026-12-03 9:05 AM ("no interviews booked today"). Nothing hiring-related since (intervening DMs are DocuSign/Gusto passkey, supply orders, VSP bills, Facebook check-in, fleet notes — none hiring).
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: not a batch window (9:30/1:00/6:00) and no computer-use/full-screen control available anyway (cloud-only session).
+- **Changed this run:** nothing hiring-side. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Per the Quiet Rule, no Slack post or DM sent.
+
+### Run log — 2026-12-14 (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge on probe — cloud-only; Projects folder read directly. Scope re-read from HIRING_SWITCH.md (authoritative): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates dashboard checked live via Claude in Chrome: All applications 298, New 2 (Cristina Castaneda-Olsen, Sean Nolan — both Store Manager/Saint Augustine FL, out of scope, unchanged). No in-scope new applicant.
+- Indeed Messages inbox checked live, full list top to bottom: unchanged since the 12/11 ~7:19 PM run — newest thread still Robert Wilson (Waynesboro) Nov 27, our message last on every thread; other previews end "You:" or an already-answered/closed candidate pleasantry (gary DePriest, Jay Ridgeway left alone per standing status). No unanswered in-scope candidate reply, no new booking request, no reschedule, no no-show report.
+- Calendar (jdavis@fcfpawn.com, search_events "Interview Preston phone screen"): newest booked event still Patrick Hensley 11/25 — nothing booked since.
+- Slack DM (D03BHQH5VGT) and #employee-prospects (C0BQDRXRPEJ) re-read: last hiring-related post either channel still 2026-12-03 9:05 AM ("no interviews booked today"). Nothing hiring-related since (intervening DMs are DocuSign/Gusto passkey, supply orders, VSP bills, Facebook check-in, fleet note — none hiring).
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: not a batch window (9:30/1:00/6:00) and no computer-use/full-screen control available anyway (cloud-only session).
+- **Changed this run:** nothing hiring-side. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Per the Quiet Rule, no Slack post or DM sent.
 
 ### Run log — 2026-12-11 ~7:19 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
 

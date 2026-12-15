@@ -1,10 +1,130 @@
-## 2026-12-13 ~8:35 PM ET (alarm health check moved to ADT)
+## 2026-12-14 ~9:50 PM ET (fleet-guardian 21:45, new-Mac copy)
+- Weekly returns summary re-run and posted (Dec 7-14: 7 returns, $1,126.28); trend-workbook rows parked in fleet/catchup/returns_2026-12-14.csv (Desktop folder not reachable). Timekeeping 12/7 found already posted (COVERED); presence audit 12/13 and dress code 12/14 UNRECOVERED. Time Machine queue row closed. One digest DM sent. Log fleet/guardian_runs/2026-12-14-2145.json.
 
-- com.valleypawn.alarm-health-check now checks ADT Control (control.adt.com, login Jdavis@fcfpawn.com, Keychain vp-adtcontrol, Mac 2FA-trusted) instead of the old Security Team Alarm.com account; dry run PASS on Culpeper, Harrisonburg, Roanoke, Waynesboro; Lexington is not under that login (reported in last_run.json, not alerted); group-notification check dropped; January 4 run live. Backups fleet/_backups/*.bak-adt-20261213. Bald Rock untouched.
+## 2026-12-14 (listings fix loop, new-Mac copy)
+- Loc8NearMe Harrisonburg Saturday hours now 10-5 (LQ-053 fixed, proved live). FFLeasy Harrisonburg "Dixie Pawn" moved to Joshua's owner-accounts decision. Detail: Listing Management/fix-loop/FIX_LOG.md.
+
+## 2026-12-14 (scrap gold monthly closeout - native)
+
+- 2026-11: all 10 gold buckets CLOSED in Bravo, $62,320.26.
+
+## 2026-12-14 (fleet: weekly timekeeping)
+- Weekly timekeeping summary missed its Mon 12/14 run: its scheduled task (trig_01RQVZ8RWxFtxqTmLwu9wn96) was approved on the old Mac and was left out of the 12/14 new-Mac copy sweep (last fired 12/7). Week Dec 7–13 posted to #timekeeping-summary 13:45 via the outbox (bot), from live Gusto time records (9 hourly staff, 336.6h). New-Mac prompt written to fleet/task_prompts/weekly-timekeeping-analysis.md (outbox send rule, Dec roster map, receipt line); Receipt written.
+- Joshua approved ("yes create"): new Mac-bound copies created for Weekly timekeeping analysis (trig_01VoP7Sv639L9aAbW8S7HqyV) and all 22 other tasks still on the old Mac (Monday ones: returns summary, CEO weekly brief, bonus paid check, insurance renewal runner, social scorecard, follower check, AI search check, Gusto HR filing, blog publisher). Each new copy reads fleet/task_prompts/<slug>.md; all 23 old copies disabled. Map in fleet/task_prompts/_migration.md — no tasks left pending.
+
+## 2026-12-14 ~1:10 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge (cloud-only; Projects folder reachable via mounted working directory). Indeed checked live via Claude in Chrome (fullcirclepawn@gmail.com): Jobs dashboard — Sales and Loan Associate Waynesboro and Harrisonburg both Paused, 0 New Matches each (standing auto-pause issue already on record, not re-flagged per Quiet Rule). Messages inbox: newest thread dated Nov 27, nothing from December; every Waynesboro/Harrisonburg thread already closed out with "You:" as the last message or a candidate sign-off needing no reply. No new applicants to screen, no unanswered replies, no bookings/reschedules/no-shows, no felony disqualifications. Texts: not a batch window (9:30/1:00/6:00) and no computer-use/full-screen control available anyway (cloud-only session). Quiet Rule: nothing changed — no Slack post, no DM.
+
+## 2026-12-14 ~1:10 PM ET (fleet-guardian 12:45, new-Mac copy, silent)
+- First run of the re-homed guardian. Processed 164 open FAILURE_LEDGER rows from 12/11-12/14: 48 RECOVERED (roster-hold Monday outputs), 93 COVERED (Mac-move transients self-healed, shop page fixed, Cloud Cover moved to Work Chrome, win-back texts parked), 6 QUEUED (Google Home passkey, Northwest portal), 16 UNRECOVERED (Amazon supply sign-in, 12/12 Bravo GL, blog publisher not re-homed yet, hae-ingest source, disk/mem guards, eBay takedown watch). 0 reruns needed. HUMAN_QUEUE: +1 [SIGN-IN] Northwest, Google Home bumped. FLEET_INTAKE: +4 rows. Log fleet/guardian_runs/2026-12-14-1245.json.
+
+## 2026-12-14 (ebay-weekly-channel-audit, native)
+
+- 404 active / $70,789 listed · 90d 471 units / $89,828 · fees 15.5% · aged >90d 185 ($26,496). vs 2026-12-07: active +35, listed value +$7,894, 90d revenue +$309, fee % -0.1pt, aged >90d +2 / -$962, unread -25 1 open Best Offer expiring within 48 h (Roanoke x1) — none answered yet, needs a pricing call. 102 listings sit at their 3rd markdown cut with no further scheduled action (Culpeper 76, Harrisonburg 6, Lexington 2, Roanoke 18). Full: `eBay/audit_weekly/2026-12-14/summary.md`.
+
+## 2026-12-14 11:36 AM ET (fleet: Cloud Cover music check)
+- daily-cloudcover-check 10:25 stopped at the Cloud Cover login: the automation profile pw-vp lost its saved sign-ins in the Mac move (Chrome's saved password there is unreadable on the new Mac: user_filled false). Signed in through Joshua's Work Chrome (Chrome-filled login) and posted today's check to #basics 11:35 (all 5 streaming, Valley Pawn Christmas; speaker volumes not read). Open: tomorrow's 10:25 native run still uses pw-vp; per the 12/13 one-browser rule it should run from Work Chrome (pending Joshua's OK, same as dress-code).
+- PERMANENT FIX (Joshua 11:35 "we need a permanent fix"): Cloud Cover check moved off the automation browser for good. New scheduled task "Cloud Cover music check (Work Chrome)" trig_01Kt3hqAuNqr87fJopwa1huq, Mon-Sat 10:20 ET, bound to the Mac, runs in Joshua's own Chrome (stays signed in; clicks Chrome-filled Log in if ever signed out; posts #basics with dedupe; receipt to fleet/receipts). Native agent retired: gate fleet/state/native_live/daily-cloudcover-check renamed *.retired-20261214-workchrome (wrapper now exits dormant; no more sign-in DMs). Rollback = rename back.
+
+## 2026-12-14 ~4:57 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge (cloud-only; Projects folder reachable via mounted working directory). Indeed checked live via Claude in Chrome (fullcirclepawn@gmail.com): Jobs dashboard — Sales and Loan Associate Waynesboro and Harrisonburg both Paused, 0 New Matches each (same standing Indeed auto-pause issue already on record from prior runs; not re-flagged per Quiet Rule). Messages inbox: empty, no threads at all. No new applicants to screen, no replies to answer, no bookings or reschedules needed, no felony disqualifications. Quiet Rule: nothing changed — no Slack post, no DM.
+
+## 2026-12-14 ~11:15 AM (Vortex: programs open as tabs)
+- Joshua: opening a program hid Vortex with no way back. The Mac Vortex app now opens a normal tabbed Chrome window (was a single app window); vp_dashboard.sh VXVER=3, VXFRESH=2 swaps the open window once (backup vp_dashboard.sh.bak-pre-tabs-20261214). Vortex v24: each program opens in its own tab beside Vortex and a second click jumps back to that tab. Store PCs (full Edge) get the same tab behavior.
+
+## 2026-12-14 ~11:15 AM ET (emails: Harrisonburg hours still old)
+- Every unsent Brevo campaign and master template 11 still shows Harrisonburg closed Wednesdays (open since 11/29: Mon-Fri 10-6, Sat 10-5). First affected send: Christmas Sale #94, Tue 12/15 10:00. NEW bin/harwed_brevo.py (--inspect read-only / --patch: backup to brevo_backups_2026-12-14_harwed/, PUT + re-GET verify, schedule and status must be unchanged; unsent campaigns + templates only, never sends). RUN with Joshua's OK 11:01 ("fix all hours on emails, only store closed wed now is lexington"): allow-listed (backup host_queue_allowlist.txt.bak-pre-harwed-20261214); --patch fixed and verified 15 weekly drafts #68-#70, #114-#125 (schedule/status unchanged); parked #55/#56 finishing after a Brevo rate-limit wait. Already correct (fixed 11/29): Christmas Sale #94, all queued seasonal 2027, reactivation #126/#127, templates. eBay Customer Campaign/build_month.py HOURS + old-hours swaps updated (backup build_month.py.bak-pre-harwed-20261214) and built packs 2026-12..2027-09 patched (backups packs/_bak_pre_harwed_20261214/). stage_quarter.py copies its base from these drafts, so future quarters inherit the fix.
+
+## 2026-12-14 ~11 AM ET (MobilePawn app posts: tappable link)
+- Joshua: the Facebook app post "said download app and was not clickable." The graphic drew a coral "Download MobilePawn" button; nothing inside an image can be tapped, and the real link sat below "See more."
+- MobilePawn Participation/app_outreach/make_graphics.py: no button shape; the graphic now says 'Search "MobilePawn" in your app store / or go to thevalleypawn.com/app' (backup make_graphics.py.bak-pre-notappable-20261214; old PNGs in graphics/_old_20261214/). All 6 PNGs re-rendered.
+- monthly_post.py: the tappable link is the FIRST line of every Facebook caption; Brand Instagram is now its own item with an app-store caption (IG never links captions) (backup monthly_post.py.bak-pre-linkfirst-20261214). media_ids.json reset so the 12/20 run uploads the new graphics (backup media_ids.json.bak-pre-newgraphics-20261214). First posts with the fix: Tue 1/12/2027 11:00.
+- Rule for every social graphic (content batch, holidays, ads): never draw a button or "tap here" inside an image; the link goes in the first line of the post text.
+
+## 2026-12-14 (Vortex v22 — Preston's round-3 comments)
+- Store pace now counts open days only (Lexington the only store closed Wed); leadership goal bars carry a pace marker. Fixed the open-day table and the store-screen schedule, which still had Culpeper, Harrisonburg and Roanoke screens off on Wednesdays.
+- Markdowns are fully automatic: bin/vp_dashboard_build.py compares each list item's ticket price on the list day with the nightly instock-all pull; lower price = marked down, missing = sold. No typing or signing in Vortex. Backup vp_dashboard_build.py.bak-pre-mdauto-20261214.
+- Discount flags show the allowed discount for the item's age (from the daily Discount Review Items sheet: Days Old / OK Discount %).
+- Items to price: $ at cost and oldest date on the store tab and leadership grid. eBay "No response needed"; seller level red when Below Standard; weekly goal progress bars; supply request step tracker; dates with year; call list grouped by customer (one call logs every ticket); browser autofill blocked on PIN/forms; wide tables scroll with a visible hint; Reports explainer.
+- New Work schedule page (store + leadership): days each person works plus one-off days off; People splits "scheduled but not clocked in" from "off today".
+- Removed the manual "Holiday Gifts for Less" slide (the automatic one runs through 12/24).
+- Source: vortex/_src-r11-preston3-20261214.tgz.
+
+## 2026-12-14 (books, manual session)
+- 10:30 AM — New Intuit QuickBooks connector (bank-feed tools) connected; 69 of 70 pending feed rows posted/matched (2797/3563/6507/Mercury/Amex/DuPont). Keeper v2 (trig_01Mkazgo…) runs on it from 12/15 05:40; old keeper disabled.
+- 10:40 AM — WF 2797 now ties to the bank to the penny (−942.97). Fixes: Gusto "Check for" lines on JEs 20865 (14 lines, 10,016.30) and 21068 (2 lines, 1,831.22) re-pointed to Payroll wages and tax to pay; Zelle PAYROLL Brendon Thomas 571.34 re-pointed from Misc Expense to 242; the 11/20 (18,594.20) and 12/11 (11,633.11) wires to PNC = Gusto payroll funding, had been auto-posted to Credit card interest by rule 830 and double-counted against the Gusto JEs — undone and matched to JEs 20866 / 21791; 11/16 Gusto TAX self-offset Purchase 20788 replaced by a match to JE 20865. Rule 830 rewritten: Standard, priority 2, "PNC BANK" + "/BNF=" → holds the wire Pending for the keeper to match. Procedure doc v2 in the Bookeeping Agent project.
+- Effect on P&L: November net income 34,432 → 53,598 (the 19,007 "credit card interest" was the payroll wire).
+
+## 2026-12-14 (weekly call review email, native)
+
+- weekly-call-email: 2026-12-07–2026-12-13 emailed to jdavis@fcfpawn.com with both PDFs
+
+## 2026-12-14 (preston phone brief, native)
+
+- preston-phone-week: 2026-12-07–2026-12-13, 39 calls / 66 min, 19 of 31 staff calls offloadable; DM'd to Joshua
+
+## 2026-12-14 (weekly phone & text review, native)
+
+- weekly-phone-text-review: 2026-12-07–2026-12-13 graded (Phone_Text_Review_By_Store_Dec07_Dec13.pdf), DM'd to Joshua
+
+# Valley Pawn - Enterprise Changelog
+
+Newest first. Material changes to the business operating system. Read this BEFORE any build, fix or diagnosis.
+
+## 2026-12-14 ~10:05 AM ET (Security Agent: Goldilocks identity)
+- goldilocks@fcfpawn.com added as a free alias (no license) on jdavis@fcfpawn.com in Google Admin (Joshua 'go' 12/14). Gmail 'Send mail as' Goldilocks entry still to be added by Joshua (pop-up the browser tools can't reach); test email from Goldilocks not sent yet. Every email sender on the Mac and in cloud tasks listed in `fleet/state/goldilocks-sender/SENDER_INVENTORY.md` (8 active internal senders); conversion is the existing FLEET_INTAKE row (Seen again 12/14, scope internal only).
+
+## 2026-12-14 ~9:25 AM ET (Security Agent: alarm check weekly + Goldilocks email)
+- RULE (Joshua 12/14): every email Claude or an automation generates must come FROM Goldilocks <goldilocks@fcfpawn.com>. Use the shared sender `bin/goldilocks_mail.py`; never build a new Mail.app/SMTP sender. Conversion of existing senders is a FLEET_INTAKE row (Fleet MGMT).
+- com.valleypawn.alarm-health-check is now WEEKLY: Mon 9:00 AM ET (Tue after a Monday federal holiday), retries 9:30/10:30/4:00 PM, done-marker per ISO week. Emails Joshua every week from Goldilocks (one line per store; Lexington 'not yet on the ADT login'); the Slack/iMessage line is now only the fallback if the email fails. Walk-test hold removed; quiet safe shock sensor = note, not an issue. First email (all stores OK) generated 12/14 09:20 but is held in Apple Mail's Outbox: Mail's Google accounts have been signed out since the 12/12 Mac move (FLEET_INTAKE row). The helper now confirms a message left the Outbox; if not, the alarm check falls back to the Slack/iMessage line.
+- goldilocks@fcfpawn.com does not exist yet: until Joshua adds it as an alias, the helper sends as 'Goldilocks <jdavis@fcfpawn.com>' and switches to goldilocks@ by itself once Apple Mail lists it. Backups `fleet/_backups/*.bak-weekly-20261214`.
+
+## 2026-12-14 (weekly-website-health-audit, native)
+
+- Crawled 129 sitemap pages (114 indexable), 0 errors, 0 broken JSON-LD, 0 missing descriptions (2 auto-fixed and verified live), 2 new pages since 12/7. Recommended fixes go out with the Monday stats post in #website. History: `Website/AUDIT_2026-08-22/weekly-history.json`.
+
+## 2026-12-14
+
+- Native agent appeared: com.valleypawn.casual-video-daily.plist
+- Native agent LOADED: com.valleypawn.casual-video-daily
 
 ## 2026-12-13 (review replies, native)
 
 - nightly-chekkit-review-responses (native review_reply.py): 1 replies posted (CUL 1, WAY 0, HAR 0, LEX 0, ROA 0); 0 low-star review(s) sent to Joshua as drafts.
+
+## 2026-12-14 ~3:30 PM ET (fleet: November gold closeout complete)
+- Preston removed VP4034544-VP4034553 (8.6 dwt, wrong bucket) from CUL "2026-11 GOLD"; 15:05 run closed it at 159.56 dwt. GC-2026-11 CLOSED: all 10 buckets, $62,320.26 posted and read back in Bravo.
+
+## 2026-12-14 ~1:35 PM ET (fleet: gold closeout 13:05 retry)
+- StoreCycle switch fix worked: 13:05 run reached Culpeper. CUL "2026-11 GOLD WITH STONES" CLOSED ($9,910.93). 9/10 buckets closed, $47,973.65 of $62,320.26 posted. CUL "2026-11 GOLD" held by the weight guard: bucket now 168.16 dwt vs 159.56 dwt approved (8.6 dwt added after the 11/30 settlement) — nothing touched; Joshua emailed [GC-2026-11-W] by the closeout itself. Needs a decision on the extra 8.6 dwt before it can close.
+
+## 2026-12-14 ~12:40 PM ET (fleet: Bravo store-switch retry + funds check never posts incomplete)
+- Joshua: "we should get a perm fix... same with daily funds reconciliation, you didn't get LEX and posted incomplete days". Root cause shared: SwitchStore gave up when the Login form was slow after "Resume Session" (Submit wait 8 s), while RecoverFromAutoLock then landed on the target store anyway — LEX funds 12/12 + 12/13, CUL gold closeout 12/14.
+- Bravo Data Extraction/lib/StoreCycle.ahk (shared by every handler): Submit wait 8 s -> 20 s; EnsureStore now, on a session-type failure only (never login/lockout), recovers, accepts the landing if it is the target store, else retries the switch once. Backup lib/StoreCycle.ahk.bak-switchretry-20261214.
+- bin/funds_verification.py: every OPEN store (closed: Sunday all, Wednesday LEX) must have its Bravo file; missing stores are pulled ALONE up to twice; if any open store is still missing the report is saved INCOMPLETE, a ledger row is written and NOTHING is posted. Agent now runs 18:30, 19:45 and 21:00 (later runs redo an INCOMPLETE day). Backups in fleet/_backups (…bak-noincomplete-20261214, plist .bak-20261214). Re-running 12/12 and 12/13 with --force via host queue.
+
+## 2026-12-14 ~11:45 AM ET (fleet: November gold closeout check)
+- GC-2026-11 11:05 posting run (reply fix of 12/13 worked): 8 of 10 buckets CLOSED and read back in Bravo (HAR, LEX, ROA, WAY gold + stones). Culpeper's two buckets ($14,346.61 + $9,910.93) failed on the first-store switch (EnsureStore failed for CUL, same first-store pattern seen 11/12-11/13); state keeps them pending and the 13:05/15:05 runs retry only CUL. Recheck scheduled 13:25.
+
+## 2026-12-14 ~12:25 PM ET (fleet: Mac-bound scheduled tasks re-homed to the new Mac)
+- Joshua: "make fresh copies and turn off the old ones". Each Mac-bound cloud task gets a new copy created from the linked chat (bound to the new Mac Studio) whose prompt reads its original prompt verbatim from fleet/task_prompts/<slug>.md (exported from the 12/12 cloud export); the old copy is disabled right after. 21 done (all daily tasks + Bald Rock + staff video chase + FB inbox), 22 weekly/monthly still to copy — tracked in fleet/task_prompts/_migration.md. To change a re-homed task, edit its .md file.
+
+## 2026-12-14 ~10:20 AM ET (fleet: roster hold cleared, Monday gaps self-heal)
+- hr/ROSTER.json was 3 days old (Staff roster refresh trig_01Twt4LVZFosX9yDZA25Nyyp has not reached the Mac since the 12/12 move: its Mac approval belongs to the old computer, so runs go cloud-only). Rebuilt from Gusto list_employees (18 active, slack ids carried, 0 changes) via roster_write.py; --check ok 10:08.
+- Re-ran held Monday outputs via host queue 20261214T1010-roster-reruns: loan/layaway store DMs sent 7/7; #employee-performance posted; employee canvas, weekly phone review (grade --no-pull, Preston brief, email), missed-call report queued.
+- #first-payment-default held: LEX 2026-12-13 fpd-cohort missing. Solo LEX pull + monday_compile queued (20261214T1018-fpd-lex).
+- bin/monday_pull.sh: (1) after the batch retry, each still-missing store is pulled ALONE up to twice before the certificate is written; (2) fpd-cohort gaps get the same solo re-pull. Backup fleet/_backups/monday_pull.sh.bak-gapfill-20261214.
+- Old-Mac approval: cloud tasks that need the Mac and were approved on the old computer cannot reach the new one until Joshua re-approves them on the new Mac (prompt updates from this chat return needs_device_approval).
+
+## 2026-12-14 ~9:30 AM ET (fleet: bank feeds self-heal)
+- Joshua: "if a bank account does not sync for a day we should be all over it and fixing it, not notifying me." books-feed-keeper v2 prompt now starts every run with a feed-health step: any feed stale >24h gets bank_feed_sync, then QuickBooks' own Update/Fix now flow in Chrome; only a bank/QuickBooks sign-in goes to HUMAN_QUEUE. DuPont sync tried 09:25: failed; QuickBooks web was signed out in Chrome, so one HUMAN_QUEUE line added. A second daily run (1:40 PM) was blocked pending Joshua's approval.
+
+## 2026-12-14 ~9:20 AM ET (fleet: books feed keeper moved to new QuickBooks connector)
+- New QuickBooks connector verified live (realm 9341456808891142, 11 feeds, 66 rows pending). Joshua approved: created "books-feed-keeper v2" (trig_01Mkazgo4zZDY7sLko7fY1f5, daily 5:40 AM, same rules + DuPont stale-feed check) carrying the new connector; old books-feed-keeper (trig_01NZxAT8KVrWP9bssm5RxPhr, retired connector) disabled. DuPont feeds last updated 11/09.
+
+## 2026-12-14 ~9:10 AM ET (fleet: morning verification)
+- Time Machine: first new-Mac backup to the NAS completed 07:33. Shop page 07:00 run published (390 items, 5 stores, API fallback). Monday pull 05:30: aged-inventory came back 3/5 (CUL, LEX missing) — re-pulled via host queue, CLEAN 5/5 at 08:01 before the 08:45 compile; employee-activity and layaways 5/5.
+- Joshua 12/13 23:25 "turn the paused tasks on": 10 Claude scheduled tasks suspended by the 12/12 Mac move re-enabled 09:10.
 
 ## 2026-12-13 ~9:20 PM ET (fleet intake run — Joshua's 10-item list, Fleet MGMT)
 - Shop page: bin/../Website/analytics/bin/shop_refresh.py falls back to each store's eBay API ActiveList when the storefront answers 403 (backup shop_refresh.py.bak-pre-apifallback-20261213); dry run 390 items, 5 stores. Allow-list += shop_nightly.sh.
@@ -12160,3 +12280,7 @@ Newest first. Material changes to the business operating system. Read this BEFOR
   - Discarded as non-insurance: an "RE: Deal" thread with Ash Properties (FL commercial lease negotiation; keyword false-positive on "policy").
 - **Silence sweep:** `list_drafts` checked first (dedupe guard) — every standing nudge-candidate thread (Howard Baker x3 incl. 817 Richmond, Ford/Kyler lessor's-risk, ULCAccounts loss-runs) still carries an unsent draft from a prior run; WeShop/Leigh remain excluded per the 9/12/26 consolidation decision. **Zero new nudges created (0 of 3 cap).**
 - **Result:** registry/portfolio NOT updated this run (file-access blocker above); 1 row added to OPEN_ITEMS_REGISTER (Woods Walk Steadily confirmation needed); no new nudge draft; no Slack DM (nothing met the time-critical bar — replacement coverage already in force, no lapse/denial/carrier-initiated cancellation).
+
+- 2026-12-14 06:31 integrations-registry: added ['ADT Control (control.adt.com, Alarm.com-based)']; failing none; uncatalogued none
+- 2026-12-14 NEW native agent com.valleypawn.schedule-check (bin/schedule_check.py/.sh; Thu 08:42 remind all 5 store managers, Thu 18:05 DM only managers whose next-week Gusto schedule is not done, Fri 08:05 text Joshua who is not done + scheduled OT). Reads Gusto in the pw-vp automation profile kept signed in by gusto-session-keeper (no Touch ID). Tested read-only vs live 12/14 data: matched manual read. Replaced 3 Claude scheduled tasks. schedule_check.py added to host_queue_allowlist (backup .bak-schedcheck-20261214).
+- 2026-12-14 Weekly timekeeping summary now compares punches to the published Gusto schedule (late/left early/no-show/off-schedule vs each person's shift; 9:30 fallback only where no schedule was posted) and posts a short issues-only format (Joshua: 'way more concise'). Prompt fleet/task_prompts/weekly-timekeeping-analysis.md (backup .bak-pre-schedule-20261214). Schedule data: com.valleypawn.schedule-check new Sun 22:30 --dump writes fleet/state/schedule-check/schedule-week-<Mon>.json (per-person shifts; tested on week 12/14, all 5 stores mapped correctly). Agent reinstalled.

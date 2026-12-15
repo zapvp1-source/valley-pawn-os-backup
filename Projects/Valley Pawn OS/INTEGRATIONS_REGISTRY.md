@@ -1,14 +1,14 @@
 # Integrations Registry — what Claude reaches WITHOUT a browser
 
 <!-- machine generated daily 06:31 by bin/integrations_registry.py from fleet/integrations_catalog.json. Edit the catalog, not this file. -->
-**Refreshed 2026-12-13 06:31.** Read this before saying any system needs a browser, a login, or "has no API". Key values are never written here — locations only.
+**Refreshed 2026-12-14 06:31.** Read this before saying any system needs a browser, a login, or "has no API". Key values are never written here — locations only.
 
 ## Reached by key or connector
 
 | System | Key location | What it can do | Test today | Capability doc | Since |
 |---|---|---|---|---|---|
 | Action1 (store PCs) | `.vp_secrets/action1_api.json` | Read-only (Enterprise Viewer): endpoints, logged-on users, reports | OK — 11 PCs, 7 connected | Tech Stack Agent project: Workflow Hardening doc | 2026-12-04 |
-| Intune / Microsoft Graph (store PCs) | `.vp_secrets/intune_graph_api.json (Entra app VP Fleet API (Claude))` | Read-only: managed devices, configuration, apps, scripts, service config | OK — 12 PCs, 12 compliant · expires 2028-12-03 (721 days) | Tech Stack Agent project: Workflow Hardening doc | 2026-12-04 |
+| Intune / Microsoft Graph (store PCs) | `.vp_secrets/intune_graph_api.json (Entra app VP Fleet API (Claude))` | Read-only: managed devices, configuration, apps, scripts, service config | OK — 12 PCs, 12 compliant · expires 2028-12-03 (720 days) | Tech Stack Agent project: Workflow Hardening doc | 2026-12-04 |
 | Chekkit (texting, reviews) | `Keychain vp-chekkit-token-CUL/WAY/HAR/LEX/ROA` | Texts, scheduled texts, conversations, customers/tags, review invites, reviews (read), leaderboard, team list (read). CANNOT: settings, add/remove staff, campaigns, opt-out rate | OK — all 5 stores | Communcations/CHEKKIT_API_CAPABILITY_MAP.md; bin/chekkit_api.py | 2026-10-05 |
 | Mercury (bank) | `.vp_secrets/mercury_token` | Bank API — token returns 401 (expired 12/4 check); no automation uses it. Re-issue only if a Mercury job is built. | present (no automatic test) |  | 2026-07-27 |
 | eBay (5 stores) | `.vp_secrets/ebay_*` | Listings, analytics, store tokens | present (no automatic test) | ebay-context skill | 2026-07-08 |
@@ -19,7 +19,8 @@
 | Claude connectors (cloud) | `claude.ai connector settings` | Gmail, Google Drive, Google Calendar, Slack, QuickBooks, Gusto, Brevo, DocuSign, Canva, PocketSmith, Apple Mail, WordPress, Windsor.ai, Ahrefs, HeyGen | present (no automatic test) | BUSINESS_OS.md Section 13.A |  |
 | Anthropic API (Mac AI jobs) | `Keychain vp-agent-anthropic-key` | Claude API for the ~20 native AI jobs (text responder, review replies, call grading, Ask VP) | present (no automatic test) | bin/vp_ai.py | 2026-09-30 |
 | Slack ops bot | `Keychain vp-ops-slack-bot-token` | Posts and reads for native agents | present (no automatic test) | bin/vp_slack.py |  |
-| Alarm.com | `Keychain vp-alarmcom-password` | Alarm health check (login) | present (no automatic test) | bin/alarm-health-check.sh |  |
+| Alarm.com | `Keychain vp-alarmcom-password` | Old Security Team Alarm.com login (valleypawnculpeper); no longer used by the alarm health check since 2026-12-13 (stores moved to ADT) | present (no automatic test) | bin/alarm-health-check.sh |  |
+| ADT Control (control.adt.com, Alarm.com-based) | `Keychain vp-adtcontrol (account Jdavis@fcfpawn.com)` | Monthly store alarm health check (multi-system login: Culpeper, Harrisonburg, Roanoke, Waynesboro); 2FA SMS to (804) 930-4221, this Mac trusted 2026-12-13 | present (no automatic test) | fleet/state/alarm-health-check/README.md | 2026-12-13 |
 | Gusto (native jobs) | `Keychain vp-gusto-password` | Login used by native Gusto jobs (the Claude Gusto connector is separate) | present (no automatic test) | gusto-access skill |  |
 | Vortex ingest | `Keychain vp-vortex-ingest` | Store dashboard (Vortex) data push | present (no automatic test) | bin/vortex_live.py |  |
 | VSP eReceivables (NICS fees) | `Keychain vp-vsp-portal-password, vp-vsp-ach-*` | Portal login + ACH details used by the monthly fee run; Joshua makes the final Pay click | present (no automatic test) | vsp-nics-fee-payment skill |  |

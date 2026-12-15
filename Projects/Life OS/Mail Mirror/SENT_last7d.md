@@ -1,6 +1,136 @@
 # Sent mail — last 7 days (iCloud + all other Mail accounts)
 
-_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-14 00:14 EST._
+_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-15 00:10 EST._
+
+**[zapvp1@me.com]** ### 2026-12-14 18:09 EST — 148 Hardinberry St - which policies are active? (case 01822242)
+- From: Joshua Davis <zapvp1@me.com>
+- To: Steadily Support <support@steadily.com>
+
+Thanks Jason, so we have one policy isa active for 148 Hardinberry correct?
+
+Best
+
+Joshua Davis
+
+> On Dec 14, 2026, at 4:36 PM, Steadily Support <support@steadily.com> wrote:
+> 
+> Hi Joshua,
+> 
+> I have attached the Cancellation Confirmation notices for both the previous policy (OB3-TN-22196824-01, term 1/9/2026 – 1/9/2027, cancellation effective 1/9/2027 due to Rewrite) and the renewal of that previous policy (OB3-TN-22196824-02, term 1/9/2027 – 1/9/2028, cancellation effective 1/9/2027 due to Rewrite).
+> 
+> Regarding your payments on SP3-TN-34499700-00 (term 1/9/2027 – 1/9/2028): only one $186.50 payment posted on 12/4/2026 (ACH Checking ending in 0951, due 2027-01-09 on the schedule), while the 12/2/2026 attempt shows as Failed ($186.50 · ACH Checking ending in 0951), so there is no duplicate charge to refund on that end.
+> 
+> Please let me know if you have any questions or if there is anything else I can assist you with!
+> 
+> Best regards,
+> Jason 
+> 
+> 
+> Jason Mulkey, CX Customer Support Specialist
+> support@steadily.com • (888) 966-1611
+> Steadily CA License No. 6002990
+> 
+> --------------- Original Message ---------------
+> From: Joshua Davis [zapvp1@me.com]
+> Sent: 12/14/2
+
+**[zapvp1@me.com]** ### 2026-12-14 18:08 EST — [EXTERNAL] Discounts applied? 282 Bald Rock Rd - PIV301688
+- From: Joshua Davis <zapvp1@me.com>
+- To: Vallance, Rikki <rikki@proper.insure>
+- Cc: Newman, Reed <reed@proper.insure>, Proper Account Services <account.services@proper.insure>
+
+TY
+Joshua Davis
+
+> On Dec 14, 2026, at 4:32 PM, Vallance, Rikki <rikki@proper.insure> wrote:
+> 
+> Hi! Let me check with accounting and underwriting. If you don’t have an answer back by end of the week would you please let me know?
+> 
+> <image001.png>
+> Rikki Vallance
+> Account Executive, Proper Insurance®
+> P 888-631-6680  <tel:888-631-6680>
+> E rikki@proper.insure  <mailto:rikki@proper.insure>
+> W www.proper.insure <http://www.proper.insure/?utm_source=WiseStamp&utm_medium=email&utm_term=&utm_content=&utm_campaign=signature>
+> Coverholder: Lloyd's of London | Concert Specialty
+> 
+> My Digital Business Card: Click to Save and Share My Contact <https://poplme.co/rikkiatproperinsurance>
+> 
+> From: Joshua Davis <zapvp1@me.com>
+> Sent: Monday, December 14, 2026 12:41 PM
+> To: Vallance, Rikki <rikki@proper.insure>
+> Cc: Newman, Reed <reed@proper.insure>; Proper Account Services <account.services@proper.insure>
+> Subject: [EXTERNAL] Discounts applied? 282 Bald Rock Rd - PIV301688
+> 
+> 
+> Hi Rikki,
+> 
+> Following up on 282 Bald Rock Rd (PIV301688). I sent the Minut noise sensor screenshots on 12/8 and the Moen automatic water shut-off was being installed that week.
+> 
+> Can you confirm:
+>
+
+**[zapvp1@me.com]** ### 2026-12-14 14:43 EST — 148 Hardinberry St - which policies are active? (case 01822242)
+- From: Joshua Davis <zapvp1@me.com>
+- To: Steadily Hardinberry <support@steadily.com>
+
+> Hi Jason,
+> 
+> Following up on case 01822242 and your 12/11 reply. My account still shows more than one policy for 148 Hardinberry St (OB3-TN-22196824-01, OB3-TN-22196824-02 and SP3-TN-34499700-00). Please confirm in writing:
+> 
+> 1. Every policy number on my account for 148 Hardinberry, and the status and dates of each.
+> 2. OB3-TN-22196824 ends 1/9/2027 and will NOT renew, and what the -02 is.
+> 3. SP3-TN-34499700-00 (1/9/2027 to 1/9/2028) is the only Hardinberry policy going forward.
+> 4. Only one $186.50 payment went through on SP3-TN-34499700-00. My DuPont account ending 0951 was hit on 12/2 and again on 12/4. If both posted, please refund one.
+> 
+> Please refund any duplicate or overlapping premium, and send the payment history for each policy.
+> 
+> Thanks,
+> Joshua Davis
+> (804) 930-4221
+> 
+
+Joshua Davis
+
+**[zapvp1@me.com]** ### 2026-12-14 14:40 EST — Discounts applied? 282 Bald Rock Rd - PIV301688
+- From: Joshua Davis <zapvp1@me.com>
+- To: rikki@proper.insure
+- Cc: reed@proper.insure, account.services@proper.insure
+
+> Hi Rikki,
+> 
+> Following up on 282 Bald Rock Rd (PIV301688). I sent the Minut noise sensor screenshots on 12/8 and the Moen automatic water shut-off was being installed that week.
+> 
+> Can you confirm:
+> 1. Whether the Minut noise monitoring credit (10% liability) and the Moen shut-off credit (10% property) have been applied, and if not, what you still need from me
+> 2. The revised annual premium and any refund
+> 3. That the underwriter accepted the pool depth marker photos sent 12/7
+> 
+> Thanks,
+> Joshua Davis
+> (804) 930-4221
+> 
+
+Joshua Davis
+
+**[zapvp1@me.com]** ### 2026-12-14 14:40 EST — A request about your Steadily policy - SP3-VA-33470384-00, case 01844827
+- From: Joshua Davis <zapvp1@me.com>
+- To: support@steadily.com
+
+> Hi,
+> 
+> Yes, the request from jdavis@fcfpawn.com is mine. Please cancel policy SP3-VA-33470384-00 (14300 Woods Walk Ln) effective December 12, 2026, stop the monthly payments, and refund the unused premium, including the $150.30 charged on 12/11.
+> 
+> Please also add jdavis@fcfpawn.com to my account.
+> 
+> Please confirm the cancellation and refund amount.
+> 
+> Thanks,
+> Joshua Davis
+> (804) 930-4221
+> 
+
+Joshua Davis
 
 **[zapvp1@me.com]** ### 2026-12-13 17:21 EST — Scheduled visit reminder by Courtesy Screening - Dec 14, 2026
 - From: Joshua Davis <zapvp1@me.com>
@@ -291,190 +421,4 @@ Account Executive, Proper Insurance®
  Sent: Monday, December 7, 2026 1:59 PM
 
  To: Newman, Reed <reed
-
-**[zapvp1@me.com]** ### 2026-12-07 17:02 EST — [EXTERNAL] 1st Follow Up: Proper Insurance | 282 Bald Rock Rd - PIV20260922140051
-- From: Joshua Davis <zapvp1@me.com>
-- To: Rikki Vallance <rikki@proper.insure>
-- Cc: Reed Newman <reed@proper.insure>, Account Services Proper <account.services@proper.insure>
-
-I’ll send you Minut sensors later this week and the moen autovalve installed also.  Sent from my iPhone
-
- On Dec 7, 2026, at 4:50 PM, Vallance, Rikki <rikki@proper.insure> wrote:
-
- ﻿
-
- Great, thank you Joshua! 
-
- <image001.png>
-
- Rikki Vallance 
-
-Account Executive, Proper Insurance® 
-
- P   888-631-6680  
-
- E   rikki@proper.insure  
-
- W   www.proper.insure 
-
- Coverholder:  Lloyd's
- of London | Concert Specialty 
-
- My Digital Business Card: 
- Click to Save and Share My Contact 
-
- From: Joshua Davis <zapvp1@me.com>
-
- Sent: Monday, December 7, 2026 1:59 PM
-
- To: Newman, Reed <reed@proper.insure>
-
- Cc: Proper Account Services <account.services@proper.insure>; Vallance, Rikki <rikki@proper.insure>
-
- Subject: [EXTERNAL] RE: 1st Follow Up: Proper Insurance | 282 Bald Rock Rd - PIV20260922140051 
-
- Hi Reed, 
-
- Sorry the photos didn't come through last time. Attached are the four pool depth marker photos for 282 Bald Rock Rd (PIV301688). Please let me know if the underwriter
- needs anything else. 
-
- Thank you, 
-
- Joshua Davis 
-
- (804) 930-4221 
-
- <image002.jpg>
- <image003.jpg>
- <image004.jpg>
- <image005.jpg>
-
-**[zapvp1@me.com]** ### 2026-12-07 15:58 EST — 1st Follow Up: Proper Insurance | 282 Bald Rock Rd - PIV20260922140051
-- From: Joshua Davis <zapvp1@me.com>
-- To: reed@proper.insure
-- Cc: account.services@proper.insure, rikki@proper.insure
-
-> Hi Reed,
-> 
-> Sorry the photos didn't come through last time. Attached are the four pool depth marker photos for 282 Bald Rock Rd (PIV301688). Please let me know if the underwriter needs anything else.
-> 
-> Thank you,
-> Joshua Davis
-> (804) 930-4221
-> 
-￼￼￼￼
-
-**[zapvp1@me.com]** ### 2026-12-07 15:00 EST — 282 Bald Rock Road Verona VA 24482
-- From: Joshua Davis <zapvp1@me.com>
-- To: Aaron Sherwood <atek.soils@gmail.com>
-
-There’s a well on the back right corner  Sent from my iPhone
-
- On Dec 7, 2026, at 2:38 PM, Aaron Sherwood <atek.soils@gmail.com> wrote:
-
- ﻿ Dear Joshua,
-
-I inspected the property today and determined that expanding the drain field is not feasible. The pool and pool deck were constructed directly within the site's original reserve area, leaving minimal usable space. Consequently, the remaining area is insufficient to accommodate the eight lines for which it was originally permitted. is there a well on that lot for the water supply?
-
-Best regards,
-
-Aaron M. Sherwood
-ATEK Environmental & Soil Testing, LLC
-540.414.4660
- https://www.ateksoils.us/ 
-
- Aaron M. Sherwood 
-
- ATEK Environmental & Soil Testing, llc 
-
- 540.414.4660 
- https://www.ateksoils.us/ 
-
- On Tue, Dec 1, 2026, 12:43 PM Joshua Davis < zapvp1@me.com > wrote:
-
-Hi Aaron,
-
-Checking back as you asked. You offered to look at the property. Can you get out there in the next week or two, and what's your fee? We're weighing your idea of more lines in the reserve with an alternative reserve, against a treatment unit on the existing field. The full septic file is in my email from 11/18.
-
-Thanks,
-Joshua Davis
-(804) 930-4221
-
-**[zapvp1@me.com]** ### 2026-12-07 07:55 EST — Luxe Onboarding-Joshua Davis-July/2026    [ ref:!00D1U0D5Kw.!500Ph01MG2jv:ref ]
-- From: Joshua Davis <zapvp1@me.com>
-- To: Luxe Host Operations Team <luxehosts@airbnb.com>
-
-Hi, 
-
-Following up here. Say photo shoot not edible when I click on the link
-
-Joshua Davis
-
-> On Nov 27, 2026, at 12:58 AM, Luxe Host Operations Team <luxehosts@airbnb.com> wrote:
-> 
-> Hi Joshua,
-> 
-> As per your request, we sent you a new walkthrough invite, you can accept it through this link:
-> 
-> https://elevate.translated.com/dashboard/79511641686/NNIT3sBxcMAdHb1
-> 
-> Under Walkthroughs > Listing tile, click on Accept 
-> Listings will now appear under the "In Progress" section
-> Click 'Open' next to each listing to view your walkthrough scheduling progress
-> Click on the Share desired dates tile and select 8 potential walkthrough dates & times
-> After selecting dates you'll be matched with a home consultant, an independent quality evaluation professional, who will reach out via email to confirm or adjust dates, if necessary
-> Should you receive a booking during the walkthrough dates, please inform the home consultant to reschedule
-> As a reminder, your listing will continue to be published as regular Airbnb listings until the property successfully passes the walkthrough, which is required to join the Luxe category. ?
-> 
-> Please review your listing content using the attached P
-
-**[zapvp1@me.com]** ### 2026-12-07 07:54 EST — Scheduled visit reminder by Coastal Gas Services - Dec 07, 2026
-- From: Joshua Davis <zapvp1@me.com>
-- To: Coastal Gas Services <support@coastalgas.co>
-
-Hi,
-
-Im trying to get the plumber out today, stay tuned!
-
-Best
-Joshua Davis
-
-> On Dec 6, 2026, at 4:02 PM, Coastal Gas Services <notification@msg.getjobber.com> wrote:
-> 
-> 
-> 
-> Coastal Gas Services
-> 
-> 
-> 
-> 
-> 
-> Appointment Reminder
-> 
-> Scheduled visit reminder by Coastal Gas Services - Dec 07, 2026
-> 
-> Hi Joshua Davis,
-> 
-> Just a friendly reminder that we have an upcoming appointment.
-> 
-> Date: Dec 07, 2026
-> Where: 844 Cypress Crossing Trail / St. Augustine, Florida 32095
-> 
-> If you have any questions or concerns, please don't hesitate to get in touch with us at support@coastalgas.co <mailto:support@coastalgas.co>.
-> 
-> CLICK LINK BELOW TO VIEW YOUR APPOINTMENT:
-> 
-> View Appointment <https://clienthub.getjobber.com/client_hubs/0978b355-86ec-459f-bc59-18b5de221f5f/appointments/2420795225.html?auth_token=eyJhbGciOiJIUzI1NiJ9.eyJidW5rZXJfdXNlcl9pZCI6MTU3OTg4MTI4LCJkZWxlZ2F0ZSI6ZmFsc2UsImV4cCI6MTc5Nzc5ODkzMH0.W67_4xlRSsWqZDD6IHDcG6kYKPGUIQerqSsmU6xy2Ok&comm_channel=email&comm_type=visit_reminder&key=3932a&utm_medium=email&utm_source=sendgrid>
-> 
-> Sincerely,
-> Coastal Gas Services
-> 
-> 
-> 
-> 
-> 
-> Coastal Gas Services
-> 9049903430
-> support@coastalgas.co
-> 4423 Horseshoe B
 

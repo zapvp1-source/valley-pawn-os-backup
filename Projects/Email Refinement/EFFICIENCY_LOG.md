@@ -522,3 +522,6 @@ Welcomed: 161 new contacts | Skipped (failed): 0 | flag check: 5/5 ok
 
 ## 2026-12-09 (brevo-welcome-new-contacts, native)
 Welcomed: 57 new contacts | Skipped (failed): 0 | flag check: 5/5 ok
+
+## 2026-12-14 (brevo-welcome-new-contacts, native)
+Welcomed: 8 new contacts | Skipped (failed): 0 | flag check: 5/5 ok

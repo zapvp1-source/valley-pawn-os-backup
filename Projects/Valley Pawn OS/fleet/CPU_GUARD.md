@@ -1,41 +1,41 @@
-# CPU Guard — 2026-12-14 00:13 EST
+# CPU Guard — 2026-12-15 00:10 EST
 
 Native agent com.valleypawn.cpu-guard (bin/cpu_guard.sh), every 5 min. See header of the script.
 
 ## Load
-0:13  up 1 day, 10:29, 1 user, load averages: 4.75 5.00 5.39
+0:10  up 2 days, 10:26, 1 user, load averages: 3.03 3.34 3.49
 
 ## Process states (R=running, U=waiting on disk)
 ```
-   3 R 1020 S    3 U 
-2 awk
+   5 R 1127 S 
 1 ps
-1 /usr/libexec/diskimagesiod
+1 awk
 1 /bin/bash
-1 /System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService
-1 /System/Library/CoreServices/TimeMachine/backupd
+1 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+1 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python
+1 /Applications/Parallels
 ```
 
 ## Top CPU right now
 ```
  %CPU NI   PID COMM
- 30.9  0   552 /System/Library/CoreServices/TimeMachine/backupd
- 27.1  0  1331 /Applications/Parallels Desktop.app/Contents/MacOS//Parallels VM.app/Contents/MacOS/prl_vm_app
- 19.3  0  3287 /System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService
- 16.6  0   448 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
- 11.2  0   803 /System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/Contents/MacOS/WallpaperAerialsExtension
-  7.0  0  3583 /System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService
-  5.3  0   860 /System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService
-  4.8  0   716 /System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/Versions/A/modelcatalogd
-  4.5  0   651 /usr/libexec/sysmond
-  3.4  0 70598 /bin/bash
-  2.8  0   855 /usr/libexec/modelmanagerd
+ 87.2  0 66230 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python
+ 72.5  0  1331 /Applications/Parallels Desktop.app/Contents/MacOS//Parallels VM.app/Contents/MacOS/prl_vm_app
+ 13.3  0   448 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+  6.2  0   803 /System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/Contents/MacOS/WallpaperAerialsExtension
+  4.2  0   651 /usr/libexec/sysmond
+  3.1  0   860 /System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService
+  2.2  0 66233 /bin/bash
+  1.6  0 66232 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+  1.6  0 66231 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared
+  1.2  0   449 /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
+  1.1  0     1 /sbin/launchd
 ```
 
 ## Memory
 ```
 total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
-System-wide memory free percentage: 89%
+System-wide memory free percentage: 90%
 ```
 
 ## Camera agents (nice should be 10)
@@ -68,8 +68,8 @@ drwxr-xr-x@ 9 joshuadavis  staff  288 Nov  7 13:25 tracks
 
 /Users/joshuadavis/.vp-studio/offsync/unified-search:
 total 16013368
-drwxr-xr-x@ 5 joshuadavis  staff         160 Dec 13 05:17 .
+drwxr-xr-x@ 5 joshuadavis  staff         160 Dec 14 05:20 .
 drwxr-xr-x@ 4 joshuadavis  staff         128 Nov  7 13:23 ..
--rw-r--r--@ 1 joshuadavis  staff  8185647104 Dec 13 23:52 index.db
--rw-r--r--  1 joshuadavis  staff       32768 Dec 13 23:52 index.db-shm
+-rw-r--r--@ 1 joshuadavis  staff  8185647104 Dec 14 23:55 index.db
+-rw-r--r--  1 joshuadavis  staff       32768 Dec 14 23:55 index.db-shm
 ```

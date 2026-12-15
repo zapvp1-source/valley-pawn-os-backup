@@ -1,5 +1,15 @@
 # Listings Fix Loop — FIX_LOG (newest first)
 
+## 2026-12-14 — daily run (scheduled, unattended, new-Mac copy, Joshua's Chrome) — 5 actions
+- **Setup:** Projects folder was not attached to the new-Mac task; requested and granted at the start. Claude in Chrome connected and usable.
+- **Ingest:** no new presence scorecard (latest 12/6). FFL_DRIFT 12/13 shows 8 drift (GunNook WAY/HAR/LEX $20 fee + 9 AM, GunMade HAR "Dixie", FFLeasy HAR "Dixie") — all already tracked (LQ-011, LQ-010); the GunMade "Dixie" hit conflicts with LQ-039 proved fixed 12/3 and is left to the next drift run to confirm.
+- **FIXED (proved live):** LQ-053 Loc8NearMe Harrisonburg now shows Saturday 10-5 (and Ste 22, Valley Pawn).
+- **ESCALATED → Joshua:** LQ-010 FFLeasy Harrisonburg still "DIXIE PAWN INC"; two contact-form requests (11/19, 12/1) unanswered, no rung 4. Added to the owner-accounts decision (HUMAN_QUEUE [LISTINGS] item 4) with GunNook/GunMade.
+- **Since 12/11 (other sessions):** LQ-050 Bing Harrisonburg hours fixed (re-verified today: Mon-Fri 10-6, Sat 10-5). Apple: Lexington card claimed 12/14 (In Review); the two duplicates are NOT to be removed — merge requested via Apple Support case 103036331764.
+- **Still wrong:** LQ-058 Bing Harrisonburg service areas (Verona/Staunton/etc.) — needs Bing Places sign-in.
+- **Sign-in probe:** Apple Business ❌ (signed out in this Chrome), Bing Places ❌, BrightLocal web not permitted, Yelp Staunton needs Preston's login. [LISTINGS] HUMAN_QUEUE row updated in place.
+- Proof: evidence/2026-12-14_live_checks.txt. No Wednesday review, Thursday AI check or Saturday post (Monday).
+
 ## 2026-12-11 — daily run (scheduled, unattended, Joshua's Chrome) — 7 actions
 - **Browser:** Claude in Chrome connected and usable. Projects folder had to be re-attached at the start (granted).
 - **Ingest:** no new presence scorecard (latest 12/6) or FFL_DRIFT (12/6); nothing new.

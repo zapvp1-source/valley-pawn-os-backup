@@ -26,9 +26,16 @@ LOG = HERE / "sent_log.json"
 ET = ZoneInfo("America/New_York")
 
 FB = [  # rotate by month; no phone numbers, no weekday/hours claims
-    "Pay your loan without making the trip. With the free MobilePawn app you can pay or extend your {who} loan, make layaway payments and check your due dates right from your phone.\n\nDownload it here: {link}\nOpen the app and choose Valley Pawn to connect your account.",
-    "Busy week? Skip the drive. The free MobilePawn app lets you pay or extend your loan and make layaway payments from anywhere, anytime.\n\nGet it here: {link}\nPick Valley Pawn in the app to link your account.",
-    "Never miss a due date again. MobilePawn shows your {who} loans and layaways, sends reminders and lets you pay from your phone. It's free.\n\nDownload: {link}",
+    # 2026-12-14 (Joshua: "it said download app and was not clickable"): nothing inside the picture can be tapped,
+    # and Facebook hides everything after ~2 lines behind "See more". The tappable link is now the FIRST line.
+    "\U0001F4F2 Get the free MobilePawn app: {link}\n\nPay or extend your {who} loan, make layaway payments and check your due dates right from your phone. Open the app and choose Valley Pawn to connect your account.",
+    "\U0001F4F2 Skip the drive. Get the free MobilePawn app: {link}\n\nPay or extend your loan and make layaway payments from anywhere, anytime. Pick Valley Pawn in the app to link your account.",
+    "\U0001F4F2 Never miss a due date. Get the free MobilePawn app: {link}\n\nSee your {who} loans and layaways, get reminders and pay from your phone.",
+]
+IG = [  # Instagram never makes links in a caption tappable — point to the app store instead
+    "Pay your loan from your phone. Search \u201cMobilePawn\u201d in the App Store or Google Play, choose Valley Pawn, and pay or extend loans and make layaway payments anytime.",
+    "Skip the drive: pay or extend your Valley Pawn loan from your phone. Search \u201cMobilePawn\u201d in your app store and choose Valley Pawn.",
+    "Never miss a due date. The free MobilePawn app shows your Valley Pawn loans and layaways. Search \u201cMobilePawn\u201d in your app store.",
 ]
 GBP = [  # Google: no hashtags, no phone numbers
     "Pay or extend your loan and make layaway payments from your phone with the free MobilePawn app. Download it at {link} and choose Valley Pawn {store}.",
@@ -79,9 +86,11 @@ def main():
     p = PublerClient()
     ids = {"brand": "DRY", **{s.lower(): "DRY" for s in STORES}} if a.dry_run else media_ids(p)
     iso = when.isoformat()
-    items = [{"id": f"mp-{month}-brand", "routing_tier": "brand", "store_keys": ["Brand", "BrandIG"],
+    items = [{"id": f"mp-{month}-brand", "routing_tier": "brand", "store_keys": ["Brand"],
               "caption": FB[v].format(who="Valley Pawn", link=link("fb_brand", month)),
-              "media_ids": [ids["brand"]], "scheduled_at": iso, "status": "approved"}]
+              "media_ids": [ids["brand"]], "scheduled_at": iso, "status": "approved"},
+             {"id": f"mp-{month}-brand-ig", "routing_tier": "brand", "store_keys": ["BrandIG"],
+              "caption": IG[v], "media_ids": [ids["brand"]], "scheduled_at": iso, "status": "approved"}]
     for s in STORES:
         items.append({"id": f"mp-{month}-{s.lower()}-fb", "routing_tier": "store-local", "store_keys": [s],
                       "caption": FB[v].format(who=f"Valley Pawn {s}", link=link(f"fb_{s.lower()}", month)),

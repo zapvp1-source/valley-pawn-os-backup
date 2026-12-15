@@ -389,10 +389,12 @@ def main():
         for b in (r or {}).get("buckets", []):
             if b.get("verified") and b.get("status") in ("closed", "already-closed"):
                 done.add((b["store"], b["bucketName"]))
-            elif "MISMATCH" in (b.get("error") or "") and "WEIGHT" in b.get("error", ""):
+            elif "MISMATCH" in (b.get("error") or "") and "WEIGHT" in b.get("error", "") \
+                    and f"{b['store']}|{b['bucketName']}" not in st.setdefault("warned", []):
+                st["warned"].append(f"{b['store']}|{b['bucketName']}")
                 send_mail(f"Gold closeout {T}: {b['store']} {b['bucketName']} changed [{st['token']}-W]",
                           f"{b['store']} {b['bucketName']} weighs differently in Bravo than when you approved it, so it was not posted. "
-                          "Everything else is posting normally. Reply POST to the next closeout email once it is rebuilt.")
+                          "Everything else posted. It will post automatically, at the amount you approved, as soon as the bucket is back to its approved weight.")
                 human(f"gold-weight-{T}-{b['store']}", f"{b['store']} {b['bucketName']} weight changed after approval; not posted.")
         st["done"] = sorted(done); save(sp, st)
         if len(done) == len(man["buckets"]):

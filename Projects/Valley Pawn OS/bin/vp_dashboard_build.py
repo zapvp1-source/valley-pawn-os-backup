@@ -736,7 +736,7 @@ def daily():
             ck = "%s|%s" % (kind, day)
             ent = cache.get(ck)
             mt = os.path.getmtime(xp) if os.path.exists(xp) else 0
-            if (not ent or ent.get("mt") != mt or (kind != "discount" and "items" not in ent)) and mt:
+            if (not ent or ent.get("mt") != mt or (kind != "discount" and "items" not in ent) or (kind == "discount" and ent.get("v") != 2)) and mt:
                 ent = {"mt": mt, "flags": [], "money": {}, "items": []}
                 try:
                     if kind == "sold":
@@ -756,11 +756,18 @@ def daily():
                                                  "sale": _f(r.get("Sale Price")), "margin": _f(r.get("Margin")),
                                                  "days": r.get("Days On Shelf"), "crit": bool(r.get("Critical?"))})
                     elif kind == "discount":
+                        # Preston 12/14: show the allowed discount for the item's age next to each flag
+                        age = {}
+                        for r in _xlsx_rows(xp, "Items"):
+                            age[(r.get("Store"), str(r.get("Item #") or ""))] = (r.get("Days Old"), _f(r.get("OK Discount %")))
                         for r in _xlsx_rows(xp, "Flags"):
+                            dd, ok = age.get((r["Store"], str(r.get("Item #") or "")), (None, None))
                             ent["flags"].append({"store": r["Store"], "no": r.get("Item #"), "cat": r.get("Category"),
                                                  "desc": r.get("Description"), "ticket": _f(r.get("Ticket")),
                                                  "sale": _f(r.get("Sale")), "pct": _f(r.get("Discount %")),
-                                                 "off": _f(r.get("Discount $")), "loss": bool(r.get("Into a Loss?"))})
+                                                 "off": _f(r.get("Discount $")), "loss": bool(r.get("Into a Loss?")),
+                                                 "days": dd, "ok": ok})
+                        ent["v"] = 2
                     else:
                         for r in _xlsx_rows(xp, "Items"):
                             ent["items"].append({"store": r["Store"], "no": r.get("Ticket"), "cat": r.get("Category"),
@@ -916,6 +923,45 @@ def store_extras():
                 md[s] = cache[s]
                 stamps[s] = cache[s]["as_of"]
         jdump(cache_p, cache)
+        # Preston 12/14: check markdowns off from Bravo. Ticket price on the list day vs the price in tonight's
+        # in-stock pull: lower = marked down in Bravo; missing from in-stock = sold or out of stock.
+        def _instock(st, on_or_before=None):
+            fs = [q for q in glob.glob(os.path.join(mdir, "????-??-??_%s_instock-all.tsv" % st))
+                  if on_or_before is None or os.path.basename(q)[:10] <= on_or_before]
+            if not fs:
+                return None, None
+            q = max(fs, key=lambda x: (os.path.basename(x)[:10], os.path.getmtime(x)))
+            for k in range(6):
+                try:
+                    with open(q, newline="", encoding="utf-8-sig", errors="replace") as f:
+                        return os.path.basename(q)[:10], {(r.get("Number") or "").strip(): _m(r.get("Price"))
+                                                          for r in csv.DictReader(f, delimiter="\t")
+                                                          if (r.get("Status") or "").strip().upper() == "INVENTORY"}
+                except OSError:
+                    if k == 0 and os.path.exists("/usr/bin/brctl"):
+                        subprocess.run(["/usr/bin/brctl", "download", q], capture_output=True, timeout=30)
+                    time.sleep(4)
+            return None, None
+        for s, v in list(md.items()):
+            try:
+                b_day, base = _instock(s, v.get("as_of"))
+                n_day, now = _instock(s)
+                if not base or not now or n_day <= (b_day or ""):
+                    if base:
+                        md[s] = dict(v, items=[dict(r, price=r.get("price") or r2(base.get(r["no"]) or 0)) for r in v.get("items") or []])
+                    continue
+                its, auto = [], {}
+                for r in v.get("items") or []:
+                    p0 = base.get(r["no"]) or r.get("price") or 0
+                    r = dict(r, price=r2(p0))
+                    if r["no"] not in now:
+                        auto[r["no"]] = {"how": "gone", "on": n_day}
+                    elif p0 and now[r["no"]] < p0 - 0.009:
+                        auto[r["no"]] = {"how": "lower", "from": r2(p0), "to": r2(now[r["no"]]), "on": n_day}
+                    its.append(r)
+                md[s] = dict(v, items=its, bravo=auto, bravo_as_of=n_day)
+            except Exception as e:
+                note("markdown auto %s" % s, e)
         if md:
             out["todo"]["markdown"] = {"as_of": max(stamps.values()), "stores": md}
     except Exception as e:

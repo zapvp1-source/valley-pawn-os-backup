@@ -105,6 +105,30 @@ EnsureStore(targetStore, password) {
         return true
     }
     LogMessage("  EnsureStore: switching from " . current . " to " . targetStore)
+    if SwitchStore(targetStore, password)
+        return true
+    ; 2026-12-14 (fleet): a slow Session List / Login form after Resume Session made the switch give up while
+    ; Bravo then landed on the target anyway (LEX funds 12/12-12/13, CUL gold closeout 12/14) and the store
+    ; was marked failed. Session-type failures only (never login/lockout): recover, re-check, retry once.
+    if (ENSURESTORE_LAST_CAUSE != "session")
+        return false
+    LogMessage("  EnsureStore: switch to " . targetStore . " failed on the session screen - recovering and retrying once")
+    Sleep(3000)
+    DismissPopups()
+    if IsOnLoginScreen() {
+        if !RecoverFromAutoLock(password) {
+            ENSURESTORE_LAST_CAUSE := "login"
+            return false
+        }
+    }
+    current := GetCurrentStoreCode()
+    if (current = targetStore) {
+        LogMessage("  EnsureStore: recovery landed on " . targetStore . " - continuing")
+        ENSURESTORE_LAST_CAUSE := ""
+        return true
+    }
+    LogMessage("  EnsureStore: retry switch from " . current . " to " . targetStore)
+    ENSURESTORE_LAST_CAUSE := ""
     return SwitchStore(targetStore, password)
 }
 
@@ -351,7 +375,7 @@ SwitchStore(targetStore, password) {
         Sleep(1500)
         DismissPopups()
         ; Wait for Login form to actually render
-        if !FindByName("Submit", 8000) {
+        if !FindByName("Submit", 20000) {   ; was 8000; slower Login render on the new Mac's VM (2026-12-14)
             LogMessage("  SwitchStore: Submit never appeared after Session List handling")
             ENSURESTORE_LAST_CAUSE := "session"
             try ScreenshotToFile(targetStore . "_switchstore-session")

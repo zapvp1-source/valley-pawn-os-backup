@@ -2,6 +2,22 @@
 
 Weekly loop (Tuesdays). Newest week first. Keep 12 weeks in full; roll older weeks into one line each.
 
+## 2026-12-14 (Mon) — READ (Joshua signed in)
+
+Data week Dec 6–12, 2026 (Apple shows YoY, not wk/wk).
+
+| Store | Taps | Views | Calls | Directions | Website | Photos | Category-search share | Notes |
+|---|---|---|---|---|---|---|---|---|
+| Culpeper | 30 | 44 | 3 | 13 | 3 | 9 | 50% | taps +76% YoY, views +42% |
+| Waynesboro | 30 | 42 | 9 | 6 | 3 | 5 | 40% | taps +25% YoY, views +27% |
+| Harrisonburg | 6 | 9 | <3 | <3 | <3 | — | below threshold | |
+| Lexington | — | — | — | — | — | — | — | public card was unclaimed; claimed 12/14 (In Review) |
+| Roanoke | 9 | 19 | <3 | 6 | <3 | 8 | below threshold | views >+100% YoY; taps may be split with the duplicate pin |
+
+- Lexington's only public Apple card (I1821625C30C03685) was unclaimed; claimed into our org 12/14, In Review. Our older Lexington location 1563073107606900601 was never attached to it. Once verified, copy content across.
+- Duplicates NOT removed: Apple's Remove Location only offers "permanently closed" (would mark a pin at our real address closed, irreversible) or "someone else manages". Held in our org; Apple Support case 103036331764 asks for a merge.
+- Monthly Location Insights recap email turned on for all 7 locations (was Harrisonburg only). These emails are now the no-sign-in numbers source.
+
 ## 2026-12-08 (Tue) — weekly run — Part A only
 
 Apple Business signed out — Part A only. (Data week Nov 29–Dec 5 was already read on 12/07; next full week to read is Dec 6–12.) Two Chrome browsers were connected with none selected for this unattended run, so public checks ran in the built-in browser; business.apple.com there was signed out.

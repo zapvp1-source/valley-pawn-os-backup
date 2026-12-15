@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""alarm-health-check.py — monthly Alarm.com health check for every Valley Pawn location (built 2026-11-30).
+"""alarm-health-check.py — WEEKLY store alarm health check for every Valley Pawn location (built 2026-11-30).
+
+2026-12-14: WEEKLY + EMAIL (Joshua: "monthly is too long"). Runs Monday 9:00 AM ET (Tuesday when Monday is a US
+federal holiday), retries 9:30 / 10:30 / 4:00 PM, done-marker per ISO week (done-YYYY-Www). Every week it emails
+Joshua (jdavis@fcfpawn.com) FROM GOLDILOCKS via the shared bin/goldilocks_mail.py: one line per store, Lexington
+shown as "not yet on the ADT login" until it appears. The email replaced the Slack/iMessage problem line; that line
+is now only the fallback when the email cannot be sent. No walk test / no hold: a week of normal store traffic covers
+doors and motion. A safe shock sensor with no activity in 7 days is a NOTE in the email (not an issue, no alert).
+The SCHEDULE / WALK TEST / NOTIFY text below is the old monthly design, kept as history.
 
 2026-12-13: REPOINTED TO ADT CONTROL (control.adt.com, multi-system login Jdavis@fcfpawn.com, Keychain vp-adtcontrol).
 The Security Team / enterprise-group text below is history; see the runbook README for the ADT details.
@@ -83,7 +91,9 @@ REQUIRED_EMAILS = ("jdavis@fcfpawn.com", "preston@fcfpawn.com")
 REQUIRED_NOTIFICATIONS = ("Alarm", "Store open/close problems", "System trouble")
 ACTIVITY_DAYS = 7
 LAST_ATTEMPT_AFTER = (15, 55)          # the 4:00 PM ET attempt is the day's last (walk-test window; 2026-11-30)
-FAIL_DM = "Couldn't run this month's alarm check, I'm on it."
+FAIL_DM = "Couldn't run this week's alarm check, I'm on it."
+EMAIL_TO = "jdavis@fcfpawn.com"          # weekly report, sent From Goldilocks (2026-12-14)
+SOFT_TYPES = ("shock",)                  # quiet safe shock sensor = note in the email, not an issue (2026-12-14)
 
 BASE = "https://control.adt.com"
 LOGIN_PAGE = "https://www.adt.com/control-login"
@@ -174,6 +184,12 @@ def first_business_day(y, m):
     while d.weekday() >= 5 or d in hol:
         d += dt.timedelta(days=1)
     return d
+
+
+def weekly_run_day(d):
+    """Monday of d's ISO week, or Tuesday when that Monday is a US federal holiday (observed). 2026-12-14."""
+    mon = d - dt.timedelta(days=d.weekday())
+    return mon + dt.timedelta(days=1) if mon in federal_holidays(mon.year) else mon
 
 
 # ------------------------------------------------------------------------------------- credentials
@@ -582,8 +598,12 @@ def run_checks(adc):
                 problems.append("%s %s" % (store, t))
         stale = [r["name"] for r in rep["sensors"] if r["checked"] and not r["last_activity"]]
         rep["no_activity_7d"] = stale
+        soft = [r["name"] for r in rep["sensors"] if r["checked"] and not r["last_activity"] and r["type"] in SOFT_TYPES]
+        rep["notes"] = ["%s no activity in %d days (safe shock sensors are often quiet; check if it stays quiet)"
+                        % (nm, ACTIVITY_DAYS) for nm in soft]
         for nm in stale:
-            problems.append("%s %s no activity in %d days" % (store, nm, ACTIVITY_DAYS))
+            if nm not in soft:
+                problems.append("%s %s no activity in %d days" % (store, nm, ACTIVITY_DAYS))
         stores.append(rep)
     # Group notification check (Security Team era) dropped 2026-12-13: ADT Control has no enterprise
     # notifications page for this login; alarm signals go to ADT's central station.
@@ -633,10 +653,53 @@ def human_queue_row(month, needs_password=False):
                         "vp-adtcontrol). Claude then reruns the check.")
             else:
                 what = "could not run. Claude is on it; nothing to do unless asked."
-            f.write("\n- %s — This month's ADT store alarm check (sensors, system status) %s %s\n"
+            f.write("\n- %s — This week's ADT store alarm check (sensors, system status) %s %s\n"
                     % (now_et().strftime("%Y-%m-%d"), what, tag))
     except Exception as e:
         log("HUMAN_QUEUE write failed: %s" % e)
+
+
+def build_email(res, week, t):
+    """Plain-language weekly email: one line per store (2026-12-14)."""
+    n = len(res["problems"])
+    subject = "Weekly alarm check - all stores OK" if not n else "Weekly alarm check - %d issue%s" % (n, "" if n == 1 else "s")
+    lines = ["Weekly store alarm check for the week of %s (ADT Control, last 7 days)." % t.strftime("%B %-d, %Y"), ""]
+    seen = {}
+    for s in res["stores"]:
+        store = short_store(s["name"])
+        seen[store.lower()] = True
+        mine = [p[len(store) + 1:] for p in res["problems"] if p.startswith(store + " ") or p.startswith(store + ":")]
+        notes = s.get("notes") or []
+        checked = sum(1 for r in s["sensors"] if r["checked"])
+        if mine:
+            line = "%s: ISSUE - %s" % (store, "; ".join(x.lstrip(": ") for x in mine))
+        else:
+            line = "%s: OK - system OK, all %d door/motion/safe sensors active this week" % (store, checked)
+        if notes:
+            line += ". Note: " + "; ".join(notes)
+        lines.append(line)
+    for st in EXPECTED_STORES:
+        if st.lower() not in seen and not any(st.lower() in k for k in seen):
+            lines.append("%s: not yet on the ADT login (nothing to check until ADT adds it)" % st)
+    lines += ["", "What is checked: every door, motion and safe sensor had activity in the last 7 days; the panel says "
+              "System OK; no low battery, tamper, malfunction, lost communication or bypass.",
+              "", "- Goldilocks (Valley Pawn automations)"]
+    return subject, "\n".join(lines)
+
+
+def email_joshua(subject, body):
+    if NO_NOTIFY:
+        log("[no-notify] would email: " + subject)
+        return {"ok": False, "skipped": "no-notify"}
+    try:
+        sys.path.insert(0, BIN)
+        import goldilocks_mail
+        r = goldilocks_mail.send(EMAIL_TO, subject, body, task=AGENT)
+        log("email sent (%s, from %s): %s" % (r["from_mode"], r["from"], subject))
+        return r
+    except Exception as e:
+        log("email failed: %s: %s" % (type(e).__name__, e))
+        return {"ok": False, "error": str(e)[:200]}
 
 
 def summary_line(problems):
@@ -670,11 +733,12 @@ def attempt(method):
 
 def main():
     t = now_et()
-    month = t.strftime("%Y-%m")
+    iso = t.isocalendar()
+    month = "%d-W%02d" % (iso[0], iso[1])         # ISO week key (weekly since 2026-12-14; name kept for the row tag)
     done = os.path.join(STATE, "done-" + month)
     if not FORCE:
-        fbd = first_business_day(t.year, t.month)
-        if t.date() != fbd:
+        rd = weekly_run_day(t.date())
+        if t.date() < rd or t.weekday() > 1:     # Mon (or Tue after a Monday holiday); Tue also catches up a failed Mon
             return 0
         if os.path.exists(done):
             log("already done for %s - exit" % month)
@@ -709,24 +773,24 @@ def main():
                 log(traceback.format_exc().strip().splitlines()[-1])
         if res:
             break
-    status = {"run_at": t.isoformat(), "month": month, "forced": FORCE, "notify": not NO_NOTIFY,
+    status = {"run_at": t.isoformat(), "week": month, "forced": FORCE, "notify": not NO_NOTIFY,
               "errors": errors}
     if not res:
         status["result"] = "TECH_FAILURE"
         if last_attempt and not FORCE:
             human_queue_row(month, needs_password=any("Keychain" in e for e in errors))
             dm_joshua(FAIL_DM)
+            email_joshua("Weekly alarm check - could not run", "I couldn't run this week's store alarm check "
+                         "(ADT Control did not answer after several tries). It is logged and being looked at; "
+                         "nothing for you to do unless asked.\n\n- Goldilocks (Valley Pawn automations)")
             status["failure_reported"] = True
         write_json(LAST_RUN, status)
         log("TECH FAILURE: " + " | ".join(errors))
         return 1
     status.update(res)
     status["result"] = "PROBLEMS" if res["problems"] else "PASS"
-    # walk test (2026-11-30): on the first business day managers open each door, tap the safe and walk past each
-    # motion sensor. Problems found before the last attempt (4:00 PM) are held, so a walk test later that day clears
-    # them; only the 4:00 PM attempt reports and writes the done-marker.
-    hold = bool(res["problems"]) and not last_attempt and not FORCE
-    status["held_for_walk_test"] = hold
+    # weekly since 2026-12-14: no walk test, no hold - the first successful attempt reports.
+    hold = False
     for s in res["stores"]:
         log("%s: status=%s troubles=%s no_activity_7d=%s" % (s["name"], s["status"], s["troubles"] or "none",
                                                             s["no_activity_7d"] or "none"))
@@ -740,12 +804,18 @@ def main():
         log("problems found, held until the 4:00 PM attempt (walk test may clear them): %s" % "; ".join(res["problems"]))
         write_json(LAST_RUN, status)
         return 0
-    if res["problems"]:
-        line = summary_line(res["problems"])
+    subject, body = build_email(res, month, t)
+    status["email_subject"] = subject
+    em = email_joshua(subject, body)
+    status["email"] = {k: em.get(k) for k in ("ok", "from", "from_mode", "sent_at", "error", "skipped")}
+    if res["problems"] and not em.get("ok"):
+        line = summary_line(res["problems"])      # fallback only: the email did not go out
         status["dm"] = line
         status["dm_sent"] = dm_joshua(line)
-    else:
-        log("all checks passed - silent")
+    elif not res["problems"]:
+        log("all checks passed")
+    if SHOW:
+        print("SUBJECT: " + subject + "\n" + body)
     write_json(LAST_RUN, status)
     if not FORCE:
         with open(done, "w") as f:

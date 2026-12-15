@@ -134,6 +134,13 @@ def bravo_received(day):
     return got
 
 
+def closed_stores(day):
+    """Stores closed on this date (store-hours rule: all closed Sunday; Lexington also closed Wednesday)."""
+    if day.weekday() == 6:
+        return {c for c, *_ in STORES}
+    return {"LEX"} if day.weekday() == 2 else set()
+
+
 def usd(v):
     return "${:,.2f}".format(v)
 
@@ -165,6 +172,20 @@ def main():
         if rc != 0:
             print("bravo pull rc=%d — reconciling whatever landed" % rc)
     got = bravo_received(day)
+    # 2026-12-14 (Joshua: "you didn't get LEX and posted incomplete days which you shouldn't"):
+    # every OPEN store must have its Bravo file. Pull each missing store ALONE, up to twice, then decide.
+    closed = closed_stores(day)
+    if not no_pull and not render:
+        for attempt in (1, 2):
+            missing = [c for c, *_ in STORES if got.get(c) is None and c not in closed]
+            if not missing:
+                break
+            for c in missing:
+                print("safe-register-journal %s missing — solo pull (try %d)" % (c, attempt))
+                subprocess.run(["/bin/bash", os.path.join(BIN, "bravo_pull.sh"), "safe-register-journal", day.isoformat(),
+                                c, "daily-funds-verification-%s-%s-%d" % (day.strftime("%Y%m%d"), c, attempt)],
+                               capture_output=True, text=True, timeout=2400)
+            got = bravo_received(day)
     rows, n_ok, n_bad, n_chk, n_na = [], 0, 0, 0, 0
     total_exp = 0.0
     for code, name, ch, chname in STORES:
@@ -175,6 +196,8 @@ def main():
         notes = []
         if L.get("error"):
             status = "❓ Could not read Slack (%s)" % L["error"]; n_na += 1
+        elif b is None and code in closed and not L["sends"]:
+            status = "Closed today"; n_ok += 1
         elif b is None:
             status = "❓ Could not verify (no Bravo data)"; n_na += 1
         elif L["cancels"] or L["unparsed"]:
@@ -212,8 +235,12 @@ def main():
         return 0
     os.makedirs(REPORTS, exist_ok=True)
     open(os.path.join(REPORTS, "%s Funds Verification.md" % day.isoformat()), "w").write(md)
-    if n_na == 5:
-        ledger("Tonight's funds verification could not verify any store (no Bravo data); report saved, nothing posted.")
+    if n_na:
+        # never post a partial picture: mark the report INCOMPLETE (the next scheduled run re-does it)
+        open(os.path.join(REPORTS, "%s Funds Verification.md" % day.isoformat()), "w").write("INCOMPLETE — held, %d store(s) had no Bravo data\n\n" % n_na + md)
+        missing_names = ", ".join(name for code, name, *_r in rows if _r[3].startswith("❓"))
+        ledger("Funds verification for %s held (not posted): no Bravo data for %s after solo re-pulls; the next run retries." % (day, missing_names))
+        print("held: incomplete (%s)" % missing_names)
         return 1
     env = dict(os.environ, VP_TASK=AGENT)
     p = subprocess.run(["/usr/bin/python3", os.path.join(BIN, "vp_slack.py"), "post", POST_CH, post],

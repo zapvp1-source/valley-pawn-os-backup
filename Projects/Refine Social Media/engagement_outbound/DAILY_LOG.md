@@ -1,5 +1,25 @@
 # Outbound engagement — daily log (newest first)
 
+## 2026-12-14 (daily PREP run, 12:41–12:58 ET by the Mac clock, Monday) — 7 picks queued for the next POST-mode chat; this run published nothing
+- First run of the new-Mac copy of this task (made 12/14). No runs 12/12 or 12/13 (the old copy could no longer reach the Mac).
+- Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks (one timestamp click on RRL to open its permalink). Tab closed.
+- Folders were not connected at start. A read-only grant came through unattended; the write grant showed as waiting at first but was in place a few minutes later. An empty `.write_probe` file was left in this folder by the write check (deleting isn't allowed from the task); it is harmless.
+- Caps: no POST chat since 12/7 (ledger still 111 rows), no ledger rows dated 12/14, new share week (Mon 12/14), so the picks fit level 1.
+- QUEUE cleaned: all 9 picks from 12/10–12/11 lapsed unposted and were dropped.
+- New picks (each permalink opened and document.title / caption confirmed; times from the hover tooltip):
+  - Roanoke share → Roanoke Public Libraries, festive week: Santa, holiday movies, seasonal crafts (12/13 21:00; to 12/15 20:45). No Roanoke comment today: RVSPCA's newest is a Zipper training reel and Roanoke already commented on Zipper 11/29 (near-repeat); Downtown Roanoke's parade thank-you mentions a parade-goer who took a tumble (skipped).
+  - Culpeper comment → Culpeper County High School, Culpeper Christmas Parade album (12/14 05:18; to 12/16 05:00).
+  - Culpeper share → Culpeper County Library, Arts & Crafts Exchange Sat Jan 9, 11:00 AM - 3:00 PM, donations Dec 16 - Jan 6 at the Circulation Desk (12/14 11:56; to 12/16 11:45). The page post is an event share, so post_url is the event page.
+  - Waynesboro comment → Waynesboro Public Library, book cover designs (12/14 06:59; to 12/16 06:45).
+  - Lexington comment → Rockbridge Regional Libraries, book club for readers 9-12 (12/14 10:00; to 12/16 09:45).
+  - Lexington share → Rockbridge Regional Libraries reel, this week at the branches incl. Holiday Making Extravaganza and Pokemon Club at Lexington (12/13 13:00; to 12/15 12:45). Would be Lexington's first share.
+  - Brand comment → Shenandoah National Park, deciduous leaves / leaf rubbings (12/13 13:01; to 12/15 12:45).
+- Skipped: Skyline Drive closure (SNP, Waynesboro.Com) and Waynesboro cold-weather shelter post; Waynesboro.Com Christmas-lights reels (post times could not be confirmed); Harrisonburg — Downtown Renaissance and Parks & Rec had nothing inside 48 h, so no Harrisonburg pick.
+- Watchlist: 11 pages' last_checked / last_post_seen updated. No new pages resolved, no status changes. Follow sweep not run (follows are posted in POST mode).
+- Ramp: all pages hold level 1 (no page warnings).
+- Needs a person (carried over): Valley Pawn- Harrisonburg Va page city showing "Virginia Beach" in page search; reply/follow-back candidates (Mark Lyon on Culpeper; "Synster Gates Fan" mention on Valley Pawn; Lexington new followers).
+- Totals this run: comments 0, shares 0, replies 0, follows 0, new pages resolved 0.
+
 ## 2026-12-11 (daily PREP run, 12:41–12:56 ET by the Mac clock, Friday) — 5 new picks queued (9 open in QUEUE) for the next POST-mode chat; this run published nothing
 - Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt (second clean day in a row). facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks. Tab closed.
 - Folders were not connected at start; device_request_folder_access was granted unattended (per the 11/10 note).

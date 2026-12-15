@@ -1,4 +1,7 @@
-# Store alarm monthly health check (ADT Control since 2026-12-13) — runbook
+# Store alarm WEEKLY health check (ADT Control since 2026-12-13, weekly since 2026-12-14) — runbook
+
+RULE (Joshua 12/14/26): every email Claude or an automation generates comes FROM Goldilocks <goldilocks@fcfpawn.com>.
+Send through the shared helper `bin/goldilocks_mail.py`; never write a new Mail.app / SMTP sender.
 
 Native agent `com.valleypawn.alarm-health-check` (built 2026-11-30). Runs without Claude.
 
@@ -28,24 +31,34 @@ For every store system under the ADT login:
 3. No low battery, tamper, malfunction, communication loss or bypass on any device.
 (The Security Team group-notification check was dropped: ADT has no group notifications page for this login.)
 
-## Schedule
-launchd fires 9:00, 9:30, 10:30 AM and 4:00 PM on days 1-4 of every month. The script runs only on the first Mon-Fri of the
-month that is not a US federal holiday (observed), once: `done-YYYY-MM` in this folder makes the later attempts exit.
-If an attempt fails technically, the later ones finish the job.
-
-## Monthly walk test (added 2026-11-30)
-On the first business day the store managers open and close each door, tap the safe and walk past each motion
-sensor (Preston/Joshua tell them; the agent never messages staff). Attempts before 4:00 PM that find a sensor
-without 7-day activity HOLD the result (no message, no done-marker). The 4:00 PM attempt is the final one: it
-reports anything still failing and writes the done-marker. So a walk test done any time that day clears a quiet
-back door or safe sensor before Joshua hears about it.
+## Schedule (weekly since 2026-12-14)
+launchd fires Monday and Tuesday at 9:00, 9:30, 10:30 AM and 4:00 PM ET. The script runs on Monday, or on Tuesday when
+Monday is a US federal holiday (observed); a Tuesday attempt also catches up a Monday that failed technically. Once per
+ISO week: `done-YYYY-Www` in this folder makes later attempts exit. The first successful attempt reports (no hold).
+The old monthly walk test is gone: a week of normal store traffic covers the doors and motion sensors.
+A safe shock sensor ("Safe SHK" / "Safe Door Shock") with no activity in 7 days is a NOTE in the email, not an issue
+and not an alert (shock sensors only trip when the safe is bumped).
 
 ## Who hears what
-- All pass: nothing (silent).
-- Something fails: ONE plain-English line to Joshua (Slack DM from the VP OPS bot; iMessage to (804) 930-4221 if
-  Slack fails), e.g. "Alarm check: Culpeper Back Door no activity in 7 days; ...". Never a channel, never staff.
+- EVERY week: one email to Joshua (jdavis@fcfpawn.com) FROM GOLDILOCKS, sent by `bin/goldilocks_mail.py`.
+  Subject "Weekly alarm check - all stores OK" or "Weekly alarm check - N issue(s)". Body: one line per store (OK or
+  ISSUE + what), Lexington as "not yet on the ADT login" until ADT adds it. Never a channel, never staff.
+- The email REPLACED the one-line Slack DM. That line (Slack DM from the VP OPS bot; iMessage to (804) 930-4221 if
+  Slack fails) now only goes out when there are issues AND the email could not be sent.
 - The check itself cannot run (after retries + browser fallback, on the 4:00 PM attempt): one row in
-  `Life OS/HUMAN_QUEUE.md` and the DM "Couldn't run this month's alarm check, I'm on it."
+  `Life OS/HUMAN_QUEUE.md`, the DM "Couldn't run this week's alarm check, I'm on it." and a Goldilocks email
+  "Weekly alarm check - could not run".
+
+## Goldilocks sender (2026-12-14)
+- `bin/goldilocks_mail.py` sends through Apple Mail's existing jdavis@fcfpawn.com account (no password of its own).
+  Python: `goldilocks_mail.send(to, subject, body, attachments=None, cc=None, task="agent")`; shell: `--to --subject
+  --body-file [--attach]`; `--check` shows the From it would use. Ledger: `fleet/state/goldilocks_mail/sent.jsonl`.
+- From: `Goldilocks <goldilocks@fcfpawn.com>` as soon as Apple Mail lists goldilocks@fcfpawn.com as a sending address.
+  On 12/14 that address did not exist in Google Workspace yet, so it sends as `Goldilocks <jdavis@fcfpawn.com>`
+  (inbox shows "Goldilocks"). Switch-over needs no code change: (1) Workspace Admin > Users > Joshua Davis > add
+  alternate email (alias) `goldilocks`; (2) Gmail (jdavis@) Settings > Accounts > Send mail as > Add
+  goldilocks@fcfpawn.com, name Goldilocks; (3) Mail > Settings > Accounts > jdavis@fcfpawn.com > Email Address: add
+  goldilocks@fcfpawn.com. Then `--check` prints from_mode "goldilocks".
 
 ## How it gets in
 - A: ADT Control / Alarm.com web JSON API (`/web/api/...`, same calls as the website / pyalarmdotcomajax) with a saved
@@ -72,6 +85,6 @@ back door or safe sensor before Joshua hears about it.
 
 ## Adding a store
 Nothing to do in this agent: once ADT adds the store's system to the Jdavis@fcfpawn.com login it is checked next
-month (Lexington is expected; until then it shows in `missing_stores`).
+week (Lexington is expected; until then it shows in `missing_stores` and in the email as "not yet on the ADT login").
 If a new store has a sensor type that should be checked but is not named door/motion/safe/shock, extend
 `SENSOR_TYPES` / `SENSOR_NAME_RX` in the .py.

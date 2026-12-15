@@ -2,7 +2,7 @@
 
 <!-- LIVE-STATE:BEGIN - machine generated, do not hand-edit -->
 
-# LIVE STATE - auto-refreshed 2026-12-13
+# LIVE STATE - auto-refreshed 2026-12-14
 
 This block is regenerated daily from the machine itself. It is the ONLY
 section of this document guaranteed current. If a hand-written section
@@ -62,6 +62,7 @@ below disagrees with this block, THIS BLOCK WINS.
 | `com.valleypawn.browser-sessions.plist` | installed | YES |
 | `com.valleypawn.business-os-refresh.plist` | installed | YES |
 | `com.valleypawn.call-week-review.plist` | installed | YES |
+| `com.valleypawn.casual-video-daily.plist` | installed | YES |
 | `com.valleypawn.catchup.plist` | installed | YES |
 | `com.valleypawn.ceo-monthly-scorecard.plist` | installed | YES |
 | `com.valleypawn.ceo-week-pull.plist` | installed | YES |
@@ -266,45 +267,45 @@ below disagrees with this block, THIS BLOCK WINS.
 
 | Last touched | Project | Status file |
 |---|---|---|
+| 2026-12-14 | Zoom Call Pipeline | - |
+| 2026-12-14 | Valley Pawn OS | - |
+| 2026-12-14 | Unified Search | - |
+| 2026-12-14 | Quickbooks Set UP | - |
+| 2026-12-14 | Loan Reminder Texts | STATUS.md |
+| 2026-12-14 | Life OS | - |
+| 2026-12-14 | Call Analysis | - |
+| 2026-12-14 | Business Dashboard Website | - |
+| 2026-12-14 | Bravo Warehouse | STATUS.md |
+| 2026-12-14 | Bravo Data Extraction | STATUS.md |
 | 2026-12-13 | eBay | - |
-| 2026-12-13 | Valley Pawn OS | - |
-| 2026-12-13 | Unified Search | - |
-| 2026-12-13 | Quickbooks Set UP | - |
-| 2026-12-13 | Loan Reminder Texts | STATUS.md |
-| 2026-12-13 | Life OS | - |
+| 2026-12-13 | Website | - |
+| 2026-12-13 | Valuation Core | README.md |
+| 2026-12-13 | Valley Pawn Studios | STATUS.md |
+| 2026-12-13 | Sold Margin Review | STATUS.md |
+| 2026-12-13 | Seasonal Campaigns | STATUS.md |
+| 2026-12-13 | Refine Social Media | - |
+| 2026-12-13 | Preston Knowledge Base | - |
+| 2026-12-13 | Pawn Walks | STATUS.md |
+| 2026-12-13 | Listing Management | STATUS.md |
 | 2026-12-13 | Health Optimization | STATUS.md |
+| 2026-12-13 | Email Refinement | - |
+| 2026-12-13 | Discount Outlier Review | STATUS.md |
 | 2026-12-13 | Daily Funds Verification | - |
 | 2026-12-13 | Compliance | - |
-| 2026-12-13 | Business Dashboard Website | - |
-| 2026-12-13 | Bravo Warehouse | STATUS.md |
-| 2026-12-13 | Bravo Data Extraction | STATUS.md |
-| 2026-12-12 | Zoom Call Pipeline | - |
-| 2026-12-12 | Website | - |
-| 2026-12-12 | Valuation Core | README.md |
-| 2026-12-12 | Sold Margin Review | STATUS.md |
-| 2026-12-12 | Refine Social Media | - |
-| 2026-12-12 | Pawn Walks | STATUS.md |
+| 2026-12-13 | Communcations | - |
 | 2026-12-12 | Jewelry Count Reconciliation | STATUS.md |
 | 2026-12-12 | Human Resources | - |
-| 2026-12-12 | Discount Outlier Review | STATUS.md |
 | 2026-12-12 | Business Continuity | - |
 | 2026-12-12 | Ask Valley Pawn | STATUS.md |
 | 2026-12-11 | Store Conduct Watch | STATUS.md |
-| 2026-12-11 | Seasonal Campaigns | STATUS.md |
-| 2026-12-11 | Preston Knowledge Base | - |
-| 2026-12-11 | Listing Management | STATUS.md |
-| 2026-12-11 | Email Refinement | - |
 | 2026-12-10 | Precious Metals Settlements | - |
 | 2026-12-10 | Bonus Program | - |
-| 2026-12-09 | Valley Pawn Studios | STATUS.md |
 | 2026-12-09 | Ai Optimized Marketing | - |
 | 2026-12-08 | eBay Customer Campaign | - |
 | 2026-12-07 | _tmp_markers | - |
 | 2026-12-07 | Gold and Silver Markeitng | - |
-| 2026-12-07 | Communcations | - |
-| 2026-12-07 | Call Analysis | - |
 | 2026-12-03 | Short Term Rental Optimization | - |
-| 2026-12-03 | Sales Tax | - |
+| 2026-12-03 | Sales Tax | STATUS.md |
 | 2026-12-03 | MobilePawn Participation | README.md |
 
 <!-- LIVE-STATE:END -->

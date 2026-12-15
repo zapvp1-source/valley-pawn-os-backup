@@ -130,6 +130,26 @@ for r in $REPORTS; do
   vlog "$r -> $n/5"
 done
 
+# 2026-12-14 fleet: a full-batch retry still left stores missing (aged-inventory 3/5, chekkit 4/5 on 12/14).
+# Before giving up, pull each missing store ALONE, up to twice (solo pulls came back clean the same morning).
+if [ -n "$FAILED" ] && [ $RENDER -eq 0 ]; then
+  STILL=""
+  for r in $FAILED; do
+    for try in 1 2; do
+      for ST in $STORES; do
+        ls "$BRAVO/output/${TODAY}"*"_${ST}_${r}.csv" >/dev/null 2>&1 && continue
+        vlog "$r: $ST missing — solo pull (try $try)"
+        bash "$BIN/bravo_pull.sh" "$r" "$TODAY..$TODAY" "$ST" "monday-gap-$r-$ST-$try-$(date +%H%M)" >>"$VLOG/$AGENT.log" 2>&1
+      done
+      [ "$(have "$r")" -eq 5 ] && break
+    done
+    n=$(have "$r")
+    RESULTS=$(echo "$RESULTS" | sed "s/ $r:PARTIAL([0-9]\/5)/ $r:$( [ "$n" -eq 5 ] && echo 'CLEAN(solo)' || echo "PARTIAL($n\/5)")/")
+    [ "$n" -eq 5 ] || STILL="$STILL $r"
+  done
+  FAILED="$STILL"
+fi
+
 {
   echo "monday pull $TODAY $(date +%H:%M)"
   echo "stores: $STORES"
@@ -207,6 +227,14 @@ if [ $RENDER -eq 0 ]; then
   bash "$BIN/bravo_pull.sh" fpd-cohort "$FPD_DATE" CUL,HAR,LEX,ROA,WAY "monday-fpd-$(date +%Y%m%d-%H%M)" >>"$VLOG/$AGENT.log" 2>&1 \
     && vlog "fpd-cohort pulled for $FPD_DATE" \
     || ledger "$AGENT" "The Monday pull could not refresh the first-payment-default data, so that ranking will hold." "no"
+  # 2026-12-14 fleet: LEX fpd-cohort missing 12/13 (and WAY 12/6, CUL 11/29) held the channel. Solo re-pull gaps, twice.
+  for try in 1 2; do
+    for ST in CUL HAR LEX ROA WAY; do
+      ls "$BRAVO/output/${FPD_DATE}"*"_${ST}_fpd-cohort.csv" >/dev/null 2>&1 && continue
+      vlog "fpd-cohort: $ST missing — solo pull (try $try)"
+      bash "$BIN/bravo_pull.sh" fpd-cohort "$FPD_DATE" "$ST" "monday-fpd-gap-$ST-$try-$(date +%H%M)" >>"$VLOG/$AGENT.log" 2>&1
+    done
+  done
 fi
 # 2026-09-28: keep loan-layaway-results-latest.json in step with the pull. Nothing had written it since
 # 9/7 (the old combined run did), so weekly-loan-layaway-manager-dms held its store DMs on 9/21 and

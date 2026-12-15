@@ -19,13 +19,14 @@ def render(label, fname):
     center(d, 475, "from your phone", f(B, 92), WHITE)
     for i, line in enumerate(["Extend or pay loans  •  Layaway payments", "Check due dates anytime"]):
         center(d, 620 + i * 56, line, f(R, 40), LAV)
-    d.rounded_rectangle((200, 780, 880, 890), 55, fill=CORAL)
-    center(d, 805, "Download MobilePawn", f(B, 50), PURPLE)
-    lines = label.split("\n")
-    for i, line in enumerate(lines):
-        center(d, (935 if len(lines) == 1 else 920) + i * 52, line, f(B, 40 if i == 0 else 34), WHITE if i == 0 else LAV)
+    # 2026-12-14 (Joshua: "it said download app and was not clickable"): nothing inside an image can be tapped on
+    # Facebook, Instagram or Google, so the graphic no longer draws a button. It tells people where to go instead;
+    # the tappable link is the FIRST line of the post text (monthly_post.py).
+    center(d, 770, "Search \u201cMobilePawn\u201d in your app store", f(R, 38), LAV)
+    center(d, 830, "or go to thevalleypawn.com/app", f(B, 46), CORAL)
+    center(d, 950, label, f(B, 40), WHITE)
     im.save(OUT / fname, quality=92)
-render("thevalleypawn.com/app", "mobilepawn_brand.png")
+render("All 5 Valley Pawn stores", "mobilepawn_brand.png")
 for s in ["Culpeper", "Waynesboro", "Harrisonburg", "Lexington", "Roanoke"]:
-    render(f"Valley Pawn {s}\nthevalleypawn.com/app", f"mobilepawn_{s.lower()}.png")
+    render(f"Valley Pawn {s}", f"mobilepawn_{s.lower()}.png")
 print("ok")
