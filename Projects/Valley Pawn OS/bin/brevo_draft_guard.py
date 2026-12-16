@@ -8,7 +8,7 @@ Guarantees deal_of_week_pick.py (Mon 12:30) finds exactly one draft for this Thu
     insert the placeholder, recipients [7, 10], leave it a DRAFT (never schedules), say so
   - fewer than 8 future-dated weekly drafts -> one plain line that staging is behind
 """
-import datetime as dt, json, os, re, sys, urllib.request
+import datetime as dt, json, os, re, sys, time, urllib.error, urllib.request
 from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vp_slack  # noqa: E402
@@ -25,8 +25,14 @@ def b(path, payload=None, method=None):
     r = urllib.request.Request("https://api.brevo.com/v3" + path, data=json.dumps(payload).encode() if payload is not None else None,
                                method=method or ("POST" if payload is not None else "GET"),
                                headers={"api-key": K, "accept": "application/json", "content-type": "application/json"})
-    with urllib.request.urlopen(r, timeout=60) as x:
-        d = x.read(); return json.loads(d) if d else {}
+    for a in range(6):  # 2026-12-15 fleet intake: Brevo 429 at Mon 11:50 killed the 12/14 run; back off and retry
+        try:
+            with urllib.request.urlopen(r, timeout=60) as x:
+                d = x.read(); return json.loads(d) if d else {}
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or a == 5:
+                raise
+            time.sleep(min(60, 5 * 2 ** a))
 
 
 def main():

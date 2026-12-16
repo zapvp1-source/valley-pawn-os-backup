@@ -1,8 +1,59 @@
-## 2026-12-14 ~9:50 PM ET (fleet-guardian 21:45, new-Mac copy)
-- Weekly returns summary re-run and posted (Dec 7-14: 7 returns, $1,126.28); trend-workbook rows parked in fleet/catchup/returns_2026-12-14.csv (Desktop folder not reachable). Timekeeping 12/7 found already posted (COVERED); presence audit 12/13 and dress code 12/14 UNRECOVERED. Time Machine queue row closed. One digest DM sent. Log fleet/guardian_runs/2026-12-14-2145.json.
+## 2026-12-15 (review replies, native)
 
-## 2026-12-14 (listings fix loop, new-Mac copy)
-- Loc8NearMe Harrisonburg Saturday hours now 10-5 (LQ-053 fixed, proved live). FFLeasy Harrisonburg "Dixie Pawn" moved to Joshua's owner-accounts decision. Detail: Listing Management/fix-loop/FIX_LOG.md.
+- nightly-chekkit-review-responses (native review_reply.py): 1 replies posted (CUL 1, WAY 0, HAR 0, LEX 0, ROA 0); 0 low-star review(s) sent to Joshua as drafts.
+
+## 2026-12-15 (scrap gold buckets - native monthly creation)
+
+- 2026-12-15 scrap-create-monthly: 2027-01 gold buckets - created 9 (CUL 2027-01 GOLD, CUL 2027-01 GOLD WITH STONES, HAR 2027-01 GOLD, HAR 2027-01 GOLD WITH STONES, LEX 2027-01 GOLD, LEX 2027-01 GOLD WITH STONES, ROA 2027-01 GOLD, ROA 2027-01 GOLD WITH STONES, WAY 2027-01 GOLD), already existed 10, failed 1 (WAY 2027-01 GOLD WITH STONES).
+
+# Valley Pawn - Enterprise Changelog
+
+Newest first. Material changes to the business operating system. Read this BEFORE any build, fix or diagnosis.
+
+## 2026-12-15 21:45 ET (fleet-guardian, digest pass)
+- 8 open failure rows handled: Monday's website AI-search check re-run and posted to #ai-marketing (3 issues: FAQ schema missing, Harrisonburg card on /locations/, llms.txt names Full Circle Finance); returns 12/7, Chekkit invites, scrap buckets covered; supply-approvals queued under the Amazon sign-in; dress code, Lexington 12/23-12/30 listing hours, Monday blog post unrecovered. Cloud Cover 'missed' on the scorecard is a false alarm (posted 10:21). One DM to Joshua (Christmas Sale posts, Bald Rock Facebook queue).
+
+## 2026-12-15 (fleet intake run)
+- Brevo weekly-email staging guard (Mon 11:50) now backs off and retries when Brevo says 'too many requests' (it died that way 12/14); read-only check for Thu 12/24: healthy, 13 future drafts. Backup bin/brevo_draft_guard.py.bak-429retry-20261215.
+- Fleet board: mem-guard-nightly now judged by MEM_GUARD.md (it ran 12/13-12/15; board read an empty launchd log). fleet/log_triage_expectations.json, backup in fleet/_backups.
+- Intake: 8 Drive FLEET-INTAKE docs copied/merged into FLEET_INTAKE.md and trashed (4 new rows: hiring task over-firing, store-performance sales definitions, DocuSign->Verdocs, Bald Rock Facebook queue). 7 rows closed after checking outputs (new-Mac file eviction x2, Monday pull 12/14, fleet guardian, Apple Health source, guard logs, eBay takedown watch).
+
+## 2026-12-15 ~10:19 PM UTC (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge (cloud-only; Projects folder reachable via mounted working directory). Indeed checked live via Claude in Chrome (fullcirclepawn@gmail.com): Jobs dashboard — Waynesboro and Harrisonburg both still Paused, 0 New Matches each (unchanged; same standing auto-pause/billing issue flagged to Joshua 12/14 5:51 PM, not re-flagged per Quiet Rule). Messages inbox: newest thread still Nov 27 (Robert Wilson), "You:" last on every Waynesboro/Harrisonburg thread, no unanswered replies (Robert Brandt "Sounds good" and Shad Taha "Absolutely thank you." are prior courtesy closes). Checked #employee-prospects and Joshua's DM — nothing new since the 7:00 PM run (no no-show reports, no booking changes, no new fleet item affecting hiring). No new applicants, no bookings/reschedules/no-shows, no felony disqualifications. Quiet Rule: nothing changed since the last run — no Slack post, no DM.
+
+## 2026-12-15 ~7:00 PM UTC (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge (cloud-only; Projects folder reachable via mounted working directory). Indeed checked live via Claude in Chrome (fullcirclepawn@gmail.com): Jobs dashboard — Waynesboro and Harrisonburg both still Paused, 0 New Matches each (unchanged; same standing auto-pause/billing issue flagged to Joshua 12/14 5:51 PM, not re-flagged per Quiet Rule). Messages inbox: newest thread still Nov 27 (Robert Wilson), "You:" last on every Waynesboro/Harrisonburg thread, no unanswered replies. Checked #employee-prospects and Joshua's DM — nothing new since the 4:34 PM run (no no-show reports, no booking changes, no new fleet item affecting hiring). No new applicants, no bookings/reschedules/no-shows, no felony disqualifications. Quiet Rule: nothing changed since the last run — no Slack post, no DM.
+
+## 2026-12-15 ~4:34 PM UTC (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge (cloud-only; Projects folder reachable via mounted working directory). Indeed checked live via Claude in Chrome (fullcirclepawn@gmail.com): Jobs dashboard — Waynesboro and Harrisonburg both still Paused, 0 New Matches each (unchanged; same standing auto-pause/billing issue flagged to Joshua 12/14 5:51 PM, not re-flagged per Quiet Rule). The only "New Matches" on the board (2) is Store Manager — Saint Augustine, FL, out of this skill's scope. Messages inbox: newest thread still Nov 27 (Robert Wilson), "You:" last on every Waynesboro/Harrisonburg thread, no unanswered replies. Checked #employee-prospects and Joshua's DM — nothing new since the 12:45 PM run (no no-show reports, no booking changes). No new applicants, no bookings/reschedules/no-shows, no felony disqualifications. Quiet Rule: nothing changed since the last run — no Slack post, no DM.
+
+## 2026-12-15 (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge (cloud-only; Projects folder reachable via mounted working directory). Indeed checked live via Claude in Chrome (fullcirclepawn@gmail.com): Jobs dashboard — Waynesboro and Harrisonburg both still Paused, 0 New each (unchanged, same standing auto-pause/billing issue flagged to Joshua 12/14 5:51 PM, not re-flagged per Quiet Rule). Messages inbox: newest thread still Nov 27 (Robert Wilson), no replies since; no candidate-last unanswered threads. Checked #employee-prospects and Joshua's DM for no-show reports or updates since the 12:45 PM run — none found. No new applicants, no bookings/reschedules/no-shows, no felony disqualifications. Quiet Rule: nothing changed since the last run — no Slack post, no DM.
+
+## 2026-12-15 12:45 ET (fleet-guardian, silent pass)
+- 8 new open failure rows: 5 queued under the existing Amazon Business sign-in row (supply order/approvals/deliveries/watch), fleet-doctor roll-up covered, wh-backfill history chunk (loan dispositions Oct-Dec 2023) parked = unrecovered, dress code still in grace. 0 missed publications today; no re-runs needed. Daily GL 12/12 confirmed posted all 5 stores. Log: fleet/guardian_runs/2026-12-15-1245.json.
+
+## 2026-12-15 (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge (cloud-only; Projects folder reachable via mounted working directory). Indeed checked live via Claude in Chrome (fullcirclepawn@gmail.com): Jobs dashboard — Waynesboro and Harrisonburg both still Paused, 0 New each (unchanged, same standing auto-pause issue). Messages inbox: newest thread still Nov 27 (Robert Wilson); no replies since; no candidate-last unanswered threads (Robert Brandt "Sounds good" and Shad Taha "Absolutely thank you." are prior courtesy closes, no reply needed). No new applicants, no bookings/reschedules/no-shows, no felony disqualifications. Quiet Rule: nothing changed since the last run — no Slack post, no DM.
+
+## 2026-12-15 ~9:33 AM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge (cloud-only; Projects folder reachable via mounted working directory). Indeed checked live via Claude in Chrome (fullcirclepawn@gmail.com): Jobs dashboard — Waynesboro and Harrisonburg both still Paused, 0 New Matches each (same standing auto-pause issue, unchanged from the 9:05 AM run). Messages inbox: newest thread still Nov 27 (Robert Wilson); no replies since. No new applicants, no bookings/reschedules/no-shows, no felony disqualifications. Quiet Rule: nothing changed since the last run — no Slack post, no DM.
+
+## 2026-12-15 ~9:05 AM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge (cloud-only; Projects folder reachable via mounted working directory). Indeed checked live via Claude in Chrome (fullcirclepawn@gmail.com): Jobs dashboard — Waynesboro and Harrisonburg both still Paused, 0 New Matches each (same standing auto-pause issue Joshua was already asked about 12/14 5:51 PM DM — reopening touches the paid sponsorship plan and an account-wide billing question he hasn't answered yet; not re-flagged per Quiet Rule and out of scope for this skill's run steps anyway). Messages inbox: no replies since Nov 27 (Robert Wilson); all older Waynesboro/Harrisonburg threads are either closed with "You:" as the last message or end in a plain courtesy close (thanks/sounds good) needing no reply. No new applicants to screen, no bookings/reschedules needed, no no-shows reported in #employee-prospects or Joshua's DM since the 12/14 ~4:57 PM run, no felony disqualifications. Quiet Rule: nothing changed — no Slack post, no DM.
+
+## 2026-12-15 06:50 ET (insurance-inbox-watch)
+- INSURANCE_REGISTRY: RE-WOODSWALK-LL now Southlake Specialty K0274RE102385-00 (12/12/2026-12/12/2027, $1,268.21 + Trisura tenant liability $8.50/mo); Steadily SP3-VA-33470384-00 cancelled eff 12/12 and kept under prior_policies. RE-HARDINBERRY-LL: Steadily confirmed SP3-TN-34499700-00 is the only policy going forward, payment risk closed. Portfolio regenerated; dec + tenant-liability evidence filed to Life OS/Insurance/documents/woods-walk/.
+
+## 2026-12-15 05:40 ET (books-feed-keeper v2 — feeds healthy, WF stale feed re-synced)
+- Feed health: Wells Fargo feed was 24h03m old → bank_feed_sync, 45 rows downloaded, now current. DuPont feeds found current again (12/14 14:24 UTC, Success; were stuck since 11/09) → HUMAN_QUEUE 12/14 DuPont line marked DONE. All 11 feeds current.
+- Posted 14 rows (7 internal transfers on 2797 incl. 2,000 to Mercury 3861, 6 matched legs on 3563/6507); Gusto off-cycle JE 21984 check line 1,247.27 re-pointed 2797 → Payroll wages and tax to pay. 2797/3563/6507/LOC/Delta Amex tie (2797 −442.82 = undrafted Gusto tax; Mercury +2,000 and Amex 361.24 in transit). Not tied: Lowe's −294.18, DuPont -S90/Savings/LOC (known residuals). Snapshot: Quickbooks Set UP/snapshots/FEED_KEEPER_LATEST.md. Procedure/latest project docs live in the Bookeeping Agent project, not reachable from this run's project binding.
+
+## 2026-12-15
+
+- Native agent appeared: com.valleypawn.schedule-check.plist
+- Native agent LOADED: application.com.valleypawn.vortex.1963670.1963675
+- Native agent LOADED: com.valleypawn.schedule-check
 
 ## 2026-12-14 (scrap gold monthly closeout - native)
 
@@ -12284,3 +12335,5 @@ Newest first. Material changes to the business operating system. Read this BEFOR
 - 2026-12-14 06:31 integrations-registry: added ['ADT Control (control.adt.com, Alarm.com-based)']; failing none; uncatalogued none
 - 2026-12-14 NEW native agent com.valleypawn.schedule-check (bin/schedule_check.py/.sh; Thu 08:42 remind all 5 store managers, Thu 18:05 DM only managers whose next-week Gusto schedule is not done, Fri 08:05 text Joshua who is not done + scheduled OT). Reads Gusto in the pw-vp automation profile kept signed in by gusto-session-keeper (no Touch ID). Tested read-only vs live 12/14 data: matched manual read. Replaced 3 Claude scheduled tasks. schedule_check.py added to host_queue_allowlist (backup .bak-schedcheck-20261214).
 - 2026-12-14 Weekly timekeeping summary now compares punches to the published Gusto schedule (late/left early/no-show/off-schedule vs each person's shift; 9:30 fallback only where no schedule was posted) and posts a short issues-only format (Joshua: 'way more concise'). Prompt fleet/task_prompts/weekly-timekeeping-analysis.md (backup .bak-pre-schedule-20261214). Schedule data: com.valleypawn.schedule-check new Sun 22:30 --dump writes fleet/state/schedule-check/schedule-week-<Mon>.json (per-person shifts; tested on week 12/14, all 5 stores mapped correctly). Agent reinstalled.
+
+- 2026-12-15 06:31 integrations-registry: added ['Goldilocks email sender (all automated email)']; failing none; uncatalogued none

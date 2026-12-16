@@ -2,6 +2,15 @@
 
 Weekly loop (Tuesdays). Newest week first. Keep 12 weeks in full; roll older weeks into one line each.
 
+## 2026-12-15 (Tue) — weekly run — Part A only
+
+Apple Business signed out — Part A only. (Latest full data week Dec 6–12 was already read on 12/14; next week to read is Dec 13–19.)
+
+- **Public cards (A1):** Culpeper, Waynesboro, Harrisonburg (Ste 22), Roanoke (Ste C): name, phone, today's hours 10–6, About text and the "We Buy Gold" showcase with Quote button all correct, no firearms text. Lexington I1821625C30C03685: hours and phone correct, still "Claim This Place" with no managed content; our claim is In Review (Apple emailed 12/14 10:56 AM). LQ-057 stays open.
+- **BrightLocal (A2/A3):** regular hours correct on all 5 (Lexington Wed and Sun closed); Apple/Google/Bing/Facebook sync on, no errors. Special hours now: 12/23 open 10–6, 12/24 open 10–3, 12/25 closed, 1/1 closed on all 5. **Problem:** Lexington also has 12/23 (Wed) and 12/30 (Wed) set OPEN 10–6, which shows Lexington open on Wednesdays. Tried to remove them through the BrightLocal connector; the API rejects every closed special day in the payload, so nothing changed. BrightLocal web is signed out. Queued **LQ-062** (must be fixed before 12/23). No past-dated entries.
+- **Duplicates (A4):** Roanoke I9F8A1857E4F231BB and Harrisonburg I56B889A9AE1BB9B4 both still public (Claim This Place, no suite). Verified in our org since 12/07; removal held for Apple's merge answer. LQ-035/036 stay open.
+- **Mail (A5, Mac mail mirror; Apple_Mail connector auth failed):** no reply yet on Apple Support case 103036331764 (opened 12/07, 5-business-day window now passed). Only new Apple Business mail is the 12/14 Lexington registration receipt. No Insights recap yet (monthly, expected early January). Nothing asked of Joshua.
+
 ## 2026-12-14 (Mon) — READ (Joshua signed in)
 
 Data week Dec 6–12, 2026 (Apple shows YoY, not wk/wk).

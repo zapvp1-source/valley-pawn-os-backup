@@ -1,5 +1,19 @@
 # Outbound engagement — daily log (newest first)
 
+## 2026-12-15 (daily PREP run, 12:41–12:52 ET by the Mac clock, Tuesday) — 2 new picks queued (7 open in QUEUE) for the next POST-mode chat; this run published nothing
+- Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks. Tab closed.
+- Folders were already connected (read and write) at start.
+- Caps: no POST chat since 12/7 (ledger still 111 rows), no ledger rows dated 12/15, share week Mon 12/14 has no shares yet, so the picks fit level 1.
+- QUEUE cleaned: Lexington RRL week-at-branches share and Brand SNP deciduous comment lapsed (expired 12:45 today) and were dropped. Still open from 12/14: Roanoke RPL festive-week share (to 12/15 20:45), Culpeper CCHS parade comment and Library Arts & Crafts Exchange share (to 12/16), Waynesboro library book covers comment (to 12/16 06:45), Lexington RRL book club comment (to 12/16 09:45).
+- New picks (permalink opened and caption confirmed; times from the hover tooltip):
+  - Roanoke comment → Downtown Roanoke, Inc. reel, Dickens of a Christmas grand finale Fri Dec 18 (circus, SPCA pet costume contest, free s'mores) (12/15 10:44; to 12/17 10:30). Reel caption carries #ad (Delta Dental is the sponsor); the event itself is free.
+  - Harrisonburg comment → JMU year-in-review holiday reel (Madison Promise, move to the American Conference) (12/14 11:59; to 12/16 11:45).
+- Skipped: Downtown Harrisonburg Food Co-op gift reel and Downtown Roanoke gift card (shop promos); DNR stories (outside town or naming students); Massanutten Regional Library debate club (12/12 16:00, just past 48 h); Wayne Theatre show promos; Waynesboro.Com business features and shelter notice; Main Street Lexington shop-local reel; Rockbridge wrestling (names students) and swim 1st place (Lexington comment already queued); RRL bookmobile notice and Glasgow gingerbread (outside town). No Waynesboro, Harrisonburg, Lexington or Brand share and no Brand comment found today.
+- Watchlist: 17 pages' last_checked / last_post_seen updated. No new pages resolved, no status changes. Follow sweep not run (follows are posted in POST mode).
+- Ramp: all pages hold level 1 (no page warnings).
+- Needs a person (carried over): Valley Pawn- Harrisonburg Va page city showing "Virginia Beach" in page search; reply/follow-back candidates (Mark Lyon on Culpeper; "Synster Gates Fan" mention on Valley Pawn; Lexington new followers).
+- Totals this run: comments 0, shares 0, replies 0, follows 0, new pages resolved 0.
+
 ## 2026-12-14 (daily PREP run, 12:41–12:58 ET by the Mac clock, Monday) — 7 picks queued for the next POST-mode chat; this run published nothing
 - First run of the new-Mac copy of this task (made 12/14). No runs 12/12 or 12/13 (the old copy could no longer reach the Mac).
 - Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks (one timestamp click on RRL to open its permalink). Tab closed.

@@ -1,5 +1,14 @@
 # Listings Fix Loop — FIX_LOG (newest first)
 
+## 2026-12-15 — daily run (scheduled, unattended, new-Mac copy, Joshua's Chrome) — 3 actions
+- **Setup:** Projects folder again not attached at start; requested and granted. Claude in Chrome connected and usable.
+- **Ingest:** no new presence scorecard (latest 12/6); FFL_DRIFT 12/13 unchanged (all already tracked). Nothing new.
+- **Due today:** only the three blocked_signin items (sign-in probe). LQ-032 and LQ-062 are due 12/16.
+- **LQ-062 → Joshua decision (not removed):** BrightLocal still has Lexington open 10-6 on Wed 12/23 and Wed 12/30. 12/30 is on Lexington only, so it looks set on purpose; no decision is on record either way, and deleting it would show the store closed if it really opens. Also found: Preston asked Joshua 12/14 about closing 4 PM Christmas Eve (no reply yet), while all 5 listings say 3 PM. Both questions added as item 10 on the [LISTINGS] HUMAN_QUEUE row; deadline 12/22.
+- **Still wrong:** LQ-058 Bing Harrisonburg service areas (Staunton/Verona etc.); hours correct. LQ-047 Yelp Staunton ghost still open and live.
+- **Sign-in probe:** Bing Places ❌, BrightLocal web not permitted, Yelp Staunton needs Preston's login. Apple Business left to the Tuesday Apple loop (signed out at 12/15 run).
+- Fixed 0, submitted 0. Proof: evidence/2026-12-15_live_checks.txt. No Wednesday review, Thursday AI check or Saturday post (Tuesday).
+
 ## 2026-12-14 — daily run (scheduled, unattended, new-Mac copy, Joshua's Chrome) — 5 actions
 - **Setup:** Projects folder was not attached to the new-Mac task; requested and granted at the start. Claude in Chrome connected and usable.
 - **Ingest:** no new presence scorecard (latest 12/6). FFL_DRIFT 12/13 shows 8 drift (GunNook WAY/HAR/LEX $20 fee + 9 AM, GunMade HAR "Dixie", FFLeasy HAR "Dixie") — all already tracked (LQ-011, LQ-010); the GunMade "Dixie" hit conflicts with LQ-039 proved fixed 12/3 and is left to the next drift run to confirm.

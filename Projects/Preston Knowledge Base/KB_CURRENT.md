@@ -1,6 +1,6 @@
 # VALLEY PAWN OPS AGENT - KNOWLEDGE BASE (Preston Peters' operational knowledge)
 
-AUTO-GENERATED 2026-12-14 22:10 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
+AUTO-GENERATED 2026-12-15 22:08 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
 To change an entry, edit verified.json (status/correction) and rebuild.
 
 Full Circle Finance Inc DBA Valley Pawn - 5 Virginia stores (Culpeper, Waynesboro,
@@ -2890,6 +2890,12 @@ PRESTON SAID: "We always do it through eBay first so we can have the tracking nu
 SOURCE: zoom-call:f9d45952336444ca9b0a34575fec0844 | 2026-11-16 | UNK Sandi Cole
 id: ebay-sales-shipping-tracking-92026c90
 
+### [LOW] employee-purchase-discount-family-only
+RULE: The employee purchase discount is meant for family, and a purchase for a girlfriend is a gray area. Preston said filling out the employee purchase form anyway wouldn't hurt.
+PRESTON SAID: "it's a little gray. It's, it's, it's supposed to be for, you know, family and stuff. And if you want to fill one out, just for the sake of filling it out, it wouldn't hurt."
+SOURCE: zoom-call:16bf38b414c64757be311308760b4399 | 2026-12-15 | UNK Walker Tapley
+id: employee-purchase-discount-f-a15339ba
+
 ### [LOW] employee-purchase-window-handbook-error
 RULE: The handbook's "90 days" employee purchase window is wrong. It likely came from an earlier draft policy and will be corrected. The correct number was not stated.
 PRESTON SAID: "Yeah, that's not accurate. That might have got pulled from Josh's original policy that he wanted, so we'll have to update that."
@@ -3425,5 +3431,5 @@ id: past-due-75-day-5-percent-ce-30eeab0b
 
 
 ==============================================================================
-COVERAGE: 492 entries - 35 verified by Preston, 168 high-confidence rules, 147 medium, 140 low, 2 superseded.
+COVERAGE: 493 entries - 35 verified by Preston, 168 high-confidence rules, 147 medium, 141 low, 2 superseded.
 ==============================================================================

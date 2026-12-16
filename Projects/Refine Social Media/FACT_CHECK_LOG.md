@@ -566,3 +566,13 @@ Edited (both APPLIED, true but vague → specific):
 - GBP_Culpeper 6b170c7c + Culpeper FB 6b170c73: "noon in Culpeper ... confirm the exact location and parking with the local organizers" → "noon at Culpeper National Cemetery, 501 E. Chandler St.; E. Chandler closed; park at Culpeper Technology Education Center (Frank Turnage Dr.), shuttle 10–2".
 Unverifiable: none. Published-wrong: none.
 Run note: most files in Refine Social Media were cloud-only (evicted) and unreadable from the bridge ("Resource deadlock avoided"); staging them downloaded them and the run continued. Logged as a fleet item.
+
+## 2026-12-15 07:45 ET — daily fact-check (window: next 36 h)
+Posts checked: 36 (8 with dated/time-sensitive claims; 28 skipped: product posts — RAD Power Bike x3, Theragun x5, Pinterest Bezak pendant + Zodiac watch, Waynesboro Theragun/Xbox; "what I'd take home" staff videos x6; evergreen history/landmark posts — Lexington Millinery mural x2, Harrisonburg Rocktown x2, Roanoke Triple Crown x2, Waynesboro Rockfish Gap x4, Culpeper State Theatre x2, Lexington House/Jump Mountain x2).
+Verified:
+- Culpeper FB 6b204677 + GBP_Culpeper 6b20467f (12/15 1:30 PM): Culpeper County beat Eastern View 21-6 on Thu Sept 3, 2026. VERIFIED — https://www.maxpreps.com/va/culpeper/culpeper-county-blue-devils/football/ ; https://www.maxpreps.com/va/culpeper/eastern-view-cyclones/football/ ; https://www.nfhsnetwork.com/events/culpeper-county-high-school-culpeper-va/gam98305dc145
+- Roanoke FB 6b2047df + GBP_Roanoke 6b2047e8 (12/16 2:30 PM): Dickens of a Christmas Fri Dec 18, 6–10 PM, 44th year, third/final Friday, Roanoke Valley SPCA costume contest that night. VERIFIED (organizer 2026 page) — https://www.downtownroanoke.org/events/signature-events/dickens-of-a-christmas ; https://www.wdbj7.com/2026/12/08/dickens-christmas-continues-downtown-roanoke-next-two-fridays/
+- Harrisonburg FB 6b204733 + GBP_Harrisonburg 6b20473c (12/16 2:30 PM): Holiday Market first three Saturdays of December, so Sat Dec 19 is the last one in 2026. VERIFIED — https://augustafreepress.com/news/harrisonburg-farmers-market-returns-with-busy-schedule-for-2026/ (2026 schedule); consistent with the 12/12 run's check of https://www.harrisonburgfarmersmarket.com/events (Dec 5, 12, 19 2026).
+- Brand 6b204665: "Monday through Saturday" matches Waynesboro hours (Mon–Fri 10–6, Sat 10–5). OK.
+Edited: none (all claims true and specific).
+Unverifiable: none. Published-wrong: none.

@@ -84,3 +84,10 @@ Disabled/retired internal (repoint if re-enabled): New-hire training Monday brie
 Note for cloud tasks: the Gmail connector sends as jdavis@fcfpawn.com. Moving them to Goldilocks means either a Gmail "Send mail as" goldilocks@ alias the connector can use, or having them drop a job for the Mac to send through goldilocks_mail.py.
 
 Stay from jdavis@ (external): FFL Guardian vendor replies, STR rental-numbers tracker replies, mail-brief-reply-executor. Brevo sends stay on hello@thevalleypawn.com.
+
+## Update 2026-12-15 (Security Agent): Gmail check of jdavis@ Sent, last 14 days, internal recipients
+
+- Display name "Goldilocks" but address still jdavis@fcfpawn.com (helper works; Gmail Send-mail-as for goldilocks@ not set yet, so Google keeps the jdavis@ address): Weekly alarm check (12/14), Real Estate Weekly (12/14 x2, bin/real_estate_weekly.py, already on goldilocks_mail.py - not in the 12/14 inventory, add as INTERNAL - DONE).
+- Still "Joshua Davis" jdavis@: Gold closeout [GC-2026-11-W] / [GC-2026-11-done] (scrap_closeout_monthly.py), Weekly Call Review (call_week_email.py), Training brief (cloud trig_01GkZ6QBudfdPwChEpnemoZj), Daily STR deals to zapvp1@ (cloud trig_01777ArCrd5jGbBji8cQryda), Morning Brief (cloud trig_01J21WFoeW4GUr3joWt5kbjB).
+- Not in the inventory, one-off Claude sessions (no schedule found): "St. Augustine/Vilano listings that mention STR" to zapvp1@ (12/8); "Your Vortex login" and "Vortex comment sheet" to Preston (12/2, written as Joshua). Brevo test proofs show as "Valley Pawn" <jdavis@> (12/1) - campaign proofs, leave as is.
+- Mac Mail 12/15: all accounts enabled, Outbox 0 (the 12/14 Outbox problem in FLEET_INTAKE row 69 has cleared - 12/14 emails were delivered).

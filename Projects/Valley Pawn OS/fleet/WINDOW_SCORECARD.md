@@ -2,15 +2,17 @@
 
 _Written by bin/window_catchup.py (native agent com.valleypawn.window-catchup, daily). Source: fleet/expected_outputs.json + fleet/receipts. A missed window with a registered safe re-run (fleet/window_jobs.json) is re-run automatically; the rest are listed here and carried once into the fleet-guardian digest._
 
-Updated 2026-12-14 17:20 ET — **165 delivered, 14 owed, 0 pending (inside grace)**, 23 tasks not verifiable yet (no receipt file).
+Updated 2026-12-15 17:20 ET — **166 delivered, 17 owed, 0 pending (inside grace)**, 22 tasks not verifiable yet (no receipt file).
 
 ## Owed (missed, not yet delivered)
 
 | Task | Cadence | Due | Safe re-run registered |
 |---|---|---|---|
 | weekly-timekeeping-analysis | weekly-monday-0900et | Mon 11/23 09:00 | no |
+| weekly-returns-summary | weekly-monday-0900et | Mon 11/23 09:00 | no |
 | nics-weekly-mtd-ranking | weekly-monday-0930et | Mon 11/23 09:30 | no |
 | weekly-timekeeping-analysis | weekly-monday-0900et | Mon 11/30 09:00 | no |
+| weekly-returns-summary | weekly-monday-0900et | Mon 11/30 09:00 | no |
 | nics-weekly-mtd-ranking | weekly-monday-0930et | Mon 11/30 09:30 | no |
 | vp-content-batch-weekly | weekly-monday-1340et | Mon 11/30 13:40 | no |
 | vp-content-batch-weekly | weekly-monday-1430et | Mon 11/30 14:30 | no |
@@ -19,6 +21,7 @@ Updated 2026-12-14 17:20 ET — **165 delivered, 14 owed, 0 pending (inside grac
 | vp-comms-drift-monthly-check | monthly-day3-0800et | Thu 12/03 08:00 | no |
 | vp-publer-analytics-friday | weekly-friday-1600et | Fri 12/04 16:00 | no |
 | weekly-timekeeping-analysis | weekly-monday-0900et | Mon 12/07 09:00 | no |
+| weekly-returns-summary | weekly-monday-0900et | Mon 12/07 09:00 | no |
 | vp-presence-audit-weekly | weekly-sunday-1620et | Sun 12/13 16:20 | no |
 | valley-pawn-blog-publisher | weekly-monday-0130et | Mon 12/14 01:30 | no |
 | vp-ai-search-health-check | weekly-monday-0610et | Mon 12/14 06:10 | no |
@@ -34,14 +37,14 @@ Updated 2026-12-14 17:20 ET — **165 delivered, 14 owed, 0 pending (inside grac
 | bonus-pace-monday | weekly-monday-0935et | Mon 12/07 | delivered |
 | bonus-pace-monday | weekly-monday-0935et | Mon 12/14 | delivered |
 | ceo-monthly-scorecard | monthly-day3-1200et | Thu 12/03 | delivered |
-| chekkit-weekly-review-requests | weekly-tuesday-0900et | Tue 11/17 | delivered |
-| chekkit-weekly-review-requests | weekly-tuesday-1640et | Tue 11/17 | delivered |
 | chekkit-weekly-review-requests | weekly-tuesday-0900et | Tue 11/24 | delivered |
 | chekkit-weekly-review-requests | weekly-tuesday-1640et | Tue 11/24 | delivered |
 | chekkit-weekly-review-requests | weekly-tuesday-0900et | Tue 12/01 | delivered |
 | chekkit-weekly-review-requests | weekly-tuesday-1640et | Tue 12/01 | delivered |
 | chekkit-weekly-review-requests | weekly-tuesday-0900et | Tue 12/08 | delivered |
 | chekkit-weekly-review-requests | weekly-tuesday-1640et | Tue 12/08 | delivered |
+| chekkit-weekly-review-requests | weekly-tuesday-0900et | Tue 12/15 | delivered |
+| chekkit-weekly-review-requests | weekly-tuesday-1640et | Tue 12/15 | delivered |
 | compliance-brief | weekly-monday-0730et | Mon 11/23 | delivered |
 | compliance-brief | weekly-monday-0730et | Mon 11/30 | delivered |
 | compliance-brief | weekly-monday-0730et | Mon 12/07 | delivered |
@@ -136,10 +139,10 @@ Updated 2026-12-14 17:20 ET — **165 delivered, 14 owed, 0 pending (inside grac
 | vp-staff-video-chase | weekly-wednesday-1115et | Wed 11/18 | delivered |
 | vp-staff-video-chase | weekly-wednesday-1115et | Wed 11/25 | delivered |
 | vp-staff-video-chase | weekly-wednesday-1115et | Wed 12/09 | delivered |
-| vp-staff-video-prompt | weekly-tuesday-0900et | Tue 11/17 | delivered |
 | vp-staff-video-prompt | weekly-tuesday-0900et | Tue 11/24 | delivered |
 | vp-staff-video-prompt | weekly-tuesday-0900et | Tue 12/01 | delivered |
 | vp-staff-video-prompt | weekly-tuesday-0900et | Tue 12/08 | delivered |
+| vp-staff-video-prompt | weekly-tuesday-0900et | Tue 12/15 | delivered |
 | vp-website-shop-weekly-report | weekly-monday-0740et | Mon 11/23 | delivered |
 | vp-website-shop-weekly-report | weekly-monday-0740et | Mon 11/30 | delivered |
 | vp-website-shop-weekly-report | weekly-monday-0740et | Mon 12/07 | delivered |
@@ -175,6 +178,7 @@ Updated 2026-12-14 17:20 ET — **165 delivered, 14 owed, 0 pending (inside grac
 | weekly-online-store-audit | weekly-sunday-0800et | Sun 11/29 | delivered |
 | weekly-online-store-audit | weekly-sunday-0800et | Sun 12/06 | delivered |
 | weekly-online-store-audit | weekly-sunday-0800et | Sun 12/13 | delivered |
+| weekly-returns-summary | weekly-monday-0900et | Mon 12/14 | delivered |
 | weekly-social-media-recap | weekly-monday-0940et | Mon 11/23 | delivered |
 | weekly-social-media-recap | weekly-monday-0940et | Mon 11/30 | delivered |
 | weekly-social-media-recap | weekly-monday-0940et | Mon 12/07 | delivered |
@@ -223,4 +227,3 @@ Updated 2026-12-14 17:20 ET — **165 delivered, 14 owed, 0 pending (inside grac
 - weekly-employee-sales-rankings (weekly-monday-0800et)
 - weekly-first-payment-default (weekly-monday-0800et)
 - weekly-layaway-review (weekly-monday-0800et)
-- weekly-returns-summary (weekly-monday-0900et)
