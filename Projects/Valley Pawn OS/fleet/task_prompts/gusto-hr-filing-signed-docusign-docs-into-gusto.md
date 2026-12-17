@@ -13,3 +13,7 @@ Hard rules:
 - Never upload a document twice, never file to the wrong person (name and email must match Gusto), never delete files, never message employees or post to Slack.
 - Failures: one row in Valley Pawn OS/fleet/FAILURE_LEDGER.md; retry next run. Nothing filed = silent.
 End with <run-summary>filed N, waiting N</run-summary>.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

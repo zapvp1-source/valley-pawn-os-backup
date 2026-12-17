@@ -25,6 +25,7 @@ OS_DIR = os.path.expanduser("~/Documents/Claude/Projects/Valley Pawn OS")
 BRAVO = os.path.expanduser("~/Documents/Claude/Projects/Bravo Data Extraction")
 LEDGER = os.path.join(OS_DIR, "fleet", "FAILURE_LEDGER.md")
 STATE = os.path.join(OS_DIR, "fleet", "chekkit_review_invites_state.json")
+INVITED = os.path.join(OS_DIR, "fleet", "chekkit_invited_phones.json")   # 2026-12-16: one invite per person, all stores, 365 days
 CH, JOSHUA = "C0B0FQZ4FS8", "U03BB52MDSA"
 STORES = [("CUL", "Culpeper"), ("HAR", "Harrisonburg"), ("LEX", "Lexington"), ("ROA", "Roanoke"), ("WAY", "Waynesboro")]
 BAD_AREA = {"000", "111", "555", "826", "880", "999"}
@@ -59,6 +60,26 @@ def load(code, since):
     import csv
     with open(max(c, key=os.path.getmtime), newline="", errors="replace") as fh:
         return list(csv.DictReader(fh))
+
+
+def invited_history(exclude):
+    """phone -> {date, store} for everyone already invited in the last 365 days, any store. Seeded once from every
+    past chekkit-invites-range list (all were invited) so a customer new at a second store, or a duplicate Bravo
+    profile, never gets a second invite (2026-12-16: Joshua wants each week unique to that week's new customers)."""
+    import csv
+    h = json.load(open(INVITED)) if os.path.exists(INVITED) else {}
+    if not h:
+        cut = time.time() - 365 * 86400
+        for p in sorted(glob.glob(os.path.join(BRAVO, "output", "*_chekkit-invites-range.csv")), key=os.path.getmtime):
+            if os.path.getmtime(p) < cut or os.path.abspath(p) in exclude:
+                continue
+            code = os.path.basename(p)[11:14]
+            for r in csv.DictReader(open(p, newline="", errors="replace")):
+                ph = phone10(r.get("phone"))
+                if ph:
+                    h[ph] = {"date": dt.datetime.fromtimestamp(os.path.getmtime(p), ET).date().isoformat(), "store": code, "seed": 1}
+    cutd = (dt.datetime.now(ET).date() - dt.timedelta(days=365)).isoformat()
+    return {k: v for k, v in h.items() if v.get("date", "") >= cutd}
 
 
 def invite(tok, body):
@@ -142,12 +163,27 @@ def main():
                         "chekkit-weekly-retry-%s" % dt.datetime.now().strftime("%Y-%m-%dT%H-%M-%S")], capture_output=True, text=True, timeout=7500)
     res, missing, examples = {}, [], {}
     emails, per_store_email = {}, {}
+    cur = {}
+    for code, _ in STORES:
+        c = [p for p in glob.glob(os.path.join(BRAVO, "output", "*_%s_chekkit-invites-range.csv" % code)) if os.path.getmtime(p) >= since]
+        if c:
+            cur[code] = os.path.abspath(max(c, key=os.path.getmtime))
+    hist = invited_history(set(cur.values()))
+    # a customer new at two stores the same week gets ONE invite, from the store they visited last
+    owner = {}
+    for code, _ in STORES:
+        for r in (load(code, since) or []):
+            ph = phone10(r.get("phone"))
+            if ph and (ph not in owner or (r.get("last_visit") or "") > owner[ph][1]):
+                owner[ph] = (code, r.get("last_visit") or "")
+    log_rows = []
+    seen = set()
     for code, name in STORES:
         rows = load(code, since)
         tok = token(code)
         if not rows or not tok:
             missing.append(name); continue
-        seen, todo, dropped = set(), [], 0
+        todo, dropped, prior = [], 0, 0
         for r in rows:
             email = (r.get("email") or "").strip()
             if re.search(r"dnc|do not contact", email, re.I):
@@ -155,9 +191,11 @@ def main():
             p = phone10(r.get("phone"))
             if not p:                                   # only an unusable number is dropped — Chekkit manages opt-outs (Joshua 10/5)
                 dropped += 1; continue
-            if p in seen:
+            if p in seen or owner.get(p, (code,))[0] != code:
                 continue
             seen.add(p)
+            if p in hist:                               # invited already (another store or an earlier week) — never twice
+                prior += 1; continue
             nm = " ".join(w.capitalize() for w in (r.get("first_name") or "").split()) or "Valley Pawn customer"
             body = {"name": nm, "phone": p}
             if email and "@" in email:
@@ -177,13 +215,16 @@ def main():
                                     "dnt": bool((r.get("dnt") or "").strip())})
             per_store_email[name] = per_store_email.get(name, 0) + 1
         examples[name] = ["%s ...%s" % (b["name"].split()[0], b["phone"][-4:]) for b in todo[:2]]
-        counts = {"queued": len(todo), "dropped": dropped, "sent": 0, "already": 0, "failed": 0}
+        counts = {"queued": len(todo), "dropped": dropped, "sent": 0, "already": prior, "failed": 0}
         if send:
             for b in todo:
                 s = invite(tok, b)
                 if 200 <= s < 300: counts["sent"] += 1
                 elif s == 409: counts["already"] += 1
                 else: counts["failed"] += 1
+                if 200 <= s < 300 or s == 409:
+                    hist[b["phone"]] = {"date": today.isoformat(), "store": code}
+                log_rows.append("%s %s ...%s -> %s" % (code, b["name"].split()[0], b["phone"][-4:], s))
                 time.sleep(1.1)
         res[name] = counts
     print("window %s | %s" % (key, "SEND" if send else "PREVIEW (nothing sent)"))
@@ -200,7 +241,7 @@ def main():
     lines.append("Total messages: %d" % sum(c["sent"] for c in res.values()))
     already = sum(c["already"] for c in res.values())
     if already:
-        lines.append("Already invited within the last year (skipped by Chekkit): %d" % already)
+        lines.append("Already invited within the last year (not sent again): %d" % already)
     if missing:
         lines.append("No customer list this week: %s" % ", ".join(missing))
     os.environ["VP_TASK"] = AGENT
@@ -216,6 +257,8 @@ def main():
     fails = sum(c["failed"] for c in res.values())
     if fails:
         ledger("Weekly review invites %s: %d invitations did not go through." % (key, fails))
+    print("\n".join(log_rows))
+    json.dump(hist, open(INVITED, "w"))
     st.setdefault("sent_windows", []).append(key)
     json.dump(st, open(STATE, "w"), indent=1)
     return 0

@@ -35,3 +35,7 @@ Write nothing on other days, or if nothing was fixed.
 
 On any failure, retry once using a different approach. If it still fails, append one row to `Valley Pawn OS/fleet/FAILURE_LEDGER.md` and continue with the remaining items.
 End with <run-summary>fixed N, submitted N, escalated N, open N, blocked N</run-summary>.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

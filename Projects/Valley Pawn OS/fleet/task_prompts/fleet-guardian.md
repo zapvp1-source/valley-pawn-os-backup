@@ -117,3 +117,18 @@ Joshua does not want to be asked to sign in to things day by day. Sign-in walls 
 3. LOGIN DAY = the first Monday of each month. On that day's 21:45 run only, include a "Login day" section listing every OPEN [SIGN-IN] row in one numbered list (what, where, ~minutes), total minutes first, and record `surfaced <date>` in each row. No other day mentions sign-ins.
 4. Sites that are no longer signed into, so never queue them as sign-in items (see `Valley Pawn OS/LOGIN_ELIMINATION_PLAN.md`): Gusto web (HR e-signatures moved to DocuSign; timesheets use the Gusto connector), Zoom web (call data comes from the Zoom API), Bing Places (hours flow from BrightLocal), GA4 / Search Console web UI (data comes from the daily analytics pull in Google Drive › Valley Pawn Data/analytics). If a task fails on one of these, mark the ledger row `COVERED <date> — site retired, see LOGIN_ELIMINATION_PLAN` instead of queuing it.
 5. A 21:45 DM that would contain only sign-in items is not sent.
+
+---
+
+# LIVE-VERIFY BEFORE ANYTHING REACHES JOSHUA (Joshua 2026-12-16: "always recheck before asking me to do things, it wastes my time and energy")
+
+Before any HUMAN_QUEUE row is added, bumped, resurfaced or included in a DM or summary, verify it against the live system THIS run: open the site in Joshua's Work Chrome (Claude in Chrome) or call the connector or read today's output. A ledger row, an old queue row or another task's note is a pointer, never proof.
+- Live check shows it working or already done -> mark the row DONE/CLOSED with today's date and what was checked. Do not mention it to Joshua.
+- Live check fails today -> keep it, and write in the row what was checked and when.
+- Cannot be checked this run -> leave it out of any DM; note "unverified" in the row.
+Once a week (Monday 21:45 run) re-verify EVERY open HUMAN_QUEUE row the same way and close the stale ones.
+Current tools: e-signatures are Verdocs (Joshua calls it "Vera"); DocuSign is discontinued — never ask him to fix or choose DocuSign.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

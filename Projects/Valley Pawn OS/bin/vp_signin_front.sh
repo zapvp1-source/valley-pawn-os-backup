@@ -2,8 +2,12 @@
 
 # 2026-12-13 Joshua: ONE browser only. Never open a second Chrome window/profile on him for sign-ins.
 # Retired: this launcher refuses to run. Sign-in-dependent checks use his Work Chrome profile instead (Fleet MGMT).
+# 2026-12-16 Joshua: ONE exception - Amazon Business for supply ordering (Claude's own browsers are blocked from
+# amazon.com, so supply_order.py must keep its own signed-in browser). Only "--only amazon" opens; all else refuses.
+if [ "$1" != "--only" ] || [ "$2" != "amazon" ]; then
 echo "vp_signin_front.sh is retired (Joshua 12/13: one browser only). Nothing opened." >&2
 exit 0
+fi
 # vp_signin_front.sh — THE one sign-in window for every native browser check (2026-10-19).
 # Opens ONE Google Chrome window IN FRONT of the user on the single automation profile
 #   ~/Library/Application Support/valleypawn/pw-vp     (separate from Joshua's everyday Chrome)

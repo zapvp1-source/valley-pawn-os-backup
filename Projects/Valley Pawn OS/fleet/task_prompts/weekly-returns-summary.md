@@ -237,3 +237,7 @@ the sanctioned host path now. It is allow-listed, so only vetted scripts in `bin
 a script a native agent can run, the way the daily pawn-walk / sold / discount reports work. Until
 that happens this task still depends on a Cowork session firing — it just no longer depends on a
 connector that does not exist.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

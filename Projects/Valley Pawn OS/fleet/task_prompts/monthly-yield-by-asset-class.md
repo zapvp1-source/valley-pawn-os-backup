@@ -78,3 +78,7 @@ Take the figures from the CSV at `Bravo Data Extraction/output/yield_by_asset_cl
 
 ## Known context worth carrying
 Bravo's EOM export is named by END DATE only, and the monthly analytics job pulls six different date windows per store that all end on the same day — so the canonical month file can be silently overwritten by a trailing-12-month or YTD pull. `eom_validate.py` handles this: it checks every file's own reporting-date header, falls back to the range-stamped staged copies and the `eom_archive/` folder, and refuses anything whose range is not exactly the month. This is why the harness's range check exists. If it ever fails, the fix is to look at what overwrote the file — never to relax the check.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

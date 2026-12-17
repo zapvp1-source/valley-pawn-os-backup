@@ -28,3 +28,7 @@ Never change the business name, address, phone or main category on your own. Nev
 LOG: prepend a dated section to INSIGHTS_LOG.md. If Insights were read: a 5-store table (taps, views, calls, directions, website, actions, category-search share, week-over-week change) plus 3 bullets. If not: one short section with the Part A results. Keep 12 weeks; roll older weeks into one line each. Write a one-line summary to `Listing Management/apple-insights/LATEST.txt`. The Saturday listings fix loop may append it to its one #ai-marketing line; do not post anything yourself.
 
 On any failure, retry once a different way; if it still fails, append one row to `Valley Pawn OS/fleet/FAILURE_LEDGER.md` and continue. A signed-out Apple Business is NOT a failure and is not ledgered. End with <run-summary>part B run yes/no, stores checked N, changes made N, queued to fix loop N</run-summary>.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

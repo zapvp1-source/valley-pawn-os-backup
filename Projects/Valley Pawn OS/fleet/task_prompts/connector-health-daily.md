@@ -38,3 +38,7 @@ Write `Valley Pawn OS/fleet/connector_health.json` atomically (temp file + mv) i
 Read it back and confirm `checked_at` is today.
 
 Silent on success: no Slack, no DM, no email. End with <run-summary>ok N/8, auth_fail list, transient list, state file written yes/no</run-summary>.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

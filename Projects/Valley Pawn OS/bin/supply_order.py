@@ -214,9 +214,27 @@ def ensure_signed_in(page):
         raise RuntimeError("AMAZON_SIGNIN")
 
 
+def human_check(page):
+    """2026-12-16: Amazon's 'I am human' checkbox. Claude never ticks it; stop cleanly so Joshua can, once."""
+    try:
+        t = page.inner_text("body")[:3000]
+    except Exception:
+        return
+    if "I am human" in t and "Check the box to continue" in t:
+        raise RuntimeError("AMAZON_HUMAN_CHECK")
+
+
+def pace():
+    """2026-12-16: human-speed page loads (a 9-list backlog at 3 s/page tripped Amazon's bot check)."""
+    import random
+    time.sleep(4 + random.random() * 4)
+
+
 def resolve(page, link):
     page.goto(link, wait_until="domcontentloaded", timeout=60000)
     time.sleep(3)
+    human_check(page)
+    pace()
     m = ASIN_RE.search(page.url) or ASIN_RE.search(link)
     asin = m.group(1) if m else None
     info = page.evaluate("""() => {
@@ -253,6 +271,8 @@ def cart_count(page):
 def add_to_cart(page, item):
     page.goto(item["url"], wait_until="domcontentloaded", timeout=60000)
     time.sleep(3)
+    human_check(page)
+    pace()
     before = cart_count(page)
     if item["qty"] > 1:
         try:
@@ -604,6 +624,11 @@ def evaluate(store, items, rules, st):
                 break
         if it["price"] is None or not it["can_add"]:
             reasons.append("price/availability not readable (%s)" % (it["avail"] or "no Add to Cart"))
+        if it.get("asin") in rules.get("blocked_asins", []):
+            reasons.append("excluded by Joshua")
+        if rules.get("approval_holds", True) is False:  # Joshua 12/7: no approval holds; only the hard stops above
+            (held if reasons else clean).append(dict(it, reasons=reasons))
+            continue
         known = cat.get(it["asin"] or "")
         if it["price"] is not None:
             if not known and it["price"] > rules["new_item_auto_max_price"]:
@@ -622,6 +647,8 @@ def evaluate(store, items, rules, st):
         (held if reasons else clean).append(dict(it, reasons=reasons))
     tot = sum((i["price"] or 0) * i["qty"] for i in clean)
     store_reason = None
+    if rules.get("approval_holds", True) is False:
+        return clean, held
     if tot > rules["store_order_cap"]:
         store_reason = "%s order $%.2f is over the $%.0f cap" % (store, tot, rules["store_order_cap"])
     elif tot > rules["store_weekly_budget"]:
@@ -734,6 +761,8 @@ def cmd_run(dry):
             for l in req["links"]:
                 try:
                     r = resolve(page, l)
+                except RuntimeError:
+                    raise
                 except Exception as e:
                     bad.append(l)
                     continue
@@ -783,7 +812,10 @@ def cmd_run(dry):
             save(STATE, st)
         summary_dm(results, held_all, couldnt, dry)
     except RuntimeError as e:
-        if str(e) == "AMAZON_SIGNIN":
+        if str(e) == "AMAZON_HUMAN_CHECK":
+            log("STOPPED: Amazon 'I am human' check - needs Joshua to tick it once in the automation browser")
+            ledger("Amazon 'I am human' checkbox on the automation Chrome", "yes, tick it once (vp_signin_front.sh --only amazon)")
+        elif str(e) == "AMAZON_SIGNIN":
             dm("Amazon Business is asking for a sign-in before I can order supplies. Run Valley Pawn OS/bin/vp_signin_front.sh "
                "--only amazon, sign in (tick 'Keep me signed in'), quit that window, and I'll order on the next run.")
             ledger("Amazon Business sign-in needed on the automation Chrome", "yes, sign in to Amazon on pw-vp")

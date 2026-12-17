@@ -111,3 +111,7 @@ every week for 13 weeks — fix it now, in this run. Do not defer it.
 
 Append a dated entry to `~/Documents/Claude/Projects/Valley Pawn OS/CHANGELOG.md` and log a row in
 `Life OS/OPEN_ITEMS_REGISTER.md` for anything left pending.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

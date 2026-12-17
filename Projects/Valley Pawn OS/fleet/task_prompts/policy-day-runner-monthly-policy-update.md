@@ -19,3 +19,7 @@ Hard rules:
 - Email to Joshua only from/to jdavis@fcfpawn.com.
 - Failures: one row in Valley Pawn OS/fleet/FAILURE_LEDGER.md and retry next run; do not message anyone about failures.
 End with <run-summary>phase and what was done</run-summary>.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

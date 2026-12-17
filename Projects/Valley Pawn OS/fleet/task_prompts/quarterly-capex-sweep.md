@@ -28,3 +28,7 @@ STEPS
 9. If any item is NEEDS JOSHUA CONFIRMATION, add ONE row to `Life OS/HUMAN_QUEUE.md` (under the Projects folder): `| <date> | [FACT] Capex <YYYY>-Q<n>: confirm <N> items (paid? amount?) — list in Taxes 2026/capex_sweeps/<YYYY>-Q<n>/SUMMARY.md (~5 min) | cost basis | <date> | OPEN |`. Also append one row to `Life OS/OPEN_ITEMS_REGISTER.md`.
 
 End with <run-summary>quarter, new items per property, total $, needs-confirmation count, write-back result</run-summary>.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

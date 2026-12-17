@@ -33,3 +33,7 @@ SKIP: spam, scams, links, sales pitches to the business, abusive messages, threa
 DON'T TOUCH: settings, automations, posts, comments, ads; never delete anything.
 
 End with <run-summary>per page: N replied, N skipped as already handled in Chekkit, N other skips (one line each replied: first name, page, what you told them)</run-summary>.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

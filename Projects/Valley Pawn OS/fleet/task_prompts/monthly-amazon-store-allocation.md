@@ -105,3 +105,7 @@ Keep it to these lines. Do not post elsewhere.
 - This is read-only in Amazon (a reporting pull) — never place orders or change settings.
 - The Amazon net total includes tax and is by order date; it will run a bit higher than the card charges posted that month (timing + tax + the 2nd card 2003). That's expected — these are allocation proportions for the Store Supplies line, not a bank reconciliation.
 - Going forward, orders also carry an optional "Location" store tag set at checkout; ship-to address remains the authoritative key this task uses.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

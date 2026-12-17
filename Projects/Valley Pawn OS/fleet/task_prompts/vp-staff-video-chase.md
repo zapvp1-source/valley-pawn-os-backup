@@ -112,3 +112,7 @@ two minutes, with no approval step:
 
 Write the `.txt` BEFORE the `.json` — the flusher acts the moment it sees the envelope.
 If the run has nothing to report, write nothing. The all-or-nothing and silence rules still stand.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

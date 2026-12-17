@@ -9,3 +9,7 @@ LOAD FIRST: Skill `anthropic-skills:enterprise-map` (follow its STEP -2 bridge c
 HARD RULES (also in the runbook): act only as the Valley Pawn store/brand pages — never comment as Joshua; never type a password; no selling, prices, links, hashtags, firearms, politics, crime, deaths, competitors; never state a fact that isn't in the source post; ramp caps are maximums, zero is fine; one Valley Pawn page per post; always switch Facebook back to Joshua Davis before ending, including on failure. Never message Joshua, any Slack channel or any employee — the Monday "Social campaign scorecard" task reports results. If Facebook wants a login or security check, add one line to Life OS/HUMAN_QUEUE.md (if not already there) and stop. If a platform permission check refuses an action, do not work around it: log it in DAILY_LOG.md and stop.
 
 FINISH: write WATCHLIST.json back as valid JSON, append every confirmed action to ledger.jsonl, prepend today's section to DAILY_LOG.md, close your tab. If you improved the procedure, edit RUNBOOK.md with a dated change note. End with <run-summary>comments N, shares N, replies N, follows N, new pages resolved N, needs-a-person N</run-summary>.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

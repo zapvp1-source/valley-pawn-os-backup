@@ -21,3 +21,7 @@ STEPS (use device_bash on the linked Mac; the Projects folder is mounted under $
 8. On a failure you can't recover (Mac unreachable, Publer unreachable), append one row to "$HOME/mnt/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md": | <date time ET> | social-fact-check | plain sentence | NEEDS_HUMAN: no | OPEN | and stop.
 
 End with <run-summary>N posts checked, N claims verified, N edited (one line each)</run-summary>.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

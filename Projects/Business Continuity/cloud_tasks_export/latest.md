@@ -1,6 +1,6 @@
 # Claude cloud scheduled tasks export
 
-Exported 2026-12-15T03:01:45-05:00 — 182 tasks
+Exported 2026-12-16T02:50:03-05:00 — 183 tasks
 
 ## Academy training brief (Mondays)
 
@@ -37,7 +37,7 @@ RULES: do not change anything in TalentLMS or the tracker sheets; if a tracker c
 ## Amazon Business API reply check
 
 - id: trig_01MuiZrt5p1H6VsEwVzvG7pe
-- schedule: once at 2026-12-15T15:17:00Z
+- schedule: one-shot 2026-12-15T15:17:00Z
 - enabled: False
 - model: None
 - requires Mac: True
@@ -405,6 +405,47 @@ Refill the free Facebook post queue for the Bald Rock vacation rental page "Moun
 7. Finish with a short summary: posts scheduled (date + first words), anything skipped and why, and the page's follower count and best post of the last 30 days from Content > Published. If Facebook asks for a login, a security check or anything involving a password or captcha, stop and report it instead of proceeding. Do not send email or Slack messages.
 ````
 
+## Bald Rock VRBO message text alert
+
+- id: trig_01854vB8LaAVFuywftMBtpFf
+- schedule: CRON_TZ=America/New_York 0 7-22 * * *
+- enabled: True
+- model: claude-opus-5-5
+- requires Mac: True
+
+````
+Bald Rock STR (282 Bald Rock Rd, Verona VA; VRBO property #4752473) — VRBO guest message text alert. Runs hourly 7 AM–10 PM Eastern.
+
+Why: Guesty Lite has only a limited VRBO connection, so VRBO inquiries and some VRBO guest messages never reach the Guesty inbox. Joshua and Hillary want a text whenever a VRBO guest writes.
+
+Steps:
+1. Gmail connector (jdavis@fcfpawn.com mailbox; VRBO notifications addressed to zapvp1@me.com land here). Search: from:sender@messages.homeaway.com -label:VRBO-Alerted newer_than:2d
+   Also catch other VRBO senders: (from:vrbo.com OR from:homeaway.com OR from:expediagroup.com) (inquiry OR "replied to your message" OR "booking request" OR "new message") -label:VRBO-Alerted newer_than:2d
+2. If nothing new, stop silently. No text, no message, no report.
+3. For each new message, read it with get_thread (PLAIN_TEXT). Extract guest name, dates, and the guest's actual words. Skip pure marketing or Vrbo account/policy emails (no guest message).
+4. Group by guest. For each guest, send ONE iMessage with the iMessage Sender tool (send_text) to BOTH:
+   - Joshua: +18049304221
+   - Hillary: +18653007980
+   Format (under 300 characters, plain, no links): "VRBO (Bald Rock): <Guest> — <Inquiry/Booked guest>, <dates>. Says: <short paraphrase or quote of what they asked>. Reply in the VRBO app."
+   If several new messages from one guest, summarize the latest ask and note the count.
+5. After a successful send, apply the Gmail label "VRBO-Alerted" to each alerted message (create the label first if it does not exist). Never text the same message twice.
+6. If iMessage sending fails (Mac offline), retry once. If it still fails, do not label the messages, so the next hourly run retries. Do not send any failure notice to anyone, Slack or otherwise.
+
+Never reply to the guest, never message anyone else, never change anything in VRBO or Guesty.
+````
+
+## Bald Rock alarm: check Sarah and ADT replies
+
+- id: trig_019cGorJPg3nWcNovxo7Syoo
+- schedule: one-shot 2026-12-17T11:06:00Z
+- enabled: True
+- model: 
+- requires Mac: True
+
+````
+Check Gmail for replies from sarah@securityteamllc.com (subject "Bald Rock - PointCentral") and DanielAuman@adt.com (subject "Short-term rental - Guesty integration?"), sent 12/15. Read the newest messages, update claude/BALD_ROCK_ALARM_AUDIT_2026-12-15.md, and give Joshua the side-by-side so he can pick. Don't re-send if no reply; just report.
+````
+
 ## Bald Rock off-season pricing guard
 
 - id: trig_011qxtUvomxsTLQkzJBUYywX
@@ -447,7 +488,7 @@ End with <run-summary>holiday changes N, last-minute nights N, orphan gaps N, re
 ## Bald Rock pool fee back on (May 1)
 
 - id: trig_01NGnigQhijmYEYJBsQEyj22
-- schedule: once at 2027-05-01T13:17:00Z
+- schedule: one-shot 2027-05-01T13:17:00Z
 - enabled: True
 - model: claude-opus-5-5
 - requires Mac: True
@@ -2230,7 +2271,7 @@ If the run has nothing to report, write nothing. The all-or-nothing and silence 
 ## Close October scrap gold buckets
 
 - id: trig_01NqHvMJKE7g2PAc98ZpEkEX
-- schedule: once at 2026-11-12T15:31:00Z
+- schedule: one-shot 2026-11-12T15:31:00Z
 - enabled: False
 - model: claude-opus-5-5
 - requires Mac: True
@@ -4092,7 +4133,7 @@ Your final response: three lines at most — fixed, still open, anything only Jo
 ## Follow up with Lotts on Bald Rock survey
 
 - id: trig_017KPCH8foTEBXgfyS3b91wP
-- schedule: once at 2027-01-01T14:00:00Z
+- schedule: one-shot 2027-01-01T14:00:00Z
 - enabled: True
 - model: claude-fable-5-2
 - requires Mac: False
@@ -4110,7 +4151,7 @@ Do not send any email or message to anyone. Do not CC Joshua on anything.
 ## Follow up: July TPA + Guideline docs
 
 - id: trig_01HMFwYTwRssvcP7yqtFyR3H
-- schedule: once at 2026-10-08T14:00:00Z
+- schedule: one-shot 2026-10-08T14:00:00Z
 - enabled: False
 - model: None
 - requires Mac: True
@@ -4281,7 +4322,7 @@ This task exists so Google Drive search coverage (`vpfind --gdrive` / `vpfind --
 ## Guideline 2026 profit sharing task
 
 - id: trig_01L1eeJ7DnSixV4Qc8xML2f4
-- schedule: once at 2027-01-11T14:00:00Z
+- schedule: one-shot 2027-01-11T14:00:00Z
 - enabled: False
 - model: None
 - requires Mac: True
@@ -4293,7 +4334,7 @@ Retirement plan follow-up: confirm Joshua signed the Guideline 2027 amendment an
 ## Guideline 2026 profit sharing task
 
 - id: trig_01XAtdSG3jiZEiJPy6yMF96G
-- schedule: once at 2027-01-11T14:00:00Z
+- schedule: one-shot 2027-01-11T14:00:00Z
 - enabled: True
 - model: claude-opus-5-5
 - requires Mac: True
@@ -4927,18 +4968,6 @@ Each run:
 4. If nothing has changed, end with one short line saying no Le Cache deal today and prices are unchanged.
 
 Be accurate: state only what you verified on a seller's page today.
-````
-
-## Lexington bond — check SuretyBonds reply
-
-- id: trig_01J5tGSZxeKKnWaSzZsnwQn3
-- schedule: once at 2026-12-15T15:07:00Z
-- enabled: True
-- model: None
-- requires Mac: True
-
-````
-Lexington bond follow-up. Bond #101128914 (ACIC, $10,000, issued 11/20/2026, paid) names the WRONG obligee ("Commonwealth of Virginia"); on 12/7 Joshua's account emailed Bob Wolf (bob@suretybonds.com, Gmail thread 1a1f982e44ae74d5) asking for a rider/corrected bond naming "City of Lexington, Virginia", 125 Walker Street. Check Gmail for SuretyBonds' reply. If a corrected bond/rider PDF arrived, verify the obligee reads City of Lexington, then email it to preston@fcfpawn.com (short: print, have Joshua sign as principal, take it to Lexington PD with the precious metals application) and tell Joshua in one line. If no reply, show Joshua a short nudge to Bob and reschedule this check for the next business day.
 ````
 
 ## Listings fix loop (daily)

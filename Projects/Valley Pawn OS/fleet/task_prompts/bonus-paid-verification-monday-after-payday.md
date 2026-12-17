@@ -66,3 +66,7 @@ This guard is ENFORCED for native scripts (they all publish through `vp_slack.py
 them). A Cowork task like this one has no such chokepoint, so here the guard is only as good as this
 instruction. Honour it exactly. The guard always carries an expiry and disarms itself, so a stale
 flag can never silence this task indefinitely.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

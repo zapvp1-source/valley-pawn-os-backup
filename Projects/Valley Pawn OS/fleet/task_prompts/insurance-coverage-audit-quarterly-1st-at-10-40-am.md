@@ -27,3 +27,7 @@ STEP 3 — Write the findings to `Life OS/Insurance/audits/COVERAGE_AUDIT_<YYYY-
 STEP 4 — Log a dated row in `Life OS/OPEN_ITEMS_REGISTER.md` and a one-line entry in `Valley Pawn OS/CHANGELOG.md`. Send ONE plain-language Slack DM to Joshua (D03BHQH5VGT) listing only findings that are NEW since the last audit file in that folder — no technical detail, no re-reporting of gaps he already knows about and has decided to live with (vp-operating-rules Rule 16). If nothing is new, send nothing.
 
 Never change a policy, never contact a carrier, never send email.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

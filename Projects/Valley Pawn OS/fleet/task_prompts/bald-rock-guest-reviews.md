@@ -48,3 +48,7 @@ Process (use Claude in Chrome browser tools; Chrome saved passwords handle login
 Notes: guest-facing wording never mentions Full Circle Finance — sign-offs are "Best, Joshua" only. Reviews on Airbnb expire 14 days after checkout, so do not let one lapse.
 
 <!-- migrated to working model 2026-06-15 -->
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

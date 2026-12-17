@@ -1,6 +1,6 @@
 # Insurance Portfolio — All Domains
 
-**GENERATED 2026-12-15 from `INSURANCE_REGISTRY.json` — do not hand-edit.**
+**GENERATED 2026-12-16 from `INSURANCE_REGISTRY.json` — do not hand-edit.**
 Update the registry, then run `Life OS/Insurance/bin/regen_portfolio.py`.
 Ownership authority: `Life OS/ENTITY_STRUCTURE.md`. Claims: `CLAIMS.md`. Broker history: `BROKER_PIPELINE.md`.
 
@@ -121,11 +121,12 @@ Ownership authority: `Life OS/ENTITY_STRUCTURE.md`. Claims: `CLAIMS.md`. Broker 
 
 **RE-BALDROCK-STR — Short-term vacation rental dwelling + liability (correct STR form)**
 
-- FINAL (per 11/17/2026 Policy Delivery, supersedes the earlier generic 30-day list): pool depth-marker photos (at least 4 pool sides, max depth indicated) due 12/17/2026 — required for underwriting to continue coverage.
+- RESOLVED 2026-12-15: Proper Account Services (Curran Tepe, thread 1a27a746d44929f1, 12/15 11:06am ET, binder ref PIV20260922140051) confirmed 'Your underwriting items for this policy term have been handled, and your account is in good standing. No further action is needed at this time.' This clears the pool depth-marker photo condition that was due 12/17/2026. The notice says it covers underwriting items only; any payment items would come separately.
 - Waiver language requirement: Proper's underwriter requires waiver language in the rental agreement for any of: hot tubs, bicycles, boats/watercraft, exercise equipment, sauna, bunk beds, a loft accessed by ladder, or swimming in a natural body of water. Need to confirm which of these amenities Bald Rock actually offers and that the rental agreement's waiver language covers them (Joshua's call, recommend involving a lawyer per Proper's own note).
 - Homesite 39168908 cancellation CONFIRMED by carrier eff. 2026-11-09 (Gmail thread 1a20129d9c670872, received 2026-11-22) — RESOLVED, no gap in coverage. Refund pending to original payment method.
 - Optional $50/yr squatters coverage declined on application - Joshua's call.
 - Update named insured paperwork when deed moves to Farming Infinity Mountains LLC (no premium change per Rikki).
+- OPEN (Joshua's 12/14 email from zapvp1 to Rikki Vallance, cc Reed/account.services): asked whether the Minut noise-monitor credit (10% liability) and Moen water shutoff credit (10% property) were applied and what the revised premium/refund is. The 12/15 underwriting-clearance notice does not answer this; no credit or revised premium on file yet.
 
 **RE-HARDINBERRY-LL — Landlord / rental dwelling**
 
@@ -443,9 +444,9 @@ Ownership authority: `Life OS/ENTITY_STRUCTURE.md`. Claims: `CLAIMS.md`. Broker 
   - **all other perils:** $10,000
   - **wind:** $10,000
 - **Mortgagee:** DuPont Community Credit Union ISAOA/ATIMA, PO Box 1365, Waynesboro VA 22980, loan 43240
-- **Status:** BOUND / IN FORCE eff 11/9/2026 (bound email + EPI 11/10, thread 1a1c6ecf1aa62c34). UPDATE 2026-11-18 (insurance-inbox-watch): final issued policy document (PIV301688) delivered 11/17 11:25pm ET — this is the actual policy, not just the EPI/binder. Confirms Total Cost of Insurance $6,507.19 and $10,000 property deductible. One underwriting condition remains open with a hard date: pool depth-marker photos due 12/17/2026 (see open_issues) — the earlier mortgagee-contact and pool-fence asks are no longer repeated in this final delivery, so treat those as satisfied.
-- **Documents:** Gmail 1a1c6ecf1aa62c34: EPI - PIV20260922140051.pdf · Gmail 1a1ebd42a73882a2 (11/17/2026 11:25pm ET, Reed Newman/Proper Account Services): Proper Insurance Policy Delivery — PIV301688.pdf attached (final issued policy, not just the EPI/binder).
-- **Last verified:** 2026-11-22 — source: —
+- **Status:** BOUND / IN FORCE eff 11/9/2026 (bound email + EPI 11/10, thread 1a1c6ecf1aa62c34). UPDATE 2026-11-18 (insurance-inbox-watch): final issued policy document (PIV301688) delivered 11/17 11:25pm ET — this is the actual policy, not just the EPI/binder. Confirms Total Cost of Insurance $6,507.19 and $10,000 property deductible. One underwriting condition remains open with a hard date: pool depth-marker photos due 12/17/2026 (see open_issues) — the earlier mortgagee-contact and pool-fence asks are no longer repeated in this final delivery, so treat those as satisfied. UPDATE 2026-12-16 (insurance-inbox-watch): Proper confirmed 12/15 that all underwriting items for this term are handled and the account is in good standing; the pool depth-marker condition (due 12/17) is cleared. Premium unchanged at $6,507.19 pending Proper's answer on the Minut/Moen credits.
+- **Documents:** Gmail 1a1c6ecf1aa62c34: EPI - PIV20260922140051.pdf · Gmail 1a1ebd42a73882a2 (11/17/2026 11:25pm ET, Reed Newman/Proper Account Services): Proper Insurance Policy Delivery — PIV301688.pdf attached (final issued policy, not just the EPI/binder). · Gmail 1a27a746d44929f1 (12/15/2026 11:06am ET, Curran Tepe/Proper Account Services): 'Underwriting Items Update - 282 Bald Rock Rd' - underwriting items handled, account in good standing.
+- **Last verified:** 2026-12-16 — source: —
 
 ### RE-HARDINBERRY-LL — Landlord / rental dwelling
 

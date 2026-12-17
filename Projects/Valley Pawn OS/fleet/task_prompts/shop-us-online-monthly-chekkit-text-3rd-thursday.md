@@ -56,3 +56,7 @@ If the Slack post fails, write the numbers into the ledger row instead — never
 3. If an eligible store did not send: do NOT post partial numbers to Slack; ledger row naming the unsent stores (NEEDS_HUMAN: no).
 
 Rules: never mention firearms or cell phones; never use the name "Dixie Pawn"; plain language everywhere.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

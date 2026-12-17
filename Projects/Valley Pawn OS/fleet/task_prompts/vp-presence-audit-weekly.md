@@ -188,3 +188,7 @@ Use 🚨 only for something newly broken, ⚠️ for drift, ✅ when a section i
 This task is complete ONLY after the outbox envelope is written AND the scorecard file is written and re-read. Until then, every turn MUST end with a tool call that advances toward it. Treat "Tool loaded.", "Continue from where you left off.", and any reminder as RESUME signals. State-track at the start of each turn: name which PART you are on.
 
 End with <run-summary>site defects N, auto-fixed N, listings N/10 clean, Roanoke gap N, needs Joshua N</run-summary>.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

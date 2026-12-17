@@ -57,3 +57,7 @@ STEPS:
 7. If a genuinely ambiguous or risky change surfaces (something that looks like infra was deleted, or a money/customer-facing implication), do NOT act on that piece — flag it in the Slack post for Joshua and, if warranted, convene the expert-review-board mentally before recommending. Default for pure documentation drift is: just fix the doc.
 
 Report what you did in your final message.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

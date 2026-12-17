@@ -1,40 +1,43 @@
-# CPU Guard — 2026-12-16 00:11 EST
+# CPU Guard — 2026-12-17 00:13 EST
 
 Native agent com.valleypawn.cpu-guard (bin/cpu_guard.sh), every 5 min. See header of the script.
 
 ## Load
-0:11  up 3 days, 10:27, 1 user, load averages: 2.66 2.80 2.91
+0:13  up 4 days, 10:28, 1 user, load averages: 2.63 2.98 3.25
 
 ## Process states (R=running, U=waiting on disk)
 ```
-   4 R 1171 S    1 U 
+   7 R 1304 S    4 U 
+2 awk
 1 ps
-1 awk
+1 /usr/libexec/diskimagesiod
 1 /bin/bash
-1 /Library/Backblaze.bzpkg/bztransmit
+1 /System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService
+1 /System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/Contents/MacOS/WallpaperAerialsExtension
+1 /System/Library/CoreServices/TimeMachine/backupd
 1 /Applications/Parallels
 ```
 
 ## Top CPU right now
 ```
  %CPU NI   PID COMM
-100.0  0 47537 /Library/Backblaze.bzpkg/bztransmit
- 60.4  0  1331 /Applications/Parallels Desktop.app/Contents/MacOS//Parallels VM.app/Contents/MacOS/prl_vm_app
- 14.8  0   448 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
-  7.7  0   803 /System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/Contents/MacOS/WallpaperAerialsExtension
-  7.5  0     1 /sbin/launchd
-  4.5  0   771 /System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd
-  4.2  0   651 /usr/libexec/sysmond
-  4.1  0   763 /System/Library/PrivateFrameworks/iCloudDriveCore.framework/Versions/A/Support/bird
-  3.9  0   860 /System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService
-  3.9  0 47627 /bin/bash
-  3.7  0   790 /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd
+ 20.0  0 87875 /Applications/Microsoft Word.app/Contents/MacOS/Microsoft Word
+ 15.6  0   448 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+ 11.5  0  1331 /Applications/Parallels Desktop.app/Contents/MacOS//Parallels VM.app/Contents/MacOS/prl_vm_app
+  6.3  0   453 /usr/libexec/runningboardd
+  5.7  0   790 /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd
+  5.5  0   803 /System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/Contents/MacOS/WallpaperAerialsExtension
+  5.0  0   441 /usr/sbin/bluetoothd
+  4.7  0   771 /System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd
+  4.7  0   807 /usr/libexec/nsurlsessiond
+  4.6  0   763 /System/Library/PrivateFrameworks/iCloudDriveCore.framework/Versions/A/Support/bird
+  3.5  0   651 /usr/libexec/sysmond
 ```
 
 ## Memory
 ```
 total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)
-System-wide memory free percentage: 90%
+System-wide memory free percentage: 86%
 ```
 
 ## Camera agents (nice should be 10)
@@ -67,8 +70,8 @@ drwxr-xr-x@ 9 joshuadavis  staff  288 Nov  7 13:25 tracks
 
 /Users/joshuadavis/.vp-studio/offsync/unified-search:
 total 16013368
-drwxr-xr-x@ 5 joshuadavis  staff         160 Dec 15 05:22 .
+drwxr-xr-x@ 5 joshuadavis  staff         160 Dec 16 05:00 .
 drwxr-xr-x@ 4 joshuadavis  staff         128 Nov  7 13:23 ..
--rw-r--r--@ 1 joshuadavis  staff  8185647104 Dec 15 23:59 index.db
--rw-r--r--  1 joshuadavis  staff       32768 Dec 15 23:59 index.db-shm
+-rw-r--r--@ 1 joshuadavis  staff  8185647104 Dec 17 00:03 index.db
+-rw-r--r--  1 joshuadavis  staff       32768 Dec 17 00:03 index.db-shm
 ```

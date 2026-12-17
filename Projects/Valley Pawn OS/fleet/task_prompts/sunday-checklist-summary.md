@@ -127,3 +127,7 @@ STEP 6 — Output.
 Produce a clean summary report with: the date window; per-store sections of what Preston discussed (noting which items came from a photo transcription, including any flagged "No" checkboxes); a "TO-DOs Logged" section listing each reminder created and which Reminders list it went into (Corporate vs store); an "Already logged — not re-created" section (from STEP 4.5, if any); an "Images not read this run" section (if any, should be rare per STEP 2.5) with filename/timestamp/date; and any fallback/permission notes. This output is delivered to Joshua as the run notification.
 
 Do not post anything back into the Slack channel. Do not message employees. The only writes you perform are to Apple Reminders and to this task's state ledger (`Valley Pawn OS/fleet/state/sunday-checklist-summary_created.json`) — plus a FAILURE_LEDGER row if STEP 4.5 blocks creation.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

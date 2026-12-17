@@ -43,3 +43,7 @@ Steps each run:
 8. If Chrome/Publer isn't reachable from this run (no Mac bridge — a known limitation of some cloud-scheduled runs, see enterprise-map memory), do not retry repeatedly; send Joshua one plain DM saying the check needs to run as a local Mac task instead (Settings → this task → run picker → "On your computer"), then stop.
 
 Never post to any public/team channel — Joshua's DM only. Keep every message short — no headers, no bullet essays, just the number and the trend.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

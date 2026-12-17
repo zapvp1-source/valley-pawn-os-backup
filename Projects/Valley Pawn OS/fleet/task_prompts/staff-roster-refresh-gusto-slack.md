@@ -20,3 +20,7 @@ STEPS
 5. Run: `python3 "<Valley Pawn OS>/bin/roster_write.py" "<Valley Pawn OS>/hr/roster_candidate.json"`. It validates and writes ROSTER.json, or prints REFUSED and writes nothing. If REFUSED, write the ledger row with its reason and stop.
 6. Run `python3 "<Valley Pawn OS>/bin/roster_write.py" --check` and confirm it prints ok. Delete hr/roster_candidate.json.
 7. Final output (for the run log only): employees count, how many on Slack, the names not on Slack, and the change line roster_write printed.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

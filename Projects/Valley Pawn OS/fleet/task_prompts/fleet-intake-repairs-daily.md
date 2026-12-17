@@ -15,3 +15,18 @@ STEP 3 — Fix, in this order: (1) business outputs that are actually missing (r
 STEP 4 — Record. Update each row's Status in fleet/FLEET_INTAKE.md (FIXED <date> — what / IN PROGRESS / NEEDS JOSHUA / NO ISSUE / WON'T DO — why). Anything only Joshua can do (sign-in, MFA, device trust, a purchase, a business decision) gets ONE line on ~/Documents/Claude/Projects/Life OS/HUMAN_QUEUE.md in its existing format, never a message. One CHANGELOG line per material change under a "## <date> (fleet intake run)" heading. Overwrite project doc claude/fleet-intake-latest.md with: date/time, items fixed, items still open with the next step, owed-vs-delivered counts, and anything for Joshua.
 
 Your final response: three lines at most — fixed, still open, anything only Joshua can do.
+
+---
+
+# LIVE-VERIFY BEFORE ANYTHING REACHES JOSHUA (Joshua 2026-12-16: "always recheck before asking me to do things, it wastes my time and energy")
+
+Before any HUMAN_QUEUE row is added, bumped, resurfaced or included in a DM or summary, verify it against the live system THIS run: open the site in Joshua's Work Chrome (Claude in Chrome) or call the connector or read today's output. A ledger row, an old queue row or another task's note is a pointer, never proof.
+- Live check shows it working or already done -> mark the row DONE/CLOSED with today's date and what was checked. Do not mention it to Joshua.
+- Live check fails today -> keep it, and write in the row what was checked and when.
+- Cannot be checked this run -> leave it out of any DM; note "unverified" in the row.
+Once a week (Monday 21:45 run) re-verify EVERY open HUMAN_QUEUE row the same way and close the stale ones.
+Current tools: e-signatures are Verdocs (Joshua calls it "Vera"); DocuSign is discontinued — never ask him to fix or choose DocuSign.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

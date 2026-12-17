@@ -112,3 +112,7 @@ The preview must show section 1 with numbers and section 2. If it errors, fix th
 C. Queue the send (the Mac's Apple Mail sends it as Goldilocks to jdavis@fcfpawn.com; recipient is built in, never add CC):
 printf '#!/bin/bash\nbash "$HOME/Documents/Claude/Projects/Valley Pawn OS/bin/real_estate_weekly.sh" --send\n' > "$HOME/mnt/Projects/Valley Pawn OS/fleet/host_queue/$(date -u +%Y%m%dT%H%M)-real-estate-weekly.sh"
 Poll fleet/host_queue/done/<same name>.log every 2-3 minutes for up to 30 minutes. "ok": true or "queued": true means done. If it has not run in 30 minutes, leave it queued (it sends on its own) and end the run.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

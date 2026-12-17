@@ -23,3 +23,7 @@ STEP 3 — Escrowed policies (any with payment_method mentioning escrow or a ser
 STEP 4 — Log every band you actioned as a dated row in `Life OS/OPEN_ITEMS_REGISTER.md` and, if the registry changed, a one-line entry in `Valley Pawn OS/CHANGELOG.md`.
 
 Hard limits: never send an email (drafts only), never bind or decline coverage, never commit Joshua to a premium. If a week has no policy in any band, do nothing and write nothing.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

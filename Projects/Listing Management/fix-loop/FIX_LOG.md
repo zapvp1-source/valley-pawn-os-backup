@@ -1,5 +1,17 @@
 # Listings Fix Loop — FIX_LOG (newest first)
 
+## 2026-12-16 — daily run + Wednesday search review (scheduled, unattended, new-Mac copy, Joshua's Chrome) — 5 actions
+- **Setup:** Projects folder again not attached at start; requested and granted. Claude in Chrome connected and usable.
+- **Ingest:** no new presence scorecard (latest 12/6); FFL_DRIFT 12/13 unchanged (all already tracked). Nothing new.
+- **Due today:** LQ-032 (categories) — no public defect outstanding; re-check moved to 12/30. Sign-in probe items.
+- **Still wrong:** LQ-058 Bing Harrisonburg service areas (Verona first) — hours correct. Bing Places still signed out.
+- **Sign-in probe:** Bing Places ❌, BrightLocal web not permitted, Yelp Staunton needs Preston's login.
+- **GBP check:** Business Profile Manager (fullcirclepawn@gmail.com) — all 5 verified, 0 pending Google updates.
+- **LQ-062 / holiday hours:** no answer from Joshua yet in Slack; [LISTINGS] row item 10 stays (deadline 12/22).
+- **Search review (week 4):** Search Console and Bing Webmaster pulled. Site clicks +23%, impressions +32%; all 5 location pages roughly doubled clicks. Position drops on /sell-* pages are dilution from new broad queries, not lost rankings. No change made. GBP performance still not pulled (only in the Search merchant panel). File: search-review/SEARCH_REVIEW_2026-12-16.md.
+- Fixed 0, submitted 0. Proof: evidence/2026-12-16_live_checks.txt. No Thursday AI check or Saturday post (Wednesday).
+- search-review: 0 changes
+
 ## 2026-12-15 — daily run (scheduled, unattended, new-Mac copy, Joshua's Chrome) — 3 actions
 - **Setup:** Projects folder again not attached at start; requested and granted. Claude in Chrome connected and usable.
 - **Ingest:** no new presence scorecard (latest 12/6); FFL_DRIFT 12/13 unchanged (all already tracked). Nothing new.

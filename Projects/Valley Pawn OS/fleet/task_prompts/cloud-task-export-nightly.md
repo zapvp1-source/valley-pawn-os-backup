@@ -9,3 +9,7 @@ Valley Pawn continuity backup — nightly export of every Claude cloud scheduled
 4. Google Drive copy (survives losing both the Mac and the Claude account): search Drive for a file titled exactly "Claude Scheduled Tasks Export (latest).json" in folder id 1y_aWJlNoxiVLMThxmnkHyieCvM9UyOG1 (Life OS). If it exists and its content already equals today's JSON, do nothing; otherwise update it (or create it there, contentMimeType application/json, disableConversionToGoogleType true).
 5. If the Mac is not reachable, still do step 4 and stop. If anything fails, append ONE line to the Mac file "Valley Pawn OS/fleet/FAILURE_LEDGER.md" in the form "| <YYYY-MM-DD HH:MM ET> | cloud-task-export | <plain-English reason> | NEEDS_HUMAN: no | OPEN |" if the Mac is reachable; nothing else.
 6. End with one line: <run-summary>tasks N, mac yes/no, drive updated/unchanged/failed</run-summary>.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

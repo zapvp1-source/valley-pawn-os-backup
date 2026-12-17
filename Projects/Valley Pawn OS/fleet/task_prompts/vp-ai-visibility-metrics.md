@@ -57,3 +57,7 @@ If one engine, GA4 or the sheet can't be reached, say so in one short line and r
 3. Stop. Do not wait for it or verify it in Slack. Write the `.txt` BEFORE the `.json`.
 
 End with <run-summary>Index N%, engines tested N, GA4 sessions N, sheet appended yes/no</run-summary>.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

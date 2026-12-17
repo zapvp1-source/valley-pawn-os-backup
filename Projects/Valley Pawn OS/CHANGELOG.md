@@ -1,3 +1,46 @@
+## 2026-12-16 21:45 ET (fleet-guardian, digest pass)
+- 13 open failure rows: dress code (10 rows) and tonight's review replies (2) UNRECOVERED - all blocked by the automation browser held open since 12:50 by the Amazon sign-in window (pid 59243). Guardian closed it 21:50 via host job vp_signin_close.sh (profile saved). scrap-create-monthly covered (retries 12/17). HUMAN_QUEUE: closed Zoom (works), Fleet Guardian move (done 12/14), scrap WAY 2027-01 GWS (created). One DM to Joshua (nothing needs him). FLEET_INTAKE: sign-in window needs an auto-close. Log fleet/guardian_runs/2026-12-16-2145.json.
+
+## 2026-12-16 (scrap gold buckets - native monthly creation)
+
+- 2026-12-16 scrap-create-monthly: 2027-01 gold buckets - created 1 (WAY 2027-01 GOLD WITH STONES), already existed 17, failed 2 (WAY 2026-12 GOLD WITH STONES, WAY 2027-01 GOLD).
+
+## 2026-12-16 (fleet intake run)
+- Bald Rock guest agreements moved to Verdocs: fleet/task_prompts/bald-rock-15-day-contract.md got a VERDOCS OVERRIDE block (template ids verified live, read-only envelope check, VRBO direct / Airbnb link-in-Guesty). Backup fleet/_backups/bald-rock-15-day-contract.md.bak-verdocs-20261216. The 12/17 morning run sends the 4 waiting agreements (Landrum 12/20, Wong 12/24, Lowery 12/27, Hamidi 12/31).
+- #store-performance Retail Sales now = Bravo 'Sales Total' (includes redemption sales, net of returns). bin/store_rankings.py, backup fleet/_backups/store_rankings.py.bak-salestotal-20261216. Dec 1-12: $63,470 -> $89,885. First post Mon 12/21.
+- Field scorecard: Cloud Cover check instance moved 10:25 -> 10:15 (the Work Chrome task posts ~10:20, so it read as missed). fleet/expected_outputs.json, backup in fleet/_backups.
+- Intake: 1 Drive FLEET-INTAKE doc (hiring addendum pile-up) merged as 'seen again' and trashed. Dress code check: still no posts since 12/10; yes/no for a Work Chrome copy put on HUMAN_QUEUE.
+
+## 2026-12-16 ~6:03 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge (cloud-only; Projects folder reachable via mounted working directory). Indeed checked live via Claude in Chrome (fullcirclepawn@gmail.com): Jobs dashboard — Waynesboro (88 all candidates) and Harrisonburg (86 all candidates) both still Paused, 0 New each — same standing auto-pause/billing issue Joshua was already asked about 12/14 5:51 PM DM (still unanswered as of this run; not re-flagged per Quiet Rule). Messages inbox: newest thread still Nov 27 (Robert Wilson), "You:" last on every Waynesboro/Harrisonburg thread, no unanswered candidate replies. Checked #employee-prospects and Joshua's DM — nothing new since the 2:19 PM run (no no-show reports, no booking changes, no new fleet item affecting hiring). No new applicants, no bookings/reschedules/no-shows, no felony disqualifications. Quiet Rule: nothing changed since the last run — no Slack post, no DM.
+
+## 2026-12-16 ~2:19 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge (cloud-only; Projects folder reachable via mounted working directory). Indeed checked live via Claude in Chrome (fullcirclepawn@gmail.com): Jobs dashboard — Waynesboro (88 all candidates) and Harrisonburg (86 all candidates) both still Paused, 0 New each — same standing auto-pause/billing issue Joshua was already asked about 12/14 5:51 PM DM (still unanswered as of this run; not re-flagged per Quiet Rule). Messages inbox: newest thread still Nov 27 (Robert Wilson), "You:" last on every Waynesboro/Harrisonburg thread, no unanswered candidate replies. Checked #employee-prospects and Joshua's DM — nothing new since the 1:19 PM run (no no-show reports, no booking changes, no new fleet item affecting hiring). No new applicants, no bookings/reschedules/no-shows, no felony disqualifications. Quiet Rule: nothing changed since the last run — no Slack post, no DM.
+
+## 2026-12-16 ~1:19 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge (cloud-only; Projects folder reachable via mounted working directory). Checked HUMAN_QUEUE.md row (2026-12-08, OPEN): hiring-pipeline Slack posts need "Automatically approve" turned on in this scheduled task's settings — not resolved by Joshua yet, but moot this run since nothing changed to post. Indeed checked live via Claude in Chrome (fullcirclepawn@gmail.com): Jobs dashboard — Waynesboro (88 all candidates) and Harrisonburg (86 all candidates) both still Paused, 0 New each — same standing auto-pause/billing issue Joshua was already asked about 12/14 5:51 PM DM (still unanswered as of this run; not re-flagged per Quiet Rule). Messages inbox: newest thread still Nov 27 (Robert Wilson), "You:" last on every Waynesboro/Harrisonburg thread, no unanswered candidate replies. Checked #employee-prospects and Joshua's DM — nothing new since the 12/16 12:45 PM fleet-guardian pass (no no-show reports, no booking changes, no new fleet item affecting hiring). No new applicants, no bookings/reschedules/no-shows, no felony disqualifications. Quiet Rule: nothing changed since the last run — no Slack post, no DM.
+
+## 2026-12-16 12:45 ET (fleet-guardian, silent pass)
+- 9 new failure rows handled: fleet-doctor covered; Amazon supply x3 queued under the existing Amazon sign-in row; dress code x3 in grace till 14:30; cloud task export Drive copy one day stale (Mac copy fine); Bald Rock guest contracts not sent. The old DocuSign 'decide' queue row was closed because SETTLED.md already says Verdocs; switching the contract task to Verdocs filed as an urgent FLEET_INTAKE row (first check-in 12/20). No re-runs needed, nothing published.
+
+## 2026-12-16 10:50 ET (Cloud Cover check — speaker volume % restored)
+- 2026-12-16 — chekkit_review_invites.py: one review invite per person across all 5 stores and 365 days (new fleet/chekkit_invited_phones.json, seeded from past lists); a customer new at two stores the same week goes to the store visited last; per-invite results now logged. Cause: 12/8–12/14 list had Anas K. new at HAR+WAY, plus 2 people already on earlier lists (duplicate Bravo profiles). Backup: bin/chekkit_review_invites.py.bak-20261216-dedupe.
+- Joshua: the Cloud Cover post stopped showing volume %. Cause: the Work Chrome task (trig_01Kt3hqAuNqr87fJopwa1huq, live since 12/14) never had a volume step; before that the native agent showed dashes since early Dec (Google Home signed out). Added step 4c: read each open store's Google Home devices page (fullcirclepawn@gmail.com, u/1, fallback u/0,u/2), regex "Volume N%", post line ends "| 🔊 Speaker N%" (or "🔊 —"); receipt gains volumes_read. Prompt re-signed on the Mac Studio. Live check 12/16: fullcirclepawn@gmail.com in Work Chrome is at a passkey prompt, so volumes read "—" until that passkey is approved once; the task adds one deduped HUMAN_QUEUE line if so.
+
+## 2026-12-16 (Fleet MGMT Agent: no-relitigating rule, DuPont, Amazon supply truth)
+- NEW Life OS/SETTLED.md (decisions/tools/done items never to re-ask); READ FIRST header on HUMAN_QUEUE.md; all 43 fleet/task_prompts/*.md now read SETTLED.md and live-verify before asking Joshua; guardian + intake prompts got a LIVE-VERIFY section; enterprise-map rule proposed (card).
+- HUMAN_QUEUE: closed stale rows after live checks (Northwest, Google Home, Apple Mail, Bravo resize, Cloud Cover, DuPont 12/16 feed: all 3 accounts Success 14:20 UTC).
+- Amazon supply ordering: verified OPEN. Last orders 11/17; 9 #supply-request lists (11/18-12/7) + 18 held items unordered; AMAZON_SIGNIN in pw-vp every run since ~11/24. Claude in Chrome and the browser pane are both blocked from amazon.com; cookie copy does not work. SETTLED.md line corrected (it wrongly read as closed).
+
+## 2026-12-16 09:40 ET (HR — policy unsigned list)
+- 2026-12-16: Policy Day runbook — Davis family members are never listed as unsigned (Preston list, counts, carry-over).
+
+## 2026-12-16 06:50 ET (insurance-inbox-watch)
+- Bald Rock Proper PIV301688: underwriting items cleared 12/15 (account in good standing; pool depth-marker condition due 12/17 satisfied). INSURANCE_REGISTRY.json RE-BALDROCK-STR updated, portfolio regenerated. Credits question still open with Proper.
+
+## 2026-12-16 05:40 ET (books-feed-keeper v2 — DuPont feed broken again, 6 rows posted)
+- DuPont CCU feeds (-S90, Savings, Dupont LOC) failed sync with error 185 (bank sign-in needed); QuickBooks web in Chrome asks for Joshua's password/passkey, so one HUMAN_QUEUE line added. WF re-synced (22 rows). Lowe's/Synchrony sync started but did not refresh (last 12/14); retry next run. Posted: 2 transfers created (2797→3563, 6507→3563), 4 matches (2 legs on 3563, Gusto TAX 442.82 to JE 21984, Amex 361.24 autopay). WF 2797/3563/6507/LOC, Delta tie; Amex 3001 and Mercury gaps are in-transit payments. Snapshot: Quickbooks Set UP/snapshots/FEED_KEEPER_LATEST.md.
+
 ## 2026-12-15 (review replies, native)
 
 - nightly-chekkit-review-responses (native review_reply.py): 1 replies posted (CUL 1, WAY 0, HAR 0, LEX 0, ROA 0); 0 low-star review(s) sent to Joshua as drafts.

@@ -35,3 +35,7 @@ Send it through the outbox:
 If the website checks could not run at all, follow the failure policy instead of posting.
 
 End with <run-summary>schema N/7, llms.txt ok/not, site facts ok/N defects</run-summary>.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

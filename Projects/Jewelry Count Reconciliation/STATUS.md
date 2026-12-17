@@ -3615,3 +3615,33 @@ Jewelry Count — Tuesday 12/15 (expected = system on-hand, counted = PM count s
 | WAY | Necklaces | 77 | 77 | 0 |
 | **WAY Total** | | **622** | **622** | **0** |
 
+
+## RUN RECORD — 2026-12-16 (Wednesday) — native jewelry-onhand-nightly-pull
+
+Open: CUL HAR ROA WAY. Bravo freeze-window CSVs: all open stores. Sheets: CUL ok (Sandi-Cole, 18:34); HAR ok (Camden-Ahern, 18:18); ROA ok (Joey-Epperly, 18:39).
+
+Jewelry Count — Wednesday 12/16 (expected = system on-hand, counted = PM count sheet)
+
+| Store | Category | Expected | Counted | Variance |
+|---|---|---|---|---|
+| CUL | Rings | 664 | 664 | 0 |
+| CUL | Bracelets | 113 | 113 | 0 |
+| CUL | Earrings | 163 | 163 | 0 |
+| CUL | Pendants | 220 | 221 | +1 |
+| CUL | Necklaces | 142 | 141 | -1 |
+| **CUL Total** | | **1302** | **1302** | **0** |
+| HAR | Rings | 395 | 395 | 0 |
+| HAR | Bracelets | 37 | 37 | 0 |
+| HAR | Earrings | 51 | 84 | +33 |
+| HAR | Pendants | 84 | 51 | -33 |
+| HAR | Necklaces | 110 | 109 | -1 |
+| **HAR Total** | | **677** | **676** | **-1** |
+| ROA | Rings | 542 | 542 | 0 |
+| ROA | Bracelets | 120 | 120 | 0 |
+| ROA | Earrings | 69 | 68 | -1 |
+| ROA | Pendants | 170 | 170 | 0 |
+| ROA | Necklaces | 137 | 138 | +1 |
+| **ROA Total** | | **1038** | **1038** | **0** |
+
+Waynesboro — count sheet not posted tonight.
+

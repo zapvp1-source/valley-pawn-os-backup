@@ -112,3 +112,7 @@ No source-system footer. Send to #basics (C0CCH89BUNL) only. If single-asterisk 
 
 ## Precondition — FLEET PUBLISH GUARD
 Before publishing, run `python3 "$HOME/Documents/Claude/Projects/Valley Pawn OS/bin/vp_dryrun.py" status`. Exit 0 = ARMED: do everything but publish nothing; write the would-be post to `Valley Pawn OS/fleet/test_output/daily-clockin-check-<YYYYMMDD-HHMMSS>.txt` (first line = channel). Exit 1 = publish normally. If you cannot run the command (no shell), publish normally.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

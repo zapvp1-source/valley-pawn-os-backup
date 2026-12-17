@@ -46,3 +46,7 @@ STEP 4 - RECORD (silent; nothing technical ever goes to Slack)
 - One Open Items Register row per assigned action (Rule 14) and a short dated CHANGELOG entry. Anything only Joshua can do goes on Life OS/HUMAN_QUEUE.md, never to Slack.
 
 FAILURE POLICY: a thin week still ships. If you cannot complete at all, send ONE plain DM to U03BB52MDSA: "Weekly CEO brief for <dates> is delayed; it will arrive by email and here shortly." Nothing technical, nothing to any channel or employee. Keep working to fix it (Rule 15).
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

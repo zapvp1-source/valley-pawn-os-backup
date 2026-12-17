@@ -36,3 +36,7 @@ DATA ACCESS RESTRICTION (Joshua, 2026-09-04, flat rule): Preston may get Bravo d
 Do not DM Joshua routine summaries. On a failure you cannot recover: append one row to Valley Pawn OS/fleet/FAILURE_LEDGER.md (| date time ET | preston-assistant | one plain sentence | NEEDS_HUMAN: no/yes | OPEN |) and stop.
 
 End with <run-summary>what was asked and what was delivered</run-summary>.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

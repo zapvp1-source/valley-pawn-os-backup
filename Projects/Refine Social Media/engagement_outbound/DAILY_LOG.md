@@ -1,5 +1,23 @@
 # Outbound engagement — daily log (newest first)
 
+## 2026-12-16 (daily PREP run, 12:41–13:22 ET by the Mac clock, Wednesday) — 6 new picks queued (7 open in QUEUE) for the next POST-mode chat; this run published nothing
+- Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks (one timestamp click on RRL and one image click on Downtown Harrisonburg to open permalinks). Tab closed.
+- Folders were already connected (read and write) at start.
+- Caps: no POST chat since 12/7 (ledger still 111 rows), no ledger rows dated 12/16, share week Mon 12/14 has no shares yet, so the picks fit level 1.
+- QUEUE cleaned: 6 picks lapsed unposted and were dropped (Roanoke RPL festive-week share, Culpeper CCHS parade comment and Library Arts & Crafts Exchange share, Waynesboro library book covers comment, Lexington RRL book club comment, Harrisonburg JMU year-in-review comment). Still open: Roanoke Downtown Roanoke Dickens finale comment (to 12/17 10:30).
+- New picks (times from the hover tooltip):
+  - Culpeper comment → Culpeper County Volunteer Fire Department, Santa rides in Wagon 1 (12/15 18:20; to 12/17 18:00). Permalink opened, title confirmed.
+  - Waynesboro share → Waynesboro Public Library, Holiday Music with Dulcimer Dinah & Friends, Thu Dec 17, 11 AM (12/15 07:14; to 12/17 07:00, before the event). Photo permalink opened, caption confirmed.
+  - Harrisonburg share → Harrisonburg Downtown Renaissance, Day Out Downtown: High School Edition, Mon Dec 28, 1–5 PM (12/15 17:16; to 12/17 17:00). Event page is the permalink. Caption leaves out the post's "tough year" line and the brewcade co-host.
+  - Harrisonburg comment → Massanutten Regional Library, teen bullet journal / smash book program (12/15 17:00; to 12/17 16:45).
+  - Lexington comment → Rockbridge Regional Libraries cookbooks reel (12/16 12:00; to 12/18 11:45). Reel opened, caption confirmed.
+  - Brand comment → Shenandoah National Park, all of Skyline Drive open again (12/15 11:56; to 12/17 11:45).
+- Skipped: RVSPCA Dickens Pet Costume Contest (same event as the queued Roanoke comment; post also promotes a tattoo benefit) and Kibble employer-match ask; Explore Park race registration and Illuminights tickets; CRI gift guide / dinner / sponsorship promos; Culpeper Library posts now past 48 h; CCPS principal news and EVHS spotlight (name people); YMCA promos; MRL Jeff Kinney talk (expires 15:45 today); RRL Reindeer Flight School (Buena Vista); SNP fee-waiver post (policy). No Roanoke, Culpeper, Lexington or Brand share found today.
+- Watchlist: 17 pages' last_checked / last_post_seen updated. No new pages resolved, no status changes. Follow sweep not run (follows are posted in POST mode).
+- Ramp: all pages hold level 1 (no page warnings).
+- Needs a person (carried over): Valley Pawn- Harrisonburg Va page city showing "Virginia Beach" in page search; reply/follow-back candidates (Mark Lyon on Culpeper; "Synster Gates Fan" mention on Valley Pawn; Lexington new followers).
+- Totals this run: comments 0, shares 0, replies 0, follows 0, new pages resolved 0.
+
 ## 2026-12-15 (daily PREP run, 12:41–12:52 ET by the Mac clock, Tuesday) — 2 new picks queued (7 open in QUEUE) for the next POST-mode chat; this run published nothing
 - Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks. Tab closed.
 - Folders were already connected (read and write) at start.

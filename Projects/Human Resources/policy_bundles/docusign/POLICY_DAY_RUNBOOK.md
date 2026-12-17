@@ -68,8 +68,10 @@ Let NEXT = the update for next month (built on/after the 26th), CUR = the update
 getEnvelopes(from_date = policy_day − 5, search_text "<Month> Policy Update", count 40, page as needed) → update each envelope status.
 No messages to staff — DocuSign reminds them every 3 days.
 
+**Davis family excluded (Joshua, 2026-12-16):** never list any Davis family member (anyone with last name Davis — Joshua, Hillary, Madison, Kennedy, Audrey, etc.) as not signed. Drop them from the Preston list, the unsigned counts in F, and the "still unsigned" carry-over line. If only Davis family members are unsigned, send nothing.
+
 ### E. Preston list (today ≥ Preston day, preston_list_sent_at empty)
-Refresh statuses (D). Anyone not completed → outbox to #preston-goldilocks:
+Refresh statuses (D). Anyone not completed, excluding Davis family members (rule above) → outbox to #preston-goldilocks:
 "<Month> Policy Update — still not signed (due <sign-by>): <Store>: <names>; <Store>: <names>. It's in their email from DocuSign —
 please have them sign it today." All signed → send nothing. Record preston_list_sent_at.
 

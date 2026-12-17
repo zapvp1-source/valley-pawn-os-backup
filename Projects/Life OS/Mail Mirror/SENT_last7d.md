@@ -1,6 +1,118 @@
 # Sent mail — last 7 days (iCloud + all other Mail accounts)
 
-_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-16 00:05 EST._
+_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-17 00:11 EST._
+
+**[zapvp1@me.com]** ### 2026-12-16 12:40 EST — Cancel Wine Club Membership - Joshua Davis
+- From: Joshua Davis <zapvp1@me.com>
+- To: club@deldottovineyards.com
+
+> Hello,
+> 
+> Please cancel my Del Dotto Wine Club membership effective immediately and stop all future shipments and charges.
+> 
+> Name: Joshua Davis
+> Email: zapvp1@me.com
+> Address: 844 Cypress Crossing Trail, St Augustine, FL 32095
+> Phone: (804) 930-4221
+> 
+> Please reply to confirm the cancellation.
+> 
+> Thank you,
+> Joshua Davis
+> 
+
+Joshua Davis
+
+**[zapvp1@me.com]** ### 2026-12-16 12:11 EST — Faulty M3 sensor - battery short cycling since purchase
+- From: Joshua Davis <zapvp1@me.com>
+- To: hello@minut.com
+
+> Hi Christine,
+> 
+> Thank you for replacing it. Here are the details:
+> 
+> Full name: Joshua Davis
+> Phone: (804) 930-4221
+> Minut email: zapvp1@me.com
+> Order number: US-222116B151
+> MAC: 34dd0403b900 (Basement Hallway sensor, unit "Mountain Luxury")
+> Ship to: Joshua Davis, 282 Bald Rock Rd, Verona, VA 24482
+> 
+> Thanks,
+> Joshua
+>
+
+**[zapvp1@me.com]** ### 2026-12-16 11:31 EST — St. Augustine Short-Term Rental Investment – Property Update
+- From: Joshua Davis <zapvp1@me.com>
+- To: Eric Stephenson <ericstephenson@djandlindsey.com>
+
+TYTY
+Joshua Davis
+
+> On Dec 16, 2026, at 10:44 AM, Eric Stephenson <ericstephenson@djandlindsey.com> wrote:
+> 
+> Hi Joshua,
+> 
+> I wanted to share a short-term rental investment opportunity in St. Augustine that I believe is worth taking a closer look at.
+> 
+> The property is located at 34 E San Carlos Avenue, St. Augustine, FL, and a few things that make it stand out are:
+> 
+> • 4 bedrooms and 4 bathrooms
+> • Approximately 1,900 square feet
+> • Built in 2022
+> • Furnished and currently operating as an Airbnb
+> • Private pool and spa
+> • Advertised as eligible for short-term rental use
+> 
+> The asking price is $985,000.
+> 
+> We are currently working with the listing agent to obtain the property's rental history and financial information. We have requested historical rental income, occupancy rates, average nightly rates, operating expenses, management fees, and overall net income.
+> 
+> Before making any assumptions about the property's investment potential, I want to make sure we have a clear picture of its actual performance and what kind of return it may offer.
+> 
+> Once we receive the information, we can review the numbers together and determine whether this property makes financ
+
+**[zapvp1@me.com]** ### 2026-12-16 09:49 EST — Flex Line and Adapter
+- From: Joshua Davis <zapvp1@me.com>
+- To: Coastal Gas Services <support@coastalgas.co>
+
+Team,
+
+My firebowl guys came out and said the adapter and flex houses for the bowls were not installed and they cant hook that stuff up!! When can we get that done. Hope all is well and you all are ready for Christmas!
+
+Best
+Joshua Davis
+
+**[zapvp1@me.com]** ### 2026-12-16 09:47 EST — Following up!
+- From: Joshua Davis <zapvp1@me.com>
+- To: Eric Stephenson <ericstephenson@djandlindsey.com>
+
+STR investment for 2027, too late for 2026.
+
+I know STR targets that pencil are very few and far between at 20% down but send me what you have. Up to 1mm
+
+Best
+Joshua Davis
+
+> On Dec 16, 2026, at 9:31 AM, Eric Stephenson <ericstephenson@djandlindsey.com> wrote:
+> 
+> Good Morning Josh,
+> 
+> It's Eric the Realtor. I am just reaching out to see how I can help you on your home search? Feel free to call or text me anytime. I am more than happy to help you with anything you need. Are you looking for a new primary home or are you looking for an investment property? 
+> 
+> Best Regards, 
+> .
+> <https://fub.direct/1/8HfuhE1DLt4lI6wY1FgQ6typy_IdboK5gEOle7_T3uwBZDhdrLyf8sL79-ukhBkX3XSPBBfX6CrqlvV_hdOu0mv7x7Po7KGZke4XbXLYWFw/https/blinq.me/syLHjk248kfp?_pxl=djoxLGM6ZWE4MDc5MzYzNjY0MzczNixhOjM2NA>
+> 
+> 
+> 
+> In a world where you can be anything..BE Kind.
+> P.S. We're always looking to hire kind agents for our sales team.
+> 
+> DJ & Lindsey Real Estate
+> DJandLindsey.com <http://www.djandlindsey.com/>
+> 
+> The information above is deemed reliable, but not guaranteed. Broker advises Buyer and Seller to verify all facts and representations that are important to them and to consult an appropriate pro
 
 **[zapvp1@me.com]** ### 2026-12-15 11:23 EST — Tax owed
 - From: Joshua Davis <zapvp1@me.com>
@@ -362,50 +474,4 @@ If these dates don’t work, could you please provide a few options? Please note
 Please ensure that listing is tidy and there are no guest bookings for the chosen walkthrough date. If there are any gate codes or other information I will need to enter the property, please let me know.
 
 If you have any questions, feel free to reply to this email or text my mobile n
-
-**[zapvp1@me.com]** ### 2026-12-09 13:20 EST — Your order WD-qUX2bjsGQM encountered a delivery exception
-- From: Joshua Davis <zapvp1@me.com>
-- To: help@casedrops.com
-
-It came but repacked and damaged, I’ll let you know once him back home which bottles were missing or damaged. I won’t be home till Friday
-Joshua Davis
-
-> On Dec 9, 2026, at 1:18 PM, help@casedrops.com wrote:
-> 
-> Hi Joshua,
-> 
-> Sorry, just checking if the bottles are still missing or have been received.
-> 
-> Thanks,
-> Joan Joh
-> Customer Care
-> On Thu, 3 Dec at 1:20 PM , Joshua Davis <zapvp1@me.com> wrote:
-> Yes. 
-> Sent from my iPhone
-> 
-> On Dec 3, 2026, at 1:42 AM, help@casedrops.com wrote:
-> 
-> ﻿
-> Hi Joshua,
-> 
-> sorry about that. Let me review on this. To confirm you are missing these bottles?
-> 
-> 
-> BENMAR, Sand Dunes Chardonnay, 2023
-> La Follette, Sun Chase Vineyard Chardonnay, 2022
-> Bodegas Olarra, Otonal Seleccion Especial Reserva, 2019
-> KHK, Cabernet Sauvignon, 2023
-> Seven Stones, The Collection Napa Valley Cabernet Sauvignon, 2022
-> Drive, Canihan Vineyard Syrah, 2021
-> Ecluse Wines, Improv, 2022
-> Tilth, Reserve Napa Cabernet Sauvignon, 2023
-> Hawk and Horse, Cabernet Sauvignon Red Hills, 2022
-> Sequoia Grove, Rutherford Bench Reserve Cabernet Sauvignon
-> Dylan's Ghost, SLD Proprietary Red, 2023
-> Shipyard Acres, Cabernet Sauvignon, 2022
-> 
-> 
-> 
-> Joan Joh
-> Cus
 

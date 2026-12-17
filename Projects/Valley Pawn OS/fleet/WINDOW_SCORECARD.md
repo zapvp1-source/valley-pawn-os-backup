@@ -2,7 +2,7 @@
 
 _Written by bin/window_catchup.py (native agent com.valleypawn.window-catchup, daily). Source: fleet/expected_outputs.json + fleet/receipts. A missed window with a registered safe re-run (fleet/window_jobs.json) is re-run automatically; the rest are listed here and carried once into the fleet-guardian digest._
 
-Updated 2026-12-15 17:20 ET — **166 delivered, 17 owed, 0 pending (inside grace)**, 22 tasks not verifiable yet (no receipt file).
+Updated 2026-12-16 17:20 ET — **168 delivered, 16 owed, 0 pending (inside grace)**, 22 tasks not verifiable yet (no receipt file).
 
 ## Owed (missed, not yet delivered)
 
@@ -24,7 +24,6 @@ Updated 2026-12-15 17:20 ET — **166 delivered, 17 owed, 0 pending (inside grac
 | weekly-returns-summary | weekly-monday-0900et | Mon 12/07 09:00 | no |
 | vp-presence-audit-weekly | weekly-sunday-1620et | Sun 12/13 16:20 | no |
 | valley-pawn-blog-publisher | weekly-monday-0130et | Mon 12/14 01:30 | no |
-| vp-ai-search-health-check | weekly-monday-0610et | Mon 12/14 06:10 | no |
 
 ## Delivered
 
@@ -84,6 +83,7 @@ Updated 2026-12-15 17:20 ET — **166 delivered, 17 owed, 0 pending (inside grac
 | monthly-ebay-ratings-sweep | monthly-day1-1000et | Tue 12/01 | delivered |
 | monthly-employee-sales-rankings | monthly-day1-0200et | Tue 12/01 | delivered |
 | monthly-eom-recap | monthly-day1-1030et | Tue 12/01 | delivered |
+| monthly-gun-audit-report | monthly-day16-0230et | Wed 12/16 | delivered |
 | monthly-mobilepawn-participation | monthly-day1-0915et | Tue 12/01 | delivered |
 | monthly-scrap-rankings | monthly-day1-0430et | Tue 12/01 | delivered |
 | monthly-we-buy-gold-silver-email | monthly-day1-0215et | Tue 12/01 | delivered |
@@ -105,6 +105,7 @@ Updated 2026-12-15 17:20 ET — **166 delivered, 17 owed, 0 pending (inside grac
 | vp-ai-search-health-check | weekly-monday-0610et | Mon 11/23 | delivered |
 | vp-ai-search-health-check | weekly-monday-0610et | Mon 11/30 | delivered |
 | vp-ai-search-health-check | weekly-monday-0610et | Mon 12/07 | delivered |
+| vp-ai-search-health-check | weekly-monday-0610et | Mon 12/14 | delivered |
 | vp-ai-visibility-metrics | weekly-friday-0630et | Fri 11/20 | delivered |
 | vp-ai-visibility-metrics | weekly-friday-0630et | Fri 11/27 | delivered |
 | vp-ai-visibility-metrics | weekly-friday-0630et | Fri 12/04 | delivered |
@@ -136,9 +137,9 @@ Updated 2026-12-15 17:20 ET — **166 delivered, 17 owed, 0 pending (inside grac
 | vp-publer-analytics-friday | weekly-friday-1600et | Fri 11/20 | delivered |
 | vp-publer-analytics-friday | weekly-friday-1600et | Fri 11/27 | delivered |
 | vp-publer-analytics-friday | weekly-friday-1600et | Fri 12/11 | delivered |
-| vp-staff-video-chase | weekly-wednesday-1115et | Wed 11/18 | delivered |
 | vp-staff-video-chase | weekly-wednesday-1115et | Wed 11/25 | delivered |
 | vp-staff-video-chase | weekly-wednesday-1115et | Wed 12/09 | delivered |
+| vp-staff-video-chase | weekly-wednesday-1115et | Wed 12/16 | delivered |
 | vp-staff-video-prompt | weekly-tuesday-0900et | Tue 11/24 | delivered |
 | vp-staff-video-prompt | weekly-tuesday-0900et | Tue 12/01 | delivered |
 | vp-staff-video-prompt | weekly-tuesday-0900et | Tue 12/08 | delivered |

@@ -9,7 +9,7 @@ monday-store-rankings SKILL and the real 2026-09-21 / 09-28 posts (italic `_..._
 DEFINITIONS — verified to the penny against the 2026-09-28 post (data 9/1–9/27, CUL/HAR/WAY, all 6
 numeric metrics) on 2026-10-02:
   Loan Balance       Ending Loan Base row, col 15        Inventory Balance  Ending Inventory Base, col 15
-  Total Assets       loan + inventory                    Retail Sales       Taxable + Nontaxable Sales totals
+  Total Assets       loan + inventory                    Retail Sales       Sales Total row (net of returns, incl. redemption sales; 2026-12-16)
   Pawn Service Chg   daily-summary "Total:" row, Interest+Fees column (col 6)
   Scrap Sales        |Refined (Cost of Sales)| Month column (col 23)
   Layaway Balance    Layaways block "Ending Balance" row, col 40
@@ -82,7 +82,12 @@ def parse(path):
     scrap = abs(at(find(lambda v: v.startswith("Refined (Cost of Sales")), -1))
     lh = find(lambda v: v == "Layaways", right=True)
     lay = at(find(lambda v: v.startswith("Ending Balance"), after=lh, right=True), 4)
-    vals = [loan, inv, loan + inv, tx + ntx, psc, scrap, lay, psc + profit]
+    # 2026-12-16 (fleet intake, FLEET_INTAKE row 2026-12-14 12:42): Retail Sales = Bravo "Sales Total"
+    # (net sales incl. returns + layaway/firearm redemption sales). Taxable+Nontaxable alone left out
+    # redemptions and returns (Dec 1-12: $63,470 posted vs $89,885 Sales Total). Fallback: old definition.
+    st_row = find(lambda v: v == "Sales Total", after=sa) if sa else 0
+    retail = at(st_row, -1) if st_row else tx + ntx
+    vals = [loan, inv, loan + inv, retail, psc, scrap, lay, psc + profit]
     return [round(x, 2) for x in vals], ""
 
 

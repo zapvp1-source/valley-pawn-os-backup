@@ -54,3 +54,7 @@ Title < 65 chars with keyword · 600–1,000 words · full template (large intro
 Do not save local copies, do not write Mac files, do not post to Slack. The native Mac agent `com.valleypawn.blog-announce` checks the site every 30 minutes and announces each new article in #blog-posts itself.
 
 End with <run-summary>title, pillar, URL, HTTP status</run-summary>.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

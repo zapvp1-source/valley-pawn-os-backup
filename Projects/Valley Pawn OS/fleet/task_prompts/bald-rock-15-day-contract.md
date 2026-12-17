@@ -4,6 +4,30 @@
 
 > ⚠️ **FAILURE ALERT POLICY + FIELD COMMUNICATION RULE (platform standard, set by Joshua 2026-07-22; v3 2026-09-08):** If this run fails, errors out, or cannot complete its core work, do NOT message Joshua, Preston, or anyone else, in any medium. Instead append ONE row to the fleet failure ledger `/Users/joshuadavis/Documents/Claude/Projects/Valley Pawn OS/fleet/FAILURE_LEDGER.md` (use `mcp__Control_your_Mac__osascript` `do shell script "printf ... >> file"` if file tools cannot reach it) in exactly this form: `| <YYYY-MM-DD HH:MM ET> | <task-name> | <one plain sentence: what did not happen> | <NEEDS_HUMAN: no — or: yes, <the single thing only Joshua can do>> | OPEN |`. The `fleet-guardian` task reads this ledger twice a day, re-runs whatever is safe to re-run, rolls anything that truly needs Joshua into `Life OS/HUMAN_QUEUE.md`, and sends Joshua at most ONE consolidated plain-language DM per day. Individual tasks never DM about failures. All technical detail goes in the run output/log/STATUS file for the next Claude session to pick up. Never send failure notices to any team channel, store manager, employee, or Preston. FIELD COMMUNICATION RULE (unchanged): anything sent to the field — team channels, store managers, employees — must be plain everyday language: no technical jargon, no error codes, no pipeline/system/tool names, no file paths. This v3 supersedes both the v2 one-line-DM rule and any older rule in this file.
 
+## ⚠️ VERDOCS OVERRIDE (Fleet intake run 2026-12-16) — SUPERSEDES EVERY DOCUSIGN INSTRUCTION BELOW AND IN bald-rock-property
+
+DocuSign is discontinued (free plan, sending blocked since 11/28). Joshua's decision (Life OS/SETTLED.md 2026-12-14): all e-signatures go through **Verdocs** ("Vera"). Wherever the steps below or the bald-rock-property skill say DocuSign, envelope, getEnvelopes, createEnvelope, sendReminder, dse@docusign.net or a DocuSign template ID, do the Verdocs equivalent here instead. Everything else (Guesty API, 15-day window, de-dup discipline, age/ID step, Slack DM, receipt, publish guard) is unchanged. Never touch DocuSign again; never ask Joshua to choose.
+
+**Where:** Joshua's Work Chrome (Claude in Chrome), https://app.verdocs.com — signed in as Joshua Davis (jdavis@fcfpawn.com; checked live 12/16 18:00 ET). If it shows a sign-in page, write the FAILURE_LEDGER row (NEEDS_HUMAN: yes, sign in to Verdocs in Work Chrome — email + password, Google sign-in is refused) and stop; never send partial contracts.
+
+**Verdocs templates (verified 12/16; each has one signer role named `Guest`):**
+| Use | Verdocs template | id |
+|---|---|---|
+| VRBO rental agreement (replaces DocuSign c264e23c…) | Bald Rock - VRBO Rental Agreement (Verdocs) | f9603263-3f7a-4d4e-8353-efd9dd92a7c4 |
+| Airbnb rental agreement (replaces DocuSign cf0bdcb8…) | Bald Rock - Airbnb Rental Agreement (Verdocs) | 4e010127-0c04-43e2-95e6-08d2294ac5c1 |
+| Airbnb Amenity Safety Agreement (where the skill's rule says amenity-only) | Bald Rock - Airbnb Amenity Safety Agreement | cc5e418d-f7f5-4196-872f-f96ae19099a3 |
+Envelope name: `282 Bald Rock Rd Rental Agreement - <First> <Last>` (Amenity: `282 Bald Rock Rd Amenity Safety Agreement - <First> <Last>`). This is the name Lina Nino's completed 11/19 envelope used.
+
+**Step 3 (classify) in Verdocs — read-only API, verified working 12/16:** on an app.verdocs.com tab run in-page JS: `const tok=localStorage['verdocs-session-user-'].replace(/"/g,''); await fetch('https://api.verdocs.com/v2/envelopes?rows=50',{headers:{Authorization:'Bearer '+tok}}).then(r=>r.json())` → `envelopes[]` with `id, name, status, template_id, created_at, recipients[{role_name, first_name, last_name, email, status}]`. A guest is matched when the envelope name or a recipient first+last name matches and `created_at` is within 30 days. Ignore `status: canceled`. `complete` = SIGNED. Anything else (pending, in progress) = UNSIGNED. No match = SEND. Also search Gmail `from:notifications@verdocs.com <guest last name>` as a second de-dup source.
+**Old DocuSign envelopes:** a guest who already SIGNED a DocuSign envelope in the past 30 days counts as SIGNED (read-only getEnvelopes is fine if the connector answers; if it does not, rely on Verdocs + Gmail `from:dse@docusign.net` "Completed"). An unsigned DocuSign envelope is treated as no contract → SEND in Verdocs.
+
+**Step 4 (send) in Verdocs — web UI (Templates → open the template → send/use it):**
+- **VRBO:** recipient Guest = the guest's real name and real email from Guesty (Reservation → Guests). Verdocs emails the guest the signing link itself.
+- **Airbnb (same embedded-link pattern as before):** recipient Guest = guest's real first/last name, email = `jdavis@fcfpawn.com` (placeholder, never zapvp1@me.com). Then in Gmail find the `notifications@verdocs.com` "Action required" email for that envelope, extract the signing link (charCodeAt reconstruction if the link is masked), and post the skill's welcome message + link into the guest's Guesty conversation thread (Via Airbnb). This is exactly how Lina Nino's 11/19 Airbnb agreement was signed.
+- After sending, re-read the envelope list (API above) and confirm the new envelope exists with the right name/template before logging it as sent. One envelope per guest, ever (de-dup is load-bearing).
+**Step 5 (remind, unsigned and ≤3 days out):** VRBO → use Verdocs' resend/remind on that envelope in the web UI (Envelopes → the envelope → remind/resend). Airbnb → re-post the original signing link (from the Gmail notification) into the Guesty thread with the reminder text. Once per day max.
+**Log/DM wording:** say "agreement" / "contract", never DocuSign. Envelope ID = the Verdocs envelope id.
+
 ## Execution Contract — DO NOT STOP EARLY
 
 This task is complete ONLY after the documented final action (the Slack DM described at the end of the steps below) returns success.
@@ -211,3 +235,7 @@ This guard is ENFORCED for native scripts (they all publish through `vp_slack.py
 them). A Cowork task like this one has no such chokepoint, so here the guard is only as good as this
 instruction. Honour it exactly. The guard always carries an expiry and disarms itself, so a stale
 flag can never silence this task indefinitely.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

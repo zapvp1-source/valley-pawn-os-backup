@@ -1,0 +1,29 @@
+# SETTLED — decisions and facts Joshua has already given. Never ask again. Never re-open.
+
+Every Claude session, scheduled task and agent reads this BEFORE asking Joshua anything or putting anything on HUMAN_QUEUE.md.
+If the answer is here, act on it. If something here is out of date, Joshua will say so; until then it stands.
+Add a dated line the moment Joshua decides or confirms something. One line each, plain words.
+
+## Rules
+- 2026-12-16 Recheck live before asking Joshua to do anything (open the site / call the connector / read today's output). Lists and trackers are pointers, never proof. Already working = close the row silently.
+- 2026-12-16 Do not relitigate: a task Joshua already did, a question he already answered, or a tool he already chose is never brought back to him.
+- 2026-12-13 One browser only: Joshua's Work Chrome profile. Never open a second Chrome window or profile on him.
+- 2026-12-07 All fleet repairs and enhancements go through the Fleet MGMT Agent project.
+
+## Tools and vendors
+- 2026-12-14 E-signatures: Verdocs (Joshua calls it "Vera"). DocuSign is discontinued. Verdocs templates exist for Bald Rock (VRBO agreement, Airbnb agreement, Airbnb Amenity Safety Agreement). Verdocs sign-in is email + password (Google sign-in is refused); signed in in Work Chrome 12/16.
+- 2026-12-14 QuickBooks: use the new "Intuit QuickBooks" connector for all books work. No QuickBooks web sign-in is needed except when a bank (e.g. DuPont) demands its own re-login.
+- 2026-12-12 Live host is the new Mac Studio (M5 Ultra). Store camera agents stay paused. fullcirclepawn@gmail.com stays as is.
+
+## Done / confirmed (do not ask again)
+- 2026-12-16 Apple Mail on the Mac is signed in and sending. Bravo is running fine (no window-resize permission needed).
+- 2026-12-16 Google Home and Northwest Registered Agent are signed in in Work Chrome.
+- 2026-12-14 Lexington Apple Maps card claimed; in review with Apple. Nothing needed from Joshua.
+- 2026-12-14 November gold closeout GC-2026-11 fully posted ($62,320.26).
+- 2026-12-14 Mac-bound scheduled tasks re-homed to the new Mac (43); prompts live in Valley Pawn OS/fleet/task_prompts/.
+- 2026-12-16 DuPont bank feed in QuickBooks: Joshua signed in ~9:20 AM. Verified live 10:50 AM: Business Checking, Savings and Line of Credit all Success, no attention flag. Do not ask again unless bank_feed_list_connections shows needs_attention=true AT THE MOMENT of asking.
+- 2026-12-16 RULE (Joshua): a check made earlier in the same chat or day is stale. Re-run the live check in the same turn, immediately before any sentence that asks Joshua to do something or says something is "still open for you". He fixes things without announcing it.
+- 2026-12-16 Amazon supply ordering is NOT fixed and NOT settled. OPEN, top priority. Verified 12/16 12:15 PM: last store supply orders were placed 11/17; 9 store lists in #supply-request (11/18 to 12/7, all five stores) and 18 held items are unordered; every run since ~11/24 stops at AMAZON_SIGNIN in the automation browser (pw-vp). What IS settled: (a) signing in to Amazon in Joshua's Work Chrome does not help (supply_order.py does not use it); (b) Claude's own browser tools (Claude in Chrome and the app's browser pane) are blocked from amazon.com, so ordering cannot move to them; (c) copying sign-in cookies Work Chrome -> pw-vp does not work (tested 12/13). Only remaining unblock: Amazon signed in inside pw-vp, or a different ordering method chosen by Joshua.
+- 2026-12-16 — Weekly Chekkit review invites go only to the prior week's new customers, one invite per person across all stores, never repeated within a year.
+- 2026-12-16 One-browser rule has ONE exception (Joshua OK 12/16): Amazon Business sign-in for supply ordering happens in the automation browser (vp_signin_front.sh --only amazon). Everything else still uses his Work Chrome only.
+- 2026-12-16: Joshua: Claude must always have his Apple Mail (iCloud). Read it from Life OS/Mail Mirror (Mac via device_bash, or the Drive copy) before ever saying iCloud mail is unavailable; never report the broken cloud connector as a blocker.

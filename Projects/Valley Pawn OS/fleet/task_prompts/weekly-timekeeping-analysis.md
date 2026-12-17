@@ -144,3 +144,7 @@ flag can never silence this task indefinitely.
 
 ## Receipt (added 2026-12-14)
 After the post is handed to the outbox (or sent), append one line to `$HOME/mnt/Projects/Valley Pawn OS/fleet/receipts/weekly-timekeeping-analysis.jsonl`: {"ts": "<ISO time>", "ok": true, "week": "<YYYY-MM-DD Monday of the reported week>"} so the fleet's owed-vs-delivered check can see it ran.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.

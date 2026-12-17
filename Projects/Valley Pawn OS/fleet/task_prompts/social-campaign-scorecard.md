@@ -13,3 +13,7 @@ EACH RUN:
 4. SELF-HEAL THE TOPIC BANK. If any store has fewer than 3 weeks of unused debate/history topics or fewer than 2 future dated games, research and add new verified topics (primary sources, [C26]/[PATTERN] tags, same schema) — including playoff games once brackets post and winter sports after football. Run the plan.py test build for the next 3 weeks against a copy; require 0 collisions and confirm new topics appear. Never leave a store's proven slots without a topic.
 5. RECORD. Prepend a dated section to `Refine Social Media/CAMPAIGN_SCORECARD.md` (table per store + per format, changes made, topics added). Add a one-line dated CHANGELOG entry.
 6. REPORT. Only on 2026-11-09, 2026-11-23, and then the first Monday of each month: send Joshua ONE plain-English Slack DM (channel D03BHQH5VGT) — a finished business report, no technical words: per-store reach as % of followers this period vs baseline, follower change per store, which post types are winning, what was changed. Max ~10 lines. Other weeks: no message at all. If the run can't complete, write the reason to CAMPAIGN_SCORECARD.md and send nothing.
+
+
+---
+BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.
