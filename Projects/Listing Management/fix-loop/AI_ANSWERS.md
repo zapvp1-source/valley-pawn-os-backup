@@ -6,6 +6,43 @@ Canonical facts: see RUNBOOK.md. Culpeper, Roanoke, Waynesboro and Harrisonburg 
 
 ---
 
+## Week of 2026-12-17 (Thu)
+
+**Named in 20 of 20 city/engine checks. 1 wrong fact, down from 4: Perplexity said Lexington was already closed at 3:43 PM on a Thursday (it is open until 6; Google, Yelp and Apple all showed it open at the time). ChatGPT now has Harrisonburg right, so all four engines give the correct Harrisonburg hours (LQ-051 fixed). Copilot no longer says "since 1988" for Culpeper or "Wednesday closed" for Waynesboro (LQ-040 and LQ-060 effects). Every engine had the right name, address (Suite C / Ste 22) and phone. No Dixie Pawn, Gold-N-Pawn, Salem or Staunton store in any answer.**
+
+Cell = named in "best pawn shop" answer (position) · wrong facts across the 3 answers.
+
+| City | Google (AI Overview / local) | Perplexity | ChatGPT | Copilot (Bing AI Mode) |
+|---|---|---|---|---|
+| Culpeper | Yes (#1, AIO) · 0 | Yes (#1) · 0 | Yes (#1) · 0 | Yes (#1) · 0 |
+| Waynesboro | Yes (#1, AIO) · 0 | Yes (#1) · 0 | Yes (#1) · 0 | Yes (#1) · 0 |
+| Harrisonburg | Yes (#1 local pack; AIO names us first) · 0 | Yes (#1) · 0 | Yes (#1) · 0 | Yes (#1) · 0 |
+| Lexington | Yes (#1, AIO) · 0 | Yes (#1) · **1** | Yes (#1) · 0 | Yes (#1) · 0 |
+| Roanoke | Yes (#2 local pack behind The PawnShop) · 0 | Yes (#1, tied with The PawnShop) · 0 | Yes (#2 behind The PawnShop - 9th St) · 0 | Yes (#3 behind two PawnShop stores, from pawnspots) · 0 |
+
+Wednesday answers: 20 of 20 correct.
+
+### Wrong facts → FIX_QUEUE
+1. **Perplexity, Lexington "best" (and repeated in its Wednesday answer, "next open Thursday, December 18"):** said the store "was already closed when I checked at 3:43 PM on Thursday". No source given for it; the live Google card, Yelp ("Open now"), Apple and BrightLocal all had Lexington open 10-6 today. Not traceable to a page, so no queue row; re-check next Thursday.
+
+### Not counted as wrong
+- Google HAR Wednesday answer is right but says "some listings mention Wednesday closures" (GunMade, LQ-055). ChatGPT HAR Wednesday answer is right but says "some pages" of our site list Wednesday closed; the only such line on the live site is "Lexington is also closed Wednesday" in the footer.
+- Perplexity Culpeper Wednesday answer quotes a "Wed & Sun: Closed" line from a Culpeper page and correctly says it belongs to Lexington; live Culpeper page only has the Lexington footer line.
+- Perplexity HAR names GunMade as listing Wednesday closed (LQ-055). Perplexity LEX: "a few third-party directories list Wednesday hours" (answer correct).
+- Copilot HAR "best" gives 1790 E Market St without Ste 22 and Copilot ROA "best" gives 2362 Peters Creek Rd without Suite C (pawnspots); the hours/address answers include the suite.
+- Google's cached snippet of YellowPages Lexington still shows old hours and a "MobilePhone (804) 930-4221"; the live YP page (checked today) is correct with only (540) 461-8349.
+
+### Sources the engines cited
+- Google AIO: thevalleypawn.com (location pages), MapQuest, Yelp.
+- Perplexity: thevalleypawn.com, Google listing data, gunmade.
+- ChatGPT: thevalleypawn.com (location pages, "5 Valley Pawn Locations in Virginia").
+- Copilot: thevalleypawn.com, Loc8NearMe, pawnspots.com, gunexpos.com, Yahoo Local.
+
+### Method notes
+- Same as last week: Google signed in (#rcnt text); Perplexity /search?q= in Joshua's session; ChatGPT guest (?q=…&hints=search); Copilot via bing.com/copilotsearch (iframe text).
+
+---
+
 ## Week of 2026-12-10 (Thu)
 
 **Named in 20 of 20 city/engine checks (Copilot Roanoke named again, #2). 4 wrong facts: ChatGPT still gives Harrisonburg's old hours (2), Copilot repeats "since 1988" for Culpeper (1) and says Waynesboro is closed Wednesday on "some directories" (1). Google and Perplexity now have Harrisonburg right. Every engine had the right name, address (Suite C / Ste 22) and phone. No Dixie Pawn, Gold-N-Pawn, Salem or Staunton store in any answer.**

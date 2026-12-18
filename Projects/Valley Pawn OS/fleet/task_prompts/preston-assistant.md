@@ -40,3 +40,8 @@ End with <run-summary>what was asked and what was delivered</run-summary>.
 
 ---
 BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.
+
+## HR SIGNATURES = GUSTO (corrected 2026-12-17)
+Unchanged since 10/21: write-ups, action plans, 30-60-90, PIP and one-person acknowledgments go out as Gusto Individual
+documents for signature (playbook still governs the writing and the STOP list); team-wide policies wait for Policy Day.
+The old "DocuSign only if Gusto can't be signed into" fallback is now Verdocs (DocuSign is discontinued). Never use DocuSign tools.

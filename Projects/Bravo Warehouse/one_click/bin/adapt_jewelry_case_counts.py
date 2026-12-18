@@ -2,6 +2,7 @@
 """Shadow adapter: rebuild <date>_<STORE>_jewelry-case-counts.csv from the nightly in-stock list (M1).
 Read-only on the pipeline. Writes only to one_click/shadow/. Category rules proven 2026-12-04 (LEX/CUL/WAY 12/03 exact)."""
 import csv, re, os, sys, glob, json
+from oc_read import read_rows
 OUT = os.path.join(os.path.dirname(__file__), "..", "shadow")
 SRC = os.path.join(os.path.dirname(__file__), "..", "..", "..", "Bravo Data Extraction", "output")
 def bucket(cat):
@@ -25,21 +26,23 @@ ORDER = ["Rings","Bracelets","Pendants","Charms","Brooches","Earrings","Chains",
 def find_src(store, d):
     for kind in ("instock-detail.tsv", "instock-all.tsv"):
         p = os.path.join(SRC, f"{d}_{store}_{kind}")
-        if os.path.exists(p) and os.path.getsize(p) > 1000: return p
+        rows = read_rows(p)
+        if rows: return rows          # a store always has stock; 0 rows = bad file, not an empty store
     return None
 def build(store, d):
-    src = find_src(store, d)
-    if not src: return None
-    n = {k: 0 for k in ORDER}
-    with open(src, encoding="utf-8-sig", errors="replace") as fh:
-        for row in csv.DictReader(fh, delimiter="\t"):
-            if row.get("Status", "INVENTORY") != "INVENTORY": continue
-            cat = row.get("Category", "")
-            if cat not in KNOWN and JEWELISH.search(cat): NEWCATS.setdefault(cat, set()).add(store)
-            b = bucket(cat)
-            if b: n[b] += int(float(row.get("Quantity") or 1) or 1)
-    os.makedirs(OUT, exist_ok=True)
+    rows = find_src(store, d)
     out = os.path.join(OUT, f"{d}_{store}_jewelry-case-counts.csv")
+    if not rows:
+        if os.path.exists(out): os.replace(out, out + ".bad")   # never leave a shadow built from a bad input
+        return None
+    n = {k: 0 for k in ORDER}
+    for row in rows:
+        if row.get("Status", "INVENTORY") != "INVENTORY": continue
+        cat = row.get("Category", "")
+        if cat not in KNOWN and JEWELISH.search(cat): NEWCATS.setdefault(cat, set()).add(store)
+        b = bucket(cat)
+        if b: n[b] += int(float(row.get("Quantity") or 1) or 1)
+    os.makedirs(OUT, exist_ok=True)
     with open(out, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh); w.writerow(["store","category","as_of","count","status"])
         for k in ORDER: w.writerow([store, k, d, n[k], "ok"])

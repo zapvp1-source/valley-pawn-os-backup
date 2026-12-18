@@ -38,6 +38,20 @@ Admin cells (employee-status, store-hours, scrap closeout) write to Bravo; out o
    folder. Same files, same adapters.
 
 ## Status log (newest first)
+- 2026-12-17 10:45 STATUS REVIEW + TEST HARNESS FIXES (no Bravo touched).
+  RESULT SO FAR: every store-day with data on both sides matches exactly - jewelry 50 of 50 (12/4-12/16), items to price
+  34 of 34 (12/8-12/17). Zero disagreements. What fails is one-click DATA NOT ARRIVING: the 3:10 AM unpriced pull lost 1-2
+  stores on 12/13, 12/14, 12/16, 12/17 (saved-report select failed, store switch failed, grid did not render); the nightly
+  in-stock file was missing for CUL 12/9-12/10 and WAY 12/9. Same Bravo-screen fragility as the live pulls (live morning
+  pull also failed 12/15 and partly 12/14). So the new reports are as accurate as the old ones but NOT more reliable.
+  FIXES: (1) the in-stock file is sometimes comma-separated now (method=rowwalk-csv) - adapters read either and reject a
+  file that is empty or does not match its .meta count (bin/oc_read.py); the false "0" jewelry shadows for WAY 12/10-12/11
+  are gone. (2) compare.py scores every LIVE store-day: missing one-click data = no-shadow = the day fails. (3) a live
+  items-to-price file written at/after 8 AM ET is "late-live" (not comparable; 12/12 migration day, 12/15). (4) nightly
+  unpriced pull retries missing stores once. Backups *.bak-20261217.
+  SCORECARD after fixes: jewelry streak 5 (last failed day 12/10); items to price streak 0 (last failed day 12/17).
+  DECISION NEEDED (Joshua): see project doc - cut jewelry counts over when it passes (removes ~40 report runs a night),
+  and whether items-to-price is worth continuing (1-for-1 swap, no reduction in Bravo work).
 - 2026-12-07 20:25 TONIGHT'S WINDOW DONE (session woke on time 19:50).
   * Probe 19:35-19:45 OK, nothing saved. Each "Claude Jewelry Audit - X" report = Status INVENTORY + Category = ONE Bravo
     category-tree node (CategoryPickerView); the node's name is not readable from the screen tree. So the fitted bucket()

@@ -8,8 +8,8 @@ OC="$HOME/Documents/Claude/Projects/Bravo Warehouse/one_click/bin"
 D=$(for i in 0 1 2 3; do date -v-${i}d +%Y-%m-%d; done | tr '\n' ' ')
 cd "$OC" || exit 1
 /usr/bin/python3 adapt_jewelry_case_counts.py $D >/dev/null 2>&1; vlog "jewelry adapter rc=$?"
-/usr/bin/python3 compare.py jewelry-case-counts store,category count 2>&1 | head -3 | while read l; do vlog "$l"; done
+/usr/bin/python3 compare.py jewelry-case-counts store,category count --from 2026-12-04 2>&1 | head -3 | while read l; do vlog "$l"; done
 /usr/bin/python3 adapt_items_to_price.py $D >/dev/null 2>&1; vlog "items-to-price adapter rc=$?"
-/usr/bin/python3 compare.py items-to-price Number Status,Category,Type,Description,Location,Cost,Date --strict 2>&1 | head -3 | while read l; do vlog "$l"; done
+/usr/bin/python3 compare.py items-to-price Number Status,Category,Type,Description,Location,Cost,Date --strict --from 2026-12-08 --live-before 8 2>&1 | head -3 | while read l; do vlog "$l"; done
 /usr/bin/python3 scorecard.py >/dev/null 2>&1; vlog "scorecard rc=$?"
 exit 0

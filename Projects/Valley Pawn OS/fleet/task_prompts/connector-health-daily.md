@@ -42,3 +42,6 @@ Silent on success: no Slack, no DM, no email. End with <run-summary>ok N/8, auth
 
 ---
 BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.
+
+
+## 2026-12-17: DocuSign removed from the probe list (discontinued; Verdocs has no connector). Skip the DocuSign row entirely and never report it as a failure.

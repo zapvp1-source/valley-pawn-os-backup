@@ -1,37 +1,36 @@
-# CPU Guard — 2026-12-17 00:13 EST
+# CPU Guard — 2026-12-18 00:14 EST
 
 Native agent com.valleypawn.cpu-guard (bin/cpu_guard.sh), every 5 min. See header of the script.
 
 ## Load
-0:13  up 4 days, 10:28, 1 user, load averages: 2.63 2.98 3.25
+0:14  up 5 days, 10:30, 2 users, load averages: 2.92 3.34 3.40
 
 ## Process states (R=running, U=waiting on disk)
 ```
-   7 R 1304 S    4 U 
-2 awk
+   4 R 1356 S    3 U 
 1 ps
+1 awk
 1 /usr/libexec/diskimagesiod
+1 /sbin/launchd
 1 /bin/bash
-1 /System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService
-1 /System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/Contents/MacOS/WallpaperAerialsExtension
+1 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
 1 /System/Library/CoreServices/TimeMachine/backupd
-1 /Applications/Parallels
 ```
 
 ## Top CPU right now
 ```
  %CPU NI   PID COMM
- 20.0  0 87875 /Applications/Microsoft Word.app/Contents/MacOS/Microsoft Word
- 15.6  0   448 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
- 11.5  0  1331 /Applications/Parallels Desktop.app/Contents/MacOS//Parallels VM.app/Contents/MacOS/prl_vm_app
-  6.3  0   453 /usr/libexec/runningboardd
-  5.7  0   790 /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd
-  5.5  0   803 /System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/Contents/MacOS/WallpaperAerialsExtension
-  5.0  0   441 /usr/sbin/bluetoothd
-  4.7  0   771 /System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd
-  4.7  0   807 /usr/libexec/nsurlsessiond
-  4.6  0   763 /System/Library/PrivateFrameworks/iCloudDriveCore.framework/Versions/A/Support/bird
-  3.5  0   651 /usr/libexec/sysmond
+ 38.8  0 17291 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/158.0.8127.109/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+ 37.6  0  1331 /Applications/Parallels Desktop.app/Contents/MacOS//Parallels VM.app/Contents/MacOS/prl_vm_app
+ 15.0  0 87875 /Applications/Microsoft Word.app/Contents/MacOS/Microsoft Word
+ 14.9  0   448 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+  6.6  0   453 /usr/libexec/runningboardd
+  5.7  0   651 /usr/libexec/sysmond
+  5.4  0   771 /System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd
+  4.5  0   763 /System/Library/PrivateFrameworks/iCloudDriveCore.framework/Versions/A/Support/bird
+  4.0  0  8924 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/158.0.8127.109/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)
+  3.5  0 99916 /bin/bash
+  3.4  0   807 /usr/libexec/nsurlsessiond
 ```
 
 ## Memory
@@ -70,8 +69,8 @@ drwxr-xr-x@ 9 joshuadavis  staff  288 Nov  7 13:25 tracks
 
 /Users/joshuadavis/.vp-studio/offsync/unified-search:
 total 16013368
-drwxr-xr-x@ 5 joshuadavis  staff         160 Dec 16 05:00 .
+drwxr-xr-x@ 5 joshuadavis  staff         160 Dec 17 05:03 .
 drwxr-xr-x@ 4 joshuadavis  staff         128 Nov  7 13:23 ..
--rw-r--r--@ 1 joshuadavis  staff  8185647104 Dec 17 00:03 index.db
--rw-r--r--  1 joshuadavis  staff       32768 Dec 17 00:03 index.db-shm
+-rw-r--r--@ 1 joshuadavis  staff  8185647104 Dec 17 23:59 index.db
+-rw-r--r--  1 joshuadavis  staff       32768 Dec 17 23:59 index.db-shm
 ```

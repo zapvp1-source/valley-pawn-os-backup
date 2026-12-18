@@ -1,5 +1,21 @@
 # Outbound engagement — daily log (newest first)
 
+## 2026-12-17 (daily PREP run, 12:41–12:50 ET by the Mac clock, Thursday) — 4 new picks queued (8 open in QUEUE) for the next POST-mode chat; this run published nothing
+- Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?". Never switched into a store page; no Post/Share/Follow clicks (one timestamp click on Waynesboro.Com to open a reel permalink). Tab closed.
+- Folders were already connected (read and write) at start.
+- Caps: no POST chat since 12/7 (ledger still 111 rows), no ledger rows dated 12/17, share week Mon 12/14 has no shares yet, so the picks fit level 1.
+- QUEUE cleaned: 3 picks lapsed unposted and were dropped (Roanoke Downtown Roanoke Dickens finale comment, Waynesboro library Dulcimer Dinah share, Brand SNP Skyline Drive comment). Still open from 12/16: Culpeper CCVFD Santa comment (to 12/17 18:00), Harrisonburg Day Out Downtown share (to 12/17 17:00) and MRL bullet-journal comment (to 12/17 16:45), Lexington RRL cookbooks comment (to 12/18 11:45).
+- New picks (times from the hover tooltip):
+  - Roanoke share → Roanoke Valley SPCA, high value treats item drive (string cheese, hot dogs not the red ones, freeze dried beef/chicken; drop off at 1340 Baldwin Ave., N.E.) (12/16 20:25; to 12/18 20:10). Permalink opened, title confirmed. Thread is friendly; one commenter asks about nitrates, several offer money — POST chat re-reads it.
+  - Roanoke comment → Downtown Roanoke, Inc. reel asking for your favorite Christmas Parade participant (12/16 18:01; to 12/18 17:45).
+  - Waynesboro comment → Waynesboro.Com reel, Christmas Lights in Waynesboro, 13th Street (12/16 22:31; to 12/18 22:15). Reel opened, caption confirmed.
+  - Lexington share → Rockbridge Regional Libraries, holiday cheer in Lexington Dec 17-18, 3:30-5:00 PM (decorations, gifts, hot cocoa) (12/17 10:00; to 12/18 15:15, before the second session). Photo permalink opened, caption confirmed. Would be Lexington's first share.
+- Skipped: Downtown Roanoke NYE events (dining/toasts promo); RVSPCA adoptable cat (Roanoke comment picked elsewhere); Waynesboro.Com I-64 rockslide / state of emergency and "Good Morning" post; Waynesboro library holiday closings; Culpeper Library and CRI (nothing new inside 48 h but promos; Girl Scout caroling was last night); SNP solitary pine (expired 12:45 today). No Culpeper, Harrisonburg or Brand new pick today (Culpeper and Harrisonburg already have open picks).
+- Watchlist: 9 pages' last_checked / last_post_seen updated. No new pages resolved, no status changes. Follow sweep not run (follows are posted in POST mode).
+- Ramp: all pages hold level 1 (no page warnings).
+- Needs a person (carried over): Valley Pawn- Harrisonburg Va page city showing "Virginia Beach" in page search; reply/follow-back candidates (Mark Lyon on Culpeper; "Synster Gates Fan" mention on Valley Pawn; Lexington new followers).
+- Totals this run: comments 0, shares 0, replies 0, follows 0, new pages resolved 0.
+
 ## 2026-12-16 (daily PREP run, 12:41–13:22 ET by the Mac clock, Wednesday) — 6 new picks queued (7 open in QUEUE) for the next POST-mode chat; this run published nothing
 - Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks (one timestamp click on RRL and one image click on Downtown Harrisonburg to open permalinks). Tab closed.
 - Folders were already connected (read and write) at start.

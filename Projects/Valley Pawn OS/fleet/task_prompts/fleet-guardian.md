@@ -132,3 +132,11 @@ Current tools: e-signatures are Verdocs (Joshua calls it "Vera"); DocuSign is di
 
 ---
 BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.
+
+## ROSTER SELF-HEAL (added 2026-12-17 by Fleet MGMT Agent, every pass)
+Run `python3 "$HOME/mnt/Projects/Valley Pawn OS/bin/roster_write.py" --check`. If it does not print `ok` OR the roster's generated_at is more than 20 hours old: rebuild it now exactly as fleet/task_prompts/staff-roster-refresh-gusto-slack.md describes (Gusto list_employees terminated=false; keep each person's slack_id from the current hr/ROSTER.json, matched by gusto_uuid; candidate JSON -> bin/roster_write.py). Never write a partial roster. Silent: no messages. Log one CHANGELOG line only if it was stale. Why: 12/17 the roster went 3 days stale and the clock-in check posted nothing.
+
+## RECOVERED MARKER (added 2026-12-17)
+Whenever you mark a native agent's failure RECOVERED because its output was re-run and delivered, also write
+"$HOME/mnt/Projects/Valley Pawn OS/fleet/state/recovered/<agent short label>" (one line: what was re-run, when). The Fleet Deck
+then shows that agent green instead of red until its next scheduled run. Never write a marker for output that was not delivered.

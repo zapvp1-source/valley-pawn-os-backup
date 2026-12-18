@@ -116,3 +116,8 @@ Poll fleet/host_queue/done/<same name>.log every 2-3 minutes for up to 30 minute
 
 ---
 BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.
+
+## VERDOCS OVERRIDE (2026-12-17) — supersedes every DocuSign step above
+DocuSign is discontinued; Bald Rock agreements go through Verdocs. For the contract sent/signed column read Gmail
+(jdavis@fcfpawn.com) from:notifications@verdocs.com, last 21 days: "Envelope 282 Bald Rock Rd ... - <Guest> completed" = signed;
+"Action required for Bald Rock - ..." naming the guest = sent, not signed. Never call DocuSign tools.

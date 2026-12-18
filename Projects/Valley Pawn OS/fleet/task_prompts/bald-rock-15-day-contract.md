@@ -24,6 +24,7 @@ Envelope name: `282 Bald Rock Rd Rental Agreement - <First> <Last>` (Amenity: `2
 **Step 4 (send) in Verdocs — web UI (Templates → open the template → send/use it):**
 - **VRBO:** recipient Guest = the guest's real name and real email from Guesty (Reservation → Guests). Verdocs emails the guest the signing link itself.
 - **Airbnb (same embedded-link pattern as before):** recipient Guest = guest's real first/last name, email = `jdavis@fcfpawn.com` (placeholder, never zapvp1@me.com). Then in Gmail find the `notifications@verdocs.com` "Action required" email for that envelope, extract the signing link (charCodeAt reconstruction if the link is masked), and post the skill's welcome message + link into the guest's Guesty conversation thread (Via Airbnb). This is exactly how Lina Nino's 11/19 Airbnb agreement was signed.
+- **Airbnb send fix-ups (fleet intake 2026-12-17, seen 3x on 12/17):** because the placeholder recipient is Joshua's own Verdocs login, the send renames Joshua's Verdocs PROFILE to the guest's name, and UI sends name the envelope after the template. Right after EACH Airbnb send, on the app.verdocs.com tab with the same token: (1) `fetch('https://api.verdocs.com/v2/profiles',{headers:{Authorization:'Bearer '+tok}})` → take the current profile id → `PATCH /v2/profiles/<id>` body `{"first_name":"Joshua","last_name":"Davis"}`, then GET it again and confirm it reads Joshua Davis; (2) `PATCH /v2/envelopes/<envelope id>` body `{"name":"282 Bald Rock Rd Rental Agreement - <First> <Last>"}` (Amenity: the Amenity name above) and confirm by re-reading the list. Do both before the next guest's send.
 - After sending, re-read the envelope list (API above) and confirm the new envelope exists with the right name/template before logging it as sent. One envelope per guest, ever (de-dup is load-bearing).
 **Step 5 (remind, unsigned and ≤3 days out):** VRBO → use Verdocs' resend/remind on that envelope in the web UI (Envelopes → the envelope → remind/resend). Airbnb → re-post the original signing link (from the Gmail notification) into the Guesty thread with the reminder text. Once per day max.
 **Log/DM wording:** say "agreement" / "contract", never DocuSign. Envelope ID = the Verdocs envelope id.
@@ -239,3 +240,11 @@ flag can never silence this task indefinitely.
 
 ---
 BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.
+
+## VERDOCS STATUS FROM GMAIL (added 2026-12-17, Fleet MGMT Agent)
+Read sent/signed status from Gmail first, not the Verdocs site: notifications@verdocs.com emails to jdavis@fcfpawn.com.
+"Envelope <name> completed" = signed; "Action required for <template>" addressed to the guest name = sent, not yet signed.
+Only open app.verdocs.com when a NEW agreement must be sent. If Verdocs shows its login page: when Chrome has filled the
+email and password, click Login once (never type a password); if that fails, write ONE FAILURE_LEDGER row
+(NEEDS_HUMAN: yes, sign in to Verdocs in Work Chrome and let Chrome save the password) and stop the sending part only.
+Status 12/17 09:30: Brian Landrum SIGNED (completed 06:05); Martin Lowery and Parasto Hamidi (Amenity Safety) SENT 04:07.

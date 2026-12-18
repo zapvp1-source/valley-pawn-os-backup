@@ -1,0 +1,12 @@
+# bald-rock-15-day-contract — run 2026-12-17 (04:02 ET, new-Mac copy, LINKED)
+- Publish guard: off. No prior 12/17 summary in D03BHQH5VGT; no 12/16 summary (caught-up line added).
+- Guesty: internal API /api/v2/reservations (fields checkIn, guest, confirmationCode, status, source) — 4 confirmed in window 12/17–01/01.
+- Verdocs (Work Chrome, signed in): no prior envelopes for the 4; Gmail from:dse@docusign.net / notifications@verdocs.com: none.
+- SENT (Verdocs, all status pending, one each, names fixed via API PATCH):
+  - Brian Landrum, VRB-HA-JW8KXW-FBYVV, Dec 20 — VRBO tpl f9603263 — env 268d232c-8491-478a-9ff4-82fecc40060d — to andylandrum90@yahoo.com
+  - Chloe Wong, HM4DHQ5NC9, Dec 24 (booked 11/14) — Airbnb tpl 4e010127 — env a2d57371-1a3b-4877-9766-82a938d3e47a — link posted Guesty 04:08
+  - Martin Lowery, HMZW9EERW3, Dec 27 (booked 11/15) — Airbnb tpl 4e010127 — env feabf659-5df6-4919-b085-52a4b2d80812 — link posted 04:09
+  - Parasto Hamidi, HM5X2ZMSZB, Dec 31 (booked 12/1) — Amenity tpl cc5e418d — env dfdbbe22-ec45-493b-9856-89c44b23cfc5 — link posted 04:09
+- REMIND: 0 (no previously unsigned envelopes). VERIFY: Chloe/Martin/Parasto VERIFIED, Brian PENDING (asked 12/16, no reply).
+- Quirk: Verdocs renamed Joshua's profile to each Airbnb guest's name (placeholder = his own email); restored to Joshua Davis after each send (verified). Logged in FLEET_INTAKE.
+- DM posted 04:10 ET, read back OK; receipt written.

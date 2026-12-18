@@ -24,3 +24,5 @@ STEPS
 
 ---
 BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.
+
+RECEIPT (added 2026-12-17): as the very last step, success or failure, append one JSON line to "$HOME/mnt/Projects/Valley Pawn OS/fleet/receipts/roster-refresh.jsonl": {"at": "<ISO time>", "ok": true|false, "employees": N, "note": "<short>"}. If the Mac cannot be reached, nothing else is possible; that is fine.

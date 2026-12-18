@@ -61,6 +61,20 @@ _history = deque(maxlen=HISTORY_N)
 _sched_cache = {}  # plist path -> (mtime, parsed)
 
 
+
+def _recovered_after(label, logs):
+    short = label.replace("com.valleypawn.", "")
+    m = os.path.join(FLEET, "state/recovered", short)
+    if not os.path.exists(m):
+        return False
+    newest = 0
+    for lg in logs or []:
+        try:
+            newest = max(newest, os.path.getmtime(lg))
+        except OSError:
+            pass
+    return os.path.getmtime(m) >= newest
+
 def now():
     return dt.datetime.now()
 
@@ -354,6 +368,10 @@ def collect_agents(expect):
             status, why = "dormant", "installed dormant (vp_live gate '%s' not switched on)" % info["gate"]
         elif running:
             status, why = "running", "pid %s" % pid
+        elif last_exit not in (None, "0", "-") and _recovered_after(label, logs):
+            # 2026-12-17: a failed scheduled run whose output was re-run and delivered (guardian / Fleet MGMT writes
+            # fleet/state/recovered/<label>) is not a live problem; it clears itself at the next scheduled run.
+            status, why = "ok", "last run failed, output recovered by re-run"
         elif last_exit not in (None, "0", "-"):
             status, why = "error", "last run exited %s" % last_exit
         elif info["calendar"] and not is_retired and not event_only:

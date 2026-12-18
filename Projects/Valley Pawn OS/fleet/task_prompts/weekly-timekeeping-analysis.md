@@ -40,7 +40,7 @@ When you see any of those messages, immediately fire the next concrete tool call
 **Speed:** prefer batch tools (e.g. `browser_batch`) to combine sequential actions into one call.
 
 ---
-Pull last week's timekeeping data from Gusto, compare it to the published Gusto schedules, and post a SHORT issues-only summary to Slack #timekeeping-summary (channel ID C0AN6TNA4ES).
+Pull last week's timekeeping data from Gusto, and post a SHORT issues-only summary to Slack #timekeeping-summary (channel ID C0AN6TNA4ES).
 
 ## HARDENED DATA PATH (v3, 2026-08-21 — MCP-first, Chrome fallback)
 
@@ -70,17 +70,10 @@ Primary source: the employee's Gusto `department` (Culpeper / Harrisonburg / Lex
 - **Lexington:** Uriah Tiglao
 Never listed, never counted: anyone named Davis, Preston Peters, Lainie, and any Corporate Support / Marketing staff.
 
-### Step 3b — Load the week's Gusto SCHEDULE (added 2026-12-14, Joshua: compare time to schedules)
-- Read `$HOME/mnt/Projects/Valley Pawn OS/fleet/state/schedule-check/schedule-week-<Monday YYYY-MM-DD>.json` (device_bash). The Mac's native agent com.valleypawn.schedule-check writes it Sunday 10:30 PM from the published Gusto schedules: per store, a list of shifts {name, day, date, start, end, draft}. Ignore draft shifts.
-- If the file is missing, put one row in the receipt note and treat every person as "no schedule posted" (compare to the 9:30 AM store open instead). Never wait or retry for it.
-
-### Step 4 — Flags to compute (schedule vs. actual first)
-- **Late vs. schedule:** first clock-in of the day 15+ min after that person's scheduled start that day. Say "+N min".
-- **Left early:** last clock-out 15+ min before scheduled end.
-- **No-show:** scheduled that day, no clock-in at all.
-- **Off-schedule shift:** worked a day with no scheduled shift (only if the store's schedule was posted that week).
-- **No schedule posted:** a store with no published shifts that week — fall back to 9:30 AM for lateness and say so once.
+### Step 4 — Flags to compute (no schedules: Joshua ended Gusto schedule entry 2026-12-17; never read or mention schedules)
+- **Late start:** first clock-in of the day 30+ min after the 9:30 AM norm. Say "+N min".
 - **Missed clock-out / break left running:** clock-out on an exact :00 minute admin-entered, a shift crossing midnight, or a break running to clock-out — these need a fix in Gusto.
+- **Possible missed day:** a normal work day with under 1 hour logged.
 - **Long break:** any single break > 60 min. **No break:** shift ≥ 6h with no break.
 - **OT:** anyone over 40 net hours.
 
@@ -88,13 +81,10 @@ Never listed, never counted: anyone named Davis, Preston Peters, Lainie, and any
 ```
 *Timekeeping — Mon Dec 7 – Sun Dec 13* · 9 hourly · 336.6 hrs
 *Fix in Gusto:* Joseph Epperly (Roanoke) no clock-out 12/9 · Martin Dowden (Waynesboro) break left running 12/9
-*Late vs schedule:* Joshua Burnett 12/11 +78m · Stephanie Chaplin 12/11 +90m
-*No-shows:* Camden Ahern 12/7
-*Left early:* …
-*Off-schedule shifts:* …
+*Late starts:* Joshua Burnett 12/11 +78m · Stephanie Chaplin 12/11 +90m
+*Possible missed day:* Camden Ahern 12/7
 *Long breaks:* Robert Swagger 12/11 (1h13m)
 *OT:* Uriah Tiglao 2.0 · BK Thomas 0.2
-*No schedule posted:* Lexington
 *Hours:* Culpeper 76.9 · Waynesboro 74.0 · Harrisonburg 71.9 · Roanoke 71.8 · Lexington 42.0
 ```
 Rules: one line per category, items separated by " · ", first and last name + date + amount only, store in parentheses only on "Fix in Gusto". Leave a category OUT entirely when it is empty. If there are no issues at all, the post is the header line, "No issues this week." and the Hours line. No per-employee list, no salaried-manager notes, no paragraphs, no advice. Plain words only. Final check before sending: the message contains no "Davis".

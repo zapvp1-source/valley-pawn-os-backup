@@ -1,6 +1,70 @@
 # Sent mail — last 7 days (iCloud + all other Mail accounts)
 
-_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-17 00:11 EST._
+_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-18 00:06 EST._
+
+**[zapvp1@me.com]** ### 2026-12-17 15:38 EST — Cancel Wine Club Membership - Joshua Davis
+- From: Joshua Davis <zapvp1@me.com>
+- To: Del Dotto Club <club@deldottovineyards.com>
+
+We like your cabs but you all keep sending wines that are different varietals.
+
+We will still order but just the wines we like
+Joshua Davis
+
+> On Dec 17, 2026, at 1:55 PM, Del Dotto Club <club@deldottovineyards.com> wrote:
+> 
+> Hi Joshua,
+> 
+> I’ll have your Del Dotto Wine Club membership cancelled.
+> May I ask why you’re cancelling?
+> 
+> Sylvia Nguyen-Kamohara | Del Dotto Family Wineries | Customer Service - Wine Club & Allocation Coordinator
+> Direct 707-603-2877 | Main 707-963-2134 Call or Text | sylvia@deldottovineyards.com <mailto:sylvia@deldottovineyards.com>
+> Monday – Friday 8:30am – 5:00pm PST
+> 
+> -Del Dotto Family Winery Tasting Room Locations-
+> ESTATE WINERY & CAVE 1445 St. Helena Hwy South | St. Helena, CA, 94574 – Est. in 2007
+> PIAZZA DEL DOTTO WINERY 7466 St. Helena Hwy | Napa, CA, 94558 – Est. 2017
+> To make a reservation at any of our wineries please call 707-963-2134 or visit our website at www.deldottovineyards.com <https://url.avanan.click/v2/r01/___http://www.deldottovineyards.com/___.YXAzOmRlbGRvdHRvOmE6bzo0N2U4ZmYxODA1NzE2YzMxOWJkYjYxZTM0YmE4NTA3MTo3OmUwYzE6NjA5NjExMzRiODY3YmE5NmQ3YzlmYzJiYzgwYmU2ZTk2ZDQzNDBhMDI1YWRjY2YyY2Y3MWZkZTFlOTI0M2EwZjpoOlQ6Rg>
+> Fol
+
+**[zapvp1@me.com]** ### 2026-12-17 13:50 EST — Quote request: custom SlipSafe marker, 5.75" x 5.75"
+- From: Joshua Davis <zapvp1@me.com>
+- To: customerservice@smartsign.com
+
+> Hi,
+> 
+> Please quote one custom sign, matching your SlipSafe "No Diving" pool marker:
+> 
+> - Size: 5.75" x 5.75"
+> - Material: SlipSafe anti-skid vinyl, 20 mil, adhesive back
+> - Colors: red, black and white, same look as the No Diving marker
+> - Text: CAUTION / STEAM SHOWER / VERY HOT - USE AT YOUR OWN RISK
+> - Quantity: 1
+> - Ship to: Joshua Davis, 282 Bald Rock Rd, Verona, VA 24482
+> 
+> Please send a proof with the quote.
+> 
+> Thanks,
+> Joshua Davis
+> (804) 930-4221
+>
+
+**[zapvp1@me.com]** ### 2026-12-17 12:13 EST — Faulty M3 sensor - battery short cycling since purchase
+- From: Joshua Davis <zapvp1@me.com>
+- To: Joe from Minut <hello@minut.com>
+
+I think Christine is replacing it can you double check?
+
+Joshua Davis
+
+> On Dec 17, 2026, at 12:12 PM, Joe from Minut <hello@minut.com> wrote:
+> 
+> Hi Joshua, I’m writing to follow up regarding the replaced M3 sensor for order US-222116B151 and MAC 34dd0403b900, particularly any unexpected battery drain, charging behavior, or offline periods.⁠ Please let me know at your convenience if you’ve noticed anything unusual or need further help.
+> 
+> Joe
+> Minut
+> This answer was composed by Joe, Minut's AI Agent.
 
 **[zapvp1@me.com]** ### 2026-12-16 12:40 EST — Cancel Wine Club Membership - Joshua Davis
 - From: Joshua Davis <zapvp1@me.com>
@@ -450,28 +514,4 @@ If you haven’t already mailed your payment to our office, for your convenience
  jmpartners.com 
 
  Please note: Coverage cannot be bound from emails, faxes or voicemails unless confirmed in
-
-**[zapvp1@me.com]** ### 2026-12-10 11:51 EST — Airbnb Luxe Walkthrough | 282 Bald Rock Road
-- From: Joshua Davis <zapvp1@me.com>
-- To: pearson.consulting.services.llc@gmail.com
-
-I’ll have to circle back and check schedule. Stay tuned 
-
- Joshua Sent from my iPhone
-
- On Dec 10, 2026, at 11:49 AM, Pearson Consulting Services LLC <pearson.consulting.services.llc@gmail.com> wrote:
-
- ﻿ Hello!
-
-My name is Chris Pearson, and I’m a Home Consultant with Airbnb Luxe. I have been assigned to complete a walkthrough of your Mountain Valley Luxury with Pool and Hot Tub  Airbnb listing, and I’m hoping we can start scheduling the walkthrough together. I realize you had requested today between 10 am and noon, but I can't accommodate that request. Would any of the following work for you?
-
-Option 1: Friday December 11th from 3 pm to 5 pm
-Option 2: Saturday December 12th between 10 am and 2 pm
-Option 3: Friday December 18th between 10 am to 12 pm
-
-If these dates don’t work, could you please provide a few options? Please note that I will need at most an hour and a half to complete the walkthrough.
-
-Please ensure that listing is tidy and there are no guest bookings for the chosen walkthrough date. If there are any gate codes or other information I will need to enter the property, please let me know.
-
-If you have any questions, feel free to reply to this email or text my mobile n
 

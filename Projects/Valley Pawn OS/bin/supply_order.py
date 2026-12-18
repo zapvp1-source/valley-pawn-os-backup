@@ -230,7 +230,34 @@ def pace():
     time.sleep(4 + random.random() * 4)
 
 
+LINK_CACHE = os.path.join(P, "link_cache.json")   # 2026-12-17: resolve each Amazon link once, not every run
+PAGE_BUDGET = [int(os.environ.get("SUPPLY_PAGE_BUDGET", "28"))]   # page loads per run (Amazon 'I am human' trips ~80 fast)
+
+
+class BudgetSpent(Exception):
+    pass
+
+
+def spend():
+    if PAGE_BUDGET[0] <= 0:
+        raise BudgetSpent()
+    PAGE_BUDGET[0] -= 1
+
+
 def resolve(page, link):
+    cache = load(LINK_CACHE, {})
+    hit = cache.get(link)
+    if hit and hit.get("asin") and (time.time() - hit.get("_at", 0)) < 3 * 86400:
+        return {k: v for k, v in hit.items() if not k.startswith("_")}
+    spend()
+    r = _resolve(page, link)
+    if r.get("asin"):
+        cache[link] = dict(r, _at=time.time())
+        save(LINK_CACHE, cache)
+    return r
+
+
+def _resolve(page, link):
     page.goto(link, wait_until="domcontentloaded", timeout=60000)
     time.sleep(3)
     human_check(page)
@@ -753,7 +780,9 @@ def cmd_run(dry):
     try:
         ensure_signed_in(page)
         by_store, held_all, couldnt, unreadable = {}, [], [], []
+        done_reqs = []
         for req in reqs:
+          try:
             store = store_for(req, rules)
             qty = quantities(req)
             items = []
@@ -761,7 +790,7 @@ def cmd_run(dry):
             for l in req["links"]:
                 try:
                     r = resolve(page, l)
-                except RuntimeError:
+                except (RuntimeError, BudgetSpent):
                     raise
                 except Exception as e:
                     bad.append(l)
@@ -775,6 +804,7 @@ def cmd_run(dry):
                 unreadable.append((req, len(bad), len(req["links"])))
             if not store:
                 held_all += [dict(i, reasons=["couldn't tell which store"]) for i in items]
+                done_reqs.append(req)
                 continue
             # one line per ASIN per store (staff re-post items they're still waiting on)
             for i in items:
@@ -783,6 +813,19 @@ def cmd_run(dry):
                     prev["qty"] = max(prev["qty"], i["qty"])
                 else:
                     by_store[store].append(i)
+            done_reqs.append(req)
+          except BudgetSpent:
+            log("page budget spent after %d of %d requests; the rest wait for the next run" % (len(done_reqs), len(reqs)))
+            break
+        if "--plan" in sys.argv:
+            for st_, its in by_store.items():
+                tot_ = sum((i["price"] or 0) * i["qty"] for i in its)
+                log("PLAN %s: %d items, $%.2f" % (st_, len(its), tot_))
+                for i in its:
+                    log("   x%d $%s %s" % (i["qty"], i["price"], i["title"][:70]))
+            log("PLAN requests covered: %d of %d" % (len(done_reqs), len(reqs)))
+            return 0
+        reqs = done_reqs
         clean_by_store = {}
         for store, items in by_store.items():
             clean, held = evaluate(store, items, rules, st)

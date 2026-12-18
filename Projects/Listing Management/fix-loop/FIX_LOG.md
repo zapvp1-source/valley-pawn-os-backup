@@ -1,5 +1,16 @@
 # Listings Fix Loop — FIX_LOG (newest first)
 
+## 2026-12-17 — daily run + Thursday AI answer check (scheduled, unattended, new-Mac copy, Joshua's Chrome) — 7 actions
+- **Setup:** Projects folder again not attached at start; requested and granted. Claude in Chrome connected and usable.
+- **Ingest:** no new presence scorecard (latest 12/6); FFL_DRIFT 12/13 unchanged (all already tracked). Nothing new.
+- **AI answer check (week 5):** Valley Pawn named in 20 of 20; wrong facts down from 4 to 1 (Perplexity said Lexington was closed Thursday afternoon; no source, everything live showed open). Wednesday answers 20 of 20 correct. Detail: AI_ANSWERS.md.
+- **FIXED (proved live):** LQ-051 — ChatGPT now gives Harrisonburg's correct hours, so all four AI engines are right. **YellowPages Lexington (part of LQ-028)** now shows 125 Walker St and the right hours; only MapQuest 415053384 (640 N Lee Hwy) is left on that row (check 12/18).
+- **Progress:** LQ-057 Apple Lexington — "Claim This Place" is gone (claim approved); our About/showcase not showing yet. Apple Business still signed out.
+- **LQ-013 mallsinamerica:** still "Dixie Pawn", no reply to two emails, no further path. Low-value; monthly re-check only (2027-01-17).
+- **Still wrong:** LQ-058 Bing Harrisonburg service areas (Verona/Staunton) — Bing Places signed out; BrightLocal can't clear service areas. LQ-047 Yelp Staunton ghost still live (Preston's login).
+- **Sign-in probe:** Bing Places ❌, Apple Business ❌, BrightLocal web not permitted, Yelp Staunton needs Preston's login.
+- Fixed 1 (+1 partial), submitted 0. Proof: evidence/2026-12-17_live_checks.txt. No Wednesday review or Saturday post (Thursday).
+
 ## 2026-12-16 — daily run + Wednesday search review (scheduled, unattended, new-Mac copy, Joshua's Chrome) — 5 actions
 - **Setup:** Projects folder again not attached at start; requested and granted. Claude in Chrome connected and usable.
 - **Ingest:** no new presence scorecard (latest 12/6); FFL_DRIFT 12/13 unchanged (all already tracked). Nothing new.

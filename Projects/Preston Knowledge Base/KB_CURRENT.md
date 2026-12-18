@@ -1,6 +1,6 @@
 # VALLEY PAWN OPS AGENT - KNOWLEDGE BASE (Preston Peters' operational knowledge)
 
-AUTO-GENERATED 2026-12-15 22:08 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
+AUTO-GENERATED 2026-12-17 22:08 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
 To change an entry, edit verified.json (status/correction) and rebuild.
 
 Full Circle Finance Inc DBA Valley Pawn - 5 Virginia stores (Culpeper, Waynesboro,
@@ -2145,6 +2145,12 @@ PRESTON SAID: "Test with acid at 18k should fade slow and not fast"
 SOURCE: #deal-questions (Preston Peters, Operations Manager) | 2026-10-09 | https://valleypawnworkspace.slack.com/archives/C03BWGT5F5X/p1791577698262159
 id: acid-test-18k-fade-rate-f8c00124
 
+### [MEDIUM] adt-alarm-codes-personal
+RULE: Each employee uses their own ADT alarm code. Codes are specific to the individual and must not be shared.
+PRESTON SAID: "just use your code. It's your code. Don't share it. It's specific to you."
+SOURCE: zoom-call:1f5288543fc14a608344d76e30599325 | 2026-12-17 | UNK Walker Tapley
+id: adt-alarm-codes-personal-8f35734c
+
 ### [MEDIUM] aged-over-two-years
 RULE: Preston separately tracks inventory aged over 2 years by store and treats it as must-move: identify, mark down, and get it gone.
 PRESTON SAID: "Aged over 2 years
@@ -2404,6 +2410,12 @@ RULE: Example of Preston's large-loan judgment: $2,000 loan against a conservati
 PRESTON SAID: "Have Tim Shelton trying to get a loan for $2000 on two really high end knives at Harrisonburg. Conservative value on the two knives is $5000. They are worth closer to $6000 though realistically."
 SOURCE: DM Joshua<->Preston | 2023-12-08 | https://valleypawnworkspace.slack.com/archives/D03C7RBGY56/p1702049443893019
 id: high-value-deal-judgment-kni-939cd4e1
+
+### [MEDIUM] id-passport-acceptable
+RULE: A passport is an acceptable form of ID.
+PRESTON SAID: "Yes, passport is acceptable."
+SOURCE: #general (Preston Peters, Operations Manager) | 2026-12-17 | https://valleypawnworkspace.slack.com/archives/C03BETSS669/p1797528122117519
+id: id-passport-acceptable-204e0edb
 
 ### [MEDIUM] id-type-ori-dup-30-days
 RULE: The three-letter code on the ID determines the age requirement. If it is ORI or DUP, the ID needs to be 30 days old.
@@ -3049,6 +3061,12 @@ PRESTON SAID: "You can use the passport and probably military ID."
 SOURCE: zoom-call:46fe9514b68a4617ae4faa100b20a8ab | 2026-10-19 | UNK Benjie Moore
 id: id-passport-military-id-fire-1de0b39e
 
+### [LOW] id-unacceptable-ask-for-passport
+RULE: When a customer presents an ID Preston would not accept, ask for a passport instead. The message does not say which ID type "that" refers to, so it may not be the temp paper or expired ID from Walker's question.
+PRESTON SAID: "I would not accept that. Ask for passport"
+SOURCE: #general (Preston Peters, Operations Manager) | 2026-12-17 | https://valleypawnworkspace.slack.com/archives/C03BETSS669/p1797528077749139
+id: id-unacceptable-ask-for-pass-d72ee87e
+
 ### [LOW] id-work-visa-not-accepted
 RULE: A work visa is generally not used as identification or documentation for a transaction. The answer came from an employee-to-employee call and the speaker's role is not confirmed, so check it against official ID policy.
 PRESTON SAID: "Not generally."
@@ -3431,5 +3449,5 @@ id: past-due-75-day-5-percent-ce-30eeab0b
 
 
 ==============================================================================
-COVERAGE: 493 entries - 35 verified by Preston, 168 high-confidence rules, 147 medium, 141 low, 2 superseded.
+COVERAGE: 496 entries - 35 verified by Preston, 168 high-confidence rules, 149 medium, 142 low, 2 superseded.
 ==============================================================================

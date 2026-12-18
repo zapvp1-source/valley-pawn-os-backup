@@ -10668,3 +10668,17 @@ Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harr
 - Texts: not a 9:30/1:00/6:00 batch window, and no computer-use/full-screen control available anyway (cloud-only session).
 - Per the QUIET RULE: nothing changed this run -- no Slack DM, no #employee-prospects post.
 - **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Slack posts: 0.
+
+### Run log — 2026-12-17 (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge on probe ("+remote-devices" returned none) -- cloud-only; Projects folder read directly; Indeed worked live via Claude in Chrome; Slack and Calendar connectors reachable live.
+- Scope re-read from HIRING_SWITCH.md (authoritative, unchanged): Waynesboro, Harrisonburg, Lexington, Roanoke ON; Culpeper, Saint Augustine FL OFF.
+- Candidates dashboard checked live: All applications 298, New 2 (Cristina Castaneda-Olsen, Sean Nolan -- both Store Manager/Saint Augustine FL, out of scope, unchanged). No in-scope new applicant.
+- Messages inbox checked live: newest thread still Robert Wilson (Waynesboro) Nov 27, our message last. No candidate-initiated message needing a reply, no booking request, no reschedule, no no-show report.
+- Jobs dashboard checked live: Lexington (42/0 New), Waynesboro (88/0), Harrisonburg (86/0), Roanoke (58/0, sponsorship ended 2 months ago) -- all still Paused, $0 spend since Dec 1, unchanged. Saint Augustine FL (24/2 New, out of scope) unchanged. Stall still flagged to Joshua by DM 2026-12-14 ~5:51 PM ET -- re-checked his DM history through today (newest items: tonight's fleet notes 12/15-12/16 and this morning's 4:10 AM Bald Rock contracts post, all unrelated) -- no reply yet. Holding per prior runs; reopening touches paid sponsorship and is his decision.
+- Calendar (jdavis@fcfpawn.com, search_events "Interview Preston phone screen"): newest booked interview still Patrick Hensley 11/25 11:00 AM, Harrisonburg. No new bookings, no gaps/doubles/conflicts.
+- #employee-prospects re-read: last hiring post still 2026-12-03 9:05 AM ("no interviews booked"). No new instruction from Joshua or Preston in either channel.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: not a 9:30/1:00/6:00 batch window, and no computer-use/full-screen control available anyway (cloud-only session).
+- Per the QUIET RULE: nothing changed this run -- no Slack DM, no #employee-prospects post.
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Slack posts: 0.

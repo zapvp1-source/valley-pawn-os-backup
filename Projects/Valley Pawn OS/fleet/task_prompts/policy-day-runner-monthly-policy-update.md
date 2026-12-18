@@ -23,3 +23,6 @@ End with <run-summary>phase and what was done</run-summary>.
 
 ---
 BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.
+
+## E-SIGNATURE NOTE (2026-12-17)
+Acknowledgments go through Gusto as Joshua said. If any step ever needs an outside e-signature, use Verdocs (never DocuSign).
