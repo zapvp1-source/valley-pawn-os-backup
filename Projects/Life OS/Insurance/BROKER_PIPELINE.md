@@ -582,3 +582,11 @@ Consolidation shop accelerated sharply over the 9/29-9/30 window — Joshua is n
 - **Claims:** no claim mail; PBIH26050007 unchanged (carrier-closed).
 - **Time-critical check (Step 5):** WC installment is past due, but Joshua set the pay date himself yesterday and no cancellation notice has arrived - no Slack DM. Nothing needing a new decision, so no Open Items row.
 - **Result:** registry updated (VP-WC); portfolio regenerated; CHANGELOG entry added.
+
+## 2026-12-18 ~6:44 AM ET (insurance-inbox-watch, new-Mac scheduled run, LINKED via device bridge)
+- **Mail scan (Step 2):** sender/broker-shop query over `newer_than:2d` returned only the ServiceMac 1098 heads-up (tax notice, not insurance, already noted 12/17). Keyword query returned 2 threads: the workers comp thread (no reply from Christine Ayala since Joshua's 12/16 message; payment date he set is 12/22) and one new item below. Supplemental sweep (Proper, Obie, Neptune, Hannover, Trust Heritage, Steadily): nothing new.
+- **NEW outreach to track — commercial auto (FCF business-titled 2026 Cybertruck), thread `1a284c856c723de9`:** Joshua emailed Howard Baker (cc Yuliet Arevalo) 12/17 11:14am ET asking JM to quote commercial auto on one vehicle, including Progressive Commercial. No reply yet (1 business day). Silence sweep target: nudge-eligible on or after 12/24 if still unanswered and no draft exists. Ties to the 11/17 Open Items row (personal umbrella won't cover a company-owned vehicle).
+- **Dedupe/silence check (Step 4):** `list_drafts` checked first. Standing insurance nudge drafts still unsent - Howard Baker x3 (`1a1c656ac41fc32c`, `1a1ea51daa7bbf6d`, `1a0ca97b4b9c05d8`), Ford/Kyler (`1a0ed831eba1a46e`), Valley Trust/Branham (`1a0cf86e7af6af58`), ULCAccounts (`19edadbc552d1ac4`), 817 Richmond Loc-5 (`1a22e5f3b27154ee`) - skipped. WeShop/Leigh excluded per 9/12 decision. Bald Rock Proper Minut/Moen question (sent 12/14) at 4 business days - not yet due. **Zero new nudges (0 of 3).**
+- **Claims:** no claim mail; PBIH26050007 unchanged (carrier-closed).
+- **Time-critical check (Step 5):** nothing at risk; no cancellation notice on workers comp. **No Slack DM.**
+- **Result:** no registry change (no CHANGELOG entry); no Open Items row (no new decision for Joshua).

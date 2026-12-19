@@ -1,6 +1,6 @@
 # VALLEY PAWN OPS AGENT - KNOWLEDGE BASE (Preston Peters' operational knowledge)
 
-AUTO-GENERATED 2026-12-17 22:08 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
+AUTO-GENERATED 2026-12-18 22:09 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
 To change an entry, edit verified.json (status/correction) and rebuild.
 
 Full Circle Finance Inc DBA Valley Pawn - 5 Virginia stores (Culpeper, Waynesboro,
@@ -1939,6 +1939,12 @@ PRESTON SAID: "Call-ins on accounts over the phone need to be verified with name
 SOURCE: #general (Preston Peters, Operations Manager) | 2026-11-16 | https://valleypawnworkspace.slack.com/archives/C03BETSS669/p1794842384049029
 id: phone-account-verification-8228c12a
 
+### [HIGH] phone-greeting-script
+RULE: All stores must answer the phone with the standard greeting: "Thank you for calling Valley Pawn {your store}, this is {your name}."
+PRESTON SAID: "Thank you for calling Valley Pawn {your store}, this is {your name}."
+SOURCE: #general (Preston Peters, Operations Manager) | 2026-12-18 | https://valleypawnworkspace.slack.com/archives/C03BETSS669/p1797606867120189
+id: phone-greeting-script-2c11ba3c
+
 ### [HIGH] phone-greeting-standard
 RULE: Answer every call with the same greeting: the store name, your own name, and an offer to help. Tell callers who they've reached and who is speaking every time.
 PRESTON SAID: "tell them who they're calling and who's talking to him every single time."
@@ -2139,6 +2145,12 @@ HP printer - $20 - Printers are very hard to sell as well as test. Usually only 
 SOURCE: #loans-and-buys | 2024-04-26 | https://valleypawnworkspace.slack.com/archives/C03GBDKSLRE/p1714143910033159
 id: xbox-360-console-refuse-3cb1f4c7
 
+### [MEDIUM] account-info-third-party-spouse
+RULE: Do not release account information to a spouse or fiancé. If the account holder calls and authorizes someone to speak for them, verify it, make a note on the account, and then it can potentially be done that way.
+PRESTON SAID: "I mean, as of right now, I mean, if it's not them, then we're not going to do it. Now, if they want to call us and tell us that like you could talk to them, then we can make a note after we verify it and potentially do it that way."
+SOURCE: zoom-call:86560e670d044f2a8271b23a94ec2307 | 2026-12-18 | UNK Chadd McClintic
+id: account-info-third-party-spo-ab408096
+
 ### [MEDIUM] acid-test-18k-fade-rate
 RULE: When acid testing 18k gold, the reaction should fade slowly, not quickly. A fast fade means the piece is not holding up as 18k.
 PRESTON SAID: "Test with acid at 18k should fade slow and not fast"
@@ -2218,6 +2230,12 @@ RULE: Calling out requires verbally telling Preston or a manager. Telling a cowo
 PRESTON SAID: "I need you to verbally say, you won't be in or calling out."
 SOURCE: zoom-call:aebe1af2b4a541ddbf5669fe7f782d67 | 2026-10-12 | UNK Walker Tapley
 id: call-out-verbal-notice-requi-e3db6993
+
+### [MEDIUM] call-tracking-answer-with-name
+RULE: Answer the store phone by stating the store name and your own name. The call-tracking system may not know who took the call otherwise, and it won't log the call under you.
+PRESTON SAID: "So the thing is though, it doesn't always know who's calling if you don't answer properly. So if you don't say who's calling ValleyPaw and there's Chad, then it's not going to log in under you."
+SOURCE: zoom-call:86560e670d044f2a8271b23a94ec2307 | 2026-12-18 | UNK Chadd McClintic
+id: call-tracking-answer-with-na-6a86149b
 
 ### [MEDIUM] camera-power-no-extension-cords
 RULE: Fire code does not allow an extension cord to power a camera. Use a long power strip or surge protector instead.
@@ -2356,6 +2374,12 @@ RULE: Firearms made before 1968 were not required to carry serial numbers, so an
 PRESTON SAID: "They weren't required before 1968."
 SOURCE: zoom-call:2026-10-08_1202_staff-x3983-to-Preston_3m54s.txt | 2026-10-08 | store<->Preston (transcribed 2026-10-01)
 id: firearm-serial-number-pre-19-5268efd2
+
+### [MEDIUM] firearm-transfer-proof-of-va-residency
+RULE: When a firearm transfer customer's ID doesn't show a Virginia address, require a secondary document proving their current Virginia residence. Preston was unsure whether an out-of-state ID alone is acceptable for a handgun.
+PRESTON SAID: "You will for sure have to have another secondary thing that has his current residence here."
+SOURCE: zoom-call:6a4feeae2774452c9d711ba001c6d6a6 | 2026-12-18 | UNK Uriah Tiglao
+id: firearm-transfer-proof-of-va-f85f2049
 
 ### [MEDIUM] fpd-is-dead-money
 RULE: Items sitting in first payment default are "dead money" that should be expired and put on the sales floor as inventory.
@@ -2512,6 +2536,12 @@ RULE: Valley Pawn generally doesn't buy pearl necklaces for the pearls. The offe
 PRESTON SAID: "So we only pay like 10 $15 for that clasp."
 SOURCE: zoom-call:074451fc499148f0bad87b0764160435 | 2026-12-10 | CUL Walker Tapley
 id: pearl-necklace-buy-clasp-onl-7a761d50
+
+### [MEDIUM] phone-quotes-ballpark-not-hard-quote
+RULE: On phone inquiries, give a general range of what we've been paying on that type of item rather than a hard quote on the customer's specific item. For an exact quote, ask them to send a picture or bring the item in.
+PRESTON SAID: "I would just say, hey, we've been giving about this much on those, but if you want an exact quote, you know, send us a picture or a ring then."
+SOURCE: zoom-call:86560e670d044f2a8271b23a94ec2307 | 2026-12-18 | UNK Chadd McClintic
+id: phone-quotes-ballpark-not-ha-693ed33f
 
 ### [MEDIUM] photo-required-every-item
 RULE: Every intake item requires a photo of the actual item, and photos must reflect the actual items and quantities taken in.
@@ -2987,6 +3017,12 @@ PRESTON SAID: "So the best case scenario is the full refund."
 SOURCE: zoom-call:ab47ea2963e049ba9c8bfb3457265572 | 2026-10-13 | UNK Uriah Tiglao
 id: firearm-trade-nics-denial-re-40eafb8e
 
+### [LOW] firearm-transfer-verify-with-state-police
+RULE: When unsure about residency or ID requirements for a firearm transfer, call the state police, describe exactly what documentation the customer has, and confirm before proceeding.
+PRESTON SAID: "I'd give a call to state police and just let them know exactly what you have."
+SOURCE: zoom-call:6a4feeae2774452c9d711ba001c6d6a6 | 2026-12-18 | UNK Uriah Tiglao
+id: firearm-transfer-verify-with-8ce77fc1
+
 ### [LOW] goodwill-buyback-defective-console-as-is-value
 RULE: For an out-of-policy complaint on a console with a known defect, the offer is to buy it back at its as-is/for-parts value with the defect. Make a fairly strong offer, since recovering our money on eBay after fees is acceptable.
 PRESTON SAID: "we would look up What that PS 5 is worth with the damage? HDMI or whatever as is for parts etc. Make him an offer a fairly strong offer because if we get just You know our money back on eBay after fees It's not the end of the world"
@@ -3449,5 +3485,5 @@ id: past-due-75-day-5-percent-ce-30eeab0b
 
 
 ==============================================================================
-COVERAGE: 496 entries - 35 verified by Preston, 168 high-confidence rules, 149 medium, 142 low, 2 superseded.
+COVERAGE: 502 entries - 35 verified by Preston, 169 high-confidence rules, 153 medium, 143 low, 2 superseded.
 ==============================================================================

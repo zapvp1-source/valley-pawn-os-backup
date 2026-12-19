@@ -1,5 +1,20 @@
 # Outbound engagement — daily log (newest first)
 
+## 2026-12-18 (daily PREP run, 12:41–13:05 ET by the Mac clock, Friday) — 3 new picks queued (7 open in QUEUE) for the next POST-mode chat; this run published nothing
+- Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks (one timestamp click on Lexington tourism to open a reel permalink). Tab closed.
+- Folders were already connected (read and write) at start.
+- Caps: no POST chat since 12/7 (ledger still 111 rows), no ledger rows dated 12/18, share week Mon 12/14 has no shares yet, so the picks fit level 1.
+- QUEUE cleaned: 4 picks lapsed unposted and were dropped (Culpeper CCVFD Santa comment, Harrisonburg Day Out Downtown share and MRL bullet-journal comment, Lexington RRL cookbooks comment). Still open from 12/17: Roanoke RVSPCA treats share (to 12/18 20:10) and Downtown Roanoke parade comment (to 17:45), Waynesboro 13th Street lights comment (to 22:15), Lexington RRL holiday-cheer share (to 15:15).
+- New picks (times from the hover tooltip):
+  - Culpeper comment → Culpeper County High School, teachers' Gingerbread Village door decorating contest (12/17 14:30; to 12/19 14:15). Permalink opened, title confirmed.
+  - Harrisonburg comment → Harrisonburg Downtown Renaissance, Winter Wonderfest sponsor thank-you (12/16 18:00; to 12/18 17:45, drop if no POST chat today). Photo permalink opened, caption confirmed.
+  - Lexington comment → Lexington & Rockbridge Area Tourism reel, last weekend before Christmas (12/16 20:44; to 12/18 20:30). Reel opened via timestamp click, caption confirmed.
+- Skipped: CCHS popsicle bridge record (names students) and winter break notice; Waynesboro.Com I-64 / US-250 traffic posts; Waynesboro library closings; MRL holiday closures; Downtown Harrisonburg salon promo; Harrisonburg Parks survey (past 48 h); Main Street Lexington volunteer thanks (past 48 h) and shop-local promos; W&L, SNP, Blue Ridge Parkway, Culpeper Library, Food Closet, Waynesboro Parks (nothing new). No Waynesboro, Harrisonburg or Brand share and no Brand comment found today.
+- Watchlist: 14 pages' last_checked / last_post_seen updated. No new pages resolved, no status changes. Follow sweep not run (follows are posted in POST mode).
+- Ramp: all pages hold level 1 (no page warnings).
+- Needs a person (carried over): Valley Pawn- Harrisonburg Va page city showing "Virginia Beach" in page search; reply/follow-back candidates (Mark Lyon on Culpeper; "Synster Gates Fan" mention on Valley Pawn; Lexington new followers).
+- Totals this run: comments 0, shares 0, replies 0, follows 0, new pages resolved 0.
+
 ## 2026-12-17 (daily PREP run, 12:41–12:50 ET by the Mac clock, Thursday) — 4 new picks queued (8 open in QUEUE) for the next POST-mode chat; this run published nothing
 - Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?". Never switched into a store page; no Post/Share/Follow clicks (one timestamp click on Waynesboro.Com to open a reel permalink). Tab closed.
 - Folders were already connected (read and write) at start.

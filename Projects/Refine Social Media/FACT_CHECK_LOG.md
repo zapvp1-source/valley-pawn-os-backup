@@ -576,3 +576,12 @@ Verified:
 - Brand 6b204665: "Monday through Saturday" matches Waynesboro hours (Mon–Fri 10–6, Sat 10–5). OK.
 Edited: none (all claims true and specific).
 Unverifiable: none. Published-wrong: none.
+
+## 2026-12-18 07:45 ET — daily fact-check (posts through 2026-12-19 19:40 ET)
+- Posts checked: 22 (Publer, next 36h). Time-sensitive posts: 8; rest are product/price, brand, or evergreen history (Lexington mural) — skipped per rules.
+- Verified (current 2026-27 season / 2026 event pages):
+  - Roanoke + GBP_Roanoke: Patrick Henry girls @ Christiansburg, Fri 12/18, 7:00 PM, region game — https://www.maxpreps.com/va/roanoke/patrick-henry-patriots/basketball/girls/schedule/ (updated 12/18/2026)
+  - Harrisonburg + GBP_Harrisonburg: Harrisonburg boys @ Broadway, Fri 12/18, 7:00 PM, league game — https://www.maxpreps.com/va/broadway/broadway-gobblers/basketball/schedule/
+  - Waynesboro + GBP_Waynesboro: boys host Stuarts Draft 12/18 7:30 PM — https://www.maxpreps.com/va/waynesboro/waynesboro-little-giants/basketball/schedule/ ; girls @ Stuarts Draft 12/18 7:30 PM — https://www.maxpreps.com/va/stuarts-draft/stuarts-draft-cougars/basketball/girls/schedule/
+  - Culpeper + GBP_Culpeper: Wreaths Across America, Sat 12/19/2026, noon, Annex 501 E Chandler St by POW flag, E Chandler closed East St to Kings Brook Ave — https://www.wreathsacrossamerica.org/VA0638
+- Posts edited: 0. Unverifiable claims: none. PUBLISHED-WRONG: none.

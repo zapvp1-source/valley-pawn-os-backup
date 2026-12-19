@@ -308,3 +308,39 @@ Jewelry Count — Saturday 12/5 CATCH-UP (expected = Bravo pulled this morning i
 Culpeper — count sheet not readable.
 Lexington — count sheet not posted tonight.
 
+
+## RUN RECORD — 2026-12-17 (Thursday) — native jewelry-onhand-catchup
+
+Open: CUL HAR LEX ROA WAY. Bravo freeze-window CSVs: all open stores. Sheets: CUL ok (Rob, 18:21); HAR ok (Walker-Tapley, 18:28); LEX ok (Uriah, 18:16); ROA NOT USED — count sheet not filled in; WAY ok (Chadd, 18:07).
+
+Jewelry Count — Thursday 12/17 CATCH-UP (expected = Bravo pulled this morning inside freeze window; counted = last night's PM sheet)
+
+| Store | Category | Expected | Counted | Variance |
+|---|---|---|---|---|
+| CUL | Rings | 664 | 664 | 0 |
+| CUL | Bracelets | 113 | 113 | 0 |
+| CUL | Earrings | 163 | 163 | 0 |
+| CUL | Pendants | 220 | 221 | +1 |
+| CUL | Necklaces | 142 | 141 | -1 |
+| **CUL Total** | | **1302** | **1302** | **0** |
+| HAR | Rings | 395 | 395 | 0 |
+| HAR | Bracelets | 38 | 38 | 0 |
+| HAR | Earrings | 51 | 51 | 0 |
+| HAR | Pendants | 83 | 83 | 0 |
+| HAR | Necklaces | 108 | 109 | +1 |
+| **HAR Total** | | **675** | **676** | **+1** |
+| LEX | Rings | 310 | 310 | 0 |
+| LEX | Bracelets | 35 | 35 | 0 |
+| LEX | Earrings | 43 | 43 | 0 |
+| LEX | Pendants | 47 | 47 | 0 |
+| LEX | Necklaces | 38 | 38 | 0 |
+| **LEX Total** | | **473** | **473** | **0** |
+| WAY | Rings | 367 | 367 | 0 |
+| WAY | Bracelets | 49 | 49 | 0 |
+| WAY | Earrings | 61 | 61 | 0 |
+| WAY | Pendants | 70 | 70 | 0 |
+| WAY | Necklaces | 77 | 77 | 0 |
+| **WAY Total** | | **624** | **624** | **0** |
+
+Roanoke — count sheet not filled in.
+
