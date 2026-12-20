@@ -1,6 +1,52 @@
-## 2026-12-18 (review replies, native)
+## 2026-12-19 (review replies, native)
 
-- nightly-chekkit-review-responses (native review_reply.py): 6 replies posted (CUL 2, WAY 0, HAR 1, LEX 1, ROA 2); 0 low-star review(s) sent to Joshua as drafts.
+- nightly-chekkit-review-responses (native review_reply.py): 2 replies posted (CUL 0, WAY 0, HAR 0, LEX 0, ROA 2); 0 low-star review(s) sent to Joshua as drafts.
+
+- 2026-12-19 2:50 PM: account/in-stock answers SHADOW agent com.valleypawn.account-answers-shadow (every 2 min, bin/account_answers_shadow.py + .sh, no send code; Chekkit texts + web chat). 14-day replay of 1,013 real messages: 0 wrong replies after fixes. Live AI responder unchanged. Allow-list += account_answers_shadow.py, account_answers_shadow.sh.
+- 2026-12-19: Customer account answers (practice, nothing sends): Communcations/account_answers + native agent com.valleypawn.account-answers-build (hourly rebuild -> 8 safety tests -> swap). Loans/layaways/phones/birthdays from existing nightly+weekly Bravo files; in-stock answers from ALL_instock. Old Mac found at 10.0.0.62 (Mac-Studio-2.local). Allow-list += lan_find_mac.sh, lan_resolve_service.sh, account_answers_build.sh.
+## 2026-12-19 12:10 PM ET (Restore Drill #1 — Time Machine leg PASSED; Backblaze leg waiting on sign-in)
+- First restore test ever run (plan item F3, open since July). NEW bin/restore_drill.sh (allow-listed; allowlist backup .bak-pre-restoredrill-20261219): mounts the newest Time Machine snapshot on the NAS read-only at ~/.vp-studio/restore_drill_mnt, copies 4 test files out to fleet/restore_drills/<date>/tm/, compares sha256 with the live files, unmounts. Never writes over a live file.
+- Result: 4 of 4 restored and byte-identical from backup 2026-12-19-114246 in 11 seconds (BUSINESS_OS.md.backup.20260619, bin/vp_lib.sh, Bravo Data Extraction/BravoMapper.ahk, BRAVO_HEALTH_RUNBOOK.md). Log: fleet/host_queue/done/20261219-1218-restoredrill6.log.
+- Learned: `tmutil latestbackup` returns a path that does not exist until the snapshot is mounted; `tmutil listbackups` mounts oldest-first and took >4 min for 3 of ~50. Direct mount works without admin: `mount_apfs -o ro,nobrowse -s com.apple.TimeMachine.<stamp>.backup /dev/disk5s1 <dir>`; data root inside is `<stamp>.backup/Macintosh HD - Data`.
+- Backblaze leg NOT done: secure.backblaze.com is signed out in the Work Chrome profile; needs Joshua's sign-in.
+- Same-day backup status: Time Machine hourly (latest 11:42), Backblaze 0 files remaining at 10:24, GitHub nightly through 12/19 00:15, backup-health OK daily since 12/14. Cloud task export copy is 3 days old (12/16).
+
+## 2026-12-19 (Vortex v25 — paper forms moved in, Joshua: "build it, we can edit or delete these later")
+- New page Forms & logs (stores) / Forms & approvals (leadership), ten forms, each signed by PIN: $1,000+ loan/buy worksheet (optional second-person check), cash paid out with receipt photo and a weekly review table, employee purchase request (30-day rule enforced; Market Manager AND CEO both approve and set the price), incident report (72-hour / same-day clock), missing firearm (48-hour ATF clock; leadership ticks ATF phoned, 3310.11 sent, police told), multiple handgun sale 3310.4 (open until marked sent), NCO checklist with photos (leadership edits the checklist; late flags start Jan 2027), weekly category inventory (leadership assigns, store counts against Bravo), repair/maintenance request, Shop in Store website item. Home shows only what needs someone.
+- Server: 10 new entry kinds + /api/formcfg; /api/entries takes kinds=a,b; machine queue now carries approved/remove website items.
+- NEW bin/vortex_shop.py (called by vortex_live every 10 min; backup vortex_live.py.bak-pre-shop-20261219): approved Vortex website items become cards on thevalleypawn.com/in-store-inventory/ (page 867, card only, no WooCommerce product, no firearms), come down on take-down / sold in Bravo / 45 days; page backed up and verified on every write. DRY RUN until fleet/state/native_live/vortex-shop exists (not created). Read-side checked 12/19: WP sign-in ok, page has exactly one item list, 0 items.
+- Deploy note: the cloud workspace was rebuilt; Academy lesson files were restored from Training Program/academy/dist/*.zip (73 lessons, identical to live). Source: vortex/_src-r12-forms-20261219.tgz (also carries the v24 program-tabs fix).
+
+## 2026-12-14/19 (website: blogs unique — Joshua: "blogs should be unique always")
+
+- Merged 23 duplicate blog posts into 12 kept posts (62 -> 39 unique). Losers set to draft with -merged slugs; each old address 301s to the kept post (all 23 verified 301 + kept 200). Full list + undo: Website/AUDIT_2026-12-14/BLOG_MERGES.md.
+- Blog publisher (cloud task trig_0185SCjZ7mLBCAKknGvsKrAq) new instructions written: full-site uniqueness check (all posts incl. -merged drafts) + taken-topic list + loan-terms rule (no grace period, late fee day 6) + titles < 60. NOT LIVE: the prompt change needs Joshua's approval in a session linked to Mac Studio (2). Text: Website/AUDIT_2026-12-14/blog_publisher_prompt.NEW-20261214.txt (backup of old: .bak-20261214.txt).
+- Proposed Mon/Thu 3:17 AM cloud task "Blog uniqueness guard" (merges any new post that repeats a topic) - blocked pending Joshua's approval.
+- 12/14-12/19: only one new post (2361 Inherited Jewelry: keep, sell or pawn) - unique, left as is.
+- Joshua 12/14: the Nov 19 "honor the 70% web price" store message is dropped.
+
+## 2026-12-19 ~11:30 AM ET (social: one use per subject, per page — Joshua 12/18)
+- Joshua 12/18: people are tired of the same posts. Ledger showed the Lexington mural (Millinery De Rousselot) on the store page 8+ times since 9/15, reworded each time; the old check compared exact wording only.
+- NEW `Refine Social Media/vp_social/subjects.py`: names the subjects of a community caption and refuses any that already ran on that page (or twice in one plan). Posts tied to a real date in the next 10 days, and posts with a price, are exempt.
+- Hooks (backups `*.bak-pre-norepeat-20261219`): publish.py skips a repeating community caption (never blocks the plan); cli.py `validate` lists repeats as caption problems; plan.py puts `used_subjects` in every community contract and tells the writer: dated-this-week only, whole story up front, business post as the fallback; report.py recap adds "Repeated local subjects this week: N".
+- Rollback: copy the four .bak files back and delete subjects.py.
+- Joshua OK'd 12/19 11:34: the 10 repeat community posts queued for Sun 12/20 3 PM were removed from Publer one by one (confirmed gone; texts kept in Refine Social Media/state/_pulled_repeats_2026-12-20.json). Reply to the Lexington mural comment posted as the Lexington page.
+
+# Valley Pawn - Enterprise Changelog
+
+Newest first. Material changes to the business operating system. Read this BEFORE any build, fix or diagnosis.
+
+## 2026-12-19 ~6:25 PM ET (fleet intake run)
+- Old-Mac stopgap com.valleypawn.mem-guard-nightly stood down (7-day proof passed): it restarted the Claude app + Google Drive nightly at 03:50 for no benefit on the new Mac. New bin/standdown_agent.sh (permitted-label list only; plist -> .plist.disabled; allow-list backup .bak-standdown-20261219). mem-guard, disk-guard, disk-guard-report kept (harmless).
+- Cloud task export: Drive copy now written by the Mac through the synced Life OS folder (prompt step 3b, backup .bak-syncedcopy-20261219); Drive 'latest' refreshed to 12/19; same-name duplicate trashed.
+- Closed: guardian-in-wrong-project rows (new copy works), Mac-bound re-approval (migration done), Indeed sponsorship (SETTLED), Apple Mail (SETTLED), two-Chrome rows; ledger 12/19 15:28-15:29 blip rows COVERED.
+
+## 2026-12-19
+
+- RULE (Joshua): every reply/status check reads texts, call log, Gmail, iCloud mail and the Unified Search index before answering. Gmail-only checks are not allowed. Logged in Life OS/SETTLED.md.
+- Native agent appeared: com.valleypawn.bravo-drive-relay.plist
+- Native agent LOADED: com.valleypawn.bravo-drive-relay
+- books-feed-keeper 05:40: WF 3563 books 4,489.99 over bank — three 12/17 2797→3563 transfers (1,490 / 1,000 / 1,999.99) were recorded twice (2797-side Transfers + 3563 catch-all rule 918 Deposits 22122/22125/22128). Needs feed Undo + match (not done: task rules forbid deletes). DuPont feed still broken (12/18 HUMAN_QUEUE line open).
 
 # Valley Pawn - Enterprise Changelog
 

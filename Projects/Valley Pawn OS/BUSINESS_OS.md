@@ -2,7 +2,7 @@
 
 <!-- LIVE-STATE:BEGIN - machine generated, do not hand-edit -->
 
-# LIVE STATE - auto-refreshed 2026-12-18
+# LIVE STATE - auto-refreshed 2026-12-19
 
 This block is regenerated daily from the machine itself. It is the ONLY
 section of this document guaranteed current. If a hand-written section
@@ -17,7 +17,7 @@ below disagrees with this block, THIS BLOCK WINS.
 | Enabled (will fire) | 2 |
 | Registered but disabled | 230 |
 | On disk but never registered | 4 |
-| Recorded skips, last 7d (3-slot queue wait, NOT a usage cap — see SCHEDULED_TASK_RELIABILITY_PLAN.md) | 785 |
+| Recorded skips, last 7d (3-slot queue wait, NOT a usage cap — see SCHEDULED_TASK_RELIABILITY_PLAN.md) | 783 |
 
 ### Enabled tasks
 
@@ -47,6 +47,7 @@ below disagrees with this block, THIS BLOCK WINS.
 | `com.valleypawn.bonus-pace.plist` | installed | YES |
 | `com.valleypawn.books-nightly.plist` | installed | YES |
 | `com.valleypawn.bravo-daily-gl.plist` | installed | YES |
+| `com.valleypawn.bravo-drive-relay.plist` | installed | YES |
 | `com.valleypawn.bravo-hang-check.plist` | installed | YES |
 | `com.valleypawn.bravo-health-watchdog.plist` | installed | YES |
 | `com.valleypawn.bravo-map-oneshot.plist` | installed | YES |
@@ -267,33 +268,33 @@ below disagrees with this block, THIS BLOCK WINS.
 
 | Last touched | Project | Status file |
 |---|---|---|
-| 2026-12-18 | Valley Pawn OS | - |
-| 2026-12-18 | Unified Search | - |
-| 2026-12-18 | Quickbooks Set UP | - |
-| 2026-12-18 | Loan Reminder Texts | STATUS.md |
-| 2026-12-18 | Life OS | - |
+| 2026-12-19 | Valley Pawn OS | - |
+| 2026-12-19 | Unified Search | - |
+| 2026-12-19 | Quickbooks Set UP | - |
+| 2026-12-19 | Loan Reminder Texts | STATUS.md |
+| 2026-12-19 | Life OS | - |
+| 2026-12-19 | Business Dashboard Website | - |
+| 2026-12-19 | Business Continuity | - |
+| 2026-12-19 | Bravo Warehouse | STATUS.md |
+| 2026-12-19 | Bravo Data Extraction | STATUS.md |
+| 2026-12-18 | eBay | - |
+| 2026-12-18 | Zoom Call Pipeline | - |
+| 2026-12-18 | Website | - |
+| 2026-12-18 | Valuation Core | README.md |
+| 2026-12-18 | Sold Margin Review | STATUS.md |
+| 2026-12-18 | Seasonal Campaigns | STATUS.md |
+| 2026-12-18 | Refine Social Media | - |
+| 2026-12-18 | Preston Knowledge Base | - |
+| 2026-12-18 | Pawn Walks | STATUS.md |
+| 2026-12-18 | Jewelry Count Reconciliation | STATUS.md |
+| 2026-12-18 | Health Optimization | STATUS.md |
 | 2026-12-18 | Email Refinement | - |
-| 2026-12-18 | Business Dashboard Website | - |
-| 2026-12-18 | Business Continuity | - |
-| 2026-12-18 | Bravo Warehouse | STATUS.md |
-| 2026-12-18 | Bravo Data Extraction | STATUS.md |
-| 2026-12-17 | eBay | - |
-| 2026-12-17 | Zoom Call Pipeline | - |
-| 2026-12-17 | Website | - |
-| 2026-12-17 | Valuation Core | README.md |
-| 2026-12-17 | Sold Margin Review | STATUS.md |
+| 2026-12-18 | Discount Outlier Review | STATUS.md |
+| 2026-12-18 | Daily Funds Verification | - |
+| 2026-12-18 | Compliance | - |
 | 2026-12-17 | Short Term Rental Optimization | - |
-| 2026-12-17 | Seasonal Campaigns | STATUS.md |
-| 2026-12-17 | Refine Social Media | - |
-| 2026-12-17 | Preston Knowledge Base | - |
-| 2026-12-17 | Pawn Walks | STATUS.md |
 | 2026-12-17 | Listing Management | STATUS.md |
-| 2026-12-17 | Jewelry Count Reconciliation | STATUS.md |
 | 2026-12-17 | Human Resources | - |
-| 2026-12-17 | Health Optimization | STATUS.md |
-| 2026-12-17 | Discount Outlier Review | STATUS.md |
-| 2026-12-17 | Daily Funds Verification | - |
-| 2026-12-17 | Compliance | - |
 | 2026-12-14 | vortex | - |
 | 2026-12-14 | eBay Customer Campaign | - |
 | 2026-12-14 | Precious Metals Settlements | - |

@@ -95,3 +95,6 @@ Goal: pick the next improvements from real search data instead of only fixing de
 
 ## Joshua-approved actions
 - 2026-11-17: report legacy Facebook pages we don't control as impersonating our store page (Gold N Pawn 100041735065936, valleypawnlex). Same approval covers re-reporting these two if Facebook rejects the first report.
+
+> **HOLIDAY HOURS 2026 — SET BY JOSHUA 12/15, DO NOT CHANGE:** all stores 12/24 close 3 PM, closed 12/25 and 1/1. **Lexington is OPEN Wed 12/23 and Wed 12/30, 10–6** (12/30 replaces Fri 1/1). These Lexington Wednesday entries are correct, not a defect (LQ-062 closed). Remove each special day only after its date has passed.
+

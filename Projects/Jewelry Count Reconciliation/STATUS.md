@@ -3685,3 +3685,39 @@ Jewelry Count — Friday 12/18 (expected = system on-hand, counted = PM count sh
 
 Waynesboro — count sheet not readable.
 
+
+## RUN RECORD — 2026-12-19 (Saturday) — native jewelry-onhand-nightly-pull
+
+Open: CUL HAR LEX ROA WAY. Bravo freeze-window CSVs: all open stores. Sheets: CUL ok (Sandi-Cole, 17:22); HAR ok (Walker-Tapley, 17:17); LEX ok (Uriah, 18:18); ROA ok (Benjie-Moore, 17:34); WAY NOT USED — count sheet not readable.
+
+Jewelry Count — Saturday 12/19 (expected = system on-hand, counted = PM count sheet)
+
+| Store | Category | Expected | Counted | Variance |
+|---|---|---|---|---|
+| CUL | Rings | 663 | 664 | +1 |
+| CUL | Bracelets | 112 | 112 | 0 |
+| CUL | Earrings | 162 | 163 | +1 |
+| CUL | Pendants | 220 | 221 | +1 |
+| CUL | Necklaces | 140 | 139 | -1 |
+| **CUL Total** | | **1297** | **1299** | **+2** |
+| HAR | Rings | 402 | 403 | +1 |
+| HAR | Bracelets | 38 | 38 | 0 |
+| HAR | Earrings | 51 | 51 | 0 |
+| HAR | Pendants | 86 | 86 | 0 |
+| HAR | Necklaces | 105 | 105 | 0 |
+| **HAR Total** | | **682** | **683** | **+1** |
+| LEX | Rings | 313 | 313 | 0 |
+| LEX | Bracelets | 33 | 33 | 0 |
+| LEX | Earrings | 43 | 43 | 0 |
+| LEX | Pendants | 46 | 46 | 0 |
+| LEX | Necklaces | 37 | 37 | 0 |
+| **LEX Total** | | **472** | **472** | **0** |
+| ROA | Rings | 539 | 539 | 0 |
+| ROA | Bracelets | 121 | 121 | 0 |
+| ROA | Earrings | 67 | 66 | -1 |
+| ROA | Pendants | 173 | 173 | 0 |
+| ROA | Necklaces | 136 | 136 | 0 |
+| **ROA Total** | | **1036** | **1035** | **-1** |
+
+Waynesboro — count sheet not readable.
+

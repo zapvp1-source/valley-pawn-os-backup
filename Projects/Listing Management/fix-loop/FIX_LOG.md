@@ -1,5 +1,25 @@
 # Listings Fix Loop — FIX_LOG (newest first)
 
+> **HOLIDAY HOURS 2026 — SET BY JOSHUA 12/15, DO NOT CHANGE:** all stores 12/24 close 3 PM, closed 12/25 and 1/1. **Lexington is OPEN Wed 12/23 and Wed 12/30, 10–6** (12/30 replaces Fri 1/1). These Lexington Wednesday entries are correct, not a defect (LQ-062 closed). Remove each special day only after its date has passed.
+
+## 2026-12-19 — daily run (scheduled, unattended, new-Mac copy, Joshua's Chrome, afternoon) — 6 actions
+- **Setup:** Projects folder again not attached at start; requested and granted. Claude in Chrome connected and usable.
+- **BrightLocal sync audit: 5 alerts, 0 fixed.** All five are Google adding "Used goods" (not a defect). Active Sync on with no errors for Google, Facebook, Bing and Apple on all 5; regular and holiday hours match Joshua's 12/15 instructions.
+- **Proof of this morning's Harrisonburg push:** Google Maps and Bing both show 1790 E Market St Ste 22, Harrisonburg. Roanoke on Google shows "Valley Pawn", Ste C.
+- **Ingest:** no new presence scorecard (latest 12/6); FFL_DRIFT 12/13 unchanged. Nothing new.
+- **LQ-028 → Joshua decision:** MapQuest 415053384 still shows Lexington at 640 N Lee Hwy; MapQuest has not answered since 12/4. The only step left is the paid aggregator push already on the [LISTINGS] row (item 3).
+- **Sign-in probe:** Bing Places ❌ (LQ-058 service areas still there), Yelp Staunton still live (Preston's login), BrightLocal connector now answers but does not show the connected profile names (LQ-037).
+- Fixed 0, submitted 0. Proof: evidence/2026-12-19_live_checks_pm.txt. Saturday #ai-marketing line written to the outbox.
+
+## 2026-12-19 — attended check with Joshua (Sat)
+- **Holiday hours verified:** BrightLocal special hours correct on all 5; Google Maps Lexington live shows Wed 12/23 10–6, Christmas Eve 10–3, Christmas closed. LQ-062 closed as not a defect (Joshua's 12/15 instruction).
+- **FIXED (proved live):** LQ-063 Facebook Harrisonburg showed city "Virginia Beach" since 12/18; address re-pushed via BrightLocal, page now reads Harrisonburg.
+- HUMAN_QUEUE [LISTINGS] item 10 marked answered.
+- **Apple (Joshua signed in):** BrightLocal had NOT put any holiday hours on Apple. Entered by hand and saved (Apple review): Culpeper, Waynesboro, Harrisonburg, Roanoke and both duplicate pins: Dec 24 10–3, Dec 25 closed, Jan 1 closed. Lexington live card (1545160323870233405): Dec 23 open 10–6, Dec 24 10–3, Dec 25 closed, Dec 30 open 10–6, Jan 1 closed; plus About text and Quote + Order actions (LQ-057). Roanoke duplicate's org location id is 1554166523765985139.
+- **Website:** "Holiday Hours 2026" box added to all 5 /locations/ pages (Joshua OK'd); remove on or after 1/2.
+- **Standing rule (Joshua):** audit the BrightLocal sync every run; added to the daily loop's instructions.
+- **Bing Places:** Joshua signed in, but with an account that has no rights to the listings ("You don't have permission"). LQ-058 still open; needs fullcirclepawn@gmail.com.
+
 ## 2026-12-17 — daily run + Thursday AI answer check (scheduled, unattended, new-Mac copy, Joshua's Chrome) — 7 actions
 - **Setup:** Projects folder again not attached at start; requested and granted. Claude in Chrome connected and usable.
 - **Ingest:** no new presence scorecard (latest 12/6); FFL_DRIFT 12/13 unchanged (all already tracked). Nothing new.

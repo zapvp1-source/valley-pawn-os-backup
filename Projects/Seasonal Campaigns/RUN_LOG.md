@@ -262,3 +262,13 @@
 - new-year-2027 EMAIL: SKIP — weekly-chain draft #70, checked after its date
 - new-year-2027 BANNER: PASS — homepage banner set for Dec 27 to Jan 16
 - new-year-2027 BRIEFS: PASS — social brief present
+
+## 2026-12-19 (native check)
+- christmas-2026 EMAIL: PASS — #94 sent
+- christmas-2026 PAGE: PASS — /christmas-sale/ live
+- christmas-2026 BANNER: PASS — homepage banner set for Dec 8 to Dec 19
+- christmas-2026 BRIEFS: PASS — social brief present
+- christmas-2026 SOCIAL: FAIL — This week's social and Google profile posts do not mention the Christmas Sale (15% off Dec 18 and Dec 19)
+- new-year-2027 EMAIL: SKIP — weekly-chain draft #70, checked after its date
+- new-year-2027 BANNER: PASS — homepage banner set for Dec 27 to Jan 16
+- new-year-2027 BRIEFS: PASS — social brief present

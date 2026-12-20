@@ -1,6 +1,6 @@
 # Claude scheduled tasks export
 
-Exported 2026-12-18T02:44:44-05:00 — 185 tasks.
+Exported 2026-12-19T07:44:54+00:00 — 183 tasks.
 
 ## Academy training brief (Mondays)
 
@@ -719,7 +719,7 @@ Effective prompt (from task_prompts file):
 
 ## ⚠️ VERDOCS OVERRIDE (Fleet intake run 2026-12-16) — SUPERSEDES EVERY DOCUSIGN INSTRUCTION BELOW AND IN bald-rock-property
 
-DocuSign is discontinued (free plan, sending blocked since 11/28). Joshua's decision (Life OS/SETTLED.md 2026-12-14): all e-signatures go through **Verdocs** ("Vera"). Wherever the steps below or the bald-rock-property skill say DocuSign, envelope, getEnvelopes, createEnvelope, sendReminder, dse@docusign.net or a DocuSign template ID, do the Verdocs equivalent here instead. Everything else (Guesty API, 15-day window, de-dup discipline, age/ID step, Slack DM, receipt, publish guard) is unchanged. Never touch DocuSign again; never ask Joshua to choose.
+DocuSign is discontinued (free plan, sending blocked since 11/28). Joshua's decision (Life OS/SETTLED.md 2026-12-14): all e-signatures go through **Verdocs** ("Vera"). Wherever the steps below or the bald-rock-property skill say DocuSign, envelope, getEnvelopes, createEnvelope, sendReminder, dse@docusign.net or a DocuSign template ID, do the Verdocs equivalent here instead. Everything else (Guesty API, 15-day window, de-dup discipline, Slack DM, receipt, publish guard) is unchanged. Never touch DocuSign again; never ask Joshua to choose.
 
 **Where:** Joshua's Work Chrome (Claude in Chrome), https://app.verdocs.com — signed in as Joshua Davis (jdavis@fcfpawn.com; checked live 12/16 18:00 ET). If it shows a sign-in page, write the FAILURE_LEDGER row (NEEDS_HUMAN: yes, sign in to Verdocs in Work Chrome — email + password, Google sign-in is refused) and stop; never send partial contracts.
 
@@ -741,6 +741,10 @@ Envelope name: `282 Bald Rock Rd Rental Agreement - <First> <Last>` (Amenity: `2
 - After sending, re-read the envelope list (API above) and confirm the new envelope exists with the right name/template before logging it as sent. One envelope per guest, ever (de-dup is load-bearing).
 **Step 5 (remind, unsigned and ≤3 days out):** VRBO → use Verdocs' resend/remind on that envelope in the web UI (Envelopes → the envelope → remind/resend). Airbnb → re-post the original signing link (from the Gmail notification) into the Guesty thread with the reminder text. Once per day max.
 **Log/DM wording:** say "agreement" / "contract", never DocuSign. Envelope ID = the Verdocs envelope id.
+
+## ⛔ AGE/ID REQUEST REMOVED (Joshua, 2026-12-18) — SUPERSEDES EVERYTHING BELOW
+Joshua: "stop the messaging that asks for the confirmation of 30 years old and sending of the ID."
+NEVER send any guest the 30+ age confirmation or ID/photo request, in any channel (Guesty, Airbnb, VRBO, email, text). Do not track, chase or report age/ID status. The VERIFY phase is gone; the run is SEND + REMIND only. The 30+ minimum age stays in the listing house rules; it is just no longer messaged.
 
 ## Execution Contract — DO NOT STOP EARLY
 
@@ -771,13 +775,13 @@ When you see any of those messages, immediately fire the next concrete tool call
 
 ## Objective
 
-Three-phase daily run for **282 Bald Rock Road, Verona, VA 24482**:
+Two-phase daily run for **282 Bald Rock Road, Verona, VA 24482**:
 
 1. **SEND** — for every guest in Guesty with check-in **within the next 15 days** and NO non-voided DocuSign envelope in the past 30 days, send the matching DocuSign rental contract (VRBO direct-to-email, Airbnb via embedded-link in Guesty thread).
 2. **REMIND** — for every guest with an existing non-voided envelope that is **NOT** in `completed`/`signed` status AND whose check-in is **≤3 days away**, send a reminder.
-3. **VERIFY (age/ID, 30+ policy)** — for every guest who just had a contract sent in Step 1 (first time only, not on repeat runs) AND for any guest with a signed/sent contract who has NOT yet been sent the age-verification request, send the age-verification request via the Guesty thread. Track replies. This step exists because DocuSign's built-in ID Verification add-on was priced out on 2026-08-07 ($75/month minimum for 30 verifications — not worth it at Bald Rock's ~2-4 guests/month volume) — see the `real-estate-context` skill / decision log. Until that changes, this manual ask-and-log step IS the property's age-verification control, and it is treated with the same rigor and de-dup discipline as contract delivery — never skip it, never send it twice to the same guest.
+3. (Removed 2026-12-18: no age/ID request is sent.)
 
-Repeat runs are idempotent — DocuSign envelope state and the de-dup check make this safe to run daily. DM Joshua a Slack summary covering all three phases.
+Repeat runs are idempotent — DocuSign envelope state and the de-dup check make this safe to run daily. DM Joshua a Slack summary covering both phases.
 
 ## Authoritative reference — read this first
 
@@ -799,8 +803,8 @@ Also relevant: the **"Looking up reservation data in Guesty"** subsection for na
    **FALLBACK — the UI.** Only if the API path fails: navigate to `https://app.guesty.com/reservations`. The default "Upcoming Bookings" view already filters status=Confirmed and check-out in the future. Confirm the listing is "Mountain Luxury / Mountain Valley Luxury with Pool and Hot Tub". If the grid has not rendered within ~60 seconds, do NOT keep waiting on it — reload once, then return to the API path.
 3. **Classify each candidate via DocuSign API.** For EACH candidate, call `getEnvelopes` with `accountId = 320a0ff8-3001-4e1a-93b4-4fc3004b1116`, `from_date = today - 30 days`, and `search_text = <guest last name>`. Filter to envelopes for the same guest, excluding any with status = `voided`. Classify:
    - **SEND** — no matching non-voided envelope. Proceed to Step 4.
-   - **SIGNED** — envelope status is `completed` or `signed`. Nothing to do here; still eligible for Step 6 (VERIFY) if not yet verified.
-   - **UNSIGNED** — envelope exists with status in {`sent`, `delivered`, `created`, `signed` (incomplete)}. Proceed to Step 5 for reminder evaluation; still eligible for Step 6 (VERIFY).
+   - **SIGNED** — envelope status is `completed` or `signed`. Nothing to do here.
+   - **UNSIGNED** — envelope exists with status in {`sent`, `delivered`, `created`, `signed` (incomplete)}. Proceed to Step 5 for reminder evaluation.
 4. **SEND phase** — for candidates classified SEND, follow the bald-rock-property skill's Contracts section:
    - VRBO → VRBO Contract template (`c264e23c-5ff7-47eb-b676-fc469048f331`), direct to the guest's real email from Guesty Reservation → Guests. DocuSign MCP `createEnvelope` if available; otherwise the Templates UI fallback.
    - Airbnb → Airbnb Rental Contract template (`cf0bdcb8-4476-4d69-a88c-ba6b605a6034`) via the embedded-link workaround: send to `jdavis@fcfpawn.com` as the placeholder recipient, pull the email from Gmail MCP, extract the signing URL via `charCodeAt`, then post the welcome message + URL into the guest's Guesty conversation thread (`Via Airbnb`).
@@ -808,15 +812,8 @@ Also relevant: the **"Looking up reservation data in Guesty"** subsection for na
    - **VRBO unsigned ≤3 days** — call DocuSign `sendReminder` for the envelope's recipient (recipientId is typically "1" for the Guest role). Use `accountId = 320a0ff8-3001-4e1a-93b4-4fc3004b1116`. Set the reminder email blurb (if supported) to: "Hi <FirstName>, your check-in at Mountain Luxury is on <CheckInDate>. We still need this short rental agreement signed before you arrive — please take a moment to complete it. Let me know if anything's not working. — Joshua"
    - **Airbnb unsigned ≤3 days** — `sendReminder` won't reach the guest (recipient is `jdavis@fcfpawn.com` placeholder). Instead, re-derive the signing URL using the documented pattern `https://www.docusign.net/Signing/EmailStart.aspx?a=<envelopeId>&etti=1&acct=320a0ff8-3001-4e1a-93b4-4fc3004b1116&er=1`. If that shape doesn't work, fall back to re-extracting the URL from the original `dse@docusign.net` Gmail message (search `from:dse@docusign.net <guest name>`) via the `charCodeAt` workaround. Then post into the Guesty conversation thread: "Hi <FirstName>, just a friendly reminder — your stay at Mountain Luxury starts <CheckInDate> and we still need the rental agreement signed before you arrive. You can complete it here: <signingUrl>. Let me know if anything isn't working! — Joshua"
    - Skip reminders for UNSIGNED candidates with `days_until_checkin > 3` (too early to nag). Record them as "watching" in the summary.
-6. **VERIFY phase (age/ID, 30+ policy)** — for every candidate from Step 2 (regardless of SEND/SIGNED/UNSIGNED classification):
-   - **De-dup check first.** Read the guest's Guesty conversation thread (Airbnb or VRBO channel as applicable). Search for a prior message from Joshua containing the phrase "primary guest to be 30 or older" (the age-verification request). If found, this guest has ALREADY been asked — do not re-send. Instead check whether the guest replied after that message:
-     - If the guest's reply (or any later message) affirmatively confirms age 30+ or includes an ID/photo, mark **VERIFIED**.
-     - If no guest reply since the request, mark **PENDING** (still waiting).
-   - **If NOT found (never asked)** — send the request now, via the same channel as the contract (Guesty thread `Via Airbnb` for Airbnb reservations, or the VRBO guest email/thread for VRBO reservations). Use this message, signed per the standing signature rule (Best, Joshua — no Full Circle Finance Inc branding):
-     > "Hi <FirstName>, quick note ahead of your stay at Mountain Luxury on <CheckInDate> — our booking policy requires the primary guest to be 30 or older. Could you reply to confirm, or send a quick photo of your ID? Just need this on file before check-in. Thanks! — Joshua"
-   - Mark newly-sent requests as **PENDING** (awaiting reply) in the log.
-   - Do NOT send more than one age-verification request per guest, ever — the de-dup check is load-bearing, same discipline as the DocuSign envelope de-dup in Steps 3-4.
-7. **Log every guest processed** — date, check-in date, days-until-checkin, channel, action (sent/reminded/watching/signed/failed), envelope ID, reason, AND age-verification status (verified/pending/just-requested).
+6. (VERIFY phase removed 2026-12-18 at Joshua's instruction. Send no age/ID message.)
+7. **Log every guest processed** — date, check-in date, days-until-checkin, channel, action (sent/reminded/watching/signed/failed), envelope ID, reason.
 
 ## Notify
 
@@ -830,7 +827,6 @@ DM Joshua on Slack (his user ID is `U03BB52MDSA`):
 > 🔔 Reminded (unsigned, ≤3 days out): <n> — name + check-in date + envelope ID + status
 > 👀 Watching (unsigned, >3 days out): <n> — name + check-in date + days-until + envelope ID + status
 > 📝 Already signed: <n> — name + check-in date
-> 🪪 Age/ID verification — requested today: <n> names | still pending (asked previously, no reply yet): <n> names | verified: <n> names
 > ⚠️ Failed: <list with reason>
 
 If a phase has zero items, still include the line with `0` so Joshua sees the run executed the check, not just a no-op.
@@ -843,7 +839,7 @@ If a phase has zero items, still include the line with `0` so Joshua sees the ru
 - Don't add custom tabs/fields — the templates are pre-configured.
 - If Guesty login fails, DM Joshua immediately and stop — never send partial contracts under uncertainty.
 - When the DocuSign MCP beta access lands, switch to the preferred-path API flows in the bald-rock-property skill (createEnvelope + createRecipientView for embedded URLs) and skip the UI workaround.
-- The de-dup check is the single source of truth for "did we already send this?" — do not rely on date-window arithmetic alone. This applies equally to the age-verification request (Step 6) — never send it twice to the same guest.
+- The de-dup check is the single source of truth for "did we already send this?" — do not rely on date-window arithmetic alone. 
 - **Reminders are once-per-day, max.** The daily cadence + DocuSign's own throttle (a reminder can't fire twice within 24 hours via the API) keep this from spamming guests. Do NOT loop or batch-fire reminders inside a single run.
 - If DocuSign's ID Verification add-on pricing/terms change in the future (e.g. a lower-volume tier becomes available), flag it in the run log for Joshua's review — do not switch mechanisms without his sign-off, since it's a purchase decision.
 
@@ -890,15 +886,11 @@ failure to the run log and send the one-line plain-language failure DM. A run th
 its own output treats itself as failed.
 
 **D. Duplicate guard on every external write (requirement #5).**
-Already load-bearing in Steps 3–6 (DocuSign envelope check; the "primary guest to be 30 or older"
-thread scan). Extend the same discipline to the summary DM itself: if a
+Already load-bearing in Steps 3–5 (agreement envelope check). Extend the same discipline to the summary DM itself: if a
 `🏠 Bald Rock contracts (run <today>)` message is ALREADY in the channel when the run
 starts, this task has already completed today — exit without re-sending anything to anyone.
 
-**E. Age-exception guests.** A guest with a documented age exception granted by Joshua in the
-thread is logged VERIFIED (with the exception noted), not PENDING — so the 30+ request is never
-re-sent to someone he has already cleared. As of 2026-09-04 this applies to Sophia Bozzella
-(age 28, exception granted 2026-06-06 and reaffirmed 2026-08-11).
+**E.** (Removed 2026-12-18: no age checks.)
 
 
 ## Final step (MANDATORY) — write the publication receipt
@@ -1109,6 +1101,8 @@ Effective prompt (from task_prompts file):
 
 
 
+## ⛔ AGE/ID REMOVED (Joshua, 2026-12-18): do not check, report or ask about guest age/ID or the 30+ confirmation. Leave the Age/ID section out of the briefing entirely.
+
 ## Execution Contract — DO NOT STOP EARLY
 
 This task is complete ONLY after the documented final action (the post / send / write tool call described at the end of the steps below) returns success.
@@ -1146,7 +1140,7 @@ FAILURE / DEGRADATION POLICY (read first)
 - SELF-HEAL: URLs drift. Always try the documented URL, then the discovery path. If you find a corrected/working URL for any source, note it at the END of the run inside Claude (not Slack) as: "🔧 URL DRIFT — <source> now lives at <url>; update the task." so the task can be healed.
 
 DATA SOURCES
-1. Guesty (reservation list + inbox) — `https://app.guesty.com/reservations?status=confirmed`. Log in with **email + password** as `fullcirclepawn@gmail.com` (NOT Google SSO, NOT jdavis@fcfpawn.com — that misdirection broke prior tasks May 9–22). Filter to Mountain Luxury, status=Confirmed, check-out in future. Use Guesty for: list of upcoming reservations, nights, ANR, payout amount, conversation thread (to verify automated messages fired AND to check age/ID verification reply status — see below), and the guest's phone field (load-bearing — see Lockbox check). To read a reservation's financials/phone: click the row → Overview shows payout + ANR; Guests tab shows phone; "Open in inbox" opens the conversation thread.
+1. Guesty (reservation list + inbox) — `https://app.guesty.com/reservations?status=confirmed`. Log in with **email + password** as `fullcirclepawn@gmail.com` (NOT Google SSO, NOT jdavis@fcfpawn.com — that misdirection broke prior tasks May 9–22). Filter to Mountain Luxury, status=Confirmed, check-out in future. Use Guesty for: list of upcoming reservations, nights, ANR, payout amount, conversation thread (to verify automated messages fired), and the guest's phone field (load-bearing — see Lockbox check). To read a reservation's financials/phone: click the row → Overview shows payout + ANR; Guests tab shows phone; "Open in inbox" opens the conversation thread.
 2. DocuSign MCP — `getEnvelopes` from last 21 days, account `320a0ff8-3001-4e1a-93b4-4fc3004b1116`. status=completed means signed; status=sent means sent-but-not-signed; status=voided means superseded (ignore, look for a later envelope to the same guest).
 3. **Payment status comes from the BOOKING CHANNEL, not Guesty.** Guesty's "Paid / Balance Due / Not Paid" field is unreliable for Airbnb and VRBO because those platforms collect the guest's money and pay the host directly, bypassing Guesty. Pull the truth from:
    - **Airbnb reservations** (codes start with `HM`): live earnings page is `https://www.airbnb.com/earnings` → **Upcoming** and **Paid** tabs (the old `/hosting/earnings/transaction-history` path 404s — don't rely on it). Match the row by amount + payout date; report status (Scheduled for <date> / Paid out on <date> / Past) and amount. Alternate path: open `https://www.airbnb.com/hosting/stay/<HMcode>` → "$X Total for N nights" card → **View earnings**.
@@ -1172,14 +1166,6 @@ OUTPUT FORMAT — strict. Slack mrkdwn. Post a single message to channel_id C0B1
 *Automated messages*
 <One liner. ONLY after actually reading the Guesty inbox thread for each in-house and same-week-check-in guest. Confirm whether the automated messages (Booking Confirmation, Check-in Instructions, Arrival Welcome, How is everything?, Check-out Instructions) fired on schedule. Flag exceptions — e.g. late bookings where Check-in Instructions could not fire because booking-to-check-in < 5 days.>
 
-*Age/ID verification (30+ policy)*
-<For every reservation in the "Next 14 days" list, read the Guesty conversation thread and check for the age-verification request (a prior message containing "primary guest to be 30 or older") and any guest reply since. Classify each guest as VERIFIED (guest replied confirming 30+ or sent ID), PENDING (request sent, no reply yet), or NOT YET ASKED (should not normally happen — the daily bald-rock-15-day-contract task sends this alongside every new contract — flag as a gap if found).
-Report as:
-✅ Verified: <n> — names
-⏳ Pending (asked, no reply): <n> — names + how many days since asked
-🚨 Not yet asked: <n> — names (flag as a process gap if any)
-If all guests in the next 14 days are verified, write "All upcoming guests verified ✅".
-This is a manual workaround (DocuSign's ID Verification add-on was priced out 2026-08-07 as not worth it at Bald Rock's booking volume — $75/mo minimum for 30 verifications/month). Treat this section with the same weight as the contract sent/signed columns — Joshua wants to know by name who hasn't confirmed, every week, without having to ask.>
 
 *Lockbox check (next 7 days)*
 <One liner per upcoming guest checking in within 7 days. The Arrival Welcome message sends the guest's 10-digit phone as the lockbox code (drop the +1). Verify each upcoming guest's phone field is populated and valid +1XXXXXXXXXX. If missing/malformed, flag with 🚨 and the guest name — Joshua must reset the touchpad lockbox to match. If all good: "All upcoming guests have phone on file ✅".>
@@ -1189,11 +1175,10 @@ This is a manual workaround (DocuSign's ID Verification add-on was priced out 20
 RULES
 - channel_id: C0B10UG937H
 - NO pricing flags, NO commentary on contracts beyond sent/signed status, NO door codes, NO Wi-Fi passwords, NO guest emails or phone numbers (first name + last initial only).
-- Under 1800 characters total (raised slightly from 1500 to fit the new Age/ID Verification section — keep every section as tight as possible to stay close to the original budget).
+- Under 1800 characters total.
 - You MUST verify automated messages fired by reading the Guesty inbox — do not assert without checking.
 - You MUST pull payment status from Airbnb/VRBO (per the resilient paths above), not Guesty.
 - For the Lockbox check, you MUST check the actual phone field on each upcoming reservation in Guesty's Guests tab.
-- For the Age/ID verification section, you MUST actually read each guest's Guesty thread — do not assume verified without seeing a reply.
 - Follow the FAILURE / DEGRADATION POLICY above: stay silent only if Guesty (core) is down; for any single non-core source, degrade gracefully, post the full briefing, and flag the one affected line. Never hard-abort the whole briefing over one source.
 
 <!-- migrated to working model 2026-06-15 --><!-- Age/ID verification section added 2026-08-07 per Joshua's directive: treat age verification like the contract workflow, weekly scan, report who hasn't sent ID, attached to this weekly update -->
@@ -8195,15 +8180,6 @@ EACH RUN
 6. If nothing new: send nothing, end with "No contract yet."
 ```
 
-## PCI scan results check, 4 stores
-
-- Schedule: once at 2026-12-18T19:00:00Z
-- Enabled: yes
-
-```
-Check PCI Smart scan results for all four stores via FirstView (switch merchant at /Account/MerchantList, then the PCI Smart link): Culpeper 71.63.11.49 (passed, ASV submission under review, then Review and Sign unlocks), Waynesboro 174.53.94.224, Lexington 207.49.123.184, Harrisonburg 73.12.55.91 (all launched 12/17). For any "Action Required" inconclusive result, tee up the three attestation answers for Joshua like Culpeper's. For any fail, list the findings in plain words. Report a short per-store status table to Joshua. If FirstView needs a login, tee him up rather than asking him to call anyone.
-```
-
 ## Policy Day runner (monthly policy update)
 
 - Schedule: CRON_TZ=America/New_York 41 8 * * *
@@ -8455,6 +8431,7 @@ a. Load enterprise-map, then only what the request needs.
 b. Check the DATA ACCESS RESTRICTION first (below). Restricted -> reply in-channel: "That one's outside what I can pull for you here — check with Joshua directly." Move on. (Joshua's own requests are never restricted.)
 c. Do the work end to end and post the finished result back where it was asked (thread reply under the message). Plain everyday language, no jargon, no tool or file names. Bullets, never tables. Re-read the post (limit 1) to confirm the data actually shows; repost as plain bullets if it came out blank.
 d. Only three things go to Joshua first by one plain DM (D03BHQH5VGT): spending real money, novel public/customer-facing exposure, or permanent deletion — plus the HR playbook's STOP list. Do every other part, tell the requester "confirming one detail, will follow up shortly."
+e2. BRAVO REPORTS WHEN THE MAC IS NOT LINKED (fleet intake 2026-12-18): append one row to Google Sheet "Bravo Report Requests" (id 1aZNBTvFW4DK9mIuFaOJDUK2PpoUo9QexLwX4GLGiP84) with columns id | trigger_json | requested_at | requested_by | status=new. trigger_json is the usual pipeline trigger, e.g. {"id":"newhire-306090-<YYYYMMDD>","reports":[{"name":"employee-activity-range","stores":["HAR"],"date":"2026-11-20..2026-12-17"}]}. The Mac picks it up within 5 minutes; when the status column says "done: success", read the CSVs with the Drive connector from My Drive/Valley Pawn Data/bravo_reports/<id>/. Never write trigger files into the old "Bravo Data Extraction/triggers" Drive folder; nothing reads it since the new Mac.
 e. If the work needs the Mac (Bravo, texting, local files) and the computer can't be reached this run, tell Preston plainly when it will be done and finish it on the next run that reaches the Mac. Never post failure notices or technical detail anywhere.
 
 DATA ACCESS RESTRICTION (Joshua, 2026-09-04, flat rule): Preston may get Bravo data and Gusto/payroll data for employees who are NOT Davis family. Never give him: P&L/financial statements, anything from QuickBooks, anything about Joshua's real estate or personal finances, any pay detail for Joshua, Hillary, Madison, Savannah, Kennedy or Audrey Davis, or company-wide financial totals (total payroll, total revenue). HR/operational actions are NOT restricted: onboarding, dismissals, Slack/Chekkit setup, interviews, Indeed messages, write-ups and policies for signature — do them end to end (interviews/Indeed for stores marked ON in the ACTIVE SCOPE table).
@@ -8608,15 +8585,6 @@ BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLE
 
 ```
 Scheduled task "Real Estate weekly summary" for Joshua Davis (created 2026-12-14 at his request). Its full instructions are kept on the Mac Studio. Use device_bash to read, in full, "$HOME/mnt/Projects/Valley Pawn OS/fleet/task_prompts/real-estate-weekly-summary.md" and follow it exactly as this task's instructions. If the Mac cannot be reached or the file is missing, wait 2 minutes and retry once; if it still fails, stop and send no messages.
-```
-
-## Roanoke Fortis PCI fee check
-
-- Schedule: once at 2026-12-18T14:30:00Z
-- Enabled: yes
-
-```
-Check Gmail (jdavis@fcfpawn.com) for Fortis replies on Case #8BD72C (November statements) and Case #AA6841 (Roanoke FirstView merchant password, MID 6281340008386351), from goboomtown.com / fortispay.com / my.fortis.support. Waynesboro, Culpeper, Lexington and Harrisonburg are already confirmed at $125 PCI non-comp + $12.45 breach fee (Nov 2026 FirstView statements). Only Roanoke is still unknown. If Roanoke's statement or a new password arrived, get Roanoke's PCI fee (link it in FirstView under zapvp123 if a password came; Joshua enters the password) and report it to Joshua. If nothing arrived, do not message Joshua; schedule one more check for the next business day at 9:30 AM Eastern.
 ```
 
 ## STR rental-numbers reply tracker

@@ -590,3 +590,10 @@ Consolidation shop accelerated sharply over the 9/29-9/30 window — Joshua is n
 - **Claims:** no claim mail; PBIH26050007 unchanged (carrier-closed).
 - **Time-critical check (Step 5):** nothing at risk; no cancellation notice on workers comp. **No Slack DM.**
 - **Result:** no registry change (no CHANGELOG entry); no Open Items row (no new decision for Joshua).
+
+## 2026-12-19 ~6:44 AM ET (insurance-inbox-watch, new-Mac scheduled run, LINKED via device bridge)
+- **Mail scan (Step 2):** sender/broker-shop query over `newer_than:2d` returned nothing. Keyword query returned only Joshua's own 12/17 commercial-auto request to Howard Baker (thread `1a284c856c723de9`, already logged 12/18; no reply yet, 2 business days). Supplemental sweep (Proper, Obie, Neptune, Hannover, Trust Heritage, Wexler, Gray Fox, Herron Connell, generic insurance/premium/policy): marketing only. iCloud connector returned an authentication error, so zapvp1 mail was not re-read this run.
+- **Dedupe/silence check (Step 4):** `list_drafts` checked first. Standing unsent nudge drafts still present (Howard Baker `1a1c656ac41fc32c`, `1a1ea51daa7bbf6d`; 817 Richmond Loc-5 `1a22e5f3b27154ee`; others per 12/18) - skipped. Cybertruck commercial auto not due until 12/24. Proper Minut/Moen question (zapvp1, sent 12/14) at 4 business days - not yet due. WeShop/Leigh excluded per 9/12 decision. **Zero new nudges (0 of 3).**
+- **Claims:** no claim mail; PBIH26050007 unchanged (carrier-closed).
+- **Time-critical check (Step 5):** nothing at risk; no cancellation, lapse or denial notices. **No Slack DM.**
+- **Result:** no registry change (no CHANGELOG entry); no Open Items row.

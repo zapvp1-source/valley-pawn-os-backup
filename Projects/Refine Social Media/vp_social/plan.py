@@ -168,7 +168,14 @@ COMMUNITY_RULE = ("text only; real named place/event from CITY_COMMUNITY_KB with
                                                  "THIS week (opponent, home/away, time, date, place) and only facts you verified from the "
                                                  "school/organizer's own current page; if you cannot verify it, write about something you can. "
                                                  "Never wish luck for a game you have not confirmed is on. The daily social-fact-check re-verifies "
-                                                 "every dated claim the morning before it posts.")
+                                                 "every dated claim the morning before it posts. "
+                                                 "NEVER REPEAT A SUBJECT (Joshua 2026-12-18: people are tired of the same things): contract.used_subjects "
+                                                 "lists every place, landmark, person and piece of local history this page has already posted about -- "
+                                                 "do not write about any of them again, in any wording. Write about something happening THIS week with "
+                                                 "its real date (game, market, event, opening, closing, school or city calendar). Tell the whole story "
+                                                 "in the first two sentences; never a teaser. If nothing new and verified exists, write a store post "
+                                                 "instead (this store's real item with its price, gold buying, loans, layaway or hiring) -- for that "
+                                                 "fallback only, the no-product/no-price rule is lifted. The publisher refuses any caption that reuses a subject.")
 
 
 def _week_monday(week: str) -> dt.date:
@@ -309,6 +316,11 @@ def build(week: str, deals_path: Path | None, seed: int | None = None) -> dict:
                         "format": {"id": f.id, "title": f.title, "template": f.template, "hook_key": f.hook_key},
                         "kb": str(config.COMMUNITY_KB), "season": season,
                         "rule": COMMUNITY_RULE, "min_words": {"fb": 30, "gbp": 25}}
+            try:                                     # 2026-12-19 one use per subject, per page
+                from . import subjects as _subjects
+                contract["used_subjects"] = _subjects.used_subjects(store)
+            except Exception:
+                contract["used_subjects"] = []
             if topic:
                 contract.update(topic=topic, topic_rule=PROVEN_RULE)
             slots.append(_slot(f"community-{store}-{j+1}", "community", f"{f.id}:{store}:{week}", accts, "status",

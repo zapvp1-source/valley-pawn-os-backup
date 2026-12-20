@@ -277,6 +277,12 @@ def publish_plan(plan_path: Path, dry_run: bool | None = None, sleep_between: fl
         return results
     p = Publisher()
     media_cache: dict = {}
+    try:                                    # 2026-12-19 one use per subject, per page (vp_social/subjects.py)
+        from . import subjects as _subjects
+        subject_probs = _subjects.check_plan_map(plan)
+    except Exception as _e:                 # the gate must never take the publisher down
+        subject_probs = {}
+        results["subject_gate_error"] = str(_e)[:200]
     for s in plan["slots"]:
         kind = s.get("kind", "photo")
         for acct in s.get("accounts", []):
@@ -290,7 +296,7 @@ def publish_plan(plan_path: Path, dry_run: bool | None = None, sleep_between: fl
                 min_words = 6
             if acct in ("BrandYouTube", "BrandPinterest"):   # 2026-11-21: title + short description by rule
                 min_words = 12
-            probs = qa_caption(cap, acct, kind, min_words)
+            probs = qa_caption(cap, acct, kind, min_words) + subject_probs.get((s["slot_id"], acct), [])
             if probs:
                 r.update(status="skipped", reason="; ".join(probs))
                 ledger.upsert_planned(plan_id, s, acct, "skipped", reason=r["reason"])

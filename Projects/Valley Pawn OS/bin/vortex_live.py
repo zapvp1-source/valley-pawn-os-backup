@@ -160,6 +160,13 @@ def main():
         except Exception as e:
             st["t_" + key] = time.time() - mins * 60 + 120     # retry in 2 minutes
             log(key, "failed:", type(e).__name__, str(e)[:200])
+    if due("shop", 10):                     # Shop in Store website items approved in Vortex > Forms (dry run until its live gate exists)
+        try:
+            import vortex_shop
+            vortex_shop.run(vx, sec, log)
+        except Exception as e:
+            log("shop in store failed:", type(e).__name__, str(e)[:200])
+        st["t_shop"] = time.time()
     if due("wish", 30):                     # customer wish list: match open wishes against Bravo's shelf lists
         try:
             import vortex_wish

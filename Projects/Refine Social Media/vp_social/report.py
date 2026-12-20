@@ -76,6 +76,12 @@ def recap(days: int = 7, end: dt.date | None = None) -> str:
         notes.append(f"{blank} went out with an empty caption")
     if notes:
         lines += ["", "_" + "; ".join(notes) + "._"]
+    try:                                    # 2026-12-19 one use per subject, per page
+        from . import subjects
+        rep = subjects.repeats_in_window(start.isoformat(), end.isoformat())
+        lines += ["", f"Repeated local subjects this week: {len(rep)}"]
+    except Exception:
+        pass
     return "\n".join(lines)
 
 

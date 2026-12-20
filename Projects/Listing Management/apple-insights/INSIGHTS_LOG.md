@@ -2,6 +2,8 @@
 
 Weekly loop (Tuesdays). Newest week first. Keep 12 weeks in full; roll older weeks into one line each.
 
+> **HOLIDAY HOURS 2026 — SET BY JOSHUA 12/15, DO NOT CHANGE:** all stores 12/24 close 3 PM, closed 12/25 and 1/1. **Lexington is OPEN Wed 12/23 and Wed 12/30, 10–6** (12/30 replaces Fri 1/1). These Lexington Wednesday entries are correct, not a defect (LQ-062 closed). Remove each special day only after its date has passed.
+
 ## 2026-12-15 (Tue) — weekly run — Part A only
 
 Apple Business signed out — Part A only. (Latest full data week Dec 6–12 was already read on 12/14; next week to read is Dec 13–19.)

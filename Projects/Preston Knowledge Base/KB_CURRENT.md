@@ -1,6 +1,6 @@
 # VALLEY PAWN OPS AGENT - KNOWLEDGE BASE (Preston Peters' operational knowledge)
 
-AUTO-GENERATED 2026-12-18 22:09 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
+AUTO-GENERATED 2026-12-19 22:08 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
 To change an entry, edit verified.json (status/correction) and rebuild.
 
 Full Circle Finance Inc DBA Valley Pawn - 5 Virginia stores (Culpeper, Waynesboro,
@@ -2351,6 +2351,12 @@ PRESTON SAID: "Yeah, I mean, at least always loop me in."
 SOURCE: zoom-call:0bbb0b7d746c4bee8ca7d05b93d81eea | 2026-10-13 | UNK Chadd McClintic
 id: escalate-urgent-issues-to-pr-ded598a5
 
+### [MEDIUM] facilities-issue-escalation-channel
+RULE: For an HVAC or building problem where responsibility is unclear, post in the facilities channel and make Josh aware. Josh advises whether someone needs to be called out.
+PRESTON SAID: "I would just post in the facilities channel and make Josh wear and see if What he advises if we need somebody out or something"
+SOURCE: zoom-call:87b21f3e56fe437fa462cdbe47a2cc34 | 2026-12-19 | UNK Benjie Moore
+id: facilities-issue-escalation--6a1b2be0
+
 ### [MEDIUM] firearm-classification-errors
 RULE: A firearm entered under the wrong type (AR-15 logged as a pistol) or wrong manufacturer must be corrected in both the system and the gun log. A barrel length entered as 12 inches on a rifle would make it illegal and must be verified.
 PRESTON SAID: "Winchester Ranger 30-30 - $250 - No photo of item; Barrel length is listed as 12 inches which would make this illegal. Is this accurate?"
@@ -2464,6 +2470,12 @@ RULE: The snapshot rule stated directly.
 PRESTON SAID: "I'd try and snapshot gold price at time of filing the report?"
 SOURCE: DM Joshua<->Preston (D03C7RBGY56) | 2026-07-29 | https://valleypawnworkspace.slack.com/archives/D03C7RBGY56/p1785357517690059
 id: insurance-claim-metals-valua-5e120b35
+
+### [MEDIUM] inventory-audit-reconcile-update-shortages
+RULE: To remove found items from the inventory audit shortage list, re-run reconcile on the inventory audit side, not in the scanner application. Reconcile updates based on what was scanned in and shows only the items still missing.
+PRESTON SAID: "It's on your inventory audit side. reconcile, it's going to update based on what you found and scanned in. And then it'll show just the remaining items you still need to find afterwards."
+SOURCE: zoom-call:503eee1d78dc46d7b9fc7bf3b5f437a0 | 2026-12-19 | UNK Walker Tapley
+id: inventory-audit-reconcile-up-49d1fb18
 
 ### [MEDIUM] inventory-prep-factory-reset
 RULE: When preparing inventory for the sales floor, clean it up and reset electronics back to factory settings if they need it.
@@ -2644,6 +2656,12 @@ RULE: The storewide sale discount does not apply to clearance jewelry, coins, or
 PRESTON SAID: "The discount DOES NOT APPLY to clearance jewelry, coins, or bullion."
 SOURCE: #preston-claude (Preston Peters, Operations Manager) | 2026-11-09 | https://valleypawnworkspace.slack.com/archives/C0BGXSTT4TY/p1794233493723639?thread_ts=1794233493.723639&cid=C0BGXSTT4TY
 id: sale-discount-exclusions-38258400
+
+### [MEDIUM] sales-always-ask-for-sale
+RULE: Staff should always ask the customer for the sale when working with them on the sales floor.
+PRESTON SAID: "Always ask for the sale!"
+SOURCE: #general (Preston Peters, Operations Manager) | 2026-12-19 | https://valleypawnworkspace.slack.com/archives/C03BETSS669/p1797693150789969
+id: sales-always-ask-for-sale-48f9af6c
 
 ### [MEDIUM] sales-by-associate-report
 RULE: To see an associate's sales numbers, run the Reports > Sold Inventory report and group it by associate. This lets a new hire compare their numbers with others over the same period.
@@ -3085,6 +3103,12 @@ PRESTON SAID: "there's just there's no reason to schedule extra people It's just
 SOURCE: zoom-call:3fc688b330b449e08808ffca0e4a385a | 2026-11-25 | UNK Chadd McClintic
 id: holiday-scheduling-no-40-hou-b268f830
 
+### [LOW] hvac-repair-vs-replacement-responsibility
+RULE: Per the speaker's recollection of the lease, Valley Pawn is usually responsible for HVAC repairs and the landlord for replacement. The speaker was unsure, so confirm before relying on it.
+PRESTON SAID: "I don't know the least they're usually for repairs. It's us and replacement. It's them"
+SOURCE: zoom-call:87b21f3e56fe437fa462cdbe47a2cc34 | 2026-12-19 | UNK Benjie Moore
+id: hvac-repair-vs-replacement-r-9aaabd5f
+
 ### [LOW] id-missing-fields-passport
 RULE: A passport doesn't carry every field the computer asks for, such as address and eye color. Get the missing details from the customer or from another ID.
 PRESTON SAID: "The computer's going to ask, but you just have to get that from like address, eye color and all that good stuff."
@@ -3150,6 +3174,12 @@ RULE: Preston's read is that a $50K pawnbroker bond was taken for Lexington, and
 PRESTON SAID: "It looks like they took the pawnbroker 50 K bond, so I’ll just try to use that one again"
 SOURCE: #preston-goldilocks (Preston Peters, Operations Manager) | 2026-11-20 | https://valleypawnworkspace.slack.com/archives/C0BGXSTT4TY/p1795187883503759
 id: lexington-pawnbroker-bond-0345f0e9
+
+### [LOW] minor-hvac-duct-fix-in-house
+RULE: A quick, minor duct fix can be done in-house by an employee who is comfortable doing it. Anything bigger should go to an outside vendor.
+PRESTON SAID: "If it's a quick fix. Nothing crazy than I would say just you know do do it if you're comfortable"
+SOURCE: zoom-call:87b21f3e56fe437fa462cdbe47a2cc34 | 2026-12-19 | UNK Benjie Moore
+id: minor-hvac-duct-fix-in-house-476e7cdb
 
 ### [LOW] mixed-18k-gold-platinum-ring-estimate
 RULE: For a ring that is part 18k gold and part platinum, enter it in the system at roughly 14k instead of 18k. Platinum is worth less than 18k gold, so 14k evens out the estimate.
@@ -3485,5 +3515,5 @@ id: past-due-75-day-5-percent-ce-30eeab0b
 
 
 ==============================================================================
-COVERAGE: 502 entries - 35 verified by Preston, 169 high-confidence rules, 153 medium, 143 low, 2 superseded.
+COVERAGE: 507 entries - 35 verified by Preston, 169 high-confidence rules, 156 medium, 145 low, 2 superseded.
 ==============================================================================
