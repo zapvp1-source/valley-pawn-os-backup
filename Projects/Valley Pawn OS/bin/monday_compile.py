@@ -120,6 +120,9 @@ def main():
             continue
         if rc == 0:
             lines.append("✅ %s — posted" % name)
+            # 2026-12-20 fleet intake: one receipt per channel report so the owed-vs-delivered scorecard sees a held one
+            run([PY, os.path.join(BIN, "vp_receipt.py"), "write", "monday-" + pub, "--surface", "slack",
+                 "--target", ch, "--note", "%s posted (Monday compile)" % name])
         elif rc == 2:
             held.append(name)
         elif rc == 4:

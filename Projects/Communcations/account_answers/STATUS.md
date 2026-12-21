@@ -46,3 +46,48 @@ Owner: Fleet MGMT Agent project. Intake row: Valley Pawn OS/fleet/FLEET_INTAKE.m
 ## To go live (Joshua)
 - Live responder rule from 10/25 says account details are never given by text and require full name + full DOB + phone; it also never
   quotes prices. Going live needs that rule changed, and a decision on birthday month/day (Bravo report has no year).
+
+## 12/20
+- Shadow job is now a persistent watcher (KeepAlive): polls the newest 10 conversations per store every 3 s; heartbeat
+  fleet/state/account_answers_watch.json; seconds-to-catch per message in fleet/state/account_answers_latency.jsonl.
+- Reviewed ALL 1,013 replay messages (incl. the 589 left alone). Added missed patterns: "when was it due", "what I owe",
+  "how much longer can you hold it", "can I pay Wednesday / pay Thursday if that's ok", "have loans with you",
+  "happen to have", "prices on a ps5", "what laptops do you have"; any gun on an account or stock question -> staff.
+  Replay after: 41 acted on, all hand-checked correct.
+- Facebook Messenger: 0 of ~12,200 Chekkit API conversations in 90 days are Messenger, yet fb-inbox-replies sees Messenger
+  threads "already handled in Chekkit" -> Messenger IS in the Chekkit inbox but the Chekkit API does not return it.
+  Options: Chekkit webhooks (push, instant, need a public receiver) or Meta page inbox directly.
+- Unanswered texts >1 h, 14 days: ROA 19, WAY 2, CUL 1, LEX 1, HAR 0. Missed calls texted back: HAR 50 (14d) / 133 (30d) highest.
+
+## Scope (Joshua 12/20 1:04 PM)
+- PHASE 1: texts + web chat (Chekkit, built, shadow) + EMAIL + FACEBOOK MESSENGER (both still to connect; Messenger is in the
+  Chekkit inbox but not its API -> Chekkit push webhooks or Meta page inbox).
+- PHASE 2: interactive voice AI answering the store phones (Zoom Phone), unless an off-the-shelf product is ultra capable.
+- 12/20: gun + ammo stock questions ARE answered (guns add photo ID + background check line; ammo doesn't); budget filter
+  ("pistol under $300"). Guns on a customer's own pawn -> staff. Replay: "Looking for a 9mm" -> 9mm pistols with prices.
+
+## LIVE at Roanoke — 2026-12-20 1:30 PM (Joshua 1:14 PM: "yes lets go live", Roanoke test store)
+- fleet/account_answers_config.json live_stores ["ROA"] (remove to stop; read every message). Other 4 stores: shadow.
+- Sends via Chekkit API POST /v1/messages from the store number into the customer's thread (staff see it). Respects the fleet
+  publish guard, staff numbers, 80 sends/day cap, one "send name + birthday" ask per customer per 12 h.
+- Flow: account question -> ask for name + birthday (MM/DD) -> customer replies "Name 3/20" -> verified: loans/layaways as of
+  last night; not verified: "please call the store at (540) 562-0776". Stock question -> item/price/store list.
+- chekkit_ai_responder.py skips exactly those messages (_acct_answers_owns); host selfcheck PASS 1:35 PM. Everything else
+  at Roanoke and all other stores still answered by the existing responder.
+- Receipts: fleet/receipts/account-answers.jsonl. Per-message log with outcome: fleet/ai_responder/account-shadow-YYYY-MM-DD.md.
+  Seconds-to-catch: fleet/state/account_answers_latency.jsonl. Heartbeat: fleet/state/account_answers_watch.json.
+- Known gap: a reply of just a birthday with no name ("3/20") is not matched; the existing responder answers it.
+- Rollback: backups fleet/_backups/*.bak-pre-live-20261220 / *.bak-pre-acctanswers-20261220.
+
+## Live end-to-end test — 2026-12-20 1:31 PM (from Joshua's phone to Roanoke (540) 562-0776)
+- Test account (NOT in Bravo): TEST CUSTOMER, ROA, phone 804-930-4221, birthday 01/15; loans LT-TEST000001 (PS5, due +20 days),
+  LT-TEST000002 (drill, 5 days past due), layaway VP-TEST-01 (chain, $325 balance). Defined in fleet/account_answers_config.json
+  test_accounts; added on every hourly build. Joshua's number is in test_numbers so it gets replies despite being staff.
+- "Do you have a PS5?" -> in-stock answer in 1 s. "When is my loan due?" -> ask for name + birthday in 2 s.
+  "Test Customer 1/15" -> verified account answer in 3 s (past-due loan flagged). No second reply from the old responder.
+  Read back from the live Chekkit thread (bin/chekkit_thread_peek.py ROA 8049304221).
+
+## Live refresh on the old Mac (when Bravo's second admin key arrives) — Joshua 12/20 3:55 PM
+- Before starting a live Bravo lookup, send the holding text right away:
+  "Got it - checking your account live now. This takes about a minute. (Automated reply)"
+  then the fresh answer. Config: fleet/account_answers_config.json live_refresh (enabled=false until the old Mac is ready).

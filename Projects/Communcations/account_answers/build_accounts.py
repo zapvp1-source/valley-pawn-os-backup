@@ -10,7 +10,7 @@ Extra phone sources (same ones the loan-reminder planner uses, newest file per c
   *_<STORE>_forfeiture-winback-comparison-contacts.csv (weekly, full customer list), *_<STORE>_chekkit-invites-range.csv
 Birthday: *_<STORE>_forfeiture-winback-comparison-birthdays.csv (weekly). Bravo gives MONTH + DAY only, no year.
 """
-import csv, glob, os, re, sqlite3, sys, datetime as dt
+import csv, glob, json, os, re, sqlite3, sys, datetime as dt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(HERE, "..", "..", "Bravo Data Extraction", "output")
@@ -113,7 +113,23 @@ def build(out_dir=OUT_DIR, db=DB):
                               mdy(p.get("Next Due")), mdy(p.get("Due Date")), mdy(p.get("Last Payment"))))
         c.executemany("INSERT INTO layaways VALUES(?,?,?,?,?,?,?,?,?,?)", yrows)
         counts[s] = (len(rows), len(lrows), len(yrows))
-    c.executemany("INSERT INTO meta VALUES(?,?)", [("as_of", d), ("built", dt.datetime.now().isoformat(timespec="seconds")),
+    # Internal test account(s) (Joshua 12/20) - never in Bravo; see fleet/account_answers_config.json test_accounts
+    try:
+        tcfg = json.load(open(os.path.join(HERE, "..", "..", "Valley Pawn OS", "fleet", "account_answers_config.json")))
+    except Exception:
+        tcfg = {}
+    today = dt.date.fromisoformat(d)
+    iso = lambda n: (today + dt.timedelta(days=n)).isoformat()
+    for t in tcfg.get("test_accounts", []):
+        k = name_key(t["name"])
+        c.execute("INSERT INTO customers VALUES(?,?,?,?,?,?,?)", (t["store"], t["name"], k, digits(t["phone"]), "", "", t["birthday"]))
+        for L in t.get("loans", []):
+            c.execute("INSERT INTO loans VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", (t["store"], L["ticket"], k, t["name"], L["item"], L.get("category", "Test"),
+                      L["amount"], iso(-L["loan_days_ago"]), iso(L["due_in_days"]), iso(L["due_in_days"] + 16), None, "ON LOAN"))
+        for Y in t.get("layaways", []):
+            c.execute("INSERT INTO layaways VALUES(?,?,?,?,?,?,?,?,?,?)", (t["store"], Y["number"], k, t["name"], Y["item"], Y["total"],
+                      Y["balance"], iso(Y["next_due_in_days"]), iso(Y["final_due_in_days"]), None))
+    c.executemany("INSERT INTO meta VALUES(?,?)", [("test_accounts", str(len(tcfg.get("test_accounts", [])))), ("as_of", d), ("built", dt.datetime.now().isoformat(timespec="seconds")),
                                                    ("dob_loaded", "month_day"), ("counts", repr(counts))])
     c.commit(); c.close(); os.replace(tmp, db)
     return d, counts

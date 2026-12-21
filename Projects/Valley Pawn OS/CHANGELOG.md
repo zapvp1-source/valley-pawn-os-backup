@@ -1,6 +1,36 @@
-## 2026-12-19 (review replies, native)
+- 2026-12-20 1:31 PM: account-answers live end-to-end test PASSED at Roanoke from Joshua's phone (stock 1 s, ask 2 s, verified account 3 s, no double reply). Internal TEST CUSTOMER account lives in fleet/account_answers_config.json (not in Bravo). Allow-list += chekkit_thread_peek.py.
+- 2026-12-20 1:30 PM: Customer account + in-stock answers LIVE at Roanoke (Joshua). bin/account_answers_shadow.py sends via Chekkit API for live_stores in fleet/account_answers_config.json; chekkit_ai_responder.py now skips messages that engine answers (_acct_answers_owns, selfcheck PASS). Receipts fleet/receipts/account-answers.jsonl. Backups *.bak-pre-live-20261220, *.bak-pre-acctanswers-20261220.
+- 2026-12-20: account-answers-shadow is now a 3-second KeepAlive watcher (heartbeat fleet/state/account_answers_watch.json). Detection widened after reviewing all 1,013 replay messages; guns on account/stock questions -> staff. Allow-list += chekkit_channel_probe.py, chekkit_inbound_review.py.
+# Valley Pawn - Enterprise Changelog
 
-- nightly-chekkit-review-responses (native review_reply.py): 2 replies posted (CUL 0, WAY 0, HAR 0, LEX 0, ROA 2); 0 low-star review(s) sent to Joshua as drafts.
+Newest first. Material changes to the business operating system. Read this BEFORE any build, fix or diagnosis.
+
+## 2026-12-20 17:55 ET (fleet intake run)
+- Monday channel reports now leave one receipt each (bin/monday_compile.py writes monday-layaway-review / monday-employee-performance / monday-first-payment-default via vp_receipt on a successful post); 3 receipt entries added to fleet/expected_outputs.json, backfilled 11/23-12/14 from comms-engine/runs logs. The owed-vs-delivered scorecard now counts a held Monday report (12/7 layaway + FPD show as owed). Not registered for re-run. Backups *.bak-pubreceipts-20261220.
+- Closed: Verdocs keep-alive intake row and Joshua's Verdocs sign-in queue line (API key path verified 16:40 today).
+
+## 2026-12-20 16:45 ET (Fleet MGMT Agent: Verdocs by API key, no browser login)
+- Joshua approved a Verdocs API key. Created in Verdocs (Settings > API Keys & MCP) 'Mac Studio fleet - Bald Rock agreements (2026-12-20)', Personal/acts as Joshua. Secret stored only in ~/.vp_secrets/verdocs.json via NEW bin/secret_from_clipboard.sh (clipboard -> secrets file, never in chat/logs). NEW bin/verdocs_api.py (auth-test, envelopes, get, send [--dry-run], profile, profile-fix); both allow-listed; catalog row added. Tested: auth ok, 3 templates, 7 envelopes listed, dry-run send 200.
+- fleet/task_prompts/bald-rock-15-day-contract.md: 'VERDOCS BY API KEY' block supersedes all Verdocs web/login steps (backup .bak-apikey-20261220). An older key 'Bald Rock contract automation' (11/19) exists in Verdocs; its secret is not on the Mac; left in place.
+- Envelope status 12/20: Landrum, Lowery signed; Chloe Wong (12/24) and Parasto Hamidi (12/31) pending; Mark Puetzer (Airbnb, booked 12/18, check-in 1/3) not yet sent.
+
+## 2026-12-20 16:20 ET (Fleet MGMT Agent: streamlining, Joshua 'yes as long as all functionality remains')
+- Unloaded 9 replaced/retired agents via NEW bin/uninstall_agent.sh (allow-listed; only labels in fleet/retired_agents.txt; plists moved to fleet/_retired-oneshots, scripts kept): cloudcover-check, dress-code-check, northwest-check (all replaced by Work Chrome tasks), taskperms-oneshot, supply-approvals/-deliveries/-run/-watch/-firstweek (weekly Amazon ordering retired; yearly order replaces it). Restore = move plist back + install_agent.sh.
+- HIRING_SWITCH.md STATE OFF (WAY/HAR/LEX/ROA were ON): Indeed listings only show with paid sponsorship, Joshua said no 12/17; no applicants since 11/27. Reopen = set rows ON. Backup _backups/HIRING_SWITCH.md.bak-20261220.
+- Archived (moved, not deleted) to fleet/_archive/20261220: 3,565 host-queue logs, 462 backups and 36 Amazon run folders older than 30 days, plus duplicate 'FIELD_SCORECARD 2.md'.
+- Second-browser retirement step 1: NEW scheduled task 'Clock-in check (Gusto connector)' trig_01AAiipGEagxPErK1Ntd5pVk Mon-Sat 10:16, SHADOW mode (fleet/state/clockin_connector_mode), prompt fleet/task_prompts/clockin-check-gusto-connector.md. Connector data for Sat 12/19 matched the posted check exactly (5 in, 4 not, same times). Native clock-in stays live until Monday's shadow run matches.
+- expected_outputs.json: Cloud Cover output label #general -> #basics (it has posted to #basics since 10/23).
+
+## 2026-12-20
+
+- 2026-12-20 05:40 AM: books-feed-keeper — Amex feed refreshed (was 24 h old); WF 2797 tied (Gusto 12/18 drafts matched); DuPont feed still broken (12/18 queue line open); WF 3563 4,489.99 duplicate-deposit gap queued for Joshua.
+- Native agent appeared: com.valleypawn.account-answers-build.plist
+- Native agent appeared: com.valleypawn.account-answers-shadow.plist
+- Native agent appeared: com.valleypawn.mem-guard-nightly.plist.disabled
+- Native agent removed: com.valleypawn.mem-guard-nightly.plist
+- Native agent LOADED: com.valleypawn.account-answers-build
+- Native agent LOADED: com.valleypawn.account-answers-shadow
+- Native agent STOOD DOWN: com.valleypawn.mem-guard-nightly
 
 - 2026-12-19 2:50 PM: account/in-stock answers SHADOW agent com.valleypawn.account-answers-shadow (every 2 min, bin/account_answers_shadow.py + .sh, no send code; Chekkit texts + web chat). 14-day replay of 1,013 real messages: 0 wrong replies after fixes. Live AI responder unchanged. Allow-list += account_answers_shadow.py, account_answers_shadow.sh.
 - 2026-12-19: Customer account answers (practice, nothing sends): Communcations/account_answers + native agent com.valleypawn.account-answers-build (hourly rebuild -> 8 safety tests -> swap). Loans/layaways/phones/birthdays from existing nightly+weekly Bravo files; in-stock answers from ALL_instock. Old Mac found at 10.0.0.62 (Mac-Studio-2.local). Allow-list += lan_find_mac.sh, lan_resolve_service.sh, account_answers_build.sh.

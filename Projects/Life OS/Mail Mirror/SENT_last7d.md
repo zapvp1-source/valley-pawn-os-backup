@@ -1,6 +1,6 @@
 # Sent mail — last 7 days (iCloud + all other Mail accounts)
 
-_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-20 00:07 EST._
+_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-21 00:12 EST._
 
 **[zapvp1@me.com]** ### 2026-12-18 09:50 EST — Airbnb Luxe Walkthrough | 282 Bald Rock Road
 - From: Joshua Davis <zapvp1@me.com>
@@ -437,61 +437,4 @@ Joshua Davis
 > 
 
 Joshua Davis
-
-**[zapvp1@me.com]** ### 2026-12-13 17:21 EST — Scheduled visit reminder by Courtesy Screening - Dec 14, 2026
-- From: Joshua Davis <zapvp1@me.com>
-- To: Courtesy Screening <courtesyscreening@gmail.com>
-
-Team, 
-
- Need to talk to someone before we start back to work. 
-
- Thanks
- Joshua Sent from my iPhone
-
- On Dec 13, 2026, at 1:32 PM, Courtesy Screening <notification@msg.getjobber.com> wrote:
-
- ﻿
-
- Courtesy Screening - Appointment Reminder
-
- Courtesy Screening 
-
- Appointment Reminder
-
- Scheduled visit reminder by Courtesy Screening - Dec 14, 2026 
-
- Hi Joshua Davis,
-
-Just a friendly reminder that we have an upcoming appointment.
-
-Date: Dec 14, 2026
-
-Where: 844 Cypress Crossing Trail / St. Johns County, Florida 32095
-
-If you have any questions or concerns, please don't hesitate to get in touch with us at courtesyscreening@gmail.com .
-
-CLICK LINK BELOW TO VIEW YOUR APPOINTMENT:
-
- View Appointment 
-
-Sincerely,
-
-Courtesy Screening
-
- Courtesy Screening 
-
- 3867932815
-
- courtesyscreening@gmail.com
-
- 2550 North State Street
-
-Unit 10
-
-Bunnell, Florida 32110
-
- Powered by Jobber 
-
- Copyright © 2026, Octopusapp, Inc.
 

@@ -1,23 +1,26 @@
 #!/usr/bin/env python3
-"""chekkit_channel_probe.py — READ-ONLY (2026-10-21). Which channels do Chekkit conversations carry per store
-(SMS only, or Facebook Messenger too)? Prints counts + one sample's keys/channel fields per store."""
-import sys, os, json, collections
+"""Read-only: which channels (sms / webchat / facebook / instagram / google) each store's Chekkit inbox received in
+the last N days, from each conversation's last message + a sample of messages. Also tries the integrations endpoints. 2026-12-20."""
+import collections, datetime as dt, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chekkit_api as ck
-for code in ("CUL", "WAY", "HAR", "LEX", "ROA"):
-    try:
-        cs = (ck.get(code, "/v1/conversations?limit=50") or {}).get("conversations") or []
-        keys = set(); ch = collections.Counter()
-        for c in cs:
-            keys |= set(c.keys())
-            ch[str(c.get("channel") or c.get("channelType") or c.get("type") or c.get("source") or c.get("medium") or "?")] += 1
-        print(code, "convs", len(cs), dict(ch))
-        if cs:
-            s = cs[0]
-            print("  keys:", sorted(keys))
-            print("  sample:", json.dumps({k: s[k] for k in s if k not in ("contact", "lastMessage")}, default=str)[:500])
-            ms = ck.messages(code, s["id"])
-            if ms:
-                print("  msg keys:", sorted(ms[0].keys()), "| channel:", ms[0].get("channel") or ms[0].get("type"))
-    except Exception as e:
-        print(code, "ERR", e)
+days = int(sys.argv[1]) if len(sys.argv) > 1 else 90
+since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)
+for code in ("CUL", "HAR", "LEX", "ROA", "WAY"):
+    convs = ck.conversations_since(code, since, max_pages=60)
+    ch, keys, newest = collections.Counter(), collections.Counter(), {}
+    for c in convs.values():
+        lm = c.get("lastMessage") or {}
+        k = lm.get("channel") or c.get("channel") or c.get("source") or "?"
+        ch[k] += 1
+        for kk in c.keys(): keys[kk] += 1
+        t = c.get("lastMessageAt") or ""
+        if t > newest.get(k, ""): newest[k] = t
+    print(code, "conversations", len(convs), "channels", dict(ch), "newest", newest)
+    print("   conversation fields:", sorted(keys)[:30])
+    for path in ("/v1/integrations", "/v1/channels", "/v1/locations", "/v1/location", "/v1/me"):
+        try:
+            b = ck.get(code, path, retries=0); print("  ", path, "->", json.dumps(b)[:400])
+        except Exception as e:
+            print("  ", path, "->", str(e)[:60])
+        time.sleep(1.1)

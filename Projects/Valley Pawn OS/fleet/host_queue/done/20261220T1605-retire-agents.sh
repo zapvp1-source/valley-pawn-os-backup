@@ -1,0 +1,9 @@
+bash "$HOME/Documents/Claude/Projects/Valley Pawn OS/bin/uninstall_agent.sh" com.valleypawn.cloudcover-check
+bash "$HOME/Documents/Claude/Projects/Valley Pawn OS/bin/uninstall_agent.sh" com.valleypawn.dress-code-check
+bash "$HOME/Documents/Claude/Projects/Valley Pawn OS/bin/uninstall_agent.sh" com.valleypawn.northwest-check
+bash "$HOME/Documents/Claude/Projects/Valley Pawn OS/bin/uninstall_agent.sh" com.valleypawn.taskperms-oneshot
+bash "$HOME/Documents/Claude/Projects/Valley Pawn OS/bin/uninstall_agent.sh" com.valleypawn.supply-approvals
+bash "$HOME/Documents/Claude/Projects/Valley Pawn OS/bin/uninstall_agent.sh" com.valleypawn.supply-deliveries
+bash "$HOME/Documents/Claude/Projects/Valley Pawn OS/bin/uninstall_agent.sh" com.valleypawn.supply-run
+bash "$HOME/Documents/Claude/Projects/Valley Pawn OS/bin/uninstall_agent.sh" com.valleypawn.supply-watch
+bash "$HOME/Documents/Claude/Projects/Valley Pawn OS/bin/uninstall_agent.sh" com.valleypawn.supply-firstweek

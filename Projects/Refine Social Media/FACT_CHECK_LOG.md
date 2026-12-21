@@ -585,3 +585,7 @@ Unverifiable: none. Published-wrong: none.
   - Waynesboro + GBP_Waynesboro: boys host Stuarts Draft 12/18 7:30 PM — https://www.maxpreps.com/va/waynesboro/waynesboro-little-giants/basketball/schedule/ ; girls @ Stuarts Draft 12/18 7:30 PM — https://www.maxpreps.com/va/stuarts-draft/stuarts-draft-cougars/basketball/girls/schedule/
   - Culpeper + GBP_Culpeper: Wreaths Across America, Sat 12/19/2026, noon, Annex 501 E Chandler St by POW flag, E Chandler closed East St to Kings Brook Ave — https://www.wreathsacrossamerica.org/VA0638
 - Posts edited: 0. Unverifiable claims: none. PUBLISHED-WRONG: none.
+
+## 2026-12-20 07:40 ET — daily fact-check (posts through 2026-12-21 19:40 ET)
+- Posts checked: 0. Publer reachable (46 posts read for 12/17–12/30, all already published); no posts in the scheduled state in the next 36 hours (none in the next 10 days either).
+- Claims verified: 0. Posts edited: 0. Unverifiable claims: none. PUBLISHED-WRONG: none.

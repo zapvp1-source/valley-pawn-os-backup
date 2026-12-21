@@ -3,7 +3,7 @@
 Source: newest <date>_ALL_instock.csv (nightly Bravo in-stock pull, all 5 stores). Read-only.
 Rules:
   * only sellable stock: status INVENTORY and location not MISSING/BROKEN/SCRAP/EBAY/blank
-  * firearms and ammunition -> handoff to store (FFL rules), never priced by text
+  * firearms and ammo ARE answered (Joshua 12/20); reply adds photo ID + background check line. A budget ('under $300') filters by price
   * never answer "we don't have it" -> handoff (stock moves all day; the file is last night's)
   * reply names the item and store, price, and "as of" date; holds are arranged by store staff
 """
@@ -21,7 +21,7 @@ INTENTS = [
     (r"\b(nintendo )?switch\b(?!.*\bgames?\b)", "SWITCH", ("SYSTEM", "CONSOLE", "HANDHELD", "HAC-", "HEG-", "OLED"), 60),
     (r"\bxbox(es)?\b(?!.*\b(games?|series ?x)\b)", "XBOX", ("SYSTEM", "CONSOLE", "1882", "SERIES S", "SERIES X", "ONE X", "ONE S", "XBOX ONE -"), 80),
 ]
-SYN = {"PS5": "PLAYSTATION 5", "PS4": "PLAYSTATION 4", "TV": "TELEVISION"}
+SYN = {"PS5": "PLAYSTATION 5", "PS4": "PLAYSTATION 4", "TV": "TELEVISION", "AMMO": "AMMUNITION", "HANDGUN": "PISTOL", "HANDGUNS": "PISTOL", "GUN": "", "GUNS": ""}
 
 def newest_file(out_dir=OUT_DIR):
     fs = sorted(glob.glob(os.path.join(out_dir, "20??-??-??_ALL_instock.csv")))
@@ -39,8 +39,10 @@ def search(query, path=None, limit=3):
     path = path or newest_file()
     as_of = os.path.basename(path)[:10]
     q = (query or "").lower().strip()
-    if any(w.lower() in q for w in GUN_WORDS) or re.search(r"\bguns?\b|\b\d{1,3}\s?mm\b|\b(22|38|357|380|40|44|45|223|308|12|20) ?(cal|caliber|ga|gauge|lr|acp|spl|mag)\b|\b(ar-?15|ak-?47|glock|ruger|sig|smith|taurus|remington|mossberg|winchester|hi-?point)\b", q):
-        return {"action": "handoff", "reason": "firearms/ammo: store staff answer"}
+    budget = None
+    mb = re.search(r"(?:budget|under|less than|below|up to|max)\D{0,6}\$?\s?(\d{2,5})|\$\s?(\d{2,5})\s*(?:budget|or less|max)", q)
+    if mb:
+        budget = float(mb.group(1) or mb.group(2)); q = q[:mb.start()] + " " + q[mb.end():]
     rows = load(path)
     hits = None
     for pat, cat, must, floor in INTENTS:
@@ -55,18 +57,28 @@ def search(query, path=None, limit=3):
                     and float(r["Price"] or 0) >= floor]
             break
     if hits is None:
-        toks = [SYN.get(t.upper(), t.upper()) for t in re.findall(r"[a-z0-9]+", q) if len(t) > 1
+        toks = [SYN.get(t.upper(), t.upper()) for t in re.findall(r"[a-z0-9]+", q) if (len(t) > 1 or t.isdigit())
                 and t not in {"do", "you", "have", "any", "a", "an", "the", "for", "sale", "got", "in", "stock", "is", "there", "your", "store", "still", "available", "any", "anymore", "sell", "please"}]
+        toks = [t for t in toks if t]
+        for t in list(toks):
+            if " " in t: toks.remove(t); toks += t.split()
+        toks = [t for t in toks if t not in {"USED", "NEW", "ONE", "SOME", "BUY", "PRICE", "COST", "MUCH", "HOW", "WHAT", "ALL", "YALL"}]
         if not toks:
             return {"action": "handoff", "reason": "could not tell what item they want"}
         toks = [t[:-2] if re.search(r"(X|SH|CH)ES$", t) else (t[:-1] if len(t) > 4 and t.endswith("S") and not t.endswith("SS") else t) for t in toks]  # drills, xboxes
         toks = ["XBOX" if t == "XBOXE" else t for t in toks]
         pats = [re.compile(r"(?<![A-Z0-9])" + re.escape(t)) for t in toks]   # word start: WII must not match WWII
         hits = [r for r in rows if all(p.search(_hay(r)) for p in pats)]
+        guns = [r for r in hits if r["Category"].upper() in ("PISTOL", "RIFLE", "SHOTGUN", "REVOLVER")]
+        if set(toks) & {"AMMUNITION", "ROUNDS", "ROUND", "BULLETS", "SHELLS", "BOX"}:
+            hits = [r for r in hits if r["Category"].upper() == "AMMUNITION"]
+        elif guns and not set(toks) & {"PART", "PARTS", "SCOPE", "SCOPES", "MAG", "MAGAZINE", "HOLSTER", "MOUNT", "CLEANING", "KIT", "SLING", "STOCK", "GRIP"}:
+            hits = guns
         if "GAME" not in toks and "GAMES" not in toks:   # "do you have a wii" means the console, not every Wii game
             nogame = [r for r in hits if "GAME" not in r["Category"].upper()]
             hits = nogame or hits
-    hits = [r for r in hits if not any(g in r["Category"].upper() for g in GUN_WORDS)]
+    if budget:
+        hits = [r for r in hits if float(r["Price"] or 0) <= budget]
     if len(hits) > 150:
         return {"action": "handoff", "reason": "too broad (%d items) - staff" % len(hits)}
     if not hits:
@@ -80,6 +92,8 @@ def search(query, path=None, limit=3):
         for r in rs[:limit]:
             lines.append(f"- {store}: {r['Description'].title().strip()} - ${float(r['Price']):,.2f}")
         if len(rs) > limit: lines.append(f"  ({len(rs) - limit} more at {store})")
+    if any(r["Category"].upper() in ("PISTOL", "RIFLE", "SHOTGUN", "REVOLVER", "RECEIVER") for r in hits):
+        lines.append("Firearm purchases need a valid photo ID and a background check in store.")
     lines.append("Stock changes daily, so call the store to confirm or ask them to hold it.")
     return {"action": "answer", "text": "\n".join(lines), "as_of": as_of, "matches": len(hits)}
 

@@ -298,6 +298,18 @@ def is_ender(t):
     return (not x and len((t or "").strip()) <= 3) or x in ENDERS or len(x) <= 1
 
 
+def _acct_answers_owns(a):
+    """2026-12-20: in stores listed in fleet/account_answers_config.json live_stores, account and in-stock questions are
+    answered by bin/account_answers_shadow.py within seconds; skip those here so the customer never gets two replies.
+    Any error = False (this responder keeps answering as before)."""
+    try:
+        sys.path.insert(0, BIN)
+        import account_answers_shadow as _aa
+        return _aa.owns(a.get("store"), digits(a.get("phone")), a.get("name") or "", a.get("text") or "")
+    except Exception:
+        return False
+
+
 def staff_numbers(mct):
     nums = {digits(n) for n in mct.get("exclude_numbers", [])}
     nums |= {digits(s.get("did")) for s in mct["stores"].values()}
@@ -524,6 +536,8 @@ def main():
             pass  # ongoing conversation, decided above
         elif ph in staff:
             reason = "staff/store number"
+        elif _acct_answers_owns(a):
+            reason = "answered by the account/in-stock engine (account_answers_shadow.py)"
         elif is_ender(a["text"]):
             reason = "sign-off/opt-out/empty"
         elif OPTOUT_RE.search(a["text"]):

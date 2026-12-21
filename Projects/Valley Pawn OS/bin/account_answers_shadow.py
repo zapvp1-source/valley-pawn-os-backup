@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""account_answers_shadow.py - SHADOW ONLY: what the account / in-stock answer engine WOULD reply to real
-Chekkit customer texts. Sends nothing, ever (no send code in this file). Built 2026-12-19 (FLEET_INTAKE 12/18 11:20).
+"""account_answers_shadow.py - LIVE for stores in fleet/account_answers_config.json live_stores (12/20: ROA), SHADOW elsewhere: what the account / in-stock answer engine WOULD reply to real
+Chekkit customer texts. Sends only via maybe_send() for live stores; respects the fleet publish guard, staff numbers, a daily cap and an ask cooldown. Built 2026-12-19 (FLEET_INTAKE 12/18 11:20).
 
   --replay DAYS   run every customer message of the last DAYS days through the engine (end-to-end test)
   (no args)       live shadow: new customer messages since last run (state in fleet/state/account_answers_shadow.json)
@@ -23,26 +23,36 @@ SUMMARY = os.path.join(OS_DIR, "fleet", "state", "account_answers_shadow_summary
 OUTDIR = os.path.join(OS_DIR, "fleet", "ai_responder")
 ACCT_RE = re.compile(r"\b(my (loans?|pawns?|layaways?|tickets?|account|payments?|items?|stuff)|past due|due date|new date|"
                      r"extend|extension|how much (do i owe|is my|to (pay|get) (it|my|them) (out|back))|pay ?off (on|for) my|"
-                     r"am i (good|late|behind)|is (it|my \w+) (late|due)|this past due)\b", re.I)
+                     r"am i (good|late|behind)|is (it|my \w+) (late|due)|this past due|when (was|is) (it|that|this|mine) due|what (do )?i owe|"
+                     r"how much longer can you hold|how much (do i need|will it be|is it|would it be) to (hold|take|get|pick|keep)|"
+                     r"(can|may|could) i (pay|make (a|my) payment)|(ok|okay|alright) (if i|to) pay|"
+                     r"pay(ing)? .{0,30}if (that'?s|thats|it'?s) (ok|okay|alright)|check on (a|my) pawn|"
+                     r"(have|got) (\w+ ){0,2}(loans?|pawns?) with you|(on|in) pawn|pawned (there|with you|here))\b", re.I)
 NEWLOAN_RE = re.compile(r"\b(get|getting|want|need) (a|an)? ?loan\b|\bloan (on|for|against) (my|this|it|these|them|all)|"
                         r"how much (of a |on a |for a )?loan|loan i could get|pawn (price|value)|sell and pawn", re.I)
-QUESTION_RE = re.compile(r"\?|^(when|what|how|can|could|is|am|do|does|did|will|would)\b|\b(can i|could i|do i|am i|is it|is my|is this)\b", re.I)
+QUESTION_RE = re.compile(r"\?|if (that'?s|thats|it'?s) (ok|okay|alright)|\bcan you tell me\b|\blooking for them\b|"
+                         r"^(when|what|how|can|could|is|am|do|does|did|will|would|may)\b|\b(can i|could i|may i|do i|am i|is it|is my|is this)\b", re.I)
 UPSET_RE = re.compile(r"\b(aggressive|ridiculous|scam|rip ?off|lawyer|report you|bbb|don'?t sell|dont sell|please don'?t|wont get|won'?t get)\b", re.I)
 REACTION_RE = re.compile(r"^[\u200b\u200c\u200d\s]*(\S{1,3}[\u200b\u200c\u200d\s]*to \u201c|removed |liked |loved |emphasized |laughed at |disliked )", re.I)
 STOCK_RE = re.compile(r"\b(?:(do|did) (you|y'?all|u)( guys| all)? (have|had|got|carry|sell)|(have|had) any .{1,40} (in stock|for sale)|"
                       r"wondering if (you|y'?all|u)( guys)? (have|had|got)|got any|in stock|y'?all have|you guys have|"
-                      r"looking for (a|an|any|some)\b|is the .{2,40} still (there|available)|still have the)\b", re.I)
+                      r"looking for (a|an|any|some|used|new|cheap)\b|happen to have|might have|what \w+ do (you|y'?all) (currently )?have|"
+                      r"prices? on (a|an|the|your)\b|is the .{2,40} still (there|available)|still have the)\b", re.I)
 MONEY_RE = re.compile(r"\$\s?\d|\b(for|around|like|atleast|at least|about) \d{2,5}\b|\bquote\b|\bbudget\b|"
                       r"\b(sell|pawn|loan)\b", re.I)
 BDAY_RE = re.compile(r"\b(\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(?:,? \d{4})?)\b", re.I)
 NAMEBDAY_RE = re.compile(r"^\s*(?:(?:my )?name is |it'?s |this is )?([A-Za-z][A-Za-z'\-]+(?: [A-Za-z][A-Za-z'\-.]*){1,3})[ ,.;:-]+(?:(?:my )?(?:birthday|bday|dob|born)(?: is)?[ :]*)?"
                          r"(\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(?:,? \d{4})?)\s*\.?\s*$", re.I)
+GUN_RE = re.compile(r"\b(guns?|rifles?|pistols?|shotguns?|firearms?|revolvers?|handguns?|ammo|muzzleloaders?)\b", re.I)
+FAIL = "Sorry, I couldn't match that name and birthday to an account on this number. Please call the store at {PHONE} and a team member will help. (Automated reply)"
 ASK = "To look up your account, reply with your full name and birthday (MM/DD). (Automated reply)"
-CUT = re.compile(r"\s+(in stock|for sale|and|or|for|at|that|which|with|to|right now|today|by any chance)\b.*$|[?.!,].*$", re.I)
+CUT = re.compile(r"\s+(in stock|for sale|and|or|for|at|that|which|with|to|right now|today|by any chance|under|less than|below|up to|budget|around)\b.*$|\s*\$.*$|[?.!,].*$", re.I)
 
 def stock_query(t):
-    m = re.search(r"\bis (?:the|that|this) (.{2,40}?) still\b", t, re.I) or \
-        re.search(r"\b(?:have|had|got|carry|sell|looking for|still have)\s+(?:an?y?\s+|a\s+|an\s+|the\s+|some\s+)?([a-z0-9][a-z0-9 \-']{1,60})", t, re.I)
+    m = re.search(r"\bwhat (\w+) do (?:you|y'?all) (?:currently )?have", t, re.I) or \
+        re.search(r"\bprices? on (?:an?\s+|the\s+|your\s+)?([a-z0-9][a-z0-9 \-']{1,30})", t, re.I) or \
+        re.search(r"\bis (?:the|that|this) (.{2,40}?) still\b", t, re.I) or \
+        re.search(r"\b(?:happen to have|might have|have|had|got|carry|sell|looking for|still have)\s+(?:an?y?\s+|a\s+|an\s+|the\s+|some\s+|used\s+|new\s+|cheap\s+)?([a-z0-9][a-z0-9 \-']{1,60})", t, re.I)
     q = m.group(1) if m else t
     return CUT.sub("", q).strip()
 
@@ -55,19 +65,28 @@ def decide(phone, name_on_thread, text):
     nb = NAMEBDAY_RE.match(t)
     if nb:   # the customer's reply to our ASK: "John Smith 3/20"
         r = A.answer(phone, nb.group(1), nb.group(2), practice=False)
-        return "account", (r.get("text") or ""), r.get("reason", "verified")
+        if r.get("action") != "answer":
+            return "account", FAIL, r.get("reason", "not verified")
+        return "account", r["text"] + " (Automated reply)", "verified"
     if ACCT_RE.search(t) and not NEWLOAN_RE.search(t):
+        if GUN_RE.search(t):
+            return "account", "", "firearm on the account - staff (never confirm we hold someone's gun)"
         if UPSET_RE.search(t) or len(t) > 220:
             return "account", "", "upset or long - staff"
         if not QUESTION_RE.search(t):
             return "account", "", "statement, not a question - no reply"
         return "account", ASK, "asked for name + birthday"
-    if STOCK_RE.search(t) and not MONEY_RE.search(t):
-        q = stock_query(t)
+    hm = re.search(r"\bhow much (?:is|are|for) (?:the|that|those|this|your|a|an) (.{2,40}?)(?: you| y'?all| for sale| in stock|\?|$)", t, re.I)
+    if hm and not re.search(r"\b(worth|give me|get for|offer|pawn|loan|sell)\b", t, re.I):
+        r = I.search(hm.group(1))
+        return "stock", ((r.get("text") or "") + (" (Automated reply)" if r.get("text") else "")), r.get("reason", "%s matches" % r.get("matches"))
+    budgeted = re.search(r"\b(budget|under|less than|up to)\b", t, re.I)
+    if STOCK_RE.search(t) and (budgeted or not MONEY_RE.search(t)):
+        q = stock_query(t) + ((" " + budgeted.group(0) + " " + (re.search(r"\$?\s?\d{2,5}", t[budgeted.start():]) or re.search("x", "x")).group(0)) if budgeted else "")
         if not q or len(q.split()) > 5:
             return "stock", "", "could not tell the item - staff"
         r = I.search(q)
-        return "stock", (r.get("text") or ""), r.get("reason", "%s matches" % r.get("matches"))
+        return "stock", ((r.get("text") or "") + (" (Automated reply)" if r.get("text") else "")), r.get("reason", "%s matches" % r.get("matches"))
     return "other", "", "left to existing responder"
 
 def mask(s):
@@ -133,5 +152,144 @@ def main():
         json.dump(st, open(STATE, "w"))
     print(json.dumps({"messages": len(msgs), "by_kind": counts, "by_channel": chans}, default=str))
 
+LAT = os.path.join(OS_DIR, "fleet", "state", "account_answers_latency.jsonl")
+CFG = os.path.join(OS_DIR, "fleet", "account_answers_config.json")
+SENTST = os.path.expanduser("~/Library/Logs/valleypawn/account_answers/sent_state.json")   # local, hashed phones only
+RECEIPTS = os.path.join(OS_DIR, "fleet", "receipts", "account-answers.jsonl")
+STORE_PHONE = {"CUL": "(540) 445-5510", "HAR": "(540) 574-4500", "LEX": "(540) 461-8349", "ROA": "(540) 562-0776", "WAY": "(540) 221-6346"}
+
+def live_cfg():
+    try: return json.load(open(CFG))
+    except Exception: return {"live_stores": []}
+
+def owns(store, phone, name, text):
+    """True when this engine will send the reply itself (live store, non-empty reply). The AI responder skips these."""
+    if store not in live_cfg().get("live_stores", []):
+        return False
+    try:
+        return bool(decide(phone, name, text)[1])
+    except Exception:
+        return False
+
+def _post(code, phone, name, message):
+    import urllib.request, urllib.error
+    body = {"phone": "+1" + phone, "message": message}
+    if name: body["name"] = name
+    req = urllib.request.Request("https://api.chekkit.io/v1/messages", data=json.dumps(body).encode(), method="POST",
+                                 headers={"Authorization": "Bearer " + ck.token(code), "Content-Type": "application/json", "User-Agent": "ValleyPawnOps/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status, ""
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode()[:160]
+    except Exception as e:
+        return 0, str(e)[:160]
+
+def maybe_send(code, phone, name, kind, reply, why, msg_id):
+    """Live reply for live stores. Returns a short outcome string."""
+    import hashlib
+    cfg = live_cfg()
+    if code not in cfg.get("live_stores", []) or not reply:
+        return "shadow"
+    try:
+        import chekkit_ai_responder as R
+        if R.guard_armed(): return "held: fleet publish guard"
+        if phone in R.staff_numbers(R.load_json(R.MCT_CFG, {})) and phone not in {re.sub(r"\D", "", x)[-10:] for x in cfg.get("test_numbers", [])}:
+            return "skipped: staff number"
+    except Exception as e:
+        return "held: guard check failed %s" % str(e)[:60]
+    st = {}
+    try: st = json.load(open(SENTST))
+    except Exception: pass
+    day = dt.datetime.now().strftime("%Y-%m-%d")
+    if st.get("day") != day: st["day"], st["count"] = day, 0
+    if st["count"] >= cfg.get("max_sends_per_day", 80): return "held: daily cap"
+    hk = hashlib.sha256(phone.encode()).hexdigest()[:20]
+    if reply == ASK:
+        last = st.setdefault("asked", {}).get(hk)
+        if last and time.time() - last < cfg.get("ask_cooldown_hours", 12) * 3600:
+            return "skipped: already asked this customer recently"
+    reply = reply.replace("{PHONE}", STORE_PHONE.get(code, "your store"))
+    status, err = _post(code, phone, name, reply)
+    ok = 200 <= status < 300
+    if ok:
+        st["count"] += 1
+        if reply == ASK: st.setdefault("asked", {})[hk] = time.time()
+    os.makedirs(os.path.dirname(SENTST), exist_ok=True); json.dump(st, open(SENTST, "w"))
+    with open(RECEIPTS, "a") as f:
+        f.write(json.dumps({"task": "account-answers", "ts": dt.datetime.now().astimezone().isoformat(timespec="seconds"), "surface": "chekkit",
+                            "target": "chekkit-api:%s" % code, "ok": ok, "kind": kind, "why": why, "ph4": phone[-4:], "msg": msg_id,
+                            "status": status, "note": err}) + "\n")
+    return "SENT" if ok else "send failed %s" % status
+
+def watch(interval=3.0):
+    """Persistent loop (launchd KeepAlive): newest 10 conversations per store every `interval` seconds; a conversation
+    whose newest message is a new customer message is handled immediately. Logs seconds-to-catch per message."""
+    hwm = {c: dt.datetime.now(dt.timezone.utc) for c in ("CUL", "HAR", "LEX", "ROA", "WAY")}
+    seen = collections.deque(maxlen=5000)
+    hb = {"started": dt.datetime.now(dt.timezone.utc).isoformat(), "cycles": 0, "errors": 0, "messages": 0, "last_error": ""}
+    last_hb = 0
+    while True:
+        t0 = time.time()
+        hb["cycles"] += 1
+        if t0 - last_hb >= 60:
+            hb["last_poll"] = dt.datetime.now(dt.timezone.utc).isoformat()
+            json.dump(hb, open(os.path.join(OS_DIR, "fleet", "state", "account_answers_watch.json"), "w"), indent=1)
+            last_hb = t0
+        for code in hwm:
+            try:
+                convs = (ck.get(code, "/v1/conversations?limit=10", retries=1) or {}).get("conversations") or []
+            except Exception as e:
+                hb["errors"] += 1; hb["last_error"] = "%s %s" % (code, str(e)[:120])
+                time.sleep(2); continue
+            for c in convs:
+                last = ck.ts(c.get("lastMessageAt"))
+                lm = c.get("lastMessage") or {}
+                if not last or last <= hwm[code] or lm.get("sender") != "customer":
+                    continue
+                try:
+                    msgs = ck.messages(code, c["id"])
+                except Exception:
+                    continue
+                for m in msgs:
+                    when = ck.ts(m.get("createdAt"))
+                    if m.get("sender") != "customer" or not when or when <= hwm[code] or str(m.get("id")) in seen:
+                        continue
+                    seen.append(str(m.get("id"))); hb["messages"] += 1
+                    phone = ck.digits10((c.get("customer") or {}).get("phone")) or ""
+                    text = (m.get("text") or "").strip() or ("[sent photo(s)]" if m.get("media") else "")
+                    cname = ((c.get("customer") or {}).get("name") or "")
+                    kind, reply, why = decide(phone, cname, text)
+                    outcome = maybe_send(code, phone, cname, kind, reply, why, str(m.get("id"))) if kind in ("account", "stock") else "n/a"
+                    caught = (dt.datetime.now(dt.timezone.utc) - when).total_seconds()
+                    with open(LAT, "a") as f:
+                        f.write(json.dumps({"at": when.isoformat(), "store": code, "channel": m.get("channel"), "caught_s": round(caught, 1), "kind": kind, "outcome": outcome}) + "\n")
+                    if kind in ("account", "stock"):
+                        path = os.path.join(OUTDIR, "account-shadow-%s.md" % dt.datetime.now().strftime("%Y-%m-%d"))
+                        with open(path, "a") as f:
+                            f.write("## %s %s ...%s via %s [%s] caught in %.0fs [%s]\n> %s\n\nREPLY (%s): %s\n\n" % (
+                                when.astimezone().strftime("%m/%d %H:%M:%S"), code, phone[-4:], m.get("channel"), kind, caught, outcome,
+                                text[:300].replace("\n", " "), why, mask(reply).replace("\n", " / ") or "(nothing - hand to staff)"))
+            newest = max([ck.ts(c.get("lastMessageAt")) for c in convs if ck.ts(c.get("lastMessageAt"))] or [hwm[code]])
+            hwm[code] = max(hwm[code], newest)
+        time.sleep(max(0.0, interval - (time.time() - t0)))
+
+def selfcheck():
+    """Host check: the AI responder's hook really sees this engine (a silent import failure would mean double replies)."""
+    import chekkit_ai_responder as R
+    cases = [("ROA", "Do you have a ps5?", True), ("ROA", "When was it due?", True), ("CUL", "Do you have a ps5?", "ROA" != "CUL" and "CUL" in live_cfg().get("live_stores", [])),
+             ("ROA", "thanks!", False), ("ROA", "Can I bring in a tv", False)]
+    bad = 0
+    for st, t, want in cases:
+        got = R._acct_answers_owns({"store": st, "phone": "5405550000", "name": "", "text": t})
+        print("%s %-5s %-24s responder-skips=%s" % ("OK " if got == want else "BAD", st, t, got)); bad += got != want
+    print("live_stores", live_cfg().get("live_stores"), "accounts as_of", A.sqlite3.connect(os.path.join(AA, "accounts.sqlite")).execute("select v from meta where k='as_of'").fetchone()[0])
+    print("RESULT", "PASS" if not bad else "FAIL")
+
 if __name__ == "__main__":
-    main()
+    if "--selfcheck" in sys.argv:
+        selfcheck(); sys.exit(0)
+    if "--watch" in sys.argv:
+        watch()
+    else:
+        main()

@@ -597,3 +597,10 @@ Consolidation shop accelerated sharply over the 9/29-9/30 window — Joshua is n
 - **Claims:** no claim mail; PBIH26050007 unchanged (carrier-closed).
 - **Time-critical check (Step 5):** nothing at risk; no cancellation, lapse or denial notices. **No Slack DM.**
 - **Result:** no registry change (no CHANGELOG entry); no Open Items row.
+
+## 2026-12-20 ~6:44 AM ET (insurance-inbox-watch, new-Mac scheduled run, LINKED via device bridge)
+- **Mail scan (Step 2):** sender/broker-shop query (incl. proper.insure, trustheritage.com) over `newer_than:2d` returned nothing. Keyword query returned nothing. Supplemental generic sweep (insurance/policy/premium/coverage/claim, 24 hits): no carrier, broker or adjuster mail - only utility/retail/credit notices and a Chekkit customer message mentioning her own insurance (not ours). iCloud connector again returned AUTHENTICATIONFAILED (2nd day); ledgered, NEEDS_HUMAN: no.
+- **Dedupe/silence check (Step 4):** no thread crossed the 5-business-day threshold. Cybertruck commercial auto (thread `1a284c856c723de9`, sent 12/17) eligible 12/24. Proper Minut/Moen question (sent 12/14) at 4 business days through Fri 12/18 - becomes eligible Mon 12/21. Workers comp (Joshua 12/16, payment going out 12/22) not due. Standing unsent drafts unchanged; WeShop/Leigh excluded per 9/12 decision. **Zero new nudges (0 of 3).**
+- **Claims:** no claim mail; PBIH26050007 unchanged (carrier-closed).
+- **Time-critical check (Step 5):** nothing at risk; no cancellation, lapse or denial notices. **No Slack DM.**
+- **Result:** no registry change (no CHANGELOG entry); no Open Items row.

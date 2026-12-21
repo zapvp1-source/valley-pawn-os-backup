@@ -66,7 +66,8 @@ def answer(phone, stated_name, stated_dob=None, db=None, practice=True):
     for s, t, item, amt, due in loans:
         tickets.setdefault((s, t), [due, []])[1].append(item.title())
     for (s, t), (due, items) in tickets.items():
-        lines.append(f"- Loan {t[-6:]} ({STORE[s]}): {', '.join(items)[:60]}, due {_d(due)}")
+        late = due and due < dt.date.today().isoformat()
+        lines.append(f"- Loan {t[-6:]} ({STORE[s]}): {', '.join(items)[:60]}, {'PAST DUE since' if late else 'due'} {_d(due)}")
     for s, n, item, bal, nxt in lays:
         lines.append(f"- Layaway {n[-8:]} ({STORE[s]}): {(item or '').title()[:40]}, balance ${bal:,.2f}, next payment due {_d(nxt)}")
     lines.append("For exact payoff or extension amounts, call or stop by the store. Paid today? It will show tomorrow.")

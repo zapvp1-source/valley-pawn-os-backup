@@ -1,5 +1,21 @@
 # Outbound engagement — daily log (newest first)
 
+## 2026-12-20 (daily PREP run, 12:41–13:00 ET by the Mac clock, Sunday) — 4 new picks queued (9 open in QUEUE) for the next POST-mode chat; this run published nothing
+- Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks. Tab closed.
+- Folders were already connected (read and write) at start.
+- Caps: no POST chat since 12/7 (ledger still 111 rows), no ledger rows dated 12/20, share week Mon 12/14 has no shares, so the picks fit level 1.
+- QUEUE cleaned: 2 picks lapsed unposted and were dropped (Culpeper CCHS Gingerbread Village comment, Harrisonburg MRL book clubs comment). Still open: Roanoke RPL ugly sweaters (to 12/20 13:45), Culpeper CRI Santa letters reel (to 12/21 07:45), Waynesboro Lynn Lane lights reel (to 12/20 22:45), Lexington RCHS swim & dive (to 12/20 20:30), Brand SNP winter (to 12/21 08:45).
+- New picks (times from the hover tooltip):
+  - Roanoke comment → Roanoke Rail Yard Dawgs, Teddy Bear Toss night recap (12/19 22:59 per tooltip; fan comments read 8:19 PM, so expiry set early to 12/21 20:00). Post 12/21 if the RPL pick goes today.
+  - Harrisonburg comment → Massanutten Regional Library, pink cowgirl boot embroidery class (12/20 12:00; to 12/22 11:45). Permalink opened, title confirmed.
+  - Waynesboro comment → Daily News-Record, Wilson Memorial boys basketball coach's 250th win (12/19 15:33; to 12/21 15:15). Post 12/21 if Lynn Lane goes today.
+  - Lexington comment → Rockbridge County High School, indoor track 16 PRs at the ECE Holiday Hat Invite (12/20 10:26; to 12/22 10:15). Post 12/21 if the swim pick goes today.
+- Skipped: MRL wildlife detective with a state park ranger (near-repeat of the 11/2 rangers comment); DNR state budget story (political) and columnist book; RVSPCA tattoo fundraiser reel, Loaf (promotes fundraiser), Kibble volunteer post (expires today); Downtown Roanoke gift-guide promos; Rail Yard Dawgs game-day posts; Explore Park Illuminights (Roanoke shared it 11/19); RRL outdoor wifi (near-repeat of the 11/2 comment), cookbooks, career resources; RCHS wrestling and girls wrestling (list students only). No share queued: Sunday rule (next-week shares only from Saturday-or-later posts) and none fit. No new Culpeper or Brand pick (both have picks open into 12/21).
+- Watchlist: 8 pages' last_checked / last_post_seen updated. No new pages resolved, no status changes. Follow sweep not run (follows are posted in POST mode).
+- Ramp: all pages hold level 1 (no page warnings).
+- Needs a person (carried over): Valley Pawn- Harrisonburg Va page city showing "Virginia Beach" in page search; reply/follow-back candidates (Mark Lyon on Culpeper; "Synster Gates Fan" mention on Valley Pawn; Lexington new followers).
+- Totals this run: comments 0, shares 0, replies 0, follows 0, new pages resolved 0.
+
 ## 2026-12-19 (daily PREP run, 12:41–12:53 ET by the Mac clock, Saturday) — 6 new picks queued (7 open in QUEUE) for the next POST-mode chat; this run published nothing
 - Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks (one timestamp click on Culpeper Renaissance to open a reel permalink). Tab closed.
 - Folders were already connected (read and write) at start.
