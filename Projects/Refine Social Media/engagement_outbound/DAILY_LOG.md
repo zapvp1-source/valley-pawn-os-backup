@@ -1,5 +1,19 @@
 # Outbound engagement — daily log (newest first)
 
+## 2026-12-21 (daily PREP run, 12:41–12:48 ET by the Mac clock, Monday) — 2 new picks queued (6 open in QUEUE) for the next POST-mode chat; this run published nothing
+- Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks. Tab closed.
+- Folders were already connected (read and write) at start.
+- Caps: no POST chat since 12/7 (ledger still 111 rows), no ledger rows dated 12/21; new share week starts today (Mon 12/21) with no shares.
+- QUEUE cleaned: 5 picks from 12/19 lapsed unposted and were dropped (Roanoke RPL ugly sweaters, Culpeper CRI Santa letters reel, Waynesboro Lynn Lane lights reel, Lexington RCHS swim & dive, Brand SNP winter). Still open from 12/20: Roanoke Rail Yard Dawgs Teddy Bear Toss (to 12/21 20:00), Waynesboro DNR 250th win (to 12/21 15:15), Harrisonburg MRL cowgirl boot embroidery (to 12/22 11:45), Lexington RCHS indoor track (to 12/22 10:15).
+- New picks (times from the hover tooltip):
+  - Culpeper comment → Culpeper County High School, girls wrestling three podium finishes at the Revolution Ladies Invitational (tooltip 12/19 19:50, but first fan comment reads 5:30 PM, so expiry set early to 12/21 17:15; drop if no POST chat today). Photo permalink opened, caption confirmed.
+  - Brand comment → Shenandoah National Park, stargazing / Winter Triangle from Big Meadows (12/20 09:02; to 12/22 08:45). Photo permalink opened, caption confirmed.
+- Skipped: CCHS basketball wins (12/17, past 48 h); Culpeper Library and CCVFD (nothing new); CRI shop-local promos and final winter market (past); Virginia Is For Lovers winery lights; Blue Ridge Parkway (nothing new); RPL (nothing new since the lapsed pick); Waynesboro.Com Bethlehem Village final night (ends tonight, too short for a POST chat), trash schedule, I-64 rockslide, Stay WARM challenge (fundraiser); Downtown Harrisonburg business-project reel (promo). No share queued: none fit.
+- Watchlist: 10 pages' last_checked / last_post_seen updated. No new pages resolved, no status changes. Follow sweep not run (follows are posted in POST mode).
+- Ramp: all pages hold level 1 (no page warnings).
+- Needs a person (carried over): Valley Pawn- Harrisonburg Va page city showing "Virginia Beach" in page search; reply/follow-back candidates (Mark Lyon on Culpeper; "Synster Gates Fan" mention on Valley Pawn; Lexington new followers).
+- Totals this run: comments 0, shares 0, replies 0, follows 0, new pages resolved 0.
+
 ## 2026-12-20 (daily PREP run, 12:41–13:00 ET by the Mac clock, Sunday) — 4 new picks queued (9 open in QUEUE) for the next POST-mode chat; this run published nothing
 - Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks. Tab closed.
 - Folders were already connected (read and write) at start.

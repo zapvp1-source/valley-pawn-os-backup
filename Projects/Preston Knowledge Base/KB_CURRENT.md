@@ -1,6 +1,6 @@
 # VALLEY PAWN OPS AGENT - KNOWLEDGE BASE (Preston Peters' operational knowledge)
 
-AUTO-GENERATED 2026-12-19 22:08 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
+AUTO-GENERATED 2026-12-21 22:10 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
 To change an entry, edit verified.json (status/correction) and rebuild.
 
 Full Circle Finance Inc DBA Valley Pawn - 5 Virginia stores (Culpeper, Waynesboro,
@@ -449,6 +449,12 @@ RULE: On the same deal: a fashion-brand watch has no horological value; the loan
 PRESTON SAID: "If it's solid gold case then it's good to do the loan. The watch itself is not gonna be worth money. Need to heavily test the gold."
 SOURCE: #deal-questions (C03BWGT5F5X) | 2026-06-11 | https://valleypawnworkspace.slack.com/archives/C03BWGT5F5X/p1781195082144599
 id: gold-case-watch-valuation-b24fcd9e
+
+### [MEDIUM] jewelry-inventory-premiums
+RULE: Inventory running above the loan balance is acceptable when it is mostly jewelry, as long as the store is not paying premiums for it. Keep monitoring it.
+PRESTON SAID: "We'll just keep keep monitoring say if it's all jewelry then it's like whatever as long as we're paying not premiums you know"
+SOURCE: zoom-call:012dc19c13a741ae8b66c361dd11f362 | 2026-12-21 | UNK Sandi Cole
+id: jewelry-inventory-premiums-8abd2c50
 
 ### [MEDIUM] missing-jewelry-triggers-full-inventory
 RULE: When a jewelry item goes missing and can't be found, the store does another full jewelry inventory. The speaker presents this as standing practice, not a one-off.
@@ -1056,6 +1062,12 @@ SOURCE: DM Joshua<->Preston | 2025-11-11 | https://valleypawnworkspace.slack.com
 !! CONFLICT: Joshua overrode this on 2025-11-11 — "loan can stay, lower buy" and "they can be equal."
 id: buy-should-not-be-below-loan-f52cc7e7
 
+### [MEDIUM] customer-approach-loans-and-buys
+RULE: Bring up loans and buys casually in conversation. Be friendly first, then tell the customer what the store can do for them. Don't push a loan form on a customer who is there to shop.
+PRESTON SAID: "just, just bring it up and make a conversation piece and make it casual. You know, you gotta be friendly with them first and then let, you know, let them know what you can do for them."
+SOURCE: zoom-call:4a393c63f68d4df29870fe6bc7be1917 | 2026-12-21 | UNK Uriah Tiglao
+id: customer-approach-loans-and--f8b4cc10
+
 ### [MEDIUM] customer-callbacks-app-link-message
 RULE: When customers call or message back about the link they received, tell them it is only a link to the app Valley Pawn uses. It does not mean they have a loan with the store.
 PRESTON SAID: "Anyone that calls or messages back just let them know it's just a link to the app we use. It doesn't mean they have a loan with us or anything."
@@ -1127,6 +1139,18 @@ RULE: A firearm that is paid off (even with a balance as small as one cent) must
 PRESTON SAID: "Yeah, you can't. I mean, we have to transfer it to him before we can loan on it."
 SOURCE: zoom-call:79a4d017e2a24fd9805aeb3ad1cd8ffc | 2026-10-19 | UNK Walker Tapley
 id: firearm-reloan-requires-tran-640431de
+
+### [MEDIUM] inventory-vs-loan-balance
+RULE: Watch the gap between inventory and loan balance. If inventory runs well above the loan balance, something is wrong and needs review.
+PRESTON SAID: "The main thing is to keep an eye on it want your inventory like if you're if your inventory stuff blurting real big over your load balance something's not right you know"
+SOURCE: zoom-call:012dc19c13a741ae8b66c361dd11f362 | 2026-12-21 | UNK Sandi Cole
+id: inventory-vs-loan-balance-6557e9b8
+
+### [MEDIUM] inventory-vs-loan-balance
+RULE: Preferred balance is for inventory not to exceed the loan balance. A store with healthy loan and inventory balances side by side is where the company wants to be.
+PRESTON SAID: "Loan balance and inventory balance look pretty healthy next to each other. You know, you don't have a bunch of inventory or more inventory than your loans, which is kind of how we like to see it."
+SOURCE: zoom-call:9a31072673fb492a836ba509e31c879f | 2026-12-21 | UNK Benjie Moore
+id: inventory-vs-loan-balance-42501126
 
 ### [MEDIUM] loan-bump-requires-good-standing
 RULE: Do not bump (increase) a pawn loan that is past due or not in good standing. Giving more money on a bad loan means paying ourselves with our own money and then lending more.
@@ -1385,6 +1409,12 @@ PRESTON SAID: "Everyone, if you are calling out, you need to physically call me 
 SOURCE: #preston-goldilocks (Preston Peters, Operations Manager) | 2026-11-23 | https://valleypawnworkspace.slack.com/archives/C0BGXSTT4TY/p1795463474632929?thread_ts=1795463474.632929&cid=C0BGXSTT4TY
 PRESTON'S CORRECTION (2026-11-30): qty 2xl men's (black)
 id: call-out-procedure-289787c3
+
+### [HIGH] buy-dont-lose-deals-over-price
+RULE: Don't let a higher price scare you off a deal if it makes sense and brings in an item that will sell well or quickly. A deal with some margin beats no deal.
+PRESTON SAID: "Don't be afraid to pay more though at the same time, you know don't that scare you away from from doing a deal if it makes sense and it gets something in that we know will sell well or quickly."
+SOURCE: zoom-call:4a393c63f68d4df29870fe6bc7be1917 | 2026-12-21 | UNK Uriah Tiglao
+id: buy-dont-lose-deals-over-pri-a417a79d
 
 ### [HIGH] c-grade-goods-ten-dollar-offer
 RULE: Never pay full value on a C-condition item even to build goodwill with a new customer. Make a $10 offer and use the moment to explain what we pay more for — no other shop will offer anything on it anyway.
@@ -2201,6 +2231,24 @@ PRESTON SAID: "I have a customer from Lexington wanting to sell this 4 wheeler f
 SOURCE: DM Joshua<->Preston | 2024-03-28 | https://valleypawnworkspace.slack.com/archives/D03C7RBGY56/p1711659629959749
 id: big-toy-buy-judgment-73dfd153
 
+### [MEDIUM] buy-anything-we-make-a-dollar
+RULE: Take in any item the store can make a profit on. Buys were running well below last year, so don't pass on deals.
+PRESTON SAID: "But just make sure we try to take anything we make a dollar on."
+SOURCE: zoom-call:9a31072673fb492a836ba509e31c879f | 2026-12-21 | UNK Benjie Moore
+id: buy-anything-we-make-a-dolla-877de253
+
+### [MEDIUM] buy-ask-for-gold-scrap
+RULE: Staff should ask customers for gold, including scrap or broken jewelry, because the store needs more gold coming in.
+PRESTON SAID: "Just got to change it up. Ask for more gold. We definitely need more gold out there."
+SOURCE: zoom-call:4a393c63f68d4df29870fe6bc7be1917 | 2026-12-21 | UNK Uriah Tiglao
+id: buy-ask-for-gold-scrap-d6bf85f3
+
+### [MEDIUM] buy-negotiation-start-low
+RULE: Don't open with a high offer. Start lower, work up, and if the first attempt fails, renegotiate and try again.
+PRESTON SAID: "And don't start high, you work your way up and renegotiate. If your first attempt fails, then try again kind of thing."
+SOURCE: zoom-call:4a393c63f68d4df29870fe6bc7be1917 | 2026-12-21 | UNK Uriah Tiglao
+id: buy-negotiation-start-low-79470b55
+
 ### [MEDIUM] buying-spend-discipline
 RULE: When buying, spend carefully: negotiate, round the offer down, and factor in the item's condition and how quickly it will turn over.
 PRESTON SAID: "Make sure we are spending wisely! Negotiate, round down, consider condition and turn over time."
@@ -2315,6 +2363,18 @@ PRESTON SAID: "The guidelines their guidelines. Okay, I mean ideally won't want 
 SOURCE: zoom-call:1aa009efa72d41b5a34b232f5c555941 | 2026-11-30 | UNK Walker Tapley
 id: discount-policy-guidelines-81f18ae2
 
+### [MEDIUM] discount-standardization
+RULE: Discounts are capped and standardized across all stores because uneven discounting was giving away profit. Stores should follow the company discount standards rather than set their own.
+PRESTON SAID: "Uh, cause we're giving away profits and we're not uniform across the company and how we're giving away profits. So the only way to do it is to set standards for it."
+SOURCE: zoom-call:012dc19c13a741ae8b66c361dd11f362 | 2026-12-21 | UNK Sandi Cole
+id: discount-standardization-4d552a4e
+
+### [MEDIUM] ebay-batch-listing-procedure
+RULE: To get more eBay listings up, gather a few items, photograph them all, then type up the listings together at the computer in one sitting.
+PRESTON SAID: "I would just try to get a few items together and then like get all your pictures done. And then, you know, you can kind of sit in the computer and, you know, type up all up at once, you know, just kind of get a list of stuff like with new pictures for eBay."
+SOURCE: zoom-call:4a393c63f68d4df29870fe6bc7be1917 | 2026-12-21 | UNK Uriah Tiglao
+id: ebay-batch-listing-procedure-8b05d1f9
+
 ### [MEDIUM] ebay-dispute-document-in-writing
 RULE: Handle eBay return disputes in writing through eBay's messaging and keep a record of everything.
 PRESTON SAID: "do everything in writing through e-base and make sure you got record of it all."
@@ -2386,6 +2446,18 @@ RULE: When a firearm transfer customer's ID doesn't show a Virginia address, req
 PRESTON SAID: "You will for sure have to have another secondary thing that has his current residence here."
 SOURCE: zoom-call:6a4feeae2774452c9d711ba001c6d6a6 | 2026-12-18 | UNK Uriah Tiglao
 id: firearm-transfer-proof-of-va-f85f2049
+
+### [MEDIUM] first-payment-defaults-work-the-list
+RULE: Work through the first-payment-default list. If the customer isn't giving the store anything, the store has to do something with the item rather than leave it.
+PRESTON SAID: "So work through that column. If you don't want them to lose it, but if they're not giving us anything, then we got to do something with it."
+SOURCE: zoom-call:9a31072673fb492a836ba509e31c879f | 2026-12-21 | UNK Benjie Moore
+id: first-payment-defaults-work--02685403
+
+### [MEDIUM] forfeit-rate-check
+RULE: When loans are flat or falling against buys, check the forfeit rate. A higher forfeit rate means the store is writing loans it shouldn't.
+PRESTON SAID: "or the other thing I can look at is your your forfeit rate if that's higher than that means we're writing loans that shouldn't be loans"
+SOURCE: zoom-call:012dc19c13a741ae8b66c361dd11f362 | 2026-12-21 | UNK Sandi Cole
+id: forfeit-rate-check-1dcb0b5a
 
 ### [MEDIUM] fpd-is-dead-money
 RULE: Items sitting in first payment default are "dead money" that should be expired and put on the sales floor as inventory.
@@ -2471,6 +2543,12 @@ PRESTON SAID: "I'd try and snapshot gold price at time of filing the report?"
 SOURCE: DM Joshua<->Preston (D03C7RBGY56) | 2026-07-29 | https://valleypawnworkspace.slack.com/archives/D03C7RBGY56/p1785357517690059
 id: insurance-claim-metals-valua-5e120b35
 
+### [MEDIUM] intake-margin-metric-goldilocks
+RULE: The intake margin figure is based on Goldilocks' assessment of items. It is a relative number, but it is measured the same way at all five stores, so stores can be compared on it.
+PRESTON SAID: "So that's again, this is a relative number based on Goldilocks' assessment of items, but it is universal across all the stores."
+SOURCE: zoom-call:9cf8181ea52c4426bb5ec59d513ba6ac | 2026-12-21 | UNK Chadd McClintic
+id: intake-margin-metric-goldilo-c61555ec
+
 ### [MEDIUM] inventory-audit-reconcile-update-shortages
 RULE: To remove found items from the inventory audit shortage list, re-run reconcile on the inventory audit side, not in the scanner application. Reconcile updates based on what was scanned in and shows only the items still missing.
 PRESTON SAID: "It's on your inventory audit side. reconcile, it's going to update based on what you found and scanned in. And then it'll show just the remaining items you still need to find afterwards."
@@ -2489,11 +2567,23 @@ PRESTON SAID: "Troy bilt leaf vac/chipper/mulcher -$120 - Had one of these in Le
 SOURCE: #loans-and-buys | 2023-10-13 | https://valleypawnworkspace.slack.com/archives/C03GBDKSLRE/p1697203801998889
 id: known-slow-movers-236e36e9
 
+### [MEDIUM] layaway-overdue-handling
+RULE: Overdue layaways (past the scheduled payoff date) and those with no payment in 30 days should ideally be kept and finalized, not cut loose. Call those customers.
+PRESTON SAID: "So, you know, ideally we want to keep those in and finalize those deals rather than, you know, cut them loose and call those people if you haven't already."
+SOURCE: zoom-call:9a31072673fb492a836ba509e31c879f | 2026-12-21 | UNK Benjie Moore
+id: layaway-overdue-handling-bf2a8e7f
+
 ### [MEDIUM] medical-devices-no-ebay
 RULE: Medical devices can't be sold on eBay, which makes them a no for intake.
 PRESTON SAID: "Can't sell it on eBay since it's a medical device"
 SOURCE: #deal-questions | 2025-12-15 | https://valleypawnworkspace.slack.com/archives/C03BWGT5F5X/p1765827187440699
 id: medical-devices-no-ebay-562985de
+
+### [MEDIUM] move-aged-broken-inventory
+RULE: Move aged inventory, including broken items, rather than letting it sit and land on the aged list.
+PRESTON SAID: "Just try to move the age if you got broken stuff try to move it Don't let it just sit there and become on that list"
+SOURCE: zoom-call:9a31072673fb492a836ba509e31c879f | 2026-12-21 | UNK Benjie Moore
+id: move-aged-broken-inventory-e7c867f5
 
 ### [MEDIUM] neat-clean-checklist-standard
 RULE: The neat/clean/orderly checklist (part of the qualifiers) means keeping the area behind the counter clean and putting pawns away. No extra work is expected beyond the normal standard.
@@ -2720,6 +2810,12 @@ PRESTON SAID: "1 dollar certificate - paid $50 - Value $100-$120
 SOURCE: DM Joshua<->Preston (D03C7RBGY56) | 2026-06-18 | https://valleypawnworkspace.slack.com/archives/D03C7RBGY56/p1781794123213649
 id: silver-certificates-5d7726e5
 
+### [MEDIUM] sold-margin-too-high-check-stinginess
+RULE: A high sold margin (62.6% was called "kind of high") is fine if deals aren't walking. If deals are walking away and older stock is sitting, the store may be too stingy and should rethink its offers.
+PRESTON SAID: "Um, make sure that, you know, we're not losing deals by being too stingy. Um, I mean, if we just got good margins and then that's fine, but, uh, if, if deals are walking and we're, we're sitting on stuff that's been around for longer and you know, we normally would want to, then we might need to rethink that."
+SOURCE: zoom-call:9a31072673fb492a836ba509e31c879f | 2026-12-21 | UNK Benjie Moore
+id: sold-margin-too-high-check-s-5d0c5405
+
 ### [MEDIUM] sunglasses-performance
 RULE: Reason for the sunglasses refusal — poor performance, before authenticity risk is even considered.
 PRESTON SAID: "They have been pretty bad for us. Not even considering authenticity."
@@ -2743,6 +2839,12 @@ RULE: When someone sells a large lot said to come from an estate or home clear-o
 PRESTON SAID: "You still probably asked what company it is at some level"
 SOURCE: zoom-call:779a2c14718a4ac89f6d5b7b0c5ad067 | 2026-10-13 | UNK Sandi Cole
 id: verify-source-clearout-compa-852ae503
+
+### [MEDIUM] walk-out-customers-tell-what-we-want
+RULE: When a deal can't be made on an item a customer brings in, tell them what the store does deals on and what it is looking for and can use.
+PRESTON SAID: "So if we can't, if somebody brings something in the store, we can't do a deal, make sure we're talking about, you know, what we can do deals on and what we're looking for and can use."
+SOURCE: zoom-call:9a31072673fb492a836ba509e31c879f | 2026-12-21 | UNK Benjie Moore
+id: walk-out-customers-tell-what-3b220608
 
 ### [MEDIUM] watch-authentication-inspect-movement
 RULE: To check a watch's authenticity, open the case back and look at the movement. A good-looking exterior can hide a plastic or battery-driven interior on a watch that should be mechanical. Preston plans to order case-back removal tools, which are inexpensive.
@@ -2773,6 +2875,12 @@ RULE: If a piece stamped 14k holds solidly against 14k acid, it is acceptable.
 PRESTON SAID: "If it holds to 14k nice and solid then I think it’s fine"
 SOURCE: #deal-questions (Preston Peters, Operations Manager) | 2026-11-30 | https://valleypawnworkspace.slack.com/archives/C03BWGT5F5X/p1796077562621129
 id: acid-test-14k-hold-c0ae445b
+
+### [LOW] aged-inventory-target
+RULE: The aged-inventory target appears to be about 3%. A store at 3.25% is close to target, with two stores under and three over.
+PRESTON SAID: "the 3% you're at 3.25%"
+SOURCE: zoom-call:9a31072673fb492a836ba509e31c879f | 2026-12-21 | UNK Benjie Moore
+id: aged-inventory-target-c934baae
 
 ### [LOW] ar-pistol-adjustable-buttstock-policy
 RULE: Valley Pawn has not set a company policy on taking in AR pistols fitted with an adjustable buttstock. Don't treat it as approved until a decision is made.
@@ -2974,6 +3082,12 @@ PRESTON SAID: "So it gets emergency power from the battery and it lights up."
 SOURCE: zoom-call:2a87d005551d47f5b7651e275779ae25 | 2026-10-15 | UNK Walker Tapley
 id: exit-sign-battery-backup-670a8e6a
 
+### [LOW] facebook-no-lending-ads
+RULE: Lending cannot be advertised on Facebook.
+PRESTON SAID: "You can't advertise lending"
+SOURCE: zoom-call:4a393c63f68d4df29870fe6bc7be1917 | 2026-12-21 | UNK Uriah Tiglao
+id: facebook-no-lending-ads-5d24516e
+
 ### [LOW] feel-out-seller-story-in-conversation
 RULE: A seller's story can't be verified on paper. Judge it by talking with them while you work the deal.
 PRESTON SAID: "It's one of those things you kind of got to do in conversation while you're doing"
@@ -3174,6 +3288,12 @@ RULE: Preston's read is that a $50K pawnbroker bond was taken for Lexington, and
 PRESTON SAID: "It looks like they took the pawnbroker 50 K bond, so I’ll just try to use that one again"
 SOURCE: #preston-goldilocks (Preston Peters, Operations Manager) | 2026-11-20 | https://valleypawnworkspace.slack.com/archives/C0BGXSTT4TY/p1795187883503759
 id: lexington-pawnbroker-bond-0345f0e9
+
+### [LOW] margin-overpaying-and-discounting
+RULE: When intake margin is low and average discount is high, the data shows the store is paying more than it normally should on buys and selling for less than it normally should. Both squeeze margin.
+PRESTON SAID: "It says we're paying more than we should normally and we're selling it for cheaper than we should normally."
+SOURCE: zoom-call:9cf8181ea52c4426bb5ec59d513ba6ac | 2026-12-21 | UNK Chadd McClintic
+id: margin-overpaying-and-discou-770e6317
 
 ### [LOW] minor-hvac-duct-fix-in-house
 RULE: A quick, minor duct fix can be done in-house by an employee who is comfortable doing it. Anything bigger should go to an outside vendor.
@@ -3391,6 +3511,12 @@ PRESTON SAID: "Because the packs are somewhat loose in there. Like you could hav
 SOURCE: zoom-call:cc6bc8ded63c4e2ab7497a31bb49a7d3 | 2026-10-30 | UNK Walker Tapley
 id: sealed-pokemon-box-shake-tes-4950b28c
 
+### [LOW] selling-without-cheap-discounts
+RULE: Don't sell items just because they are very cheap, because those buyers tend to flip or trade the item. Sell on value instead.
+PRESTON SAID: "I just don't want to have people buying stuff just because it's super cheap, you know, it's like, and they're gonna either sell it or flip it or trade it or whatever."
+SOURCE: zoom-call:012dc19c13a741ae8b66c361dd11f362 | 2026-12-21 | UNK Sandi Cole
+id: selling-without-cheap-discou-34da9236
+
 ### [LOW] shipping-label-included-insurance
 RULE: Some shipping labels come with built-in coverage of up to about $100, depending on the shipping service or label source. The speaker was unsure whether this applied to the label in question.
 PRESTON SAID: "It depended on the, depending on the shipping, some of it comes with like up to a hundred dollars."
@@ -3515,5 +3641,5 @@ id: past-due-75-day-5-percent-ce-30eeab0b
 
 
 ==============================================================================
-COVERAGE: 507 entries - 35 verified by Preston, 169 high-confidence rules, 156 medium, 145 low, 2 superseded.
+COVERAGE: 528 entries - 35 verified by Preston, 170 high-confidence rules, 172 medium, 149 low, 2 superseded.
 ==============================================================================

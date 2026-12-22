@@ -12,9 +12,20 @@ TW=1817; TH=1001
 PLOG="$HOME/Parallels/Windows 11.pvm/parallels.log"
 mode() { grep -a 'SetMode(0,' "$PLOG" | tail -1 | sed -n 's/.*SetMode(0,\([0-9]*\)x\([0-9]*\)x.*/\1 \2/p'; }
 read PW PH < <(mode)
-[ -z "$PW" ] && { vlog "no SetMode line in parallels.log — cannot tell the screen size"; exit 0; }
+# 2026-12-21: on the new Mac parallels.log has no SetMode line, so this agent was blind while the screen grew to
+# 5120x2880 (2560x1440) and the FFL weekly ranking's date picker missed (Bravo's layout scales with the screen).
+# Fallback: read the size from the newest pull screenshot (logs/*_s0-dashboard.png, written by every Bravo pull in
+# the last 6 hours). Too BIG is now wrong as well as too small: anything outside 1817x1001..2000x1130 gets fixed.
+if [ -z "$PW" ]; then
+  SHOT=$(find "$BRAVO/logs" -maxdepth 1 -name '*_s0-dashboard.png' -mmin -360 -print0 2>/dev/null | xargs -0 ls -t 2>/dev/null | head -1)
+  if [ -n "$SHOT" ]; then
+    SW=$(sips -g pixelWidth "$SHOT" 2>/dev/null | awk '/pixelWidth/{print $2}'); SH=$(sips -g pixelHeight "$SHOT" 2>/dev/null | awk '/pixelHeight/{print $2}')
+    [ -n "$SW" ] && [ -n "$SH" ] && { PW=$((SW*2)); PH=$((SH*2)); }
+  fi
+fi
+[ -z "$PW" ] && { vlog "no SetMode line in parallels.log and no recent pull screenshot — cannot tell the screen size"; exit 0; }
 GW=$((PW/2)); GH=$((PH/2))
-if [ "$GW" -ge "$TW" ] && [ "$GH" -ge "$TH" ]; then echo "OK ${GW}x${GH}"; exit 0; fi
+if [ "$GW" -ge "$TW" ] && [ "$GH" -ge "$TH" ] && [ "$GW" -le 2000 ] && [ "$GH" -le 1130 ]; then echo "OK ${GW}x${GH}"; exit 0; fi
 vlog "Bravo VM screen is ${GW}x${GH}, want ${TW}x${TH}"
 [ "$1" = "--check" ] && { echo "WRONG ${GW}x${GH}"; exit 2; }
 # 2026-12-06 PRIMARY FIX: set the size from INSIDE Windows (reports/DisplayFix.ahk -> 3840x2160 = 1920x1080), which
@@ -29,6 +40,7 @@ if [ ! -f "$DFSTAMP" ] || [ $(( $(date +%s) - $(stat -f %m "$DFSTAMP") )) -ge 18
   vlog "queued $ID (sets Windows to 1920x1080 from inside the VM)"
   exit 0
 fi
+if [ "$GW" -ge "$TW" ] && [ "$GH" -ge "$TH" ]; then vlog "screen too big (${GW}x${GH}); display fix already queued in the last 30 min"; exit 0; fi
 # 2026-12-04 PM (Joshua: "windows jumping up on my screen while I am trying to work"): never open/resize the VM
 # window while the Mac is in use. Only act after 10 min with no keyboard/mouse, and after a failed attempt wait 2 h.
 IDLE=$(ioreg -c IOHIDSystem 2>/dev/null | awk '/HIDIdleTime/ {print int($NF/1000000000); exit}')

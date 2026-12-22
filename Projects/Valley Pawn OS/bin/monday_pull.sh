@@ -230,7 +230,11 @@ if [ $RENDER -eq 0 ]; then
   # 2026-12-14 fleet: LEX fpd-cohort missing 12/13 (and WAY 12/6, CUL 11/29) held the channel. Solo re-pull gaps, twice.
   for try in 1 2; do
     for ST in CUL HAR LEX ROA WAY; do
-      ls "$BRAVO/output/${FPD_DATE}"*"_${ST}_fpd-cohort.csv" >/dev/null 2>&1 && continue
+      # 2026-12-21 fleet intake: a file in the wrong Bravo layout (no Category column; LEX 12/21 came back 250 rows that way)
+      # counts as missing — set it aside and re-pull, so #first-payment-default is not held on a bad copy.
+      FPD_F=$(ls "$BRAVO/output/${FPD_DATE}"*"_${ST}_fpd-cohort.csv" 2>/dev/null | head -1)
+      if [ -n "$FPD_F" ] && head -1 "$FPD_F" | grep -q "Category"; then continue; fi
+      [ -n "$FPD_F" ] && mv "$FPD_F" "$FPD_F.badlayout-$(date +%H%M)" && vlog "fpd-cohort: $ST wrong layout — set aside"
       vlog "fpd-cohort: $ST missing — solo pull (try $try)"
       bash "$BIN/bravo_pull.sh" fpd-cohort "$FPD_DATE" "$ST" "monday-fpd-gap-$ST-$try-$(date +%H%M)" >>"$VLOG/$AGENT.log" 2>&1
     done

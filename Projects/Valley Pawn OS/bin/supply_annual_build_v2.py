@@ -55,6 +55,7 @@ OWN = {
 }
 BLOCKED = {"B07QJ76F1S", "B0F14SJ55W", "B0BQ6W6LXX"}
 SKIP = re.compile(r"christmas|xmas|ornament|garland|snow|stocking|window cling|nutcracker|\bbow", re.I)
+ONEOFF = re.compile(r"organizer|shop light|ceiling hook|slatwall|webcam|power strip|flash drive", re.I)   # 12/21 Joshua: supplies only, no one-off purchases
 COVERED = re.compile(r"box|bubble|tape|tag|ring box|paper towel|toilet paper|trash|glass cleaner|rubber band|stretch wrap", re.I)
 backlog = json.load(open(os.path.join(P, "runs/20261217-1051.json")))["planned"]
 tot_all, summ = 0.0, []
@@ -66,7 +67,7 @@ for s in STORES:
         if item in rows: rows[item][3] += q; rows[item][4] += "; " + basis.format(**v)
         else: rows[item] = [asin, item, price, q, basis.format(**v)]
     for it in backlog.get(s, []):
-        if it["asin"] in BLOCKED or SKIP.search(it["title"]) or COVERED.search(it["title"]): continue
+        if it["asin"] in BLOCKED or SKIP.search(it["title"]) or COVERED.search(it["title"]) or ONEOFF.search(it["title"]): continue
         rows[it["title"][:60]] = [it["asin"], it["title"][:60], it["price"], it["qty"], "open store request"]
     tot = 0.0
     with open(os.path.join(OUT, s + ".csv"), "w", newline="") as f:

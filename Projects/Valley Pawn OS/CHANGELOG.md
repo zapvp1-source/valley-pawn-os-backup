@@ -1,3 +1,86 @@
+## 2026-12-21 (review replies, native)
+
+- nightly-chekkit-review-responses (native review_reply.py): 3 replies posted (CUL 1, WAY 1, HAR 0, LEX 0, ROA 1); 0 low-star review(s) sent to Joshua as drafts.
+
+## 2026-12-21 (fleet intake run)
+- #first-payment-default (held 12/21: Lexington file re-pulled Monday morning in the wrong Bravo layout) — re-pulled Lexington alone, posted 5:56 PM. bin/monday_pull.sh now re-pulls any fpd file missing the Category column (backup fleet/_backups/monday_pull.sh.bak-fpdlayout-20261221).
+- Owed-vs-delivered scorecard: weekly timekeeping now expected Mon 00:30 with its new wording; weekly returns receipts backfilled (12/7, 12/21) and its task prompt writes a receipt from now on (backups *.bak-timekeeping-20261221, *.bak-receipt-20261221).
+- Drive intake docs merged and trashed: scrap board missing Culpeper/Waynesboro (render shows their Nov batches not yet in pulled data; repost left to an interactive session), Academy brief (seen again; Mac-bound copy with sign-in self-heal starts 12/28).
+
+## 2026-12-21 ~8:15 PM ET (vp-hiring-pipeline, Cowork scheduled run, Chrome connected — quiet)
+- Indeed reached via Claude in Chrome (fullcirclepawn@gmail.com, already signed in). Waynesboro and Harrisonburg Sales & Loan Associate listings both Paused, 0 New candidates on each. Messages inbox checked (unread filter + full list): nothing unread, newest activity Oct 16, nothing requiring a reply. No new applicants, no pending replies, no no-shows reported. No Slack message sent (nothing changed).
+
+## 2026-12-21 ~5:47 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — parked, no Slack)
+- Reconfirmed via SETTLED.md: hiring switched OFF 12/20 (Joshua, approved streamlining) until he reopens it. Task is still `enabled: true` in the scheduler (lastRunAt 22:33 UTC); did not re-attempt the disable toggle this run — the 7:15 PM run already found it auto-declined for lack of an approver in unattended runs, a structural limit that won't change on retry, and it's already on FLEET_INTAKE for a linked/interactive session or Joshua to flip. Took no candidate outreach, no Indeed contact, no bookings. No Slack (Quiet Rule — nothing changed).
+
+## 2026-12-21 ~7:15 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — parked, logged to fleet, no Slack)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. SETTLED.md 12/20 records hiring switched OFF until Joshua reopens it (approved streamlining). This scheduled task is still `enabled: true` firing every 15 min 9 AM-8 PM Mon-Fri; tried to disable it (`update_scheduled_task enabled:false`) and it was auto-declined — no approver available in this unattended run. Took no candidate outreach, no Indeed contact, no bookings this run (correctly parked). Logged to Valley Pawn OS/fleet/FLEET_INTAKE.md (row 2026-12-21 19:15) for a linked/interactive session or Joshua to actually flip the switch. No Slack post (Quiet Rule — nothing hiring-substantive changed; this is a fleet/scheduling matter, already on record).
+
+- 2026-12-21 3:50 PM: account-answers 'never silent': replies to the ask read across texts/formats with name/birthday prompts and a no-match reply; responder steps aside only after an actual send (defer < 90 s). Ask cooldown 10 min. Live-tested.
+- 2026-12-21 3:30 PM: account-answers verifies name + birthday sent as separate texts (first real Roanoke customer did this and got no answer); serial numbers trimmed from item text. Live-tested 3:31 PM.
+## 2026-12-21 ~12:35 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge (cloud-only; Projects folder reachable via mounted working directory). Indeed checked live via Claude in Chrome (fullcirclepawn@gmail.com): Jobs dashboard — Waynesboro (88 all, 0 New) and Harrisonburg (86 all, 0 New) both still Paused — same standing auto-pause/billing issue, already re-flagged to Joshua today 11:50 AM DM (not re-flagged again per Quiet Rule). Messages inbox: newest thread still Nov 27 (Robert Wilson); "You:" last on every Waynesboro/Harrisonburg thread except Robert Brandt ("Sounds good", already booked/confirmed, needs no reply) and Edgar Alvarez Alvira (Harrisonburg, Nov 16 — Preston already sent a second-round Zoom interview link 11/16 6:50 PM for an owner interview 11/17; outside this skill's phone-screen scope, no reply pending). Checked #employee-prospects (last post 12/3) and Joshua's DM — nothing new affecting hiring since the 12/18 7:19 PM run. No new applicants, no bookings/reschedules/no-shows, no felony disqualifications. Quiet Rule: nothing changed since the last run — no Slack post, no DM.
+
+## 2026-12-21 (CEO Weekly Brief, new-Mac task)
+
+- Weekly CEO Brief for Dec 14–20 delivered: email via native Mac script (verified), Slack DM via text + Drive link. Archived PDF was not syncing to the Drive folder (newest there 11/30), so the PDF was uploaded with the Drive connector. No briefs were sent for the Dec 7 and Dec 14 runs.
+
+## 2026-12-21 (ebay-weekly-channel-audit, native)
+
+- 413 active / $72,751 listed · 90d 449 units / $86,400 · fees 15.3% · aged >90d 179 ($24,896). vs 2026-12-14: active +9, listed value +$1,963, 90d revenue -$3,428, fee % -0.2pt, aged >90d -6 / -$1,600, unread -9 1 open Best Offer expiring within 48 h (Harrisonburg x1) — none answered yet, needs a pricing call. 97 listings sit at their 3rd markdown cut with no further scheduled action (Culpeper 73, Harrisonburg 5, Lexington 2, Roanoke 17). Full: `eBay/audit_weekly/2026-12-21/summary.md`.
+
+- 2026-12-21 11:30: account-answers-build now every 5 min (was hourly), rebuilds only on new inputs, per-store data dates (a late file no longer holds all stores). Next refresh lands ~4-5 AM instead of after opening.
+## 2026-12-21 ~10:50 AM ET (social: first "This week around" animated videos — Joshua approved)
+- New format: 14-18 sec vertical motion video per store of dated local events (generator: Valley Pawn Studios/output/2026-12-20/vpmotion.py; brand navy/gold, Playfair + Inter).
+- Scheduled to Publer for Mon 12/21 11:30 AM on Lexington, Waynesboro, Culpeper, Roanoke store FB (media by id, type video; verified in queue). Script: Refine Social Media/_publish_thisweek_20261221.py; results state/_thisweek_20261221_results.json.
+- Harrisonburg held: two of its three items could not be confirmed with the organizer the morning of posting.
+- Note: qa_caption's 5 PM rule fires on event hours (e.g. "10 a.m. to 5 p.m."); worded around it.
+
+## 2026-12-21 (insurance-renewal-runner, weekly)
+
+- 2026-12-21 Yearly supply order trimmed to consumable supplies only (Joshua): one-off store requests (shop lights, organizer, ceiling/slatwall hooks, webcam, power strip, flash drives) removed in bin/supply_annual_build_v2.py. Still not placed.
+- Insurance registry: Woods Walk post-bind check recorded (declarations match the 12/11 bind request, no mismatch); PERS-HEALTH noted Guardian group health via Gusto starts 1/1/2027. Portfolio regenerated.
+
+## 2026-12-21 ~8:50 AM ET (Social campaign scorecard, run 8, scheduled, LINKED)
+
+- Weeks 12/7-12/20 measured (no 12/14 run - task moved to the new Mac): community reach to date CUL 10.0% / WAY 8.3% / HAR 7.4% / LEX 18.1% / ROA 26.2% of followers (all below the 90-day mark; LEX rising, hiring post 3,619). No rotation changes (Culpeper debate +126% = run 1 of 2). Topic bank self-healed: +12 verified topics in community_topics.json, cul-his-washington-surveyor deferred to 2027-07-19 (drift already posted it 3x); test build 12/21-1/11 0 collisions. Followers 12/21 CUL 894 HAR 760 ROA 44 (WAY/LEX only 1.2K/1.6K in Chrome, 12/7 exact carried). Not a report week - no Slack. Detail: Refine Social Media/CAMPAIGN_SCORECARD.md. Backups *.bak-pre-scorecard-20261221.
+
+## 2026-12-21 (weekly call review email, native)
+
+- weekly-call-email: 2026-12-14–2026-12-20 emailed to jdavis@fcfpawn.com with both PDFs
+
+## 2026-12-21 (preston phone brief, native)
+
+- preston-phone-week: 2026-12-14–2026-12-20, 42 calls / 90 min, 13 of 29 staff calls offloadable; DM'd to Joshua
+
+# Valley Pawn - Enterprise Changelog
+
+Newest first. Material changes to the business operating system. Read this BEFORE any build, fix or diagnosis.
+
+## 2026-12-21 (weekly-website-health-audit, native)
+
+- Crawled 108 sitemap pages (93 indexable), 0 errors, 0 broken JSON-LD, 0 missing descriptions (1 auto-fixed and verified live), 2 new pages since 12/14. Recommended fixes go out with the Monday stats post in #website. History: `Website/AUDIT_2026-08-22/weekly-history.json`.
+
+## 2026-12-21
+
+- Native agent removed: com.valleypawn.cloudcover-check.plist
+- Native agent removed: com.valleypawn.dress-code-check.plist
+- Native agent removed: com.valleypawn.northwest-check.plist
+- Native agent removed: com.valleypawn.supply-approvals.plist
+- Native agent removed: com.valleypawn.supply-deliveries.plist
+- Native agent removed: com.valleypawn.supply-firstweek.plist
+- Native agent removed: com.valleypawn.supply-run.plist
+- Native agent removed: com.valleypawn.supply-watch.plist
+- Native agent removed: com.valleypawn.taskperms-oneshot.plist
+- Native agent STOOD DOWN: com.valleypawn.cloudcover-check
+- Native agent STOOD DOWN: com.valleypawn.dress-code-check
+- Native agent STOOD DOWN: com.valleypawn.northwest-check
+- Native agent STOOD DOWN: com.valleypawn.supply-approvals
+- Native agent STOOD DOWN: com.valleypawn.supply-deliveries
+- Native agent STOOD DOWN: com.valleypawn.supply-firstweek
+- Native agent STOOD DOWN: com.valleypawn.supply-run
+- Native agent STOOD DOWN: com.valleypawn.supply-watch
+
 - 2026-12-20 1:31 PM: account-answers live end-to-end test PASSED at Roanoke from Joshua's phone (stock 1 s, ask 2 s, verified account 3 s, no double reply). Internal TEST CUSTOMER account lives in fleet/account_answers_config.json (not in Bravo). Allow-list += chekkit_thread_peek.py.
 - 2026-12-20 1:30 PM: Customer account + in-stock answers LIVE at Roanoke (Joshua). bin/account_answers_shadow.py sends via Chekkit API for live_stores in fleet/account_answers_config.json; chekkit_ai_responder.py now skips messages that engine answers (_acct_answers_owns, selfcheck PASS). Receipts fleet/receipts/account-answers.jsonl. Backups *.bak-pre-live-20261220, *.bak-pre-acctanswers-20261220.
 - 2026-12-20: account-answers-shadow is now a 3-second KeepAlive watcher (heartbeat fleet/state/account_answers_watch.json). Detection widened after reviewing all 1,013 replay messages; guns on account/stock questions -> staff. Allow-list += chekkit_channel_probe.py, chekkit_inbound_review.py.
@@ -12532,3 +12615,10 @@ Newest first. Material changes to the business operating system. Read this BEFOR
 - 2026-12-17 Gusto schedules fully removed (Joshua: 'we won't be using schedules at all'): all 5 store schedules and shifts deleted, Store Manager role removed, Preston's scheduling access off. Nothing in the fleet reads Gusto schedules any more.
 
 - 2026-12-18 06:31 integrations-registry: added none; failing none; uncatalogued ['vp-adt-user-codes']
+
+- 2026-12-21 06:31 integrations-registry: added ['Verdocs (e-signature, Bald Rock agreements)']; failing none; uncatalogued none
+
+- 2026-12-21 11:00 ET — Fleet MGMT: clock-in check (Gusto connector) stays in SHADOW one more day. Its 10:16 run finished but wrote no result file and no ledger row. Checked the data by hand through the connector: same 9 people and same times as the real 10:21 #basics post (connector also had Joseph Epperly's 9:55 time, which the real post left blank). Task prompt rewritten to be self-contained (no second instruction file), with start/end marks in fleet/receipts/clockin-connector-runs.jsonl so a silent stop is visible. Backup: fleet/_backups/clockin-check-gusto-connector.md.bak-selfcontained-20261221. Native clock-in agent unchanged and still posting.
+
+- 2026-12-21 11:05 ET — Fleet MGMT: weekly FFL month-to-date ranking produced no data at 10:10 (date picker missed on all 5 stores). Cause: the Bravo VM screen had grown to 5120x2880 (2560x1440) on the new Mac and Bravo's layout scales with the screen; the size keeper (bin/bravo_vm_window.sh) could not see the size on the new Mac (no SetMode line in parallels.log) and only treated too-small as wrong. Fix: display-fix job run 10:46 (5120x2880 -> 3840x2160, applied); the ranking's own in-flight retry then confirmed its dates. Keeper now reads the size from the newest pull screenshot when parallels.log has none, and fixes too-big as well (outside 1817x1001..2000x1130). Backup fleet/_backups/bravo_vm_window.sh.bak-toobig-20261221.
+- 2026-12-21 11:05 ET — Fleet MGMT: blog publisher "no new post" ledger row was a false alarm (post published 1:35 AM today; the check compared against 3:00 AM). bin/blog_announce.py now compares against midnight. Backup fleet/_backups/blog_announce.py.bak-midnight-20261221. Ledger row closed.

@@ -13,6 +13,104 @@ consecutive runs → lower its rotation (never delete); >30% above → give it p
 
 ---
 
+## 2026-12-21 (run 8 — weeks 7–8, 12/7–12/20; campaign to date 10/26–12/20)
+
+**No run on 12/14** (the task was being moved to the new Mac that day), so this run covers two weeks. Community posts are back on
+every store page after the failed 11/30 build: the 12/7 and 12/14 builds both published (results files present), 4–5 community posts
+per store per week. **Lexington had its best fortnight of the campaign**: a hiring post reached 3,619, a debate 1,910, Hull's Drive-In
+2,304 and two downtown posts 841 and 1,472. Not a report week (next DM: Mon 1/4, first Monday of January) — no Slack sent.
+
+### Per store — week 7 (12/7–12/13) and week 8 (12/14–12/20; Sun 12/20 still accruing). % uses the 12/7 follower counts
+| Store | Wk7 posts | Wk7 community median / % | Wk8 posts | Wk8 community median / % | Wk7–8 eng. | Comments | Shares |
+|---|---|---|---|---|---|---|---|
+| Culpeper | 9 | 75 / 8.4% | 9 | 65 / 7.3% | 45 | 0 | 7 |
+| Waynesboro | 8 | 84 / 6.7% | 6 | 59 / 4.7% | 11 | 0 | 0 |
+| Harrisonburg | 8 | 41 / 5.4% | 5 | 50.5 / 6.6% | 8 | 0 | 0 |
+| Lexington | 8 | 841 / 51.7% | 5 | 433.5 / 26.6% | 104 | 26 | 13 |
+| Roanoke | 8 | 10 / 23.8% | 5 | 5.5 / 13.1% | 0 | 0 | 0 |
+
+### Per store — campaign to date (10/26–12/20)
+| Store | Posts | Median reach | % followers | Community posts | Community median | Community % | Last run (12/7) | Baseline % |
+|---|---|---|---|---|---|---|---|---|
+| Culpeper | 57 | 67 | 7.5% | 31 | 89 | 10.0% | 11.0% | 17% |
+| Waynesboro | 54 | 84 | 6.7% | 32 | 103 | 8.3% | 8.6% | 12% |
+| Harrisonburg | 46 | 52.5 | 6.9% | 32 | 56 | 7.4% | 7.5% | 11% |
+| Lexington | 44 | 250.5 | 15.4% | 31 | 295 | 18.1% | 17.0% | 28% |
+| Roanoke | 53 | 11 | 26.2% | 32 | 11 | 26.2% | 26.8% | ~30% |
+All five still below the 90-day mark. Lexington is climbing (17.0% → 18.1%); the other four are flat to slightly down.
+
+### Per format (pooled, to date) and per-store check vs each store's other community posts
+| Format | Wk7–8 posts / median | To date posts / median | Per store to date (format vs other community) |
+|---|---|---|---|
+| Debate | 6 / 195 | 14 / 125.5 (+65% vs 76) | CUL 187.5 vs 83 (+126%) · WAY 109.5 vs 112.5 (−3%) · HAR 65.5 vs 55 (+19%) · LEX 348.5 vs 256 (+36%) · ROA 9.5 vs 10 (−5%) |
+| History | 4 / 67.5 | 8 / 61.5 (−19%) | CUL 117 vs 83 (+41%) · WAY 75.5 vs 112.5 (−33%) · HAR 53.5 vs 55 (−3%) · ROA 15 vs 10 (+50%) |
+| HS game week | 5 / 35 | 21 / 56 | CUL 83 vs 83 (0%) · WAY 92.5 vs 112.5 (−18%) · HAR 56 vs 55 (+2%) · ROA 8 vs 10 (−20%) |
+| Other community | 31 / 63 | 115 / 76 | |
+| Hiring | 1 / 3,619 | 12 / 107.5 | Lexington 12/9 post 3,619 |
+| Deal video | 9 / 13 | 36 / 23.5 | still under the ~43 deal-photo baseline |
+| Staff video | 5 / 22 | 5 / 22 | first store-page staff clips (one shared clip, all 5 pages, wk 7) |
+| Other (MobilePawn, holiday/elf) | 9 / 19 | 43 / 29 | |
+
+### Followers (Facebook page headers, 12/21 — Claude in Chrome)
+| Store | 10/24 launch | 12/7 | 12/21 | 2 weeks | Since launch |
+|---|---|---|---|---|---|
+| Culpeper | 881 | 891 | 894 | +3 | +13 |
+| Waynesboro | 1.2K | 1,246 | 1.2K shown | not readable | — |
+| Harrisonburg | 760 | 761 | 760 | −1 | 0 |
+| Lexington | 1.6K | 1,627 | 1.6K shown | not readable | — |
+| Roanoke | 38 | 42 | 44 | +2 | +6 |
+Chrome shows only the rounded header for Waynesboro and Lexington (the exact 12/7 read came from the built-in browser), so their 12/7
+values are carried in `store_followers.json` and the CSV.
+
+### Outbound engagement (engagement_outbound, 12/7–12/20)
+13 follows published 12/7 (POST-mode chat with Joshua). Otherwise PREP-only every day (picks queued, nothing published); 12/8 and 12/9
+stopped before opening Chrome (two Chrome browsers connected). 0 comments, 0 shares, 0 replies. Follower growth is flat accordingly.
+
+### Tuning
+- **Debate:** 14 posts pooled, +65% pooled. Lexington stays priority-qualified (no bank entries by design). **Culpeper +126% — run 1 of 2**
+  (11/23 +77%, then 11/30 +25% broke the streak); priority next run if still >30% above. Others under the line. No rotation change.
+- **History:** ≥6 pooled for the first time (8). Waynesboro −33% = run 1 of 2 below (lower its rotation next run if it repeats);
+  Culpeper +41% and Roanoke +50% = run 1 of 2 above. No rotation change.
+- **HS game:** Waynesboro now −18% to date (was +54% on 12/7, priority given 11/16). Not >30% below; priority stays, watch. No store >30% below.
+- No rotation lowered or raised this run.
+
+### Topic bank (self-heal)
+- Trigger: after this week's build CUL, WAY and ROA would have had 0 unused debate/history topics and HAR 1. Games fine (CUL 2, WAY 3, HAR 4,
+  ROA 3 future dated, all ≥2).
+- **Deferred `cul-his-washington-surveyor` to 2027-07-19** (not deleted): the drift engine already posted the young-Washington surveyor mural
+  three times in weeks 7–8, so the proven post would have repeated it.
+- **Added 12 verified topics** (verified today; sources in each entry; checked against every store FB post since 10/26 — none of these
+  subjects has been posted):
+  - Culpeper: `cul-deb-pelham-mountain-run` (DWR + county), `cul-deb-rappahannock-rapidan` (county comp plan + Visit Culpeper),
+    `cul-his-brandy-station-1863` (American Battlefield Trust + NPS; no sides, no casualty figures), `cul-his-dinosaur-tracks-1989`
+    (Museum of Culpeper History + Luck Stone).
+  - Waynesboro: `way-deb-south-river-trout` (DWR South River page), `way-deb-humpback-ravens-roost` (NPS), `way-his-blue-ridge-tunnel-1858`
+    (DHR marker + register, Nelson County).
+  - Harrisonburg: `har-deb-dukes-venues` (jmusports + jmu.edu), `har-his-hardesty-higgins` (Virginia.org, VA250, SAH Archipedia, city).
+  - Roanoke: `roa-deb-carvins-cove` (PLAY Roanoke), `roa-deb-river-greenway` (greenways.org), `roa-his-harrison-school-1916` (DHR, NPS NRHP, Encyclopedia Virginia).
+  - Considered, not added: Waynesboro Ridgeview vs Coyner Springs parks debate (city parks pages fail to load — no primary source again).
+- **Test build** (copy of package + plans + ledger in RAM scratch on the Mac, real planner, seed 1, 12/14 deals file, weeks 12/21 → 1/11):
+  **0 collisions** (no account+minute duplicates, validate clean, no caption problems), no "resting" notes. Tue 12/22 history: Brandy Station,
+  Teesville, Lucy Simms, City Market · Tue 12/29 debates: Rappahannock/Rapidan, Humpback/Ravens Roost, Dukes venues, River Greenway ·
+  Tue 1/5 debates: Pelham/Mountain Run, South River trout, Reddish Knob, Carvins Cove (+ Fri 1/8 games all four) · Tue 1/12 history:
+  dinosaur tracks, Blue Ridge Tunnel, Hardesty-Higgins, Harrison School (+ Fri 1/15 games CUL/WAY/HAR). Scratch deleted (RAM).
+- **Next run must add topics again:** after 1/12 every store's debate/history bank is at 0 unused.
+
+### Noted, not changed (social engine, already handled)
+Weeks 7–8 drift posts repeated the same subjects several times (Culpeper surveyor mural 3x, Waynesboro Rockfish Gap 1818 4x, Lexington
+Millinery mural 4x, Roanoke Big Lick 2x). The 12/19 no-repeat change (CHANGELOG 12/19; repeats pulled from the 12/20 queue) covers this;
+next run checks that weeks 9+ show no repeats.
+
+### Changes made
+- `community_topics.json` (+12 topics, 1 deferral, change note 2026-12-21, updated 2026-12-21), `state/store_followers.json` (as_of 12/21:
+  CUL 894, HAR 760, ROA 44; WAY/LEX carried), `follower_growth_by_store.csv` (+12/21 row).
+- Backups: `Valley Pawn OS/fleet/_backups/{community_topics.json,store_followers.json,follower_growth_by_store.csv,CAMPAIGN_SCORECARD.md,
+  CHANGELOG.md}.bak-pre-scorecard-20261221`.
+- Measurement output: `state/scorecard/measure_2026-12-21_{week7,week8,weeks7-8,campaign}.json`.
+- Report to Joshua: not a report week (next: Mon 2027-01-04). No Slack sent.
+
+---
+
 ## 2026-12-07 (run 7 — week 6, 11/30–12/6; campaign to date 10/26–12/6)
 
 **No community posts went out on any store page this week.** The week-of-11/30 store build (`social_weekly.py`, native

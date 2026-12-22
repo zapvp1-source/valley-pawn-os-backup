@@ -1,6 +1,6 @@
 # Claude scheduled tasks export
 
-Exported 2026-12-20T02:45:05-05:00 — 185 tasks.
+Exported 2026-12-21T02:44:04-05:00 — 187 tasks.
 
 ## Academy training brief (Mondays)
 
@@ -1655,6 +1655,15 @@ Write the `.txt` BEFORE the `.json` — the flusher acts the moment it sees the 
 If the run has nothing to report, write nothing. The all-or-nothing and silence rules still stand.
 ````
 
+## Clock-in check (Gusto connector)
+
+- Schedule: CRON_TZ=America/New_York 16 10 * * 1-6
+- Enabled: yes
+
+````
+Scheduled task "Clock-in check (Gusto connector)" for Joshua Davis's Valley Pawn automation fleet (created 2026-12-20 at Joshua's request to retire the second browser). Its full instructions are kept on the Mac Studio. Use device_bash to read, in full, "$HOME/mnt/Projects/Valley Pawn OS/fleet/task_prompts/clockin-check-gusto-connector.md" and follow it exactly. It reads Gusto through the Gusto connector and, only when its mode file says live, posts to #basics with the Slack connector. If the Mac cannot be reached or the file is missing, wait 2 minutes and retry once; if it still fails, stop and send no messages.
+````
+
 ## Close October scrap gold buckets
 
 - Schedule: once at 2026-11-12T15:31:00Z
@@ -1755,6 +1764,15 @@ Valley Pawn — daily reminder for Joshua to approve the Facebook community enga
 3. If there are some, end the run with a short message to Joshua, at most 4 lines, no technical words. For example: "Today's Facebook batch is ready: 4 comments and 10 follows across the stores (Culpeper Restaurant Week, Roanoke Rail Yard Dawgs…). Reply 'post' and I'll put them up as each store page." Name 2–3 of the picks so he knows what they are.
 4. If Joshua replies in this conversation with "post", "go", "yes" or similar: load `anthropic-skills:enterprise-map`, read `Refine Social Media/engagement_outbound/RUNBOOK.md` in full, and run POST mode exactly as it describes. His reply is the approval for the whole batch. That means the RAMP caps checked against ledger.jsonl for today; re-opening each post and skipping any that is deleted, older than 48 h, or turned negative; posting as the store page and checking the "Comment as Valley Pawn-<Store>" label first (switch pages via avatar → See all profiles); the ledger rows; marking items posted in QUEUE.json; the DAILY_LOG section; and switching Facebook back to Joshua Davis at the end. Then reply with one short summary of what was posted.
 Never message anyone else. No Slack.
+````
+
+## Compare clock-in shadow run
+
+- Schedule: once at 2026-12-21T15:40:00Z
+- Enabled: yes
+
+````
+Compare the shadow clock-in check (fleet/test_output/clockin/connector-2026-12-21.txt, from the Gusto connector task trig_01AAiipGEagxPErK1Ntd5pVk) with today's real #basics "Daily Clock-In Check" post from the native agent. If they match (same people in each group, same times), switch live: write "live" to fleet/state/clockin_connector_mode, retire the native clock-in agent gate (rename fleet/state/native_live/daily-clockin-check to .retired-<date>-connector), log CHANGELOG. If they differ, fix the task prompt and stay in shadow one more day. Then continue retiring the second browser: Gusto session keeper (only needed for browser clock-in + Gusto uploads), review replies, FFL drift check, VSP fee pay.
 ````
 
 ## Connector health daily
@@ -2784,6 +2802,15 @@ MANUAL_ITEMS:
 - Do NOT add any items to the Amazon cart
 
 <!-- migrated to working model 2026-06-15 -->
+````
+
+## Delete 43 old task copies
+
+- Schedule: once at 2026-12-27T14:10:00Z
+- Enabled: yes
+
+````
+Old-Mac rollback date (12/26) has passed. Joshua approved on 12/20 deleting the 43 switched-off scheduled-task copies from the old Mac (old ids in fleet/task_prompts/_migration.md, left column, plus the disabled books-feed-keeper trig_01NZxAT8KVrWP9bssm5RxPhr). First confirm each is disabled and its new copy ran successfully since 12/14; then delete them (this also deletes their old run chats, which he was told). Log in CHANGELOG.
 ````
 
 ## Dress code check (Work Chrome)
@@ -6701,15 +6728,6 @@ End with <run-summary>phase and what was done</run-summary>.
 
 ````
 Scheduled task "Policy Day runner (monthly policy update)" for Joshua Davis (Full Circle Finance Inc DBA Valley Pawn). This is the new-Mac copy, made 2026-12-14 at Joshua's request ("make fresh copies and turn off the old ones") because the old copy was approved on the old Mac and could no longer reach the Mac Studio. Its full instructions are Joshua's original prompt for this task, word for word, kept on the Mac Studio. Use device_bash to read, in full, "$HOME/mnt/Projects/Valley Pawn OS/fleet/task_prompts/policy-day-runner-monthly-policy-update.md" and follow it exactly as this task's instructions. If the Mac cannot be reached or the file is missing, wait 2 minutes and retry once; if it still fails, stop and send no messages.
-````
-
-## Post Preston's new-hire 30/60/90 follow-ups
-
-- Schedule: once at 2026-12-20T19:00:00Z
-- Enabled: yes
-
-````
-Follow-up owed to Preston in #preston-goldilocks (C0BGXSTT4TY), promised "by Monday morning 12/21" in two threads: ts 1797628764.617469 (Camden, HAR, days 61–90 = 11/20–12/19) and ts 1797628868.382059 (Stephanie Chaplin WAY days 61+ from 12/7 to date; BK/Brendon Thomas ROA days 31–60 = 11/25–12/24, to date until 12/24). First re-read both threads; if a "Sent using Claude" reply already posted these numbers, stop. Otherwise, with the Mac linked, run employee-activity-range through the local Bravo pipeline (check bravo-context contention rule first): HAR 2026-11-20..2026-12-19, WAY 2026-12-07..2026-12-19, ROA 2026-11-25..2026-12-19 (trigger id newhire-306090-final-20261220). If the Mac isn't linked, use the Bravo Report Requests sheet (1aZNBTvFW4DK9mIuFaOJDUK2PpoUo9QexLwX4GLGiP84). The 12/18 pull through 12/17 is in Bravo Data Extraction/output/newhire-306090-todate-20261218/ as a fallback reference. Post one reply in each thread in the same layout as the earlier replies (total productivity, rank, store avg, then loans, buys, layaways, service charges, retail sales, retail profit), plain bullets, no tool names; say BK's days 31–60 finish 12/24 and that the full window follows after. Re-read each post to confirm it shows.
 ````
 
 ## Precious metals settlement handler

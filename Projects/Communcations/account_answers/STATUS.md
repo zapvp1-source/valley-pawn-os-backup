@@ -91,3 +91,25 @@ Owner: Fleet MGMT Agent project. Intake row: Valley Pawn OS/fleet/FLEET_INTAKE.m
 - Before starting a live Bravo lookup, send the holding text right away:
   "Got it - checking your account live now. This takes about a minute. (Automated reply)"
   then the fresh answer. Config: fleet/account_answers_config.json live_refresh (enabled=false until the old Mac is ready).
+
+## 12/21 rebuild timing fix
+- Nightly files land ~3:45-5:00 AM (in-stock ~7:07). 12/21 the build waited on a late ROA reminder-phones (9:44) and ran
+  hourly, so account answers used 12/19 data until 10:29. Now: build checks every 5 min, rebuilds only when inputs change,
+  each store refreshes on its own loan + layaway files (phones come from all lists on disk). Expected refresh ~4:00-5:00 AM.
+  meta as_of_by_store records each store's data date. Backup fleet/_backups/build_accounts.py.bak-pre-perstore-20261221.
+- Replies sent since go-live (12/20 1:30 PM -> 12/21 11:30 AM): 3, all from Joshua's live test. Roanoke had 1 customer message, not an account/stock question.
+
+## 12/21 first real Roanoke customer (...9675, 1:26 PM) + fix
+- Asked about an extension; we sent the ask; she replied in TWO texts ("Katina Whorley" / "3/20/1986"); engine only matched
+  one-text replies, and the old responder treated the joined text as ours and skipped -> no answer; Joshua assigned to staff 1:37.
+- Fix 3:30 PM: customer texts after our ask (30 min) are combined before verifying; item descriptions cut before serial numbers.
+  Live test 3:31 PM from Joshua's phone (name and birthday in separate texts): verified answer 1 s after the birthday.
+
+## 12/21 3:50 PM — "never silent" rules (Joshua: must be super accurate and functional for the customer)
+- After our ask, every customer text in the next 30 min is read together (any order/format: "Name 1/15", "1/15" + "Name",
+  "born Jan 15th", "01-15-1980"): verified -> account; no match -> "please call the store at <phone>"; birthday only ->
+  ask for full name; name only -> wait 2 min, then ask for birthday. Ask cooldown 10 min (was 12 h).
+- Old responder steps aside only when this engine actually SENT to that customer (or is about to, < 90 s); otherwise it
+  answers as before. (12/21 1:26 PM it stepped aside on a guess and the customer got nothing.)
+- Live test 3:49-3:52 PM (Joshua's phone): layaway question -> ask (2 s); name only -> birthday prompt at 2 min;
+  "Jan 15th" -> verified answer (1 s). No double reply. Backups *.bak-pre-nosilence-20261221.

@@ -10703,3 +10703,13 @@ Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harr
 - Texts: not a 9:30/1:00/6:00 batch window, and no computer-use/full-screen control available anyway (cloud-only session).
 - Per the QUIET RULE: nothing changed this run -- no Slack DM, no #employee-prospects post.
 - **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Slack posts: 0.
+
+### Run log — 2026-12-21 (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge on probe ("+remote-devices" returned none) -- cloud-only.
+- **Read HIRING_SWITCH.md first (authoritative, overrides this task's own prompt): STATE: OFF, changed 2026-12-20 ~4:05 PM ET by Joshua's direction -- hiring paused because Indeed now requires paid sponsorship on these listings and Joshua said no to sponsorship (12/17). All rows (Waynesboro, Harrisonburg, Lexington, Roanoke, Culpeper, Saint Augustine FL) OFF.**
+- Per the switch rules, STATE OFF means no Indeed messages, no bookings, no reschedules, no nudges, no texts, and no hiring Slack posts/DMs this run -- confirmed and followed; did not touch Indeed, the calendar, or any candidate thread.
+- Checked Slack DM (D03BHQH5VGT) back through today: Joshua already reported at 11:50 AM ET today that Waynesboro + Harrisonburg got auto-paused by Indeed's "did you hire someone?" prompt and that it needs his own click in an attended Mac session -- not something this run can or should act on. No new instruction to reopen hiring since the 12/20 4:05 PM switch-OFF.
+- Checked #preston-goldilocks back through 12/17: no hiring-related message from Preston (all traffic was scrap rankings, KPI/30-60-90 requests, call-coaching flags -- unrelated).
+- Per the QUIET RULE and the switch-OFF behavior: no Slack DM, no #employee-prospects post, nothing hiring-related sent.
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Slack posts: 0.

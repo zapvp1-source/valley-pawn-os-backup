@@ -24,8 +24,8 @@ def _d(iso):
 
 def month_day(s):
     """Accepts 3/20/1973, 03-20, 1973-03-20, March 20 ... -> 'MM-DD' (Bravo stores month+day only)."""
-    s = (s or "").strip()
-    for f in ("%m/%d/%Y", "%m/%d/%y", "%Y-%m-%d", "%m/%d", "%m-%d", "%B %d", "%b %d", "%B %d %Y", "%B %d, %Y"):
+    s = re.sub(r"(?<=\d)(st|nd|rd|th)\b", "", (s or "").strip(), flags=re.I).replace(".", "")
+    for f in ("%m/%d/%Y", "%m/%d/%y", "%m-%d-%Y", "%m-%d-%y", "%Y-%m-%d", "%m/%d", "%m-%d", "%B %d", "%b %d", "%B %d %Y", "%B %d, %Y", "%b %d %Y", "%b %d, %Y"):
         try: return dt.datetime.strptime(s, f).strftime("%m-%d")
         except ValueError: pass
     return ""
@@ -64,7 +64,8 @@ def answer(phone, stated_name, stated_dob=None, db=None, practice=True):
     lines = [f"Hi {name.split()[0].title()}, here's your account as of {_d(as_of)}:"]
     tickets = {}
     for s, t, item, amt, due in loans:
-        tickets.setdefault((s, t), [due, []])[1].append(item.title())
+        clean = re.split(r",?\s*serial\b|,?\s*s/n\b|,?\s*sn[:#]", item or "", flags=re.I)[0].strip(" ,")
+        tickets.setdefault((s, t), [due, []])[1].append(clean.title())
     for (s, t), (due, items) in tickets.items():
         late = due and due < dt.date.today().isoformat()
         lines.append(f"- Loan {t[-6:]} ({STORE[s]}): {', '.join(items)[:60]}, {'PAST DUE since' if late else 'due'} {_d(due)}")

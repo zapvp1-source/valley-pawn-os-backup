@@ -41,11 +41,12 @@ def main():
             os.environ["VP_TASK"] = "valley-pawn-blog-publisher"
             vp_slack.post(CH, ":newspaper: *New on the blog:* %s\n%s" % (title, p["link"]))
         seen.add(p["id"])
-    # missed-run check: Mon/Thu, after 10:00, newest post older than today's 03:00 slot
+    # missed-run check: Mon/Thu, after 10:00, no post dated today (2026-12-21: was 'before 03:00'; the publisher now
+    # posts about 1:35 AM, so a post that DID go out was logged as missed)
     if now.weekday() in (0, 3) and now.hour >= 10 and posts:
         newest = dt.datetime.fromisoformat(posts[0]["date"]).replace(tzinfo=ET)
         key = now.date().isoformat()
-        if newest < now.replace(hour=3, minute=0, second=0, microsecond=0) and st.get("missed_logged") != key and not render:
+        if newest < now.replace(hour=0, minute=0, second=0, microsecond=0) and st.get("missed_logged") != key and not render:
             with open(LEDGER, "a") as fh:
                 fh.write("| %s (native) | valley-pawn-blog-publisher | No new blog post appeared from today's scheduled run (newest is %s). | NEEDS_HUMAN: no | OPEN |\n"
                          % (now.strftime("%Y-%m-%d %H:%M ET"), newest.date()))

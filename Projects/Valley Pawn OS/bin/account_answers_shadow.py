@@ -40,7 +40,7 @@ STOCK_RE = re.compile(r"\b(?:(do|did) (you|y'?all|u)( guys| all)? (have|had|got|
                       r"prices? on (a|an|the|your)\b|is the .{2,40} still (there|available)|still have the)\b", re.I)
 MONEY_RE = re.compile(r"\$\s?\d|\b(for|around|like|atleast|at least|about) \d{2,5}\b|\bquote\b|\bbudget\b|"
                       r"\b(sell|pawn|loan)\b", re.I)
-BDAY_RE = re.compile(r"\b(\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(?:,? \d{4})?)\b", re.I)
+BDAY_RE = re.compile(r"\b(\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(?:st|nd|rd|th)?(?:,? \d{4})?)\b", re.I)
 NAMEBDAY_RE = re.compile(r"^\s*(?:(?:my )?name is |it'?s |this is )?([A-Za-z][A-Za-z'\-]+(?: [A-Za-z][A-Za-z'\-.]*){1,3})[ ,.;:-]+(?:(?:my )?(?:birthday|bday|dob|born)(?: is)?[ :]*)?"
                          r"(\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(?:,? \d{4})?)\s*\.?\s*$", re.I)
 GUN_RE = re.compile(r"\b(guns?|rifles?|pistols?|shotguns?|firearms?|revolvers?|handguns?|ammo|muzzleloaders?)\b", re.I)
@@ -55,6 +55,36 @@ def stock_query(t):
         re.search(r"\b(?:happen to have|might have|have|had|got|carry|sell|looking for|still have)\s+(?:an?y?\s+|a\s+|an\s+|the\s+|some\s+|used\s+|new\s+|cheap\s+)?([a-z0-9][a-z0-9 \-']{1,60})", t, re.I)
     q = m.group(1) if m else t
     return CUT.sub("", q).strip()
+
+FILLER = re.compile(r"(?i)\b(my|name|is|i'?m|im|it'?s|its|this|birthday|bday|dob|born|on|and|date|of|birth|the|hi|hello|hey|thanks|thank|you|ok|okay)\b")
+ASK_NAME = "Thanks! Please also reply with your full name. (Automated reply)"
+ASK_BDAY = "Thanks! Please also reply with your birthday (MM/DD). (Automated reply)"
+
+def parse_reply(t):
+    """(name, birthday) from a reply to our ask, in any order/format; either may be None."""
+    b = BDAY_RE.search(t or "")
+    rest = BDAY_RE.sub(" ", t or "") if b else (t or "")
+    rest = FILLER.sub(" ", re.sub(r"[^A-Za-z' \-]", " ", rest))
+    words = [w for w in rest.split() if len(w) > 1 or w.isalpha()]
+    name = " ".join(words[:4]) if 2 <= len(words) <= 5 else None
+    return name, (b.group(1) if b else None)
+
+def after_ask(phone, texts):
+    """Customer texts since our ask -> (kind, reply, why). Never silent once they answer with a birthday."""
+    joined = " ".join(x for x in texts if x).strip()
+    if "?" in joined and not BDAY_RE.search(joined):
+        return None   # they asked something new -> normal handling
+    name, bday = parse_reply(joined)
+    if bday and name:
+        r = A.answer(phone, name, bday, practice=False)
+        if r.get("action") != "answer":
+            return "account", FAIL, "after ask: " + r.get("reason", "not verified")
+        return "account", r["text"] + " (Automated reply)", "verified"
+    if bday and not name:
+        return "account", ASK_NAME, "after ask: birthday without name"
+    if name and not bday:
+        return "account", "", "after ask: name only - waiting for birthday"
+    return None
 
 def decide(phone, name_on_thread, text):
     t = (text or "").strip()
@@ -162,12 +192,22 @@ def live_cfg():
     try: return json.load(open(CFG))
     except Exception: return {"live_stores": []}
 
-def owns(store, phone, name, text):
-    """True when this engine will send the reply itself (live store, non-empty reply). The AI responder skips these."""
+def owns(store, phone, name, text, received=None):
+    """For the AI responder. True = this engine already replied to this customer (skip for good).
+    "defer" = this engine will answer it but has not sent yet (message under 90 s old): skip this run only.
+    False = answer it as usual (also if this engine failed to send within 90 s). 12/21: was a guess, which left a customer unanswered."""
     if store not in live_cfg().get("live_stores", []):
         return False
     try:
-        return bool(decide(phone, name, text)[1])
+        import hashlib
+        hk = hashlib.sha256(phone.encode()).hexdigest()[:20]
+        st = json.load(open(SENTST)) if os.path.exists(SENTST) else {}
+        rec = dt.datetime.fromisoformat(received).timestamp() if received else time.time()
+        if st.get("sent", {}).get(hk, 0) >= rec - 5:
+            return True
+        if bool(decide(phone, name, text)[1]) and time.time() - rec < 90:
+            return "defer"
+        return False
     except Exception:
         return False
 
@@ -215,6 +255,7 @@ def maybe_send(code, phone, name, kind, reply, why, msg_id):
     if ok:
         st["count"] += 1
         if reply == ASK: st.setdefault("asked", {})[hk] = time.time()
+        st.setdefault("sent", {})[hk] = time.time()
     os.makedirs(os.path.dirname(SENTST), exist_ok=True); json.dump(st, open(SENTST, "w"))
     with open(RECEIPTS, "a") as f:
         f.write(json.dumps({"task": "account-answers", "ts": dt.datetime.now().astimezone().isoformat(timespec="seconds"), "surface": "chekkit",
@@ -227,6 +268,7 @@ def watch(interval=3.0):
     whose newest message is a new customer message is handled immediately. Logs seconds-to-catch per message."""
     hwm = {c: dt.datetime.now(dt.timezone.utc) for c in ("CUL", "HAR", "LEX", "ROA", "WAY")}
     seen = collections.deque(maxlen=5000)
+    pending = {}   # phone -> (store, since, name) : gave a name after our ask, no birthday yet
     hb = {"started": dt.datetime.now(dt.timezone.utc).isoformat(), "cycles": 0, "errors": 0, "messages": 0, "last_error": ""}
     last_hb = 0
     while True:
@@ -259,7 +301,22 @@ def watch(interval=3.0):
                     phone = ck.digits10((c.get("customer") or {}).get("phone")) or ""
                     text = (m.get("text") or "").strip() or ("[sent photo(s)]" if m.get("media") else "")
                     cname = ((c.get("customer") or {}).get("name") or "")
-                    kind, reply, why = decide(phone, cname, text)
+                    # 12/21: replies to our ask (any format, any number of texts) are verified together; never silent.
+                    ask_i = max([i for i, x in enumerate(msgs) if x.get("sender") == "business" and "full name and birthday" in (x.get("text") or "")] or [-1])
+                    res = None
+                    if ask_i >= 0 and (when - (ck.ts(msgs[ask_i].get("createdAt")) or when)).total_seconds() < 1800:
+                        after = msgs[ask_i + 1:]
+                        last_biz = max([i for i, x in enumerate(after) if x.get("sender") == "business"] or [-1])
+                        if last_biz < 0 or "Please also reply" in (after[last_biz].get("text") or ""):
+                            res = after_ask(phone, [(x.get("text") or "").strip() for x in after if x.get("sender") == "customer"])
+                    if res:
+                        kind, reply, why = res
+                        if why.endswith("waiting for birthday"):
+                            pending[phone] = (code, time.time(), cname)
+                        else:
+                            pending.pop(phone, None)
+                    else:
+                        kind, reply, why = decide(phone, cname, text)
                     outcome = maybe_send(code, phone, cname, kind, reply, why, str(m.get("id"))) if kind in ("account", "stock") else "n/a"
                     caught = (dt.datetime.now(dt.timezone.utc) - when).total_seconds()
                     with open(LAT, "a") as f:
@@ -272,6 +329,12 @@ def watch(interval=3.0):
                                 text[:300].replace("\n", " "), why, mask(reply).replace("\n", " / ") or "(nothing - hand to staff)"))
             newest = max([ck.ts(c.get("lastMessageAt")) for c in convs if ck.ts(c.get("lastMessageAt"))] or [hwm[code]])
             hwm[code] = max(hwm[code], newest)
+        for ph, (st_code, since, nm) in list(pending.items()):
+            if time.time() - since > 120:
+                pending.pop(ph, None)
+                out = maybe_send(st_code, ph, nm, "account", ASK_BDAY, "after ask: name only for 2 min", "timer-" + ph[-4:])
+                with open(LAT, "a") as f:
+                    f.write(json.dumps({"at": dt.datetime.now(dt.timezone.utc).isoformat(), "store": st_code, "channel": "timer", "caught_s": 0, "kind": "account", "outcome": out}) + "\n")
         time.sleep(max(0.0, interval - (time.time() - t0)))
 
 def selfcheck():
@@ -281,7 +344,7 @@ def selfcheck():
              ("ROA", "thanks!", False), ("ROA", "Can I bring in a tv", False)]
     bad = 0
     for st, t, want in cases:
-        got = R._acct_answers_owns({"store": st, "phone": "5405550000", "name": "", "text": t})
+        got = bool(R._acct_answers_owns({"store": st, "phone": "5405550000", "name": "", "text": t}))
         print("%s %-5s %-24s responder-skips=%s" % ("OK " if got == want else "BAD", st, t, got)); bad += got != want
     print("live_stores", live_cfg().get("live_stores"), "accounts as_of", A.sqlite3.connect(os.path.join(AA, "accounts.sqlite")).execute("select v from meta where k='as_of'").fetchone()[0])
     print("RESULT", "PASS" if not bad else "FAIL")

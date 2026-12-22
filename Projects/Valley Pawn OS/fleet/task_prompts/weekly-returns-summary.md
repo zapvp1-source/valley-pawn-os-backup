@@ -241,3 +241,9 @@ connector that does not exist.
 
 ---
 BEFORE asking Joshua anything or writing to HUMAN_QUEUE.md: read "Life OS/SETTLED.md" (never re-ask what is there) and verify the item live this run. E-signatures are Verdocs ("Vera"); DocuSign is discontinued.
+
+## Delivery receipt (added 2026-12-21 by the fleet intake run)
+After the Step 7 digest is posted or scheduled (and only when the publish guard is NOT armed), append one line to
+`$HOME/mnt/Projects/Valley Pawn OS/fleet/receipts/weekly-returns-summary.jsonl` with device_bash:
+{"task": "weekly-returns-summary", "ts": "<ISO time the digest posts, e.g. 2026-12-28T09:00:00-05:00>", "surface": "slack", "target": "C0B1K4WK2HZ", "ok": true, "bytes": 0, "note": "Returns — Week of <range>"}
+so the fleet's owed-vs-delivered check can see it ran. If the run stops early or posts nothing, write no receipt.

@@ -2,6 +2,13 @@
 
 > **HOLIDAY HOURS 2026 — SET BY JOSHUA 12/15, DO NOT CHANGE:** all stores 12/24 close 3 PM, closed 12/25 and 1/1. **Lexington is OPEN Wed 12/23 and Wed 12/30, 10–6** (12/30 replaces Fri 1/1). These Lexington Wednesday entries are correct, not a defect (LQ-062 closed). Remove each special day only after its date has passed.
 
+## 2026-12-21 — attended hours audit (Joshua)
+- BrightLocal: all 5 correct (regular + 12/23, 12/24 10-3, 12/25 closed, 1/1 closed; Lexington also 12/30 open 10-6). No sync errors.
+- Google Maps live: all 5 show Christmas Eve 10-3 and Christmas closed; Lexington shows Wed 12/23 open 10-6.
+- Apple Maps live: all 5 show the same this week (LQ-064 fixed). Lexington shows Wed open this week, normal Wed closed.
+- Bing: Lexington shows Christmas Eve/Christmas correctly; Wednesday shown open with no label (LQ-065, re-check 12/28 and 1/6).
+- Next week (12/30, 1/1) not yet displayed by Google/Apple (they show only the current week); re-check 12/28.
+
 ## 2026-12-19 — daily run (scheduled, unattended, new-Mac copy, Joshua's Chrome, afternoon) — 6 actions
 - **Setup:** Projects folder again not attached at start; requested and granted. Claude in Chrome connected and usable.
 - **BrightLocal sync audit: 5 alerts, 0 fixed.** All five are Google adding "Used goods" (not a defect). Active Sync on with no errors for Google, Facebook, Bing and Apple on all 5; regular and holiday hours match Joshua's 12/15 instructions.

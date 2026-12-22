@@ -1,0 +1,11 @@
+# bald-rock-15-day-contract — run 2026-12-21 (04:02 ET, new-Mac copy, LINKED)
+- Publish guard: off (DRY_RUN.json active=false). 12/20 summary present (no catch-up line). No 12/21 summary before this run.
+- Guesty: internal API /api/v2/reservations in Claude in Chrome (Open API still not available). In window 12/21–01/05: Chloe Wong HM4DHQ5NC9 12/24, Martin Lowery HMZW9EERW3 12/27, Parasto Hamidi HM5X2ZMSZB 12/31, Mark Puetzer HMWMQK3Q2C 01/03 (all Airbnb, confirmed).
+- Verdocs by API key via host queue (verdocs_api.py envelopes 50) + Gmail notifications@verdocs.com.
+- SENT: Mark Puetzer — Amenity Safety tpl cc5e418d — env 2c412a18-5407-48e1-97de-0e4e34c9a07f (dry run 200 first; profile-fix run, profile back to Joshua Davis; exactly one envelope confirmed). Link from Gmail "Action required" posted in Guesty thread 09:11Z, status completed.
+- REMINDED: Chloe Wong (3 days out) — env a2d57371 pending; original signing link re-posted with reminder text in Guesty thread 09:07Z, status completed.
+- WATCHING: Parasto Hamidi — env dfdbbe22 pending, 10 days out.
+- SIGNED: Martin Lowery (feabf659 complete).
+- No age/ID message sent (removed 12/18).
+- DM posted 04:11 ET to D03BHQH5VGT, read back OK; receipt queued via host queue.
+- Note: Guesty posting still uses the inbox composer (Chrome); no documented internal send endpoint yet.

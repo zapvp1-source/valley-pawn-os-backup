@@ -1,14 +1,14 @@
 # Integrations Registry — what Claude reaches WITHOUT a browser
 
 <!-- machine generated daily 06:31 by bin/integrations_registry.py from fleet/integrations_catalog.json. Edit the catalog, not this file. -->
-**Refreshed 2026-12-20 06:31.** Read this before saying any system needs a browser, a login, or "has no API". Key values are never written here — locations only.
+**Refreshed 2026-12-21 06:31.** Read this before saying any system needs a browser, a login, or "has no API". Key values are never written here — locations only.
 
 ## Reached by key or connector
 
 | System | Key location | What it can do | Test today | Capability doc | Since |
 |---|---|---|---|---|---|
-| Action1 (store PCs) | `.vp_secrets/action1_api.json` | Read-only (Enterprise Viewer): endpoints, logged-on users, reports | OK — 12 PCs, 7 connected | Tech Stack Agent project: Workflow Hardening doc | 2026-12-04 |
-| Intune / Microsoft Graph (store PCs) | `.vp_secrets/intune_graph_api.json (Entra app VP Fleet API (Claude))` | Read-only: managed devices, configuration, apps, scripts, service config | OK — 12 PCs, 12 compliant · expires 2028-12-03 (714 days) | Tech Stack Agent project: Workflow Hardening doc | 2026-12-04 |
+| Action1 (store PCs) | `.vp_secrets/action1_api.json` | Read-only (Enterprise Viewer): endpoints, logged-on users, reports | OK — 12 PCs, 8 connected | Tech Stack Agent project: Workflow Hardening doc | 2026-12-04 |
+| Intune / Microsoft Graph (store PCs) | `.vp_secrets/intune_graph_api.json (Entra app VP Fleet API (Claude))` | Read-only: managed devices, configuration, apps, scripts, service config | OK — 12 PCs, 12 compliant · expires 2028-12-03 (713 days) | Tech Stack Agent project: Workflow Hardening doc | 2026-12-04 |
 | Chekkit (texting, reviews) | `Keychain vp-chekkit-token-CUL/WAY/HAR/LEX/ROA` | Texts, scheduled texts, conversations, customers/tags, review invites, reviews (read), leaderboard, team list (read). CANNOT: settings, add/remove staff, campaigns, opt-out rate | OK — all 5 stores | Communcations/CHEKKIT_API_CAPABILITY_MAP.md; bin/chekkit_api.py | 2026-10-05 |
 | Mercury (bank) | `.vp_secrets/mercury_token` | Bank API — token returns 401 (expired 12/4 check); no automation uses it. Re-issue only if a Mercury job is built. | present (no automatic test) |  | 2026-07-27 |
 | eBay (5 stores) | `.vp_secrets/ebay_*` | Listings, analytics, store tokens | present (no automatic test) | ebay-context skill | 2026-07-08 |
@@ -25,6 +25,7 @@
 | Vortex ingest | `Keychain vp-vortex-ingest` | Store dashboard (Vortex) data push | present (no automatic test) | bin/vortex_live.py |  |
 | VSP eReceivables (NICS fees) | `Keychain vp-vsp-portal-password, vp-vsp-ach-*` | Portal login + ACH details used by the monthly fee run; Joshua makes the final Pay click | present (no automatic test) | vsp-nics-fee-payment skill |  |
 | Goldilocks email sender (all automated email) | `bin/goldilocks_mail.py via Apple Mail account jdavis@fcfpawn.com (no secret of its own); ledger fleet/state/goldilocks_mail/sent.jsonl` | From 'Goldilocks <goldilocks@fcfpawn.com>' once the Workspace alias + Gmail Send-mail-as + Mail address exist; until then 'Goldilocks <jdavis@fcfpawn.com>' | present (no automatic test) | fleet/state/alarm-health-check/README.md (Goldilocks section); CHANGELOG 2026-12-14 | 2026-12-14 |
+| Verdocs (e-signature, Bald Rock agreements) | `.vp_secrets/verdocs.json` | API key 'Mac Studio fleet - Bald Rock agreements (2026-12-20)', Personal, acts as Joshua Davis: list/send envelopes, templates, profile. Script bin/verdocs_api.py | present (no automatic test) | fleet/task_prompts/bald-rock-15-day-contract.md (VERDOCS BY API KEY) | 2026-12-20 |
 
 ## Browser-only (and why)
 

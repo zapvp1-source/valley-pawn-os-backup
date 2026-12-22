@@ -604,3 +604,11 @@ Consolidation shop accelerated sharply over the 9/29-9/30 window — Joshua is n
 - **Claims:** no claim mail; PBIH26050007 unchanged (carrier-closed).
 - **Time-critical check (Step 5):** nothing at risk; no cancellation, lapse or denial notices. **No Slack DM.**
 - **Result:** no registry change (no CHANGELOG entry); no Open Items row.
+
+## 2026-12-21 ~6:44 AM ET (insurance-inbox-watch, new-Mac scheduled run, LINKED via device bridge)
+- **Mail scan (Step 2):** sender/broker-shop query (incl. proper.insure, trustheritage.com) over `newer_than:2d`: nothing. Keyword query: nothing. Generic sweep (18 hits): no carrier, broker or adjuster mail (a USAA auto marketing email in iCloud only). Apple_Mail connector still AUTHENTICATIONFAILED; zapvp1 inbox/sent read from Life OS/Mail Mirror instead (status ok, run 06:43 ET).
+- **Registry (Step 3):** no dec page, endorsement, renewal, certificate or premium figure. No registry change, no regen, no CLAIMS change.
+- **Silence sweep (Step 4):** `list_drafts` checked first (no existing draft on the Proper thread). **Bald Rock / Proper Minut+Moen credit question** (thread `1a27678cf597a3ae`): Joshua's last message 12/14 6:08pm ET ("TY") after Rikki's 12/14 note asking to be pinged if no answer by end of week; 5 business days, no reply in Gmail or the iCloud mirror. **Nudge created as Gmail draft (msg `1a2986bb5b048715`), NOT SENT**, cc zapvp1. Cybertruck commercial auto (`1a284c856c723de9`) eligible 12/24. Workers comp payment 12/22 not due. Standing unsent drafts unchanged; WeShop/Leigh excluded per 9/12. **1 of 3 nudges used.**
+- **Claims:** none; PBIH26050007 unchanged (carrier-closed).
+- **Time-critical (Step 5):** nothing at risk; no cancellation, lapse or denial. **No Slack DM.** Draft logged to OPEN_ITEMS_REGISTER.
+- **Result:** no registry change (no CHANGELOG entry).

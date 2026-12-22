@@ -528,3 +528,6 @@ Welcomed: 8 new contacts | Skipped (failed): 0 | flag check: 5/5 ok
 
 ## 2026-12-16 (brevo-welcome-new-contacts, native)
 Welcomed: 85 new contacts | Skipped (failed): 0 | flag check: 5/5 ok
+
+## 2026-12-21 (brevo-welcome-new-contacts, native)
+Welcomed: 2 new contacts | Skipped (failed): 0 | flag check: 2/2 ok

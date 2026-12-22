@@ -35,6 +35,29 @@ def mdy(s):
     try: return dt.datetime.strptime((s or "").strip(), "%m/%d/%Y").date().isoformat()
     except ValueError: return None
 
+CORE = ["loan-reminders.csv", "layaway-detail-panel.csv"]   # 12/21: phones come from every list on disk, so a late phone file never holds a build
+
+def newest_per_store(out_dir):
+    """{store: newest date that has that store's loan + layaway files}. Stores refresh independently (12/21: a late
+    Roanoke file held every store on Saturday's data until 10:29)."""
+    out = {}
+    for st in STORES:
+        ds = sorted({os.path.basename(f)[:10] for f in glob.glob(os.path.join(out_dir, "20??-??-??_%s_loan-reminders.csv" % st))}, reverse=True)
+        for d in ds:
+            if all(os.path.exists(os.path.join(out_dir, f"{d}_{st}_{k}")) for k in CORE):
+                out[st] = d; break
+    return out
+
+def signature(out_dir):
+    """What the build depends on; unchanged signature = nothing to do."""
+    per = newest_per_store(out_dir)
+    extra = []
+    for pat in ("*_forfeiture-winback-comparison-contacts.csv", "*_chekkit-invites-range.csv", "*_reminder-phones.csv", "*_forfeiture-winback-comparison-birthdays.csv"):
+        fs = glob.glob(os.path.join(out_dir, pat)); extra.append(max([os.path.getmtime(f) for f in fs] or [0]))
+    cfgp = os.path.join(HERE, "..", "..", "Valley Pawn OS", "fleet", "account_answers_config.json")
+    extra.append(os.path.getmtime(cfgp) if os.path.exists(cfgp) else 0)
+    return json.dumps([per, extra])
+
 def newest_complete_date(out_dir):
     dates = sorted({os.path.basename(f)[:10] for f in glob.glob(os.path.join(out_dir, "20??-??-??_*_loan-reminders.csv"))}, reverse=True)
     for d in dates:
@@ -55,9 +78,10 @@ def parse_panel(texts):
     return out
 
 def build(out_dir=OUT_DIR, db=DB):
-    d = newest_complete_date(out_dir)
-    if not d:
-        sys.exit("FATAL: no date with all 5 stores x 3 files")
+    per = newest_per_store(out_dir)
+    if len(per) < len(STORES):
+        sys.exit("FATAL: a store has no loan + layaway files at all: %s" % sorted(set(STORES) - set(per)))
+    d = min(per.values())
     tmp = db + ".tmp"
     if os.path.exists(tmp): os.remove(tmp)
     c = sqlite3.connect(tmp)
@@ -73,7 +97,7 @@ def build(out_dir=OUT_DIR, db=DB):
     """)
     counts = {}
     for s in STORES:
-        base = os.path.join(out_dir, f"{d}_{s}_")
+        base = os.path.join(out_dir, f"{per[s]}_{s}_")
         people = {}   # name_key -> [name, phone, email, dnt, file mtime]
         srcs = [(f"*_{s}_forfeiture-winback-comparison-contacts.csv", "Name", "Phone", "E-Mail"),
                 (f"*_{s}_chekkit-invites-range.csv", "first_name", "phone", "email"),
@@ -130,7 +154,7 @@ def build(out_dir=OUT_DIR, db=DB):
             c.execute("INSERT INTO layaways VALUES(?,?,?,?,?,?,?,?,?,?)", (t["store"], Y["number"], k, t["name"], Y["item"], Y["total"],
                       Y["balance"], iso(Y["next_due_in_days"]), iso(Y["final_due_in_days"]), None))
     c.executemany("INSERT INTO meta VALUES(?,?)", [("test_accounts", str(len(tcfg.get("test_accounts", [])))), ("as_of", d), ("built", dt.datetime.now().isoformat(timespec="seconds")),
-                                                   ("dob_loaded", "month_day"), ("counts", repr(counts))])
+                                                   ("dob_loaded", "month_day"), ("as_of_by_store", json.dumps(per)), ("signature", signature(out_dir)), ("counts", repr(counts))])
     c.commit(); c.close(); os.replace(tmp, db)
     return d, counts
 

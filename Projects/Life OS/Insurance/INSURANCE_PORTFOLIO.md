@@ -1,6 +1,6 @@
 # Insurance Portfolio — All Domains
 
-**GENERATED 2026-12-17 from `INSURANCE_REGISTRY.json` — do not hand-edit.**
+**GENERATED 2026-12-21 from `INSURANCE_REGISTRY.json` — do not hand-edit.**
 Update the registry, then run `Life OS/Insurance/bin/regen_portfolio.py`.
 Ownership authority: `Life OS/ENTITY_STRUCTURE.md`. Claims: `CLAIMS.md`. Broker history: `BROKER_PIPELINE.md`.
 
@@ -152,6 +152,7 @@ Ownership authority: `Life OS/ENTITY_STRUCTURE.md`. Claims: `CLAIMS.md`. Broker 
 - Historical gap: Travelers non-renewed this policy effective 4/12/2026 and no replacement coverage was found in any mailbox until the 9/10/2026 binder - roughly a 5-month window where the tenant-occupied property may have been uninsured. Nothing further to do about that window itself, but flag it if a loss during that period is ever raised.
 - 9/25/2026: Steadily (Rose Arachtingi) emailed asking Joshua directly to confirm whether the property was insured elsewhere or in a lapse between 4/12/2026 and 9/11/2026 (thread 19f669dff812fafc, msg 1a0d98a16c1cce75) - unanswered as of this run. Factual rep only Joshua can make; logged to Open Items Register rather than answered autonomously.
 - No umbrella.
+- POST-BIND CHECK 2026-12-21 (insurance-renewal-runner): issued declarations match what Joshua asked for on 12/11 (Gmail thread 1a0ce38acd5b5fa3) - Southlake K0274RE102385-00, 12/12/2026-12/12/2027, $500K liability, $393K dwelling, $5K deductible (the refreshed quote he bound), $1,268.21 + Trisura $100K tenant legal liability (= his $1,370.21 bind figure), no mortgagee (he said none). Named insured Joshua Davis individually matches current title; his 12/11 bind request did not ask for the LLC. No mismatch - no DM. Still open: who form OB DP 02 40 names (no AI was requested).
 
 **PERS-AUTO — Personal auto**
 
@@ -163,6 +164,10 @@ Ownership authority: `Life OS/ENTITY_STRUCTURE.md`. Claims: `CLAIMS.md`. Broker 
 - RESOLVED 2026-11-17 (Joshua): Madison Davis does NOT live at 844 Cypress Crossing. Household = Joshua, Hillary, and Audrey (non-driver). Only two drivers: Joshua and Hillary. HOUSEHOLD DRIVER FLAG: State Farm and Travelers prefill both surfaced a 'Madison Davis' associated with 844 Cypress Crossing - excluded from the quotes. If Madison is a licensed resident of the household she must be listed (or excluded in writing) on the Progressive policy; confirm with Joshua.
 - LEASE vs LIMITS (new 2026-10-01): the 2025 Model 3 is a LEASE (Augusta County confirmed 9/21/2026 that all bills go to the leasing company; vehicle removed from the VA personal property tax roll for 2026). Vehicle leases routinely require liability well above 50/100/25 and the lessor named as an additional insured. Pull the Santander lease's insurance clause and compare - the policy may be out of compliance with its own lease contract.
 - 120-day Gmail sweep 2026-10-01 for registrations, titles, lienholder notices, bills of sale, dealer paperwork and auto-loan originations found NO fifth vehicle and none disposed of. The schedule of four matches reality as far as any available source shows.
+
+**PERS-HEALTH — Health**
+
+- 2026-12-21 (insurance-renewal-runner): Gusto confirmed 12/16 (thread 1a27f626635b5f31) that Full Circle Finance's new group health plan with Guardian (group 00108697) starts 1/1/2027; Hillary was on Gusto's list of employees still to enroll 12/4-12/7. Not confirmed whether Joshua/Hillary enrolled. If the household moves to the Guardian group plan, the ACA marketplace plan(s) should end 12/31/2026 so no 2027 premium tax credit is taken while employer coverage is offered. Guardian group plan is not yet its own registry record.
 
 **GAP-UMBRELLA — Personal umbrella and commercial umbrella/excess**
 
@@ -506,7 +511,7 @@ Ownership authority: `Life OS/ENTITY_STRUCTURE.md`. Claims: `CLAIMS.md`. Broker 
 - **Additional Insured endorsement:** Form OB DP 02 40 03 22 is on the forms schedule, but no additional insured name is printed on the dec - confirm who (if anyone) it names
 - **Status:** IN FORCE (per declarations) - Southlake Specialty K0274RE102385-00, 12/12/2026-12/12/2027, $1,268.21 + separate Trisura tenant legal liability $8.50/mo. Prior Steadily SP3-VA-33470384-00 cancelled effective 12/12/2026 at Joshua's request - same date the new policy starts at 12:01 a.m., so no gap on the documents. Verified 2026-12-15 (insurance-inbox-watch).
 - **Documents:** Gmail: Fwd 'Property Insurance Renewal Notice' (Steadily 3/19/2024 + 8/7/2024 chain, thread 19f669dff812fafc) with RENEWAL OFFER_6116141556531.pdf, EVIDENCE OF INSURANCE.pdf · Mail: Insurance_Application_for_611614155-653-1.pdf · Gmail: 'Finish your insurance quote for 14300 Woods Walk Ln' (Steadily 9/10/2026 22:39 ET, thread 1a08d79bf6a98d6c) · Gmail: 'Insurance coverage on 14300 Woods Walk Ln has been issued' (Steadily 9/10/2026 22:44 ET, thread 1a08d7eddf6f599e) · Gmail: 'Payment confirmation: 14300 Woods Walk Ln' (Steadily 9/10/2026 22:45 ET, thread 1a08d7fcba9e57e2 - policy SP3-VA-33470384-00, $251.62, Amex x3001) · Gmail: 'Policy documents are ready: 14300 Woods Walk Ln' (Steadily 9/11/2026 04:01 ET, thread 1a08ea1180b9a06c) · Gmail: 'Payment confirmation: 14300 Woods Walk Ln' (Steadily 10/11/2026 00:46 ET, thread 1a12949268de49af - policy SP3-VA-33470384-00, $150.30 installment, Amex x3001) - routine installment payment, consistent with installment plan noted 9/10/2026; no change to annual premium $1,904.92 or coverage terms · Gmail thread 1a0cb628a878111e (2026-11-28): Woods Walk liability re-rate requested then held pending umbrella confirmation. · Gmail threads 1a2231d1d427cb47 (to agency@trustheritage.com) and 1a2231d1bd85477f (to webmail@springeremail.com), both sent 2026-11-28 5:21pm ET: Joshua's own landlord/DP-3 quote requests for 14300 Woods Walk Ln. · Life OS/Insurance/documents/woods-walk/07_southlake-K0274RE102385-00-declarations-2026-12-12.pdf (from Patsy Pernia 12/14/2026, thread 1a2231d247eb7e9e msg 1a2763a87199b18c) · Life OS/Insurance/documents/woods-walk/08_trisura-TL042547-tenant-liability-evidence-2026-12-12.pdf · Gmail: Patsy also attached "Summary of Coverage - 2026-12-11T180803.pdf" (not filed this run) · Gmail: Steadily cancellation confirmations for SP3-VA-33470384-00 (threads 1a2766fd85586fd1, 1a27714b55e02e07); Steadily case 01848953 opened 12/14 (thread 1a276141585626a0)
-- **Last verified:** 2026-12-15 — source: insurance-inbox-watch run 2026-12-15 (Southlake declarations + Trisura evidence from Patsy Pernia 12/14; Steadily cancellation confirmations 12/14-12/15)
+- **Last verified:** 2026-12-21 — source: insurance-inbox-watch run 2026-12-15 (Southlake declarations + Trisura evidence from Patsy Pernia 12/14; Steadily cancellation confirmations 12/14-12/15)
 
 ## DOMAIN 3 — Personal
 
@@ -549,7 +554,7 @@ Ownership authority: `Life OS/ENTITY_STRUCTURE.md`. Claims: `CLAIMS.md`. Broker 
 - **Premium:** — — Details in Taxes 2026 folder (1095-A). Not re-sourced in this pass.
 - **Status:** Tracked in Taxes 2026 only.
 - **Documents:** Life OS/Taxes 2026 (1095-A VA + FL)
-- **Last verified:** 2026-09-05 — source: Task brief
+- **Last verified:** 2026-12-21 — source: Task brief
 
 ### GAP-UMBRELLA — Personal umbrella and commercial umbrella/excess - NOT IN FORCE
 

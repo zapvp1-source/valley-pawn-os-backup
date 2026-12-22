@@ -305,7 +305,7 @@ def _acct_answers_owns(a):
     try:
         sys.path.insert(0, BIN)
         import account_answers_shadow as _aa
-        return _aa.owns(a.get("store"), digits(a.get("phone")), a.get("name") or "", a.get("text") or "")
+        return _aa.owns(a.get("store"), digits(a.get("phone")), a.get("name") or "", a.get("text") or "", a.get("received"))
     except Exception:
         return False
 
@@ -536,6 +536,8 @@ def main():
             pass  # ongoing conversation, decided above
         elif ph in staff:
             reason = "staff/store number"
+        elif _acct_answers_owns(a) == "defer":
+            continue   # the account/in-stock engine is about to answer; look again next run (not marked processed)
         elif _acct_answers_owns(a):
             reason = "answered by the account/in-stock engine (account_answers_shadow.py)"
         elif is_ender(a["text"]):

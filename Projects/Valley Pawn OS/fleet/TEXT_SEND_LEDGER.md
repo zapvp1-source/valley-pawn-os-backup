@@ -193,3 +193,11 @@
 | 2026-12-18 16:20 | joshua-text-alert | +18049304221 | iMessage | SENT | 289879 | first try |
 | 2026-12-18 16:22 | joshua-text-alert | +18049304221 | iMessage | SENT | 289881 | first try |
 | 2026-12-19 12:19 | joshua-text-alert | +18049304221 | iMessage | SENT | 289933 | first try |
+| 2026-12-21 09:09 | joshua-text-alert | +18049304221 | iMessage | SENT | 290022 | first try |
+| 2026-12-21 11:06 | joshua-text-alert | +18049304221 | iMessage | SENT | 290031 | first try |
+| 2026-12-21 11:20 | joshua-text-alert | +18049304221 | iMessage | SENT | 290034 | first try |
+| 2026-12-21 12:33 | joshua-text-alert | +18049304221 | iMessage | SENT | 290042 | first try |
+| 2026-12-21 12:59 | joshua-text-alert | +18049304221 | iMessage | SENT | 290044 | first try |
+| 2026-12-21 13:01 | joshua-text-alert | +18049304221 | iMessage | SENT | 290046 | first try |
+| 2026-12-21 15:04 | joshua-text-alert | +18049304221 | iMessage | SENT | 290055 | first try |
+| 2026-12-21 15:30 | joshua-text-alert | +18049304221 | iMessage | SENT | 290058 | first try |
