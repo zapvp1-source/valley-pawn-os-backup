@@ -138,8 +138,10 @@ def ask(prompt):
 
 
 # ---------------------------------------------------------------- email
-def body_text(since, until, T, by_flag, st, S, P, PN):
+def body_text(since, until, T, by_flag, st, S, P, PN, TX=None, lead=None):
     L = []
+    if lead:
+        L += [lead, ""]
     tot = collections.Counter()
     for s in STORES:
         tot.update(T[s])
@@ -149,10 +151,28 @@ def body_text(since, until, T, by_flag, st, S, P, PN):
     L.append("")
     for s in STORES:
         t = T[s]; ss = st.get(s, {}) if isinstance(st, dict) else {}
-        miss = cwg.pct(ss.get("miss_open", 0), ss.get("in_open", 0)) if ss.get("in_open") else "–"
+        # 2026-12-22: "missed" here is the store-side miss only (rang out). Quick hang-ups and calls that left the
+        # phones within seconds are not charged to the store (call_week_grade.py "3. stats"). Older weeks' stats files
+        # have no miss_rang; they fall back to the old all-in figure.
+        miss = cwg.pct(ss.get("miss_rang", ss.get("miss_open", 0)) or 0, ss.get("in_open", 0)) if ss.get("in_open") else "–"
         rating = ("%.1f" % (t["rsum"] / t["rn"])) if t["rn"] else "–"
-        L.append("%s — %d calls · %d policy breaks · %d service problems · missed while open %s · rating %s/5" % (
+        L.append("%s — %d calls · %d policy breaks · %d service problems · rang out unanswered while open %s · rating %s/5" % (
             NAMES[s], t["calls"], t["policy"], t["service"], miss, rating))
+    if isinstance(st, dict) and any("miss_rang" in (st.get(s) or {}) for s in STORES):
+        g = lambda s, k: (st.get(s) or {}).get(k) or 0
+        L.append("")
+        L.append("MISSED CALLS AND TEXTS (%s)" % " / ".join(NAMES[s] for s in STORES))
+        for label, k in (("Logged as missed", "miss_open"), ("  caller hung up quickly", "miss_quick"), ("  sent to overflow within seconds", "miss_overflow"),
+                         ("  rang out (store-side miss)", "miss_rang"), ("Rang out while on another call", "rang_busy"),
+                         ("Store-side missed callers", "missed_callers"), ("  reached same day", "reach_same_day"), ("  reached later", "reach_later"),
+                         ("  never reached", "reach_never")):
+            L.append("%s: %s" % (label, " / ".join(str(g(s, k)) for s in STORES)))
+        if TX:
+            L.append("Text threads truly unanswered: %s" % " / ".join(str((TX.get(s) or {}).get("unanswered_threads", "–")) for s in STORES))
+            for s in STORES:
+                for r in (TX.get(s) or {}).get("unanswered", []):
+                    L.append("  %s %s, customer %s: %s — %s" % (NAMES[s], r.get("time"), r.get("customer"), (r.get("message") or "")[:120],
+                                                          ("closed by %s with no reply" % r["closed_by"]) if r.get("closed_by") else "still open, no reply"))
     L.append("")
     L.append("Most common:")
     for f, n in by_flag.most_common(6):
@@ -209,10 +229,13 @@ end run''' % TO
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--since"); ap.add_argument("--until"); ap.add_argument("--render", action="store_true"); ap.add_argument("--force", action="store_true")
+    ap.add_argument("--corrected", metavar="NOTE", help="send the week again as a CORRECTED edition (subject says so, NOTE leads the email); sent once per day at most")
     a = ap.parse_args()
     since, until = (dt.date.fromisoformat(a.since), dt.date.fromisoformat(a.until)) if a.since and a.until else cwg.last_week()
     d = os.path.join(CA, "week_%s" % since.isoformat())
     mark = os.path.join(d, "_emailed.json")
+    if a.corrected:
+        mark = os.path.join(d, "_emailed_corrected_%s.json" % dt.datetime.now(ET).strftime("%Y%m%d"))
     if os.path.exists(mark) and not (a.render or a.force):
         log("already emailed %s" % since); return 0
     tag = "%s_%s" % (since.strftime("%b%d"), until.strftime("%b%d"))
@@ -236,17 +259,21 @@ def main():
         if not a.render:
             ledger("The weekly call review email for the week of %s was held: the summary could not be written." % since)
         log("held: summary failed"); return 0
-    body = body_text(since, until, T, by_flag, st, S, P, PN)
-    subject = "Weekly Call Review — %s to %s" % (since.strftime("%b %d"), until.strftime("%b %d"))
-    open(os.path.join(d, "Weekly_Call_Review_Email_%s.txt" % tag), "w").write(subject + "\n\n" + body)
+    try:
+        TX = json.load(open(os.path.join(d, "texts_native.json")))
+    except Exception:
+        TX = None
+    body = body_text(since, until, T, by_flag, st, S, P, PN, TX, ("CORRECTED EDITION. " + a.corrected) if a.corrected else None)
+    subject = ("CORRECTED: " if a.corrected else "") + "Weekly Call Review — %s to %s" % (since.strftime("%b %d"), until.strftime("%b %d"))
+    open(os.path.join(d, "Weekly_Call_Review_Email_%s%s.txt" % (tag, "_CORRECTED" if a.corrected else "")), "w").write(subject + "\n\n" + body)
     if a.render:
         print(subject); print(body); return 0
     send(subject, body, [store_pdf, pres_pdf])
     json.dump({"since": since.isoformat(), "to": TO, "at": dt.datetime.now(ET).isoformat(timespec="seconds")}, open(mark, "w"), indent=1)
     with open(os.path.join(OS_DIR, "CHANGELOG.md"), "r+") as f:
         b = f.read(); f.seek(0)
-        f.write("## %s (weekly call review email, native)\n\n- weekly-call-email: %s–%s emailed to %s with both PDFs\n\n%s" % (
-            dt.datetime.now(ET).strftime("%Y-%m-%d"), since, until, TO, b))
+        f.write("## %s (weekly call review email, native)\n\n- weekly-call-email: %s–%s emailed to %s with both PDFs%s\n\n%s" % (
+            dt.datetime.now(ET).strftime("%Y-%m-%d"), since, until, TO, " (CORRECTED edition)" if a.corrected else "", b))
     log("sent %s" % subject)
     return 0
 

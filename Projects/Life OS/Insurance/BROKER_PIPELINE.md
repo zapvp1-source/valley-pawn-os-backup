@@ -612,3 +612,11 @@ Consolidation shop accelerated sharply over the 9/29-9/30 window — Joshua is n
 - **Claims:** none; PBIH26050007 unchanged (carrier-closed).
 - **Time-critical (Step 5):** nothing at risk; no cancellation, lapse or denial. **No Slack DM.** Draft logged to OPEN_ITEMS_REGISTER.
 - **Result:** no registry change (no CHANGELOG entry).
+
+## 2026-12-22 ~6:44 AM ET (insurance-inbox-watch, new-Mac scheduled run, LINKED via device bridge)
+- **Mail scan (Step 2):** sender/broker-shop query over `newer_than:2d`: the workers comp thread (below) and a GEICO marketing email. Keyword query: same WC thread plus a newsletter. zapvp1 inbox/sent read from Life OS/Mail Mirror (status ok, 06:38 ET): Kin and GEICO marketing only.
+- **Workers comp / package billing (thread `1a1833478fccbeb6`) - carrier and broker replied 12/21:** Christine Ayala (Hannover Re) confirmed installment 2 is $3,311.00 (due 12/13) and that any remaining balance waits on the final audit; Joshua says the check went out from Wells Fargo. Christine said the Florida mailing address needs an endorsement; Edna Villarino (JM) is processing it. Joshua asked for the balance on the package policy (IK29P109337-05) to pay it in full this week; Edna looped in Lauren Farley (JM). Ball is in JM's court - nudge-eligible ~12/29 if no reply.
+- **Registry (Step 3):** VP-WC and VP-PKG open_issues updated, last_verified 2026-12-22; portfolio regenerated; CHANGELOG entry added.
+- **Silence sweep (Step 4):** `list_drafts` checked first. Cybertruck commercial auto (`1a284c856c723de9`, sent 12/17) at 3 business days - eligible 12/24. Proper Minut/Moen already has an unsent draft (`1a2986bb5b048715`) - skipped. Standing unsent drafts unchanged; WeShop/Leigh excluded per 9/12. **Zero new nudges (0 of 3).**
+- **Claims:** none; PBIH26050007 unchanged (carrier-closed).
+- **Time-critical (Step 5):** no cancellation, lapse or denial notice; WC installment is being paid by check. **No Slack DM.** No new decision for Joshua, so no Open Items row.

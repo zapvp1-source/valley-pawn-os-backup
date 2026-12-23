@@ -1,5 +1,26 @@
 # Outbound engagement — daily log (newest first)
 
+## 2026-12-22 (daily PREP run, 12:41–12:54 ET by the Mac clock, Tuesday) — 7 new picks queued (7 open in QUEUE) for the next POST-mode chat; this run published nothing
+- Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks. Tab closed.
+- Folders were already connected at start. The Mac session's own $HOME scratch disk was full ("No space left on device"), so no backup copies were made; QUEUE.json and WATCHLIST.json were written by an in-memory script and both re-read as valid JSON.
+- Caps: no POST chat since 12/7 (ledger still 111 rows), no ledger rows dated 12/22; share week Mon 12/21 has no shares. (invite_log.jsonl shows a Joshua-approved chat sent page invites today; invites are not ledger actions and do not use these caps.)
+- QUEUE cleaned: all 6 open picks lapsed unposted and were dropped (Roanoke Rail Yard Dawgs, Waynesboro DNR 250th win, Culpeper CCHS girls wrestling, Brand SNP stargazing, Lexington RCHS indoor track, Harrisonburg MRL cowgirl boot).
+- Tooltip times ran 1–2 h LATER than the first fan comments on two posts today, so expiries were set early wherever a fan comment showed an earlier time.
+- New picks:
+  - Roanoke comment → Mill Mountain Zoo, accredited zoo / Species Survival Programs (12/21 13:16; to 12/23 11:00).
+  - Roanoke share → Roanoke Valley SPCA, Home for the Holidays foster program (12/21 21:06; to 12/23 19:00).
+  - Culpeper comment → Germanna Community College, 25-year staff thank-you reel (12/21 10:57; to 12/23 08:45). Comment names no one.
+  - Waynesboro share → Waynesboro.Com, First Baptist free Christmas Day meal, Fri 12/25 11:00 AM–1:00 PM, 301 South Wayne Ave (12/21 20:43; to 12/23 18:30).
+  - Harrisonburg comment → JMU President Schmidt's Fenway Bowl gift exchange with Pitt (Panther Paws vs Virginia ham) (12/22 12:45; to 12/24 10:30; drop if the game has been played).
+  - Lexington comment → The News-Gazette "officially winter, favorite things?" (12/21; to 12/23 07:30).
+  - Brand comment → Shenandoah National Park winter solstice (12/21; to 12/23 09:00).
+  - Every pick's permalink was opened and its caption confirmed.
+- Skipped: RVSPCA Bonnie reel (near-repeat of Roanoke's 11/29 adoptable-dog comment); RPL and MRL holiday closings / story-time break; MRL author talk (expires today); CRI, Visit Culpeper, Downtown Harrisonburg shop/dining promos; Culpeper Parks & Rec paid classes; CCPS winter break and hiring; EVHS bridge project, HHS concert, Harrisonburg P&R clinic (past 48 h); Waynesboro.Com and SNP Skyline Drive closing (weather), structure fire; DNR games (one a Harrisonburg loss) and South River Elementary (no detail in post); RCHS losses and wrestling (names students); RRL Books by Mail (near the 11/2 access comment); News-Gazette council oaths (political); Blue Ridge Parkway (nothing new).
+- Watchlist: 22 pages' last_checked / last_post_seen updated. No new pages resolved, no status changes. Follow sweep not run (follows are posted in POST mode).
+- Ramp: all pages hold level 1 (no page warnings).
+- Needs a person (carried over): Valley Pawn- Harrisonburg Va page city showing "Virginia Beach" in page search; reply/follow-back candidates (Mark Lyon on Culpeper; "Synster Gates Fan" mention on Valley Pawn; Lexington new followers).
+- Totals this run: comments 0, shares 0, replies 0, follows 0, new pages resolved 0.
+
 ## 2026-12-21 (daily PREP run, 12:41–12:48 ET by the Mac clock, Monday) — 2 new picks queued (6 open in QUEUE) for the next POST-mode chat; this run published nothing
 - Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks. Tab closed.
 - Folders were already connected (read and write) at start.

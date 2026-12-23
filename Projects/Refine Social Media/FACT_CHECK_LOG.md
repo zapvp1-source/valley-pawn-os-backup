@@ -593,3 +593,17 @@ Unverifiable: none. Published-wrong: none.
 ## 2026-12-21 07:42 ET — daily fact-check (posts through 2026-12-22 19:42 ET)
 - Posts checked: 0. Publer reachable (46 posts read for 12/17–12/31: 45 published, 1 published-then-deleted; latest dated 12/19); no posts in the scheduled state in the next 36 hours (none in the next 10 days either).
 - Claims verified: 0. Posts edited: 0. Unverifiable claims: none. PUBLISHED-WRONG: none.
+
+## 2026-12-22 07:45 ET — daily fact-check (36h window)
+- Posts checked: 29 (Dec 22 10:40 ET through Dec 23 14:40 ET). Evergreen history/landmark, product and price posts skipped per rules.
+- Verified:
+  - Store-hours/day claims (Lexington open Tue, closed Wed; Roanoke/Harrisonburg/Waynesboro open to 6; Christmas = Fri Dec 25; "two days away" on Dec 23): match standing hours and the 2026 calendar.
+  - Harrisonburg City Public Schools winter break Dec 21 2026–Jan 1 2027: https://harrisonburg.k12.va.us/sses (division calendar) and https://harrisonburg.k12.va.us/District/1139-Calendar.html
+  - Waynesboro weather Dec 23: NWS LWX forecast (issued Dec 22 4:12 AM) = rain, high near 62, gusts to 26 mph, no winter storm watch/warning; only a little-or-no-accumulation rain/snow mix Christmas Eve night: https://bayouradar.com/forecast/va/waynesboro/7-day/
+  - Westover Park disc golf: free course that circles the park — https://harrisonburgva.gov/disc-golf , https://udisc.com/courses/westover-park-USO8 . Hole count conflicts (UDisc/PDGA 18, older reviews 21), so the number was dropped.
+- Edited (all APPLIED):
+  - 6b298098ac3a723650775c9d Waynesboro FB (Dec 23): "Beat the snow storm with this deal today!" → "Rain and gusty wind are in the forecast for Waynesboro today, so it's a good day to think about backup power."
+  - 6b2980a1f2df8c06db13f71e BrandIG (Dec 23): same snow-storm line → rain/wind line; #SnowStormPrep → #StormPrep #BackupPower.
+  - 6b29822ef2df8c06db13fd4b Harrisonburg FB (Dec 23): "21-hole disc golf course" → "free disc golf course that loops around the park"; added verified "Harrisonburg City schools are out on winter break through New Year's".
+  - 6b298237f2df8c06db13fd75 GBP_Harrisonburg (Dec 23): "21-hole" → "free disc golf course that loops around the park"; "schools out" made specific (HCPS winter break through Jan 1).
+- Unverifiable / left as is: none. Note: Mac VM home disk was full this run; caption files written to Refine Social Media/factcheck/ instead of $HOME/factcheck.

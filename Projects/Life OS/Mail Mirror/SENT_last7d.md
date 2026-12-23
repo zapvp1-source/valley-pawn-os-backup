@@ -1,6 +1,20 @@
 # Sent mail — last 7 days (iCloud + all other Mail accounts)
 
-_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-22 00:07 EST._
+_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-23 00:12 EST._
+
+**[zapvp1@me.com]** ### 2026-12-22 12:17 EST — Discounts applied? 282 Bald Rock Rd - PIV301688
+- From: Joshua Davis <zapvp1@me.com>
+- To: rikki@proper.insure
+- Cc: reed@proper.insure, account.services@proper.insure
+
+> Hi Rikki,
+> 
+> Following up as you asked. Can you confirm the Minut noise monitoring and Moen automatic shut-off credits have been applied to PIV301688, and let me know the revised premium and refund amount?
+> 
+> Thank you,
+> Joshua Davis
+> (804) 930-4221
+>
 
 **[zapvp1@me.com]** ### 2026-12-18 09:50 EST — Airbnb Luxe Walkthrough | 282 Bald Rock Road
 - From: Joshua Davis <zapvp1@me.com>
@@ -260,51 +274,4 @@ Joshua Davis
 > DJandLindsey.com <http://www.djandlindsey.com/>
 > 
 > The information above is deemed reliable, but not guaranteed. Broker advises Buyer and Seller to verify all facts and representations that are important to them and to consult an appropriate pro
-
-**[zapvp1@me.com]** ### 2026-12-15 11:23 EST — Tax owed
-- From: Joshua Davis <zapvp1@me.com>
-- To: Jonathan Smith <jonathan@silverline.tax>
-
-Hey Jonathan, hope all is well. Hey, I’ve got a tax due at the state of Virginia for the company. Finance Inc, and I didn’t know if that was correct because typically I don’t and I usually it flows up to my personal and then I pay it there, so I just didn’t know if there was something wrong or if it’s semantics or what the deal is, but if you could just hit me back and let me know what’s going on, whether it should be if that tax liability should be at FCF Inc or if it should be with me, thanks. Have a great day, Joshua
-Sent from my iPhone
-
-**[zapvp1@me.com]** ### 2026-12-15 06:45 EST — Faulty M3 sensor - battery short cycling since purchase
-- From: Joshua Davis <zapvp1@me.com>
-- To: Joe from Minut <hello@minut.com>
-
-Its been this way since day one, please check the data. Im juts know getting around to contacting you but you should have the data that shows this unit has been defective since day 1. Please send replacement 
-
-Best
-Joshua Davis
-
-> On Dec 15, 2026, at 6:42 AM, Joe from Minut <hello@minut.com> wrote:
-> 
-> Hi Joshua,
-> 
-> Thanks for sharing the details and the sensor information — that’s very helpful.⁠
-> 
-> If a Minut M3 sensor drains its battery very quickly even when recharging, it may be a hardware defect.⁠ Our hardware warranty lasts one year from the date of purchase, and devices with defects in materials or workmanship under normal use can be repaired or replaced free of charge during that period.⁠ [1] <https://support.minut.com/en/articles/9556443-warranty-and-device-support-timelines>
-> A replacement or repair request can be reviewed once the device details are checked.⁠
-> 
-> In the meantime, it can be useful to keep in mind that if the battery runs down very fast, the sensor may go offline — so having a charged replacement available can help keep monitoring while the device is being looked into.⁠ [2] <https://support.minut.com/en/articles/15457279-what-to-do-when-your-m3-sens
-
-**[zapvp1@me.com]** ### 2026-12-15 06:41 EST — Faulty M3 sensor - battery short cycling since purchase
-- From: Joshua Davis <zapvp1@me.com>
-- To: hello@minut.com
-
-> Hi,
-> 
-> Our Basement Hallway M3 sensor has been short cycling its battery since we bought it. It drains much faster than our other four sensors, and recharging doesn't fix it. Your battery data for this sensor will show it.
-> 
-> Account email: zapvp1@me.com
-> Unit: Mountain Luxury (282 Bald Rock Rd, Verona VA)
-> Order: US-222116B151 (July 2, 2025)
-> Sensor: Basement Hallway, MAC 34dd0403b900
-> 
-> We're on the Pro plan. Please send a replacement.
-> 
-> Thanks,
-> Joshua Davis
-> (804) 930-4221
->
 

@@ -43,6 +43,7 @@ from zoneinfo import ZoneInfo
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import chekkit_api as ck  # noqa: E402
+import vp_phone_rules as R  # noqa: E402  (2026-12-22: the one set of counting rules, fleet/PHONE_TEXT_COUNTING_RULES.md)
 
 ET = ZoneInfo("America/New_York")
 UTC = dt.timezone.utc
@@ -90,6 +91,16 @@ def hours(code, day):
 
 
 def in_hours(code, t_et):
+    if t_et.date() >= dt.date(2026, 11, 29):
+        # 2026-12-22: one hours source for every phone/text count — fleet/missed_call_text_config.json (the table above
+        # still had Harrisonburg closed on Wednesdays and open to 18:00 on Saturdays; it stays only for replays of older days)
+        try:
+            import missed_call_text as mct
+            st = (mct.load_json(mct.CONFIG, {}) or {}).get("stores", {}).get(code)
+            if st:
+                return mct.during_hours(t_et, st)
+        except Exception:
+            pass
     h = hours(code, t_et.date())
     return bool(h) and h[0] <= t_et.time() < h[1]
 
@@ -125,7 +136,7 @@ def kind(m):
     t = (m.get("text") or "").strip()
     if not t:
         return "empty"
-    if TAPBACK.match(t):
+    if TAPBACK.match(t) or R.no_request(m):          # shared rule: STOP, thanks/ok, tapbacks, emoji, greetings, auto-responders
         return "ender"
     x = norm(t)
     if not x or not re.search(r"[a-z0-9]", x):           # emoji / punctuation only
@@ -416,8 +427,80 @@ def staff_reply(m):
     """A real person answered: a business message with a staff name on it that is not an automated text
     (the 9/29 live run treated the "Thanks for texting ... we'll text you back shortly" greeting as automated)."""
     t = (m.get("text") or "").lower()
-    return (m.get("sender") == "business" and bool(m.get("sentBy")) and not ck.is_automated(m)
-            and not any(k in t for k in AUTO_EXTRA))
+    return ck.is_staff(m) and not any(k in t for k in AUTO_EXTRA)   # 2026-12-22: a named employee (shared rule), never an automated text
+
+
+# ------------------------------------------------------------------ the shared counting rules (2026-12-22)
+def day_calls(day):
+    """{phone10: [(start, end)]} for that day's calls where a person was reached (the store called the number and
+    connected, or the customer's call was answered). None when Zoom cannot be read (phone follow-ups then go unchecked)."""
+    try:
+        import missed_call_text as mct
+        tok = mct.zoom_token(dt.datetime.now(UTC))
+        if not tok:
+            return None
+        out = {}
+        for c in mct.zoom_calls(tok, day.isoformat(), day.isoformat()):
+            if mct.norm(c.get("call_result")) not in mct.ANSWERED:
+                continue
+            inbound = mct.norm(c.get("direction")) == "inbound"
+            num = R.p10(c.get("caller_did_number") if inbound else (c.get("callee_did_number") or c.get("callee_number")))
+            a, b = mct.parse_ts(c.get("start_time")), mct.parse_ts(c.get("end_time"))
+            if num and a:
+                out.setdefault(num, []).append((a, b or a))
+        return out
+    except Exception as e:  # noqa: BLE001
+        print("WARN call log unreadable (%s): phone follow-ups not checked" % type(e).__name__, file=sys.stderr)
+        return None
+
+
+def judge(cands):
+    """Shared judge (vp_phone_rules.JUDGE_SYSTEM): does this customer message ask for something a person still owed an
+    answer to? One cached verdict per message under fleet/state/chekkit_unanswered/judge/."""
+    if not cands:
+        return {}
+    try:
+        import call_week_grade as cwg     # only for its hardened JSON ask; the import has no side effects
+        d = os.path.join(STATE_DIR, "judge"); os.makedirs(d, exist_ok=True)
+        return R.judge_threads(cands, os.path.join(d, "text_grades"), lambda p_, s_, tag: cwg.ask_rows(p_, s_, d, tag), NAMES,
+                               lambda m_: print(m_, file=sys.stderr))
+    except Exception as e:  # noqa: BLE001
+        print("WARN judge unavailable (%s): flagged messages stay counted" % type(e).__name__, file=sys.stderr)
+        return {}
+
+
+def apply_standard(rows, threads, calls):
+    """A flagged 10-minute alert counts only if the customer's message asked for something and, inside those 10 minutes,
+    nobody answered it: no staff call to or from that number, no staff note, no complete automated answer. Not counted:
+    STOP, thanks/ok/tapbacks, "I'll be in today", a declined offer, vendor pitches, job seekers already answered.
+    An alert that cannot be matched to its thread is counted as before (it cannot be checked)."""
+    keep, cands, pend = [], [], []
+    for r in rows:
+        r["match"] = match_thread(r, threads.get(r["store"], []))
+        if not r["match"]:
+            keep.append(r); continue
+        c, ms, i = r["match"]
+        t = ck.ts(ms[i].get("createdAt"))
+        w = t + dt.timedelta(minutes=MISS_MIN + 1)
+        r["phone10"] = R.p10((c.get("customer") or {}).get("phone"))
+        nr = R.no_request(ms[i])
+        if nr:
+            r["dropped"] = "not a request: " + nr; continue
+        if calls and any(b > t and a <= w for a, b in calls.get(r["phone10"], [])):
+            r["dropped"] = "answered by phone within 10 minutes"; continue
+        if any(m.get("sender") == "note" and t < (ck.ts(m.get("createdAt")) or t) <= w for m in ms[i + 1:]):
+            r["dropped"] = "staff note within 10 minutes"; continue
+        uid = "%s-%d" % (c.get("id"), i)
+        key = "%s_%s_%s" % (r["store"], c.get("id"), (ms[i].get("createdAt") or "")[:19])
+        cands.append({"id": uid, "key": key, "store": r["store"], "text": R.thread_text(ms, i, upto=w)})
+        pend.append((r, key))
+    verdicts = judge(cands)
+    for r, key in pend:
+        v = verdicts.get(key)
+        if v and v.get("verdict") == "not_waiting":
+            r["dropped"] = "not a request: " + str(v.get("reason", "")).replace("_", " "); continue
+        keep.append(r)
+    return keep
 
 
 def eod_status(r, cutoff=None):
@@ -429,6 +512,12 @@ def eod_status(r, cutoff=None):
     cut = cutoff or r.get("cutoff")
     later = [m for m in ms[i + 1:] if not cut or (ck.ts(m.get("createdAt")) and ck.ts(m.get("createdAt")) <= cut)]
     if any(staff_reply(m) for m in later):
+        return "staff"
+    # 2026-12-22 shared rule: a staff call to or from that number, a staff note, or a recorded visit also closes it
+    if any(m.get("sender") == "note" or R.is_visit_msg(m) for m in later):
+        return "staff"
+    t0 = ck.ts(ms[i].get("createdAt"))
+    if r.get("calls") and r.get("phone10") and t0 and any(b > t0 and (not cut or a <= cut) for a, b in r["calls"].get(r["phone10"], [])):
         return "staff"
     cust = [m for m in later if m.get("sender") == "customer"]
     if cust and all(kind(m) in ("ender", "empty") for m in cust) and any(kind(m) == "ender" for m in cust):
@@ -544,6 +633,31 @@ def run(mode, day, render, send):
                    "yes, open Apple Mail on the Mac so it syncs" if "syncing" in str(e) else "no")
         return 1
     save_cache()
+    # 2026-12-22: the shared counting rules. Each flagged alert is matched to its thread (API, GET only) and counted only
+    # if the customer asked for something that nobody answered inside the 10 minutes.
+    if rows:
+        try:
+            threads = read_all(start.astimezone(UTC) - dt.timedelta(hours=1), only=sorted({r["store"] for r in rows}))
+        except Exception as e:  # noqa: BLE001
+            print("API READ FAILED:", e)
+            if send:
+                ledger(task, "The %s for %s could not read the store conversations, so nothing was posted." % (
+                    "unanswered-message check" if mode == "morning" else "end-of-day follow-up", human_date(day)))
+            return 1
+        calls = day_calls(day)
+        flagged = list(rows)
+        rows = apply_standard(rows, threads, calls)
+        for r in flagged:
+            if r.get("dropped"):
+                print("DROP %s %s …%s (%s)" % (r["store"], r["t"].strftime("%H:%M"), (r["phone"] or "????")[-4:], r["dropped"]), file=sys.stderr)
+        for r in rows:
+            r["calls"] = calls
+    if send:
+        try:
+            json.dump({"day": day.isoformat(), "mode": mode, "per": {c: sum(1 for r in rows if r["store"] == c) for c in ORDER}},
+                      open(os.path.join(STATE_DIR, "counts-%s.json" % day.isoformat()), "w"))
+        except OSError:
+            pass
     for r in rows:
         print("MISS %s %s …%s" % (r["store"], r["t"].strftime("%H:%M"), (r["phone"] or "????")[-4:]), file=sys.stderr)
     if mode == "morning":
@@ -582,15 +696,7 @@ def run(mode, day, render, send):
     for r in rows:
         r["cutoff"] = ref
     if rows:
-        try:
-            threads = read_all(start.astimezone(UTC) - dt.timedelta(hours=1), only=sorted({r["store"] for r in rows}))
-        except Exception as e:  # noqa: BLE001
-            print("API READ FAILED:", e)
-            if send:
-                ledger(task, "The end-of-day follow-up for %s could not read the store conversations, so nothing was posted." % human_date(day))
-            return 1
-        for r in rows:
-            r["match"] = match_thread(r, threads.get(r["store"], []))
+        for r in rows:                       # matched to its thread above (apply_standard)
             print("FLAG %s %s …%s -> %s" % (r["store"], r["t"].strftime("%H:%M"), (r["phone"] or "????")[-4:], eod_status(r)), file=sys.stderr)
             if "--explain" in sys.argv and r.get("match"):
                 c0, ms0, i0 = r["match"]

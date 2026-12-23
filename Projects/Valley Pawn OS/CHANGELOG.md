@@ -1,3 +1,87 @@
+## 2026-12-22 (review replies, native)
+
+- nightly-chekkit-review-responses (native review_reply.py): 4 replies posted (CUL 0, WAY 1, HAR 1, LEX 1, ROA 1); 0 low-star review(s) sent to Joshua as drafts.
+
+## 2026-12-22 (fleet intake run)
+- Edgar Alvarez missing from employee sales rankings: Bravo name "EDGAR ALVAREZ" did not match Gusto "Edgar Alvarez Alvira". Alias added to bin/comms_engine.py and bin/vp_people.py (backups .bak-edgaralias-20261222). Render-only: Edgar 4th MTD (HAR $11,203.09). No Bravo change.
+- books_snapshot.py residuals line no longer says "Workers comp 2026 unbilled" (paid and posted: QBO 20329, 20358, 20803, 20804 = 7,737.00). Backup books_snapshot.py.bak-wcresidual-20261222.
+- Enterprise Review Drive intake doc (10 rows) copied into FLEET_INTAKE.md (9 new rows OPEN awaiting Joshua, hiring row merged as Seen again) and trashed. Chekkit review-invite ledger row closed NO ISSUE (carrier rejections).
+
+## 2026-12-22 ~4:00 PM ET (Listings fix loop, daily run)
+- 2026-12-22 Listings fix loop: playbook notes added (Yelp for Business sign-in now stops at a first-time Google consent screen; Nextdoor support page errors). Customer view checked on all 5 stores: holiday hours right everywhere except Yelp (all 5 show Christmas open) and the Roanoke duplicate Apple pin; both need a sign-in, added as URGENT on the [LISTINGS] HUMAN_QUEUE row.
+
+## 2026-12-22 ~2:50 PM ET (phone & text counting made standard across the fleet — Joshua 12/22 2:12 PM) [Fleet MGMT Agent]
+- New bin/vp_phone_rules.py: the ONE home of the counting rules (three-way miss split, who is staff, what is not a request, after-visit texts, the judge). Plain-English rules + which job is on them: fleet/PHONE_TEXT_COUNTING_RULES.md.
+- Moved onto it (backups *.bak-pre-standard-20261222): call_week_grade.py (new --check: prints the table, exits 1 if the verified Dec 14-20 numbers stop coming out); texting_scorecard.py (rang out / hung up quickly / overflow / ended at menu shown separately, answered % is of calls that reached the phones while open); chekkit_unanswered.py (a flagged text counts only if it asked for something nobody answered in 10 min by text, call, note or complete automated answer; hours now from missed_call_text_config.json, so Harrisonburg Wednesdays count); chekkit_api.py (new is_staff; text_status needs a named employee) which carries zoom_missed_alert.py and missed_call_report.py.
+- Tested on the Mac, render only, nothing posted: --check ok; morning 12/14 Culpeper 2 (was 3), 12/15 Culpeper 1, end-of-day 12/17 clean; call-back list, weekly missed-call-text report and today's scorecard all ran.
+- Not changed on purpose (they act, they do not count): chekkit_ai_responder.py, account_answers_send_once.py, chekkit_ops.py, ai_reply_audit.py, knowledge_harvest_monthly.py. Earlier weeks' reviews are not restated yet (FLEET_INTAKE 12/22 14:05).
+
+## 2026-12-22 ~2:30 PM ET (Vortex v30: "Customers waiting" panel, every channel, reply from Vortex — Joshua approved 12/22) [Fleet MGMT Agent]
+- Each store's Vortex Home now has ONE list of every customer waiting on it, oldest first: missed calls, Chekkit texts / web chat / Facebook-Instagram (by channel), reviews owed, eBay messages, eBay offers, eBay orders to ship, eBay returns and cases (new), customer emails to the store inbox (new). Leadership: Task management > Customers waiting = all 5 stores, past-deadline in red, plus every conversation NOT counted with the reason. The three eBay lines left Today's tasks (they are in the panel).
+- Engine: NEW bin/vortex_waiting.py (no new launchd agent). bin/vortex_live.py calls it every 60 s (backup vortex_live.py.bak-pre-waiting-20261222): replies typed in Vortex go out at once; the list is rebuilt every 5 min in its own process and pushed as part "waiting". Files: fleet/state/vortex/waiting/ (last.json, excluded.json, actions.jsonl = every send, build.log, ebay_conv_log.json). Settings: fleet/vortex_waiting_config.json.
+- Rules: conversations (buyer + item), not messages. Waiting = last message asks for something and no store reply, call or complete automatic answer followed. Texts use the 12/22 functions in call_week_grade.py (imported) and reuse the weekly audit's verdict for a thread it already judged. Missed calls follow fleet/PHONE_TEXT_COUNTING_RULES.md (quick hang-ups and instant overflow are shown as "not a store miss", never late; 12/22 2:18 PM: 5 of the 6 callers on the lists were quick hang-ups, 1 rang out at Harrisonburg). Deadline: same open day, never past 24 h; returns, cases, offers the day they arrive.
+- One number: /api/ebay (eBay desk tiles, tabs, leadership eBay table) and bin/ebay_inbox_alert.py (backup .bak-pre-onenumber-20261222) now show the same conversations as the panel. 12/22 2:12 PM: Vortex 8/3/0/8/1 (CUL/HAR/LEX/ROA/WAY) = inbox alert render 8/3/0/8/1. The 10:15 AM list was 21; now 20 = 21 + 1 new buyer (CUL scoonie33) - 2 not requests (CUL iowadrywall11 remark, CUL anbre8973 thanks), both listed under Not counted. STORE_DMS stays False.
+- Replies from Vortex: eBay messages and offers (existing ebay_action path), texts (Chekkit POST /v1/messages, name + PIN, logged), missed call = Log call-back or Text instead. Open-the-screen (line stays until answered): web chat / Facebook / Instagram and reviews (Chekkit API has no send for them), email (opens the store inbox for now), eBay returns and cases (eBay Resolution Center), orders to ship (eBay desk > To ship). "No response needed" on the eBay desk was being re-queued and coming back; fixed.
+- Reply-by-email from the store inbox is BUILT but OFF (fleet/vortex_waiting_config.json email_send=false): all five store accounts are in Apple Mail on the Mac, but the 2:37 PM test from lexington@fcfpawn.com to Joshua sat in Mail's Outbox and had not reached Gmail by 2:45 PM. Turn it on only after a test (`vortex_waiting.py --test-email LEX <address> "subject" "body"`) prints ok. HUMAN_QUEUE line added.
+- Offers typed as eBay messages: the two approved replies, once per buyer per item, never turns Best Offer on. LIVE at Lexington; the other four are a dry run (logged in actions.jsonl, nothing sent) until 12/25, then all stores if no send errors. First dry-run hit: ROA fhkani "90?" would have got the Make Offer reply.
+- Item questions: a draft from the listing is put in the answer box for the store to send or edit, never sent automatically; when the listing can't answer it a manager task is opened (7 opened 12/22: CUL 3, HAR 1, ROA 2, WAY 1). Each new eBay return or case that needs the store opens a same-day manager task marked "Copied: Preston". eBay's own return / inquiry / case lists are read (Post-Order API, read only); a return waiting on the buyer is not counted.
+- Weekly audit feed: `vortex_waiting.py --week YYYY-MM-DD` writes fleet/state/vortex/waiting/ebay_week_<monday>.json (per store: messages received, answered within 24 h, median hours to reply, still waiting, offers answered vs expired, returns and cases opened, cases escalated / closed by eBay, late shipment rate, seller level). Reply times are exact from 12/22 on. Spec updated.
+- Acceptance: test text sent through the Vortex send path from the Lexington number to Joshua's cell 2:11 PM (in the Chekkit thread, logged). eBay replies from Vortex were proven 12/2 (2 sent, ebay_actions.jsonl); none sent to buyers today. Texts cross-check: the weekly audit's 3 unanswered threads for Dec 14-20 (HAR 12/17 11:23 AM, WAY 12/16 2:18 PM, WAY 12/18 5:10 PM) are all on the panel.
+- Vortex source: vortex/_src-r14-waiting-20261222.tgz (deploy from this; unzip Training Program/academy/dist/*.zip into public/academy/<ID>/ first). Server adds: /api/waiting, /api/machine/entry, kinds wreply + wlog. Host queue allow-list: + vortex_waiting.py (backup .bak-pre-vortexwaiting-20261222). Roll back: redeploy _src-r13, restore the two .bak files.
+- Joshua 12/22 3:13 PM: Vortex is not live; nothing goes to the field and all existing tools stay in use until the official launch. The manager note is shelved until launch. Nothing was sent to stores.
+
+## 2026-12-22 ~1:50 PM ET (weekly Phone & Text Review: counting rebuilt — Joshua PRIORITY 12/22) [Fleet MGMT Agent]
+- bin/call_week_grade.py (backup .bak-pre-countfix-20261222): store keyed by phone number, not extension (callbacks were all missed, "Called back 0"); every open-hours miss split into caller hung up quickly / sent to overflow within seconds / rang out, with "store was on another call" on each rang-out miss; each missed caller counted once, reached same day / later / never (store called, caller got through, staff text, or came into the store afterwards); unanswered texts use the new rule and each one is listed with message, time and who closed it. Rules: Call Analysis/weekly/WEEKLY_CUSTOMER_COMMS_AUDIT_SPEC.md "Measurement rules — verified 2026-12-22".
+- New saved inputs in every week folder: call_paths.json (Zoom per-leg call path for every call, exact ring seconds) and text_threads.json (every Chekkit thread active in the week, all messages). Thread judgements cached in week/text_grades/. Text read budget 20 -> 30 min.
+- Acceptance: week_2026-12-14 rerun with --no-pull matches the verified table on every figure. The test is written at the top of call_week_grade.py; a change that breaks it is wrong.
+- Dec 14-20 re-issued as a corrected edition: PDF replaced in Drive > Call Reviews (earlier files in week_2026-12-14/superseded_20261222), corrected email sent to Joshua 1:47 PM. No Slack. bin/call_week_email.py (backup .bak-pre-countfix-20261222) now shows rang-out misses and the new lines; new flags --corrected on both scripts.
+- FLEET_INTAKE 12/22 09:55 problem and 12:55 problem: FIXED. 09:55 enhancement (Weekly Customer Communication Audit): IN PROGRESS, steps 1, 2, 4 done.
+
+## 2026-12-22 (weekly call review email, native)
+
+- weekly-call-email: 2026-12-14–2026-12-20 emailed to jdavis@fcfpawn.com with both PDFs (CORRECTED edition)
+
+## 2026-12-22 (weekly phone & text review, corrected edition) [Fleet MGMT Agent]
+
+- weekly-phone-text-review: 2026-12-14–2026-12-20 re-issued as a corrected edition (Phone_Text_Review_By_Store_Dec14_Dec20.pdf); Drive copy replaced, earlier files kept in the week folder under superseded_*. No DM.
+
+## 2026-12-22 12:45 PM ET (fleet-guardian, silent pass)
+- Staff roster was 30.5 h old (self-heal limit 20 h): rebuilt from Gusto (18 active, 16 on Slack, 0 changes). 2 open ledger rows covered (wh-backfill parked month, fleet-doctor roll-up). 0 missed today, no re-runs. Log: fleet/guardian_runs/2026-12-22-1245.json.
+
+## 2026-12-22 ~12:45 PM ET (one-click packet: items-to-price test pull stopped) [Fleet MGMT Agent]
+- Joshua: stop the 3:10 AM test pull. fleet/state/oneclick_unpriced.PAUSED created; oneclick_shadow_daily.sh no longer scores items-to-price (backup .bak-20261222). Live 6:50 AM morning pull unchanged. Jewelry counts test continues.
+
+## 2026-12-22 (books, manual session 12:15 PM)
+- WF 3563 and Amex 3001 double-counts cleared: 3563 rows 24856/24853/24851 undone and matched to Transfers 22127/22131/22134; Amex autopay rows 24942/24930 undone and matched to CreditCardPayments 22262/22249; 12/19 ATM 1,000 on 3563 to Bravo POS Clearing (22275). 3563 ties; Amex 3001 off only by the 12/21 2,422.08 payment in transit.
+- Cause removed: catch-all rule 918 (AutoAdd) was posting incoming internal transfers and Amex autopays before the keeper could match them. New Standard rules 926 (WF 16/17/18 "ONLINE TRANSFER FROM FULL CIRCLE FINANCE") and 927 (Amex "AUTOPAY PAYMENT") at priority 1 hold those rows Pending for the keeper's match. HUMAN_QUEUE 12/20 [BOOKS] line closed.
+
+## 2026-12-22 ~12:10 PM (Vortex v26 — Work schedule removed, Joshua: "kill the store schedules")
+- Removed the Work schedule page and menu item (store and leadership) and the People split that depended on it; People shows Clocked in / Not clocked in at 10:15 as before. Saved schedule entries stay in the database unused. Source: vortex/_src-r13-noschedule-20261222.tgz.
+
+## 2026-12-22 ~12:10 PM ET (social: follow invites started; outbound auto-post approved — Joshua)
+- Joshua 12/22: inviting post reactors to follow must be ongoing; outbound comments/follows to post automatically. Both APPROVED; build is with Fleet MGMT (FLEET_INTAKE row 2026-12-22 10:05, updated).
+- First invite run by hand via Claude in Chrome: Lexington 31 invites (5 top posts), Harrisonburg 2. Culpeper, Waynesboro and Roanoke top posts already showed Invited/Following. Log: Refine Social Media/engagement_outbound/invite_log.jsonl.
+- Animated "This week around" videos dropped (12/21 reach 4-30 each).
+
+## 2026-12-22 ~10:45 AM (Vortex month-to-date was a day behind — fixed)
+- Store goal numbers showed through 12/20: the 00:05 End-of-Month pull came back without ending inventory (as it does most nights) and the 09:20 retry hit Bravo with no window (ClickOnce update in flight, console window on top). Ran bravo_relaunch + bravo_unwedge (health gate PASS), re-pulled all 5 stores via bravo_pull.sh; all complete; Vortex shows through 12/21 as of 10:44.
+- Permanent: com.valleypawn.vortex-daily now also runs 11:20, 13:20 and 15:20 (was 00:05 + 09:20 only), so one failed morning retry no longer leaves the numbers stale all day. Each run is a no-op when yesterday's reports are already complete. Backup fleet/com.valleypawn.vortex-daily.plist.bak-pre-retries-20261222 (or fleet/_backups/).
+
+## 2026-12-22 ~10:00 AM ET (website: store walk-through video ask + blog guard)
+
+- Joshua 12/19: have managers shoot a store walk-through video (for store pages + Google listings). DM sent from Joshua's Slack 12/22 ~9:55 AM to Sandi (Culpeper), Walker (Harrisonburg), Uriah (Lexington); due close Tue 12/30, reply in DM. Chadd (Waynesboro) and Benjie (Roanoke) NOT sent - blocked by session safety gate, waiting on Joshua's OK. Before chasing anyone, read the DMs first.
+- New cloud task "Blog uniqueness guard" trig_01WpCQaitAK2q542DRwqKZbA (Mon/Thu 3:17 AM ET, Joshua approved 12/19). Blog publisher prompt update still NOT live (needs approval in a chat linked to Mac Studio (2)).
+- Still open: stray "script>" text printed at top of every page (inline spot-price snippet in the site header ends "</script>script></script>"); Christmas banner hides itself by date - nothing to remove.
+
+- 2026-12-22 9:40 AM: account/in-stock answers LIVE at all 5 stores (Joshua). fleet/account_answers_config.json live_stores = CUL HAR LEX ROA WAY.
+## 2026-12-22 (insurance-inbox-watch)
+
+- Insurance registry: workers comp (VP-WC) and package (VP-PKG) notes updated from the 12/21 Hannover Re / JM thread - WC installment 2 ($3,311) being paid by check, remaining balance waits on the final audit, Florida mailing-address endorsement in process at JM; Joshua asked JM for the package payoff balance (Lauren Farley). Portfolio regenerated.
+
+## 2026-12-22 (books-feed-keeper)
+
+- books-feed-keeper 05:40: WF/Amex/Mercury feeds were >24 h old and are current again after sync; 14 rows posted. NEW: Amex 3001 books are 4,948.70 off the bank because the 12/20 autopay of 2,526.62 is counted twice (catch-all rule 918 on the Amex feed and rule 921 on WF 2797); the fix is an undo + match, and a HUMAN_QUEUE line follows if it is still there next run. DuPont is still broken (OPEN 12/18 line).
+
 ## 2026-12-21 (review replies, native)
 
 - nightly-chekkit-review-responses (native review_reply.py): 3 replies posted (CUL 1, WAY 1, HAR 0, LEX 0, ROA 1); 0 low-star review(s) sent to Joshua as drafts.
@@ -12622,3 +12706,7 @@ Newest first. Material changes to the business operating system. Read this BEFOR
 
 - 2026-12-21 11:05 ET — Fleet MGMT: weekly FFL month-to-date ranking produced no data at 10:10 (date picker missed on all 5 stores). Cause: the Bravo VM screen had grown to 5120x2880 (2560x1440) on the new Mac and Bravo's layout scales with the screen; the size keeper (bin/bravo_vm_window.sh) could not see the size on the new Mac (no SetMode line in parallels.log) and only treated too-small as wrong. Fix: display-fix job run 10:46 (5120x2880 -> 3840x2160, applied); the ranking's own in-flight retry then confirmed its dates. Keeper now reads the size from the newest pull screenshot when parallels.log has none, and fixes too-big as well (outside 1817x1001..2000x1130). Backup fleet/_backups/bravo_vm_window.sh.bak-toobig-20261221.
 - 2026-12-21 11:05 ET — Fleet MGMT: blog publisher "no new post" ledger row was a false alarm (post published 1:35 AM today; the check compared against 3:00 AM). bin/blog_announce.py now compares against midnight. Backup fleet/_backups/blog_announce.py.bak-midnight-20261221. Ledger row closed.
+
+- 2026-12-22 10:55 ET — Fleet MGMT: clock-in check (Gusto connector) day 2 — still SHADOW. The 10:16 run again wrote nothing, not even its start mark, and ran exactly as long as the "Mac not reachable, wait 2 minutes, retry, stop" path: that task's runs cannot reach the Mac. Data checked by hand through the connector for the third day (12/19, 12/21, 12/22): identical to the real #basics post (7 in with the same times, Camden Ahern clocked out 10:02 and Joshua Burnett no shift = the 2 not clocked in). Plan: replace it with a copy that needs no Mac at all (Gusto + Slack connectors only, shadow output as an unsent Gmail draft). Creating that scheduled task from this chat was blocked by the approval layer; waiting on Joshua's OK. Native clock-in agent unchanged and posting. Bravo screen: keeper reads OK 1920x1080 since the 12/21 fix.
+
+- 2026-12-22 12:40 ET — Fleet MGMT (Joshua: "yes create it"): NEW scheduled task "Clock-in check (connector, no Mac)" trig_01LJoKS6kpWts59HHdecYBAN, Mon-Sat 10:16 ET, cloud only (Gusto + Slack connectors, no Mac, no browser), full instructions in the task itself. SHADOW: saves the post as an unsent Gmail draft "CLOCKIN SHADOW <date>"; compare 12/23 10:40, then switch its first line to MODE: LIVE and retire the native clock-in gate. Old test task "Clock-in check (Gusto connector)" trig_01AAiipGEagxPErK1Ntd5pVk turned off (fleet/task_prompts/clockin-check-gusto-connector.md no longer used). Native clock-in agent unchanged.

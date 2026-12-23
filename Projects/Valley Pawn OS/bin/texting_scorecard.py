@@ -35,6 +35,8 @@ def load_mod(name, file):
     return m
 
 
+sys.path.insert(0, BIN)
+import vp_phone_rules as R   # 2026-12-22: the one set of counting rules (fleet/PHONE_TEXT_COUNTING_RULES.md)
 mct = load_mod("mct", "missed_call_text.py")
 air = load_mod("air", "chekkit_ai_responder.py")
 ET = mct.ET
@@ -46,7 +48,7 @@ def pct(a, b):
 
 def zoom_section(day, cfg, notes):
     """Per store: inbound, answered, missed (open/closed), texted-eligible. Returns dict."""
-    out = {s: {"inbound": 0, "answered": 0, "missed_open": 0, "missed_closed": 0, "other": 0} for s in STORES}
+    out = {s: {"inbound": 0, "answered": 0, "missed_open": 0, "rang_open": 0, "quick_open": 0, "overflow_open": 0, "menu_open": 0, "answered_open": 0, "missed_closed": 0, "other": 0} for s in STORES}
     try:
         tok = mct.zoom_token(dt.datetime.now(dt.timezone.utc))
         if not tok:
@@ -69,10 +71,21 @@ def zoom_section(day, cfg, notes):
             continue
         r = mct.norm(c.get("call_result")); o = out[code]
         o["inbound"] += 1
+        open_now = mct.during_hours(t.astimezone(ET), cfg["stores"][code])
         if r in mct.ANSWERED:
             o["answered"] += 1
+            o["answered_open"] += open_now
         elif r in missed:
-            o["missed_open" if mct.during_hours(t.astimezone(ET), cfg["stores"][code]) else "missed_closed"] += 1
+            if open_now and mct.norm(c.get("callee_ext_type")) == "auto_receptionist":
+                o["menu_open"] += 1          # ended at the phone menu: never reached the store's phones, not a miss (rule 7)
+            elif open_now:
+                # 2026-12-22 counting standard: a logged miss is one of three; only "rang out" is a store-side miss
+                e = mct.parse_ts(c.get("end_time"))
+                secs = (e - t).total_seconds() if e else (c.get("duration") or 0)
+                o["missed_open"] += 1
+                o[{"rang": "rang_open", "quick": "quick_open", "overflow": "overflow_open"}[R.miss_kind(r, secs)]] += 1
+            else:
+                o["missed_closed"] += 1
         else:
             o["other"] += 1
     return out
@@ -119,6 +132,20 @@ def replies():
 
 
 def unanswered(day, mcfg):
+    out = _unanswered_raw(day, mcfg)
+    if out is None:
+        return None
+    try:   # 2026-12-22: one number everywhere — the open-hours column is the tally chekkit_unanswered.py made with the shared rules
+        j = json.load(open(os.path.join(FLEET, "state", "chekkit_unanswered", "counts-%s.json" % day.isoformat())))
+        for s in STORES:
+            if s in (j.get("per") or {}):
+                out[s]["open"] = j["per"][s]
+    except (OSError, ValueError):
+        pass
+    return out
+
+
+def _unanswered_raw(day, mcfg):
     out = {s: {"open": 0, "closed": 0, "enders": 0} for s in STORES}
     start = dt.datetime.combine(day, dt.time(0), ET)
     minutes = int((dt.datetime.now(ET) - start).total_seconds() // 60) + 5
@@ -146,7 +173,7 @@ def unanswered(day, mcfg):
         o = out.get(a.get("store"))
         if o is None:
             continue
-        if air.is_ender(a["text"]):
+        if air.is_ender(a["text"]) or R.no_request({"text": a["text"]}):   # shared rule: STOP, thanks, tapbacks, greetings ask for nothing
             o["enders"] += 1
         elif mct.during_hours(msg_t, mcfg["stores"][a["store"]]):
             o["open"] += 1
@@ -213,17 +240,22 @@ def build(day):
     L = ["# Texting & phone scorecard — %s" % day.strftime("%a %b %-d, %Y"), ""]
     if closed_today:
         L.append("Closed today: %s." % ", ".join(closed_today))
-    L += ["", "## Calls → texts", "| Store | Inbound calls | Answered | Missed (open hrs) | Missed (closed) | Texts sent |", "|---|---|---|---|---|---|"]
-    tot = {"inbound": 0, "answered": 0, "mo": 0, "mc": 0, "tx": 0}
+    L += ["", "## Calls → texts", "| Store | Inbound calls | Reached the phones while open | Answered | Rang out | Caller hung up quickly | Overflow within seconds | Ended at phone menu | Missed (closed) | Texts sent |", "|---|---|---|---|---|---|---|---|---|---|"]
+    tot = {"inbound": 0, "answered": 0, "mo": 0, "mc": 0, "tx": 0, "rang": 0, "quick": 0, "ovf": 0, "menu": 0, "ans_open": 0}
     for s in STORES:
         zz = (z or {}).get(s, {})
-        L.append("| %s | %s | %s | %s | %s | %d |" % (s, zz.get("inbound", "?"), "%s (%s)" % (zz.get("answered", "?"), pct(zz.get("answered", 0), zz.get("inbound", 0))) if z else "?",
-                                                    zz.get("missed_open", "?"), zz.get("missed_closed", "?"), tx[s]))
+        reached = zz.get("answered_open", 0) + zz.get("missed_open", 0)
+        L.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s | %d |" % (s, zz.get("inbound", "?"), reached if z else "?",
+                                                    "%s (%s)" % (zz.get("answered_open", "?"), pct(zz.get("answered_open", 0), reached)) if z else "?",
+                                                    zz.get("rang_open", "?"), zz.get("quick_open", "?"), zz.get("overflow_open", "?"), zz.get("menu_open", "?"), zz.get("missed_closed", "?"), tx[s]))
         if z:
             tot["inbound"] += zz["inbound"]; tot["answered"] += zz["answered"]; tot["mo"] += zz["missed_open"]; tot["mc"] += zz["missed_closed"]
+            tot["rang"] += zz["rang_open"]; tot["quick"] += zz["quick_open"]; tot["ovf"] += zz["overflow_open"]; tot["menu"] += zz["menu_open"]; tot["ans_open"] += zz["answered_open"]
         tot["tx"] += tx[s]
     if z:
-        L.append("| **All** | **%d** | **%d (%s)** | **%d** | **%d** | **%d** |" % (tot["inbound"], tot["answered"], pct(tot["answered"], tot["inbound"]), tot["mo"], tot["mc"], tot["tx"]))
+        L.append("| **All** | **%d** | **%d** | **%d (%s)** | **%d** | **%d** | **%d** | **%d** | **%d** | **%d** |" % (tot["inbound"], tot["ans_open"] + tot["mo"], tot["ans_open"], pct(tot["ans_open"], tot["ans_open"] + tot["mo"]), tot["rang"], tot["quick"], tot["ovf"], tot["menu"], tot["mc"], tot["tx"]))
+        L.append("")
+        L.append("Only a call that rang out is a store-side miss. A caller who hung up within about 20 seconds of ringing, or a call sent to overflow within seconds, is not charged to the store (fleet/PHONE_TEXT_COUNTING_RULES.md).")
         gap = tot["mo"] + tot["mc"] - tot["tx"]
         L.append("")
         L.append("Missed calls with no text: %d (caller got through later, store called back, repeat caller, blocked/no number, or outside 8am–9pm)." % max(gap, 0))
@@ -258,8 +290,9 @@ def build(day):
 def dm_text(day, tot, ua, ai, rday, rep, hb_ok):
     lines = ["*Texting scorecard — %s*" % day.strftime("%a %-m/%-d")]
     if tot:
-        lines.append("Calls: %d in, %d answered (%s). Missed %d open hours + %d closed. %d got a text." % (
-            tot["inbound"], tot["answered"], pct(tot["answered"], tot["inbound"]), tot["mo"], tot["mc"], tot["tx"]))
+        reached = tot["ans_open"] + tot["mo"]
+        lines.append("Calls: %d reached the stores' phones while open, %d answered (%s). %d rang out unanswered; %d callers hung up quickly and %d went to overflow within seconds (not store misses). %d ended at the phone menu, %d came in while closed. %d got a text." % (
+            reached, tot["ans_open"], pct(tot["ans_open"], reached), tot["rang"], tot["quick"], tot["ovf"], tot["menu"], tot["mc"], tot["tx"]))
     if ua:
         o = sum(v["open"] for v in ua.values()); c = sum(v["closed"] for v in ua.values())
         worst = max(ua.items(), key=lambda x: x[1]["open"])

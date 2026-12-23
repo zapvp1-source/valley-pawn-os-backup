@@ -94,13 +94,22 @@ def is_automated(m):
     return any(k in t for k in AUTOMATED_MARKERS)
 
 
+def is_staff(m):
+    """2026-12-22 (fleet/PHONE_TEXT_COUNTING_RULES.md rule 5, bin/vp_phone_rules.py): a text typed by a NAMED EMPLOYEE.
+    Texts that go out under the account owner's name or with no sender (reminders, birthday / anniversary texts, app
+    invites, campaigns, AI replies, Facebook auto-replies) are automated even when none of AUTOMATED_MARKERS match —
+    is_automated() alone let a loan reminder count as "staff answered". Use this for every count of staff replies."""
+    import vp_phone_rules
+    return vp_phone_rules.is_staff_msg(m) and not is_automated(m)
+
+
 def text_status(msgs, since_utc):
     """Text-thread status after the missed call.
     'handled'        - a staff member (not an automated text) texted the customer after the call
     'customer_waiting' - the customer texted back but no staff member has answered yet
     'none'           - no two-way texting since the call (a call back is still needed)"""
     after = [m for m in msgs if (ts(m.get("createdAt")) or since_utc) >= since_utc]
-    staff = [m for m in after if m.get("sender") == "business" and not is_automated(m)]
+    staff = [m for m in after if is_staff(m)]   # 2026-12-22: a named employee only (an automated reminder is not "handled")
     cust = [m for m in after if m.get("sender") == "customer" and (m.get("text") or m.get("media"))]
     if staff:
         return "handled", staff[-1].get("sentBy")

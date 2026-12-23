@@ -1,6 +1,6 @@
 # VALLEY PAWN OPS AGENT - KNOWLEDGE BASE (Preston Peters' operational knowledge)
 
-AUTO-GENERATED 2026-12-21 22:10 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
+AUTO-GENERATED 2026-12-22 22:09 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
 To change an entry, edit verified.json (status/correction) and rebuild.
 
 Full Circle Finance Inc DBA Valley Pawn - 5 Virginia stores (Culpeper, Waynesboro,
@@ -3118,6 +3118,12 @@ PRESTON SAID: "It's a pistol. It is a pistol."
 SOURCE: zoom-call:8dc2268ae95143c98b2cb269d9870242 | 2026-11-07 | UNK Walker Tapley
 id: firearm-classification-doubl-558fcab8
 
+### [LOW] firearm-denied-pending-transactions
+RULE: When a firearm transaction is denied, open the account, go to pending transactions, and enter denial in the denied box. No numbers are needed, and the firearm returns to inventory.
+PRESTON SAID: "Yes, right in denied in this little box and it'll just go right back to our inventory"
+SOURCE: zoom-call:2568b576fb804382a3324a06ae52a37f | 2026-12-22 | UNK Walker Tapley
+id: firearm-denied-pending-trans-208f5080
+
 ### [LOW] firearm-sale-then-layaway-preferred
 RULE: When a customer wants cash against a gun he is already buying out, the preferred route is to finalize the sale with the paperwork and then set up the layaway. That way the store earns again, rather than doing a layaway with cash back.
 PRESTON SAID: "it's best for us if he just does the paperwork we finalize the sale and then we do the layaway because then we make money again"
@@ -3130,6 +3136,12 @@ PRESTON SAID: "the serial numbers always on the receiver of the firearm."
 SOURCE: zoom-call:2026-10-08_1202_staff-x3983-to-Preston_3m54s.txt | 2026-10-08 | store<->Preston (transcribed 2026-10-01)
 !! CONFLICT: Preston also says guns made before 1968 weren't required to have serial numbers, so "always on the receiver" does not hold for older guns.
 id: firearm-serial-location-rece-d09203ff
+
+### [LOW] firearm-straw-purchase-transfer
+RULE: A firearm bought for a customer has to be purchased in that customer's own name. Having a third party buy it and transfer it to him is a straw purchase and can't be done.
+PRESTON SAID: "He can't do it as a straw purchase Yeah, it's got to be in his name if it's for him."
+SOURCE: zoom-call:3df427ff51ca4fa28a57696a0b64922c | 2026-12-22 | UNK Walker Tapley
+id: firearm-straw-purchase-trans-a6c6e15f
 
 ### [LOW] firearm-trade-denied-refund
 RULE: When a firearm trade is denied at transfer, the system reverses it as if we bought the customer's traded gun and sold him the difference, so the refund can come back as the full amount. Preston treated the full refund as the way to process it.
@@ -3300,6 +3312,12 @@ RULE: A quick, minor duct fix can be done in-house by an employee who is comfort
 PRESTON SAID: "If it's a quick fix. Nothing crazy than I would say just you know do do it if you're comfortable"
 SOURCE: zoom-call:87b21f3e56fe437fa462cdbe47a2cc34 | 2026-12-19 | UNK Benjie Moore
 id: minor-hvac-duct-fix-in-house-476e7cdb
+
+### [LOW] mistagged-inventory-investigation
+RULE: When an item sells under the wrong inventory tag and the audit comes up short, look at what else was priced the same day and check whether those items are still in stock. That can explain how the mistag happened. Then work backwards from there.
+PRESTON SAID: "generally I would look at what was priced that day if they're all priced the same time See what else was priced that day see if that's one of the rings that you have still around and maybe that would explain how they got mistagged and You can isolate like what happened and see if there's other stuff involved and kind of work backwards from there"
+SOURCE: zoom-call:35b15e19bd09438f996d9a07a02dfc2d | 2026-12-22 | UNK Chadd McClintic
+id: mistagged-inventory-investig-44a4c0b7
 
 ### [LOW] mixed-18k-gold-platinum-ring-estimate
 RULE: For a ring that is part 18k gold and part platinum, enter it in the system at roughly 14k instead of 18k. Platinum is worth less than 18k gold, so 14k evens out the estimate.
@@ -3641,5 +3659,5 @@ id: past-due-75-day-5-percent-ce-30eeab0b
 
 
 ==============================================================================
-COVERAGE: 528 entries - 35 verified by Preston, 170 high-confidence rules, 172 medium, 149 low, 2 superseded.
+COVERAGE: 531 entries - 35 verified by Preston, 170 high-confidence rules, 172 medium, 152 low, 2 superseded.
 ==============================================================================

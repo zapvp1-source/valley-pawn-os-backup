@@ -167,6 +167,11 @@ def main():
         except Exception as e:
             log("shop in store failed:", type(e).__name__, str(e)[:200])
         st["t_shop"] = time.time()
+    try:                                    # Customers waiting, every channel (12/22): sends replies typed in Vortex; rebuilds the list every 5 min in its own process
+        import vortex_waiting
+        vortex_waiting.run(vx, sec, log, st)
+    except Exception as e:
+        log("customers waiting failed:", type(e).__name__, str(e)[:200])
     if due("wish", 30):                     # customer wish list: match open wishes against Bravo's shelf lists
         try:
             import vortex_wish

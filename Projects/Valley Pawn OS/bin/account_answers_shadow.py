@@ -340,7 +340,7 @@ def watch(interval=3.0):
 def selfcheck():
     """Host check: the AI responder's hook really sees this engine (a silent import failure would mean double replies)."""
     import chekkit_ai_responder as R
-    cases = [("ROA", "Do you have a ps5?", True), ("ROA", "When was it due?", True), ("CUL", "Do you have a ps5?", "ROA" != "CUL" and "CUL" in live_cfg().get("live_stores", [])),
+    cases = [("ROA", "Do you have any dewalt drills?", True), ("ROA", "When was it due?", True), ("CUL", "Do you have any dewalt drills?", "CUL" in live_cfg().get("live_stores", [])),
              ("ROA", "thanks!", False), ("ROA", "Can I bring in a tv", False)]
     bad = 0
     for st, t, want in cases:

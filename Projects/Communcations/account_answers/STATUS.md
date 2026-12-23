@@ -113,3 +113,5 @@ Owner: Fleet MGMT Agent project. Intake row: Valley Pawn OS/fleet/FLEET_INTAKE.m
   answers as before. (12/21 1:26 PM it stepped aside on a guess and the customer got nothing.)
 - Live test 3:49-3:52 PM (Joshua's phone): layaway question -> ask (2 s); name only -> birthday prompt at 2 min;
   "Jan 15th" -> verified answer (1 s). No double reply. Backups *.bak-pre-nosilence-20261221.
+
+## 12/22 9:40 AM — LIVE AT ALL 5 STORES (Joshua: 'turn on all the stores so we can get some better data')

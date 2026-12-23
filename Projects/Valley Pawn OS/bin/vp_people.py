@@ -49,6 +49,7 @@ ALIASES = {
     "BREE GRAYSON": "BRIDGETT GRAYSON",
     "JOEY EPPERLY": "JOSEPH EPPERLY",
     "CHAD MCCLINTIC": "CHADD MCCLINTIC",
+    "EDGAR ALVAREZ": "EDGAR ALVAREZ ALVIRA",  # Bravo name vs Gusto legal name (fleet intake 2026-12-22)
 }
 DISPLAY = {"GEORGE MOORE": "Benjie Moore", "SANDRA COLE": "Sandi Cole", "BRIDGETT GRAYSON": "Bree Grayson"}
 STORE_CODES = {"CUL": "CUL", "CULPEPER": "CUL", "HAR": "HAR", "HARRISONBURG": "HAR", "LEX": "LEX",

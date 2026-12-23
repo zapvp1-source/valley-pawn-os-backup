@@ -16,3 +16,4 @@ Rotation history and skip audit. One row per week. Dates are ask-post dates (usu
 | 2026-12-01 | "Show us something that came in that you had to look up." | 2026-12-02 2 PM | — | — | native post; 8-week rotation pick (had to look up) |
 | 2026-12-08 | "What's the one item on your floor right now you'd take home yourself? Show it to us and tell us why." | 2026-12-09 2 PM | — | — | native post; 8-week rotation pick (take home yourself) |
 | 2026-12-15 | "30 seconds — the weirdest thing that walked in this week." | 2026-12-16 2 PM | — | — | native post; 8-week rotation pick (weirdest thing) |
+| 2026-12-22 | "Quick tour of what's new on the jewelry counter this week." | 2026-12-23 2 PM | — | — | native post; 8-week rotation pick (jewelry counter) |

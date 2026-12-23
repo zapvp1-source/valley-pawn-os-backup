@@ -1,0 +1,1 @@
+python3 "$HOME/Documents/Claude/Projects/Valley Pawn OS/bin/vp_receipt.py" write bald-rock-15-day-contract --surface slack-dm --target "D03BHQH5VGT" --note "Bald Rock contracts (run 2026-12-22): 0 sent, 0 reminded (Wong held - guest question pending), 2 watching, 1 signed"

@@ -38,6 +38,11 @@ Admin cells (employee-status, store-hours, scrap closeout) write to Bravo; out o
    folder. Same files, same adapters.
 
 ## Status log (newest first)
+- 2026-12-22 12:45 Joshua: stop the 3:10 AM items-to-price TEST pull ("stop it then"). Done: fleet/state/oneclick_unpriced.PAUSED
+  created (agent com.valleypawn.oneclick-unpriced now exits at once); items-to-price lines commented out of
+  bin/oneclick_shadow_daily.sh; its compare file set aside. The LIVE 6:50 AM items-to-price pull is untouched and stays on
+  its current process for good. Saved report "Claude OneClick Unpriced" and cell oneclick-unpriced stay in place for manual use.
+  Only jewelry counts remains under test.
 - 2026-12-17 10:45 STATUS REVIEW + TEST HARNESS FIXES (no Bravo touched).
   RESULT SO FAR: every store-day with data on both sides matches exactly - jewelry 50 of 50 (12/4-12/16), items to price
   34 of 34 (12/8-12/17). Zero disagreements. What fails is one-click DATA NOT ARRIVING: the 3:10 AM unpriced pull lost 1-2

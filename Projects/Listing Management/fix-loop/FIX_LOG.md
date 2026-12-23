@@ -2,6 +2,25 @@
 
 > **HOLIDAY HOURS 2026 — SET BY JOSHUA 12/15, DO NOT CHANGE:** all stores 12/24 close 3 PM, closed 12/25 and 1/1. **Lexington is OPEN Wed 12/23 and Wed 12/30, 10–6** (12/30 replaces Fri 1/1). These Lexington Wednesday entries are correct, not a defect (LQ-062 closed). Remove each special day only after its date has passed.
 
+## 2026-12-22 — daily run (scheduled, unattended, new-Mac copy, Joshua's Chrome, ~4 PM) — 6 actions
+- **Setup:** Projects folder again not attached at start; requested and granted. Claude in Chrome connected.
+- **BrightLocal sync audit: 5 alerts, 0 fixed.** All five are Google adding "Used goods" (not a defect). Active Sync on with no errors for Google, Facebook, Bing and Apple on all 5; regular and holiday hours match Joshua's 12/15 instructions.
+- **Customer view (all 5 stores):** Google panels, Apple cards (5 main + Harrisonburg duplicate), Bing cards, Facebook hours dialogs and the website /locations/ pages all show Christmas Eve 10-3 and Christmas closed, with the right name, address and phone. Lexington's Wed 12/23 opening shows correctly.
+- **Still wrong (P0, both need a sign-in before Fri 12/25):** LQ-066 Yelp all 5 show Christmas open (Yelp blocked Chrome again on the first page load); LQ-067 Roanoke duplicate Apple pin shows Friday 10-6.
+- **Sign-in probe:** Yelp for Business signed out — "Continue with Google" stopped at a first-time Google consent screen, cancelled (not granted unattended); Apple Business ❌; Bing Places ❌.
+- **LQ-005 → Joshua:** BBB Waynesboro branch still shows Lexington's phone first; no BBB reply since the 12/10 follow-up. Last step is a call to BBB Western VA, (540) 342-3455.
+- **LQ-024:** Nextdoor Waynesboro duplicate still live after two suggest-edits; Nextdoor's support contact page errors in Chrome. Next: claim and close it from our Nextdoor business login (re-check 12/28).
+- **Ingest:** presence scorecard 12/20 and FFL_DRIFT 12/20 read. All open items already on the queue (GunNook, GunMade, FFLeasy, YellowPages Gold-N-Pawn, mallsinamerica, Facebook Gold N Pawn; MapQuest 410128854 belongs to the MapQuest task). The scorecard calls BBB Waynesboro resolved from BBB *search*; the branch page itself still shows Lexington's phone in the header (re-read twice today), so LQ-005 stays open. Nothing new added.
+- Fixed 0, submitted 0. Proof: evidence/2026-12-22_live_checks_pm.txt. No Wednesday review, Thursday AI check or Saturday post (Tuesday).
+
+## 2026-12-22 — customer-view audit (Joshua: always check from the customer's side)
+- Google search panels (5/5): right name, address, phone, open today. Google Maps holiday rows correct (checked 12/21).
+- Apple public cards (5/5): this week Thu 10-3, Fri closed; Lexington Wed open (checked 12/21).
+- Bing local cards (5/5): right listing, open today.
+- Facebook: Lexington and Harrisonburg hours dialogs correct (Wed/Thu 10-3/Fri closed); Harrisonburg address now Harrisonburg.
+- **Yelp Lexington WRONG: shows Christmas Day open 10-6, no Jan 1 closure (LQ-066, P0).** Yelp blocked Chrome after 5 quick loads; biz.yelp.com signed out. Other 4 Yelp pages unread.
+- Customer-view check added to the daily loop, the Apple loop and the RUNBOOK as a standing rule.
+
 ## 2026-12-21 — attended hours audit (Joshua)
 - BrightLocal: all 5 correct (regular + 12/23, 12/24 10-3, 12/25 closed, 1/1 closed; Lexington also 12/30 open 10-6). No sync errors.
 - Google Maps live: all 5 show Christmas Eve 10-3 and Christmas closed; Lexington shows Wed 12/23 open 10-6.

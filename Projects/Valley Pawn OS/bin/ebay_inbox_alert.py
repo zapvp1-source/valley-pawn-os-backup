@@ -350,6 +350,13 @@ def main():
         snips = get_snippets(tok, keys, [h["id"] for h in waiting if h["id"]][:40])
         # a last message that only says thanks / ok needs no answer — drop it
         waiting = [h for h in waiting if not THANKS_RE.match((snips.get(h["id"]) or "").strip())]
+        try:   # 2026-12-22 one number (Joshua): the same conversations as the Vortex "Customers waiting" panel
+            import vortex_waiting as _vw
+            _ids = _vw.ebay_waiting_ids(code)
+            if _ids is not None:
+                waiting = [h for h in waiting if h["id"] in _ids]
+        except Exception as _e:
+            print("Vortex waiting-list match skipped (%s) - own rule used" % str(_e)[:80])
         waiting.sort(key=lambda h: h["received"] or "", reverse=True)  # freshest first: those buyers are still shopping
         results[code] = (waiting, actions, snips)
         print("%s: %d headers — waiting %d (24h+ %d), new return/case notices %d" % (

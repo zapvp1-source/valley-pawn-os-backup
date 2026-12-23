@@ -3752,3 +3752,39 @@ Jewelry Count — Monday 12/21 (expected = system on-hand, counted = PM count sh
 Culpeper — count sheet totals don't match.
 Waynesboro — count sheet not readable.
 
+
+## RUN RECORD — 2026-12-22 (Tuesday) — native jewelry-onhand-nightly-pull
+
+Open: CUL HAR LEX ROA WAY. Bravo freeze-window CSVs: all open stores. Sheets: CUL ok (Sandi-Cole, 18:29); HAR ok (Walker-Tapley, 18:16); LEX ok (Uriah, 18:30); ROA ok (Joey-Epperly, 18:32); WAY NOT USED — count sheet not readable.
+
+Jewelry Count — Tuesday 12/22 (expected = system on-hand, counted = PM count sheet)
+
+| Store | Category | Expected | Counted | Variance |
+|---|---|---|---|---|
+| CUL | Rings | 672 | 672 | 0 |
+| CUL | Bracelets | 115 | 114 | -1 |
+| CUL | Earrings | 160 | 160 | 0 |
+| CUL | Pendants | 218 | 219 | +1 |
+| CUL | Necklaces | 144 | 143 | -1 |
+| **CUL Total** | | **1309** | **1308** | **-1** |
+| HAR | Rings | 401 | 401 | 0 |
+| HAR | Bracelets | 38 | 37 | -1 |
+| HAR | Earrings | 51 | 51 | 0 |
+| HAR | Pendants | 86 | 86 | 0 |
+| HAR | Necklaces | 105 | 103 | -2 |
+| **HAR Total** | | **681** | **678** | **-3** |
+| LEX | Rings | 311 | 311 | 0 |
+| LEX | Bracelets | 33 | 33 | 0 |
+| LEX | Earrings | 43 | 43 | 0 |
+| LEX | Pendants | 46 | 46 | 0 |
+| LEX | Necklaces | 37 | 37 | 0 |
+| **LEX Total** | | **470** | **470** | **0** |
+| ROA | Rings | 542 | 542 | 0 |
+| ROA | Bracelets | 121 | 121 | 0 |
+| ROA | Earrings | 66 | 65 | -1 |
+| ROA | Pendants | 173 | 173 | 0 |
+| ROA | Necklaces | 136 | 136 | 0 |
+| **ROA Total** | | **1038** | **1037** | **-1** |
+
+Waynesboro — count sheet not readable.
+

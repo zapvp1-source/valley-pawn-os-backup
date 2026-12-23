@@ -4,6 +4,17 @@ Weekly loop (Tuesdays). Newest week first. Keep 12 weeks in full; roll older wee
 
 > **HOLIDAY HOURS 2026 — SET BY JOSHUA 12/15, DO NOT CHANGE:** all stores 12/24 close 3 PM, closed 12/25 and 1/1. **Lexington is OPEN Wed 12/23 and Wed 12/30, 10–6** (12/30 replaces Fri 1/1). These Lexington Wednesday entries are correct, not a defect (LQ-062 closed). Remove each special day only after its date has passed.
 
+## 2026-12-22 (Tue) — weekly run — Part A only + customer-view check
+
+Apple Business signed out — Part A only. Latest full data week Dec 13–19 is NOT read yet (no sign-in; no monthly recap email yet — expected early January).
+
+- **Public Apple cards (A1, customer view):** Culpeper, Waynesboro, Harrisonburg (Ste 22), Roanoke (Ste C), Lexington: name, phone, address and About text correct, no firearms text. This week shows Thu Dec 24 10–3 and Fri Dec 25 closed on all 5; Lexington shows Wed Dec 23 open 10–6, normal Wed closed. Lexington live card now shows our About text (verified 12/16) but no Quote button, showcase or MobilePawn app yet, and only 2 Good-to-Know items — copy the rest on the next signed-in run (B3e).
+- **P0 — Roanoke duplicate pin I9F8A1857E4F231BB shows Christmas Day OPEN 10–6** (Dec 24 10–3 is right). Needs Apple Business sign-in → **LQ-067**. Harrisonburg duplicate I56B889A9AE1BB9B4 is correct (Dec 25 closed).
+- **BrightLocal (A2/A3):** regular hours, phone, address correct on all 5 (Lexington Wed and Sun closed). Special hours: 12/23 open, 12/24 10–3, 12/25 closed, 1/1 closed on all 5; Lexington also 12/30 open. Matches Google. No past-dated entries. No changes sent.
+- **Customer view:** Google panels 5/5 correct (Ste 22/Ste C, phone, Christmas Eve 10–3, Christmas closed). Bing cards 5/5 correct (Christmas Eve 10–3, Closed Dec 25). Facebook hours dialogs correct (CUL, WAY, ROA today; HAR, LEX earlier today). Website /locations/ pages 5/5 show the holiday hours. **Yelp 5/5 WRONG: Fri Dec 25 shown open 10–6, no Jan 1 closure** (only the open special days reached Yelp). Yelp for Business signed out → LQ-066 widened to all 5 stores.
+- **Duplicates (A4):** both still public, Claim This Place. LQ-035/036 stay open.
+- **Mail (A5, Mac mail mirror):** Apple Business emailed 12/16 "Valley Pawn is now verified" for 125 Walker St (Lexington). No reply on Apple Support case 103036331764. No Insights recap yet. Nothing asked of Joshua.
+
 ## 2026-12-15 (Tue) — weekly run — Part A only
 
 Apple Business signed out — Part A only. (Latest full data week Dec 6–12 was already read on 12/14; next week to read is Dec 13–19.)

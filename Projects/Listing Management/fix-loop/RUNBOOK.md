@@ -98,3 +98,14 @@ Goal: pick the next improvements from real search data instead of only fixing de
 
 > **HOLIDAY HOURS 2026 — SET BY JOSHUA 12/15, DO NOT CHANGE:** all stores 12/24 close 3 PM, closed 12/25 and 1/1. **Lexington is OPEN Wed 12/23 and Wed 12/30, 10–6** (12/30 replaces Fri 1/1). These Lexington Wednesday entries are correct, not a defect (LQ-062 closed). Remove each special day only after its date has passed.
 
+ADDED 2026-12-22 — CUSTOMER-VIEW CHECK, EVERY RUN (Joshua: "always check from a customer's perspective going forward").
+Back-end records (BrightLocal, Apple Business, Bing Places) are NOT proof. Before calling anything correct, look at what a customer sees, signed out, the way they search:
+1. Google search "valley pawn <city> va" for all 5 stores: knowledge panel name, address (Ste 22 / Ste C), phone, today's open/closed line; expand the hours and check this week's holiday rows.
+2. Google Maps place card (cid) hours list for all 5.
+3. Apple Maps public card (maps.apple.com/place?place-id=...) hours block for all 5 — Culpeper is ID5DF383275C32D54.
+4. Bing search "valley pawn <city> va" local card: open line and "More hours" for holiday rows.
+5. Yelp public page for all 5 (valley-pawn-culpeper, valley-pawn-waynesboro-2, valley-pawn-harrisonburg, valley-pawn-lexington, Roanoke) — load at most one Yelp page every 20 seconds; Yelp blocked Chrome on 12/22 after 5 fast loads. WebFetch cannot read Yelp.
+6. Facebook page "Open now" hours dialog for all 5.
+7. Website /locations/<store>/ page.
+Any wrong fact a customer can see (a closed day shown open, wrong hours, wrong address/phone) is P0: fix the same run, re-read the customer view to prove it, and log. In holiday weeks, do this daily.
+KNOWN GAP (12/22): Yelp is NOT synced by BrightLocal. Holiday hours on Yelp must be entered in Yelp for Business (biz.yelp.com), which needs a sign-in.

@@ -439,6 +439,7 @@ NAME_ALIASES = {  # Bravo name -> Gusto legal name
     "BENJIE MOORE": "GEORGE MOORE",
     "SANDI COLE": "SANDRA COLE",
     "STEVE BURCH": "STEVEN BURCH",
+    "EDGAR ALVAREZ": "EDGAR ALVAREZ ALVIRA",  # Bravo login vs Gusto legal name (fleet intake 2026-12-22)
 }
 
 

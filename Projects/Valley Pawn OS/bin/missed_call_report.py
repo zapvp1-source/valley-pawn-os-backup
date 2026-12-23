@@ -290,7 +290,7 @@ def analyse(msgs, opener):
     out.update({"replied": True, "reply_min": max(0, mins(t0, c1t)), "c1t": c1t})
     out["opt_out"] = any(STOP_RX.match(m.get("text") or "") for _, m in cust)
     out["topic"] = topic([m for _, m in cust[:6]])
-    staff = [(mt, m) for mt, m in later(msgs, c1t, opener) if mt >= c1t and m.get("sender") == "business" and not ck.is_automated(m)
+    staff = [(mt, m) for mt, m in later(msgs, c1t, opener) if mt >= c1t and ck.is_staff(m)   # 2026-12-22 counting standard: a named employee, never an automated text
              and not is_opener(m)]
     if staff:
         st_t, sm = staff[0]

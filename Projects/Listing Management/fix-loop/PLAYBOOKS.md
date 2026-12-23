@@ -9,6 +9,7 @@
 - Owner edits: biz.yelp.com → location switcher (top left) → Business Information → edit the field → Save. Hours, address and categories go to Yelp review; check the public page after about 7 days.
 - Duplicate or closed listing: on the public page, Suggest an edit (right column) → tick "Business Closed or Moved" → Permanently Closed, or "This is a duplicate…" → context box (**300-character limit**, use form_input) → Submit Changes → green banner "moderators will take a look".
 - *Added 2026-11-25:* Categories: biz.yelp.com/biz_info/<id> → "Categories and services" → Edit on a row → Edit → type the category → pick from the dropdown → Save (toast "Success!"). Location ids: CUL aXJM5sHLgFNyDs2xQU4N0g, HAR ZRDiyqHxc7hWQ4ZudjUtjQ, LEX vjj6EOupA8SuBPihtBKZgg, WAY EFQXMVX3Ji1BRs36nGlOwg, ROA tSgwF17MRxkmfsQV8OHUlg. Public check: yelp.com/biz/<id> redirects to the slug; categories are the line under "Claimed". A Thanksgiving popup appears on every page — close it (X).
+- *2026-12-22:* biz.yelp.com now redirects to business.yelp.com when signed out. Log In -> "Continue with Google" -> jdavis@fcfpawn.com stops at a first-time Google consent screen ("Google will allow Yelp to access...") — not granted unattended; needs Joshua once. www.yelp.com public pages block Claude in Chrome ("You have been blocked") after a burst of loads; the block was still active hours later.
 - The Staunton ghost (yelp.com/biz/valley-pawn-staunton) is claimed under Preston's Yelp login (owner block "Preston P."), not Joshua's.
 - *Changed 2026-11-18:* Yelp has **no web support/contact form** any more. biz.yelp.com "Need Help?" = sales chat + Support Center; yelp.com/contact = FAQ article; only human channel is phone (877) 767-9357. Rung 3 for Yelp is therefore not available unattended — go to rung 4 (BrightLocal Location Manager push) instead.
 
@@ -51,6 +52,8 @@
 ## Nextdoor (added 2026-11-21)
 - All 5 store pages are claimed under one business login (Google jdavis@fcfpawn.com); edit via /page-admin/home/?profile_id=<id> (ids in CHANGELOG 11/21).
 - Unclaimed duplicate/ghost: public page → "Suggest an Edit" (right column) → Operating status = Permanently closed → Submit → toast "Thanks! Your suggestion has been submitted." The ⋯ menu has no report option.
+
+- *2026-12-22:* help.nextdoor.com/s/contactsupport shows an "Error" page in Claude in Chrome. For an unclaimed duplicate, the next step is "Claim page" on it from our Nextdoor business login, then set it Permanently closed.
 
 ## ChamberofCommerce.com (added 2026-11-21)
 - Listing → "Listing Incorrect?" opens /request-contact?help=Dispute&id=<id> — the form **requires a captcha** on submit (don't attempt). No support email is published. Claim = new account. It is a Yext publisher, so the Yext correction (LQ-003) may also clear it.

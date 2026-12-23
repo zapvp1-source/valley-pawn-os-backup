@@ -28,7 +28,16 @@ so the weekly cadence never started. This agent does the whole job on the Mac ev
   call_week_grade.py --since 2026-10-12 --until 2026-10-18
   call_week_grade.py --render             everything except the DM/CHANGELOG line
   call_week_grade.py --max-calls 40       grade only the first N calls (smoke test; marks the run partial)
-  call_week_grade.py --no-pull            never call Zoom (use what is on disk)
+  call_week_grade.py --no-pull            never call Zoom (use what is on disk); texts come from week/text_threads.json when it exists
+  call_week_grade.py --save-paths --save-threads --since .. --until ..   backfill a week's call paths / text threads and exit
+  call_week_grade.py --corrected "what changed" --since .. --until ..    re-issue a delivered week as a corrected edition (no DM)
+COUNTING RULES (2026-12-22, Joshua: people are managed on these numbers) — see "3. stats" and "4. texts" below and
+Call Analysis/weekly/WEEKLY_CUSTOMER_COMMS_AUDIT_SPEC.md "Measurement rules — verified 2026-12-22". Acceptance test:
+  call_week_grade.py --since 2026-12-14 --until 2026-12-20 --no-pull --render   must give, CUL HAR WAY LEX ROA:
+  logged missed 12 15 6 7 5 · hung up quickly 6 4 2 0 5 · overflow within seconds 2 0 3 0 0 · rang out 4 11 1 7 0 ·
+  rang out while on another call 0 7 0 0 - · store-side missed callers 6 9 4 4 0 · reached same day 2 8 4 2 - ·
+  later 1 1 0 1 - · never 3 0 0 1 - · texts truly unanswered 0 1 2 0 0 (HAR Thu 12/17 11:23 AM, WAY Wed 12/16 2:18 PM,
+  WAY Fri 12/18 5:10 PM). If a change to this file breaks those numbers, the change is wrong.
 Rule 18: if transcripts are missing for more than 10% of recordings, or any store's grading failed, the
 numbers are still written but the DM says plainly what is incomplete; a failed PDF leaves the HTML.
 stdlib only + vp_ai + (optional) playwright. Logs never carry customer names or numbers (last-4 only).
@@ -56,7 +65,8 @@ EXT = {"802": "HAR", "805": "HAR", "803": "WAY", "806": "WAY", "807": "LEX", "80
        "808": "CUL", "810": "CUL", "809": "ROA", "812": "ROA", "813": "PRE"}
 MISS = {"no_answer", "abandoned", "voicemail", "hang_up", "overflowed", "busy", "ring_timeout", "missed", "timeout", "rejected"}
 BATCH = 8
-TEXT_BUDGET_SECS = 1200  # 2026-12-07: hard ceiling on the Chekkit text audit (see texts()); a slow day measured ~18 min
+TEXT_BUDGET_SECS = 1800  # 2026-12-07: hard ceiling on the Chekkit read (see save_threads()); a slow day measured ~18 min. 2026-12-22: 20 -> 30 min, the dump now
+                         # keeps every thread active in the week (needed to see staff texts to missed callers); a normal day takes ~13 min.
 MODEL = "claude-sonnet-5-5"
 
 SCHEMA = {
@@ -148,6 +158,105 @@ def pull(since, until, d, allow_pull):
         st = {}
     return st.get("phase") == "done"
 
+
+
+# ---------------------------------------------------------------- 1b. week inputs saved to disk (2026-12-22)
+# Joshua 12/22: people are managed on these numbers. Two inputs were never kept, so nothing could be re-checked:
+#   call_paths.json    Zoom's per-leg call path for EVERY call of the week (exact ring seconds, who rang, overflow
+#                      cause). Before this only the last ~2 days could be read back.
+#   text_threads.json  every Chekkit conversation with a customer message in the week, ALL its messages
+#                      (sender, sentBy, channel, time, text). texts() and the unanswered list are computed from it.
+# Both are written during the normal pull; --save-paths / --save-threads backfill a week; --no-pull reads the files.
+PATHS_FILE = "call_paths.json"
+THREADS_FILE = "text_threads.json"
+
+
+def save_paths(d):
+    """GET /phone/call_history/{id} for every row of call_history.json -> week/call_paths.json {id: [hops]}.
+    Resumes (ids already saved are skipped). Read-only Zoom S2S. Returns (saved, errors)."""
+    hist = json.load(open(os.path.join(d, "call_history.json")))
+    p = os.path.join(d, PATHS_FILE)
+    try:
+        have = json.load(open(p))
+    except Exception:
+        have = {}
+    sys.path.insert(0, PIPE)
+    from zoom_ingest import api_get
+    errs = new = 0
+    for r in hist:
+        cid = r.get("id")
+        if not cid or cid in have:
+            continue
+        det = None
+        for attempt in range(3):
+            try:
+                det = api_get("/phone/call_history/" + cid); break
+            except Exception as e:
+                code = getattr(e, "code", None)
+                if code in (400, 404):
+                    break
+                time.sleep(2 + 4 * attempt)
+        if det is None:
+            errs += 1; continue
+        hops = [{k: v for k, v in hp.items() if k not in ("caller_name", "callee_name")} for hp in (det.get("call_path") or [])]
+        have[cid] = hops; new += 1
+        if new % 100 == 0:
+            json.dump(have, open(p + ".tmp", "w")); os.replace(p + ".tmp", p)
+            log("paths: %d saved" % len(have))
+        time.sleep(0.12)
+    json.dump(have, open(p + ".tmp", "w")); os.replace(p + ".tmp", p)
+    log("paths: %d of %d calls have a saved call path (%d new, %d errors)" % (len(have), len(hist), new, errs))
+    return len(have), errs
+
+
+def save_threads(since, until, d):
+    """Read-only Chekkit dump -> week/text_threads.json. Every conversation active since Monday 00:00 ET that has
+    a customer message inside the week, with ALL of its messages (so what happened after the week is visible)."""
+    import chekkit_api as ck
+    start = dt.datetime.combine(since, dt.time(0), ET).astimezone(UTC)
+    end = dt.datetime.combine(until + dt.timedelta(days=1), dt.time(0), ET).astimezone(UTC)
+    out = {"since": since.isoformat(), "until": until.isoformat(), "generated_at": dt.datetime.now(UTC).isoformat(timespec="seconds"), "stores": {}}
+    budget_end = time.time() + TEXT_BUDGET_SECS
+    for code in STORES:
+        o = {"threads": [], "error": ""}
+        out["stores"][code] = o
+        if time.time() > budget_end:
+            o["error"] = "skipped: text audit time budget (%d min) exhausted" % (TEXT_BUDGET_SECS // 60); continue
+        try:
+            convs, before = [], None
+            for _ in range(40):   # own paging (ck.conversations_since keys by phone and drops web chat / Facebook threads)
+                b = ck.get(code, "/v1/conversations?limit=50" + ("&before=" + before if before else "")) or {}
+                page = b.get("conversations") or []
+                stop = False
+                for c in page:
+                    t = ck.ts(c.get("lastMessageAt"))
+                    if t and t < start:
+                        stop = True; continue
+                    convs.append(c)
+                nb = b.get("nextBefore")
+                if stop or not page or not nb or nb == before:
+                    break
+                before = nb
+                time.sleep(0.3)
+            for c in convs:
+                if time.time() > budget_end:
+                    o["error"] = "partial: text audit time budget (%d min) exhausted" % (TEXT_BUDGET_SECS // 60); break
+                cid = c.get("id") or c.get("_id") or ""
+                msgs = ck.get(code, "/v1/conversations/%s/messages?limit=500" % cid).get("messages") or []
+                if not any((ck.ts(m.get("createdAt")) or start) >= start for m in msgs if m.get("createdAt")):
+                    continue
+                cu = c.get("customer") or {}
+                o["threads"].append({"id": cid, "phone": cu.get("phone"), "assignee": c.get("assignee"), "status": c.get("status"),
+                                     "messages": [{"t": m.get("createdAt"), "sender": m.get("sender"), "sentBy": m.get("sentBy"),
+                                                   "channel": m.get("channel"), "text": m.get("text") or "", "media": bool(m.get("media"))}
+                                                  for m in sorted(msgs, key=lambda m: m.get("createdAt") or "")]})
+                time.sleep(0.2)
+        except Exception as e:
+            o["error"] = "%s: %s" % (type(e).__name__, str(e)[:120])
+        log("threads: %s %d active since the week began%s" % (code, len(o["threads"]), (" (" + o["error"] + ")") if o["error"] else ""))
+    p = os.path.join(d, THREADS_FILE)
+    json.dump(out, open(p + ".tmp", "w"), indent=1); os.replace(p + ".tmp", p)
+    return out
 
 
 # ---------------------------------------------------------------- JSON hardening (restart 2026-10-20)
@@ -324,22 +433,129 @@ def grade(idx, tx, d, max_calls=None):
 
 
 # ---------------------------------------------------------------- 3. stats
-def stats(d, c):
+# REWRITTEN 2026-12-22 (Joshua: people are managed on these numbers; FLEET_INTAKE 12/22 09:55 + 12/55).
+# Rules: Call Analysis/weekly/WEEKLY_CUSTOMER_COMMS_AUDIT_SPEC.md, "Measurement rules — verified 2026-12-22".
+#   * Store is keyed by the store PHONE NUMBER (did in missed_call_text_config.json), not the extension. Since the
+#     phone menu went live, store outgoing calls are logged under the menu extensions 815-819, so the old EXT map
+#     put every callback in "?" and the report said "Called back 0".
+#   * Every open-hours miss is one of: caller hung up quickly (abandoned, total <= 31 s) / sent to overflow within
+#     seconds (overflowed, total <= 35 s) / rang out (everything else). Only "rang out" is the store-side miss.
+#   * Each missed caller is counted once per store. Quick hang-ups are left out. Reached = the store called that
+#     number, or the caller got through on a later call, or a staff text went out after the miss.
+# The rules themselves live in ONE module shared by every phone/text job: bin/vp_phone_rules.py (2026-12-22, Joshua:
+# "make sure the methodology is standard across the board").
+import vp_phone_rules as R
+QUICK_HANGUP_SECS, QUICK_OVERFLOW_SECS, MENU_SECS = R.QUICK_HANGUP_SECS, R.QUICK_OVERFLOW_SECS, R.MENU_SECS
+_p10 = R.p10
+
+
+def load_paths(d):
+    try:
+        return json.load(open(os.path.join(d, PATHS_FILE)))
+    except Exception:
+        return {}
+
+
+def load_threads(d):
+    try:
+        return json.load(open(os.path.join(d, THREADS_FILE)))
+    except Exception:
+        return None
+
+
+def staff_texts_by_phone(threads, visits=False):
+    """{(store, phone10): [aware datetimes]} from the saved thread dump: staff (not automated) texts, or with
+    visits=True the automated texts that only go out after a recorded transaction in the store ("thanks for
+    coming in", review invitation) — proof the customer was served in person after the miss."""
+    out = collections.defaultdict(list)
+    if not threads:
+        return out
+    for code, o in (threads.get("stores") or {}).items():
+        for th in (o or {}).get("threads") or []:
+            p = _p10(th.get("phone"))
+            if not p:
+                continue
+            for m in th.get("messages") or []:
+                if (_is_visit_msg(m) if visits else _is_staff_msg(m)):
+                    t = et(m.get("t") or "")
+                    if t:
+                        out[(code, p)].append(t)
+    return out
+
+
+def miss_kind(r):
+    """quick = caller hung up quickly; overflow = sent to overflow within seconds; rang = rang out (store-side miss)."""
+    return R.miss_kind(r.get("call_result"), r.get("duration"))
+
+
+def load_calls(d, c):
+    """call_history.json rows annotated with store (by phone number), other party, open-hours flag, exact ring
+    start/seconds from the saved call path, and when staff were on the line. Returns (rows, paths)."""
     hist = json.load(open(os.path.join(d, "call_history.json")))
     stores = c["stores"]
+    paths = load_paths(d)
+    did = {v.get("did"): k for k, v in stores.items() if v.get("did")}
+    learned = {}   # menu/queue extension -> store, learned from this week's rows that carry the store number
+    for r in hist:
+        for dn, en in ((r.get("callee_did_number"), r.get("callee_ext_number")), (r.get("caller_did_number"), r.get("caller_ext_number")),
+                       (r.get("callee_did_number"), r.get("ivr_ar_ext")), (r.get("caller_did_number"), r.get("ivr_ar_ext"))):
+            if dn in did and en:
+                learned.setdefault(str(en), did[dn])
+
     def store(r):
-        e = r.get("callee_ext_number") if r.get("direction") == "inbound" else r.get("caller_ext_number")
-        return EXT.get(str(e), "?")
+        inbound = r.get("direction") == "inbound"
+        dn = r.get("callee_did_number") if inbound else r.get("caller_did_number")
+        e = str((r.get("callee_ext_number") if inbound else r.get("caller_ext_number")) or "")
+        return did.get(dn) or EXT.get(e) or learned.get(e) or "?"
+
     def other(r):
         return (r.get("caller_did_number") or r.get("caller_number")) if r.get("direction") == "inbound" else (r.get("callee_did_number") or r.get("callee_number"))
+
+    def secs(a, b):
+        a, b = et(a or ""), et(b or "")
+        return (b - a).total_seconds() if a and b else None
+
     for r in hist:
-        r["_t"] = et(r.get("start_time")) or dt.datetime.now(ET); r["_s"] = store(r); r["_o"] = other(r)
+        r["_t"] = et(r.get("start_time")) or dt.datetime.now(ET)
+        r["_e"] = et(r.get("end_time") or "") or (r["_t"] + dt.timedelta(seconds=int(r.get("duration") or 0)))
+        r["_s"] = store(r); r["_o"] = other(r); r["_p"] = _p10(r["_o"])
+        r["_inb"] = r.get("direction") == "inbound"
+        r["_queue"] = r["_inb"] and r.get("callee_ext_type") == "call_queue"      # reached the store's phones (not ended at the menu)
+        r["_menu_end"] = r["_inb"] and r.get("callee_ext_type") == "auto_receptionist"
         r["_open"] = r["_s"] in stores and during_hours(r["_t"], stores[r["_s"]])
+        hops = paths.get(r.get("id")) or []
+        qh = [hp for hp in hops if hp.get("callee_ext_type") == "call_queue" and hp.get("event") != "overflow"]
+        mh = [hp for hp in hops if hp.get("event") == "ring_to_member"]
+        r["_has_path"] = bool(hops)
+        if qh:
+            r["_ring_t"] = et(qh[0].get("start_time") or "") or r["_t"]
+            r["_ring_secs"] = round(sum(secs(hp.get("start_time"), hp.get("end_time")) or 0 for hp in qh))
+        else:
+            r["_ring_t"] = r["_t"] + dt.timedelta(seconds=MENU_SECS if r.get("ivr_ar_ext") else 0)
+            r["_ring_secs"] = max(0, int(r.get("duration") or 0) - (MENU_SECS if r.get("ivr_ar_ext") else 0))
+        r["_member_rang"] = bool(mh) if hops else None
+        # when staff were actually on the line (for "already on another call")
+        if r["_inb"]:
+            ans = [hp for hp in hops if hp.get("callee_ext_type") in ("user", "common_area") and hp.get("result") == "answered"]
+            r["_live"] = ((et(ans[0].get("answer_time") or ans[0].get("start_time") or "") or r["_t"], r["_e"]) if ans
+                          else ((r["_t"], r["_e"]) if r.get("call_result") == "answered" else None))
+        else:
+            r["_live"] = (r["_t"], r["_e"])   # dialing or talking: the phone is in a staff member's hand
+    return hist, paths
+
+
+def stats(d, c, threads=None):
+    hist, paths = load_calls(d, c)
+    stores = c["stores"]
     S = collections.defaultdict(collections.Counter)
     for r in hist:
         s = S[r["_s"]]
-        if r.get("direction") == "outbound":
+        if not r["_inb"]:
             s["out"] += 1; continue
+        if r["_menu_end"]:            # ended at the phone menu: never reached the store's phones (was in no report)
+            if r["_open"]:
+                s["menu_served" if r.get("call_result") in ("ivr_hours", "ivr_app_link") else "menu_hangup"] += 1
+            continue
         s["in"] += 1
         if r["_open"]:
             s["in_open"] += 1
@@ -349,75 +565,211 @@ def stats(d, c):
                 s["ans"] += 1; s["ans_secs"] += int(r.get("duration") or 0)
         else:
             s["closed"] += 1
-    never = collections.defaultdict(set); cb = collections.Counter(); again = collections.Counter(); lag = collections.defaultdict(list)
-    for m in hist:
-        if m.get("direction") != "inbound" or m.get("call_result") not in MISS or not m["_open"]:
+
+    staff_txt = staff_texts_by_phone(threads)
+    visit_txt = staff_texts_by_phone(threads, visits=True)
+    misses = sorted((r for r in hist if r["_queue"] and r["_open"] and r.get("call_result") in MISS and r["_s"] in STORES), key=lambda r: r["_t"])
+    detail = []
+    for m in misses:
+        k = miss_kind(m); s = S[m["_s"]]
+        s["miss_" + k] += 1
+        busy = None
+        if k == "rang":
+            # was the store already on another call when this one started ringing the store's phones?
+            busy = any(r is not m and r["_s"] == m["_s"] and r["_live"] and r["_live"][0] <= m["_ring_t"] < r["_live"][1] for r in hist)
+            s["rang_busy"] += bool(busy)
+        detail.append({"store": m["_s"], "time": m["_t"].strftime("%a %m/%d %I:%M:%S %p"), "caller": l4(m["_o"]), "result": m.get("call_result"),
+                       "total_secs": int(m.get("duration") or 0), "ring_secs": m["_ring_secs"], "ring_exact": m["_has_path"],
+                       "phones_rang": m["_member_rang"], "kind": {"quick": "caller hung up quickly", "overflow": "sent to overflow within seconds", "rang": "rang out"}[k],
+                       "on_another_call": busy})
+
+    # ---- each store-side missed caller once (quick hang-ups left out); status follows their LAST miss of the week
+    callers = collections.OrderedDict()
+    for m in misses:
+        if miss_kind(m) == "quick" or not m["_o"]:
             continue
-        later = [r for r in hist if r["_o"] and r["_o"] == m["_o"] and r["_t"] > m["_t"] and r["_s"] in (m["_s"], "PRE")]
-        c_b = [r for r in later if r.get("direction") == "outbound"]
-        c_a = [r for r in later if r.get("direction") == "inbound" and r.get("call_result") not in MISS]
-        if c_b:
-            cb[m["_s"]] += 1; lag[m["_s"]].append((min(r["_t"] for r in c_b) - m["_t"]).total_seconds() / 60)
-        elif c_a:
-            again[m["_s"]] += 1
+        callers.setdefault((m["_s"], m["_o"]), []).append(m)
+    lag = collections.defaultdict(list); caller_rows = []
+    for (st_, num), ms in callers.items():
+        last = ms[-1]; s = S[st_]; s["missed_callers"] += 1
+        after = [r for r in hist if r["_o"] == num and r["_t"] > last["_t"] and r["_s"] in (st_, "PRE")]
+        ev = [(r["_t"], "store called back") for r in after if not r["_inb"]]
+        ev += [(r["_t"], "caller got through on a later call") for r in after if r["_queue"] and r.get("call_result") not in MISS] 
+        ev += [(t, "staff text") for t in staff_txt.get((st_, _p10(num)), []) if t > last["_t"]]
+        # came into the store afterwards: the after-visit text only goes out once a transaction is recorded. The text is
+        # sent the next morning, so a visit is never counted as same-day (it cannot be told apart from next-day).
+        ev += [(t, "came into the store (recorded visit)") for t in visit_txt.get((st_, _p10(num)), []) if t > last["_t"] + dt.timedelta(hours=1)]
+        ev.sort(key=lambda x: x[0])
+        if not ev:
+            status, how, when = "never", "", ""
         else:
-            never[m["_s"]].add(m["_o"])
+            t0, how = ev[0]
+            status = "same_day" if t0.date() == last["_t"].date() else "later"
+            when = t0.strftime("%a %m/%d %I:%M %p")
+            if how == "store called back":
+                lag[st_].append((t0 - last["_t"]).total_seconds() / 60)
+        s["reach_" + status] += 1
+        s[{"store called back": "cb", "caller got through on a later call": "again", "staff text": "texted", "came into the store (recorded visit)": "visited", "": "never"}[how]] += 1
+        caller_rows.append({"store": st_, "caller": l4(num), "misses": len(ms), "last_miss": last["_t"].strftime("%a %m/%d %I:%M %p"),
+                            "status": status, "reached_by": how, "reached_at": when})
+
     worst = collections.defaultdict(lambda: [0, 0])
     for r in hist:
-        if r.get("direction") == "inbound" and r["_open"] and r["_s"] in STORES:
-            k = (r["_t"].strftime("%a %m/%d"), r["_s"]); worst[k][0] += 1; worst[k][1] += r.get("call_result") in MISS
+        if r["_queue"] and r["_open"] and r["_s"] in STORES:
+            k = (r["_t"].strftime("%a %m/%d"), r["_s"]); worst[k][0] += 1
+            worst[k][1] += (r.get("call_result") in MISS and miss_kind(r) == "rang")
     out = {}
     for s in STORES + ["PRE"]:
         x = S[s]
         L = sorted(lag[s])
-        out[s] = dict(x) | {"cb": cb[s], "again": again[s], "never": len(never[s]), "median_cb_min": round(L[len(L) // 2]) if L else None}
-    out["_worst_days"] = [{"day": k[0], "store": k[1], "in": v[0], "missed": v[1]} for k, v in sorted(worst.items(), key=lambda kv: -kv[1][1])[:6]]
+        out[s] = dict(x) | {"cb": x["cb"], "again": x["again"], "texted": x["texted"], "visited": x["visited"], "never": x["never"],
+                            "miss_quick": x["miss_quick"], "miss_overflow": x["miss_overflow"], "miss_rang": x["miss_rang"], "rang_busy": x["rang_busy"],
+                            "missed_callers": x["missed_callers"], "reach_same_day": x["reach_same_day"], "reach_later": x["reach_later"], "reach_never": x["reach_never"],
+                            "median_cb_min": round(L[len(L) // 2]) if L else None}
+    out["_worst_days"] = [{"day": k[0], "store": k[1], "in": v[0], "missed": v[1]} for k, v in sorted(worst.items(), key=lambda kv: -kv[1][1])[:6] if v[1]]
+    out["_misses"] = detail
+    out["_missed_callers"] = caller_rows
+    out["_basis"] = {"store_keyed_by": "phone number (DID)", "call_paths_saved": len(paths), "calls": len(hist),
+                     "ring_seconds": "exact (Zoom call path)" if paths else "derived from total length",
+                     "staff_texts_joined": threads is not None, "rules": "WEEKLY_CUSTOMER_COMMS_AUDIT_SPEC.md — Measurement rules verified 2026-12-22"}
     return out
 
 
-# ---------------------------------------------------------------- 4. texts (Chekkit API, read-only)
-def texts(since, until):
-    try:
-        import chekkit_api as ck
-    except Exception:
-        return {}
-    start = dt.datetime.combine(since, dt.time(0), ET).astimezone(UTC)
-    end = dt.datetime.combine(until + dt.timedelta(days=1), dt.time(0), ET).astimezone(UTC)
-    out = {}
-    # 2026-12-07: the text audit has a WALL-CLOCK BUDGET. On 12/7 Chekkit was slow/unavailable fleet-wide and this
-    # loop (hundreds of per-conversation calls x 3 retries x 30 s each) ran for hours after grading finished at
-    # 03:43, so no PDF, no Preston brief and no Weekly Call Review email went out. The texts block is a side panel;
-    # the call review must never wait on it. Past the budget the remaining stores are marked and the report goes on.
-    budget_end = time.time() + TEXT_BUDGET_SECS
-    for code in STORES:
-        o = {"conversations": 0, "customer_msgs": 0, "unanswered_threads": 0, "automated": 0, "stops": 0, "ai_replies": 0, "error": ""}
-        if time.time() > budget_end:
-            o["error"] = "skipped: text audit time budget (%d min) exhausted" % (TEXT_BUDGET_SECS // 60)
-            out[code] = o; continue
+# ---------------------------------------------------------------- 4. texts (Chekkit thread dump, read-only)
+# REWRITTEN 2026-12-22. The old rule ("no staff text after the customer's last message") flagged 43 threads for
+# Dec 14-20; 3 were truly unanswered. It counted STOPs, thanks, tapbacks, vendor solicitations, threads finished by
+# phone, and threads where the customer simply had the last word. New rule (spec, verified 12/22):
+#   a thread is unanswered ONLY if the customer's last message of the week asks for something (a question, or the
+#   details/price/photos the store asked for, so they are waiting on the store) AND none of these followed:
+#   a staff text · a staff call to or from that number · a staff note or a review invitation (a recorded call, visit
+#   or purchase) · a correct automated answer that needed nothing more. An automated reply whose own wording says the
+#   team will text an offer / confirm / follow up does NOT close the thread.
+# Every unanswered thread is listed with the message, the time and who closed it, so it can be checked before
+# anyone is spoken to. Judgement calls (does the last message ask for something? did the automated reply fully
+# answer it?) are made once per thread by vp_ai and cached in week/text_grades/<thread>.json, so reruns are stable.
+_mt, _is_staff_msg, _is_auto_msg, _is_visit_msg, _plain, _no_request = R.mt, R.is_staff_msg, R.is_auto_msg, R.is_visit_msg, R.plain, R.no_request
+
+
+def _thread_text(th, last_i):
+    return R.thread_text(th["messages"], last_i)
+
+
+def _judge_threads(cands, d):
+    """One cached verdict per thread (week/text_grades/). Rules and prompt: vp_phone_rules.JUDGE_SYSTEM."""
+    return R.judge_threads(cands, os.path.join(d, "text_grades"), lambda prompt, system, tag: ask_rows(prompt, system, d, tag), NAMES, log)
+
+
+def get_threads(since, until, d, fetch):
+    """The week's thread dump: fresh from Chekkit when fetch is allowed (and saved), else the saved file."""
+    if fetch:
         try:
-            convs = ck.conversations_since(code, start)
-            for p, c in convs.items():
-                if time.time() > budget_end:
-                    o["error"] = "partial: text audit time budget (%d min) exhausted" % (TEXT_BUDGET_SECS // 60); break
-                msgs = ck.messages(code, c.get("id") or c.get("_id") or "")
-                wk = [m for m in msgs if start <= (ck.ts(m.get("createdAt")) or start) < end]
-                if not wk:
-                    continue
-                o["conversations"] += 1
-                cust = [m for m in wk if m.get("sender") == "customer"]
-                o["customer_msgs"] += len(cust)
-                o["automated"] += sum(1 for m in wk if m.get("sender") == "business" and ck.is_automated(m))
-                o["ai_replies"] += sum(1 for m in wk if m.get("sender") == "business" and ck.is_automated(m) and "hi, this is valley pawn in" not in (m.get("text") or "").lower())
-                o["stops"] += sum(1 for m in cust if (m.get("text") or "").strip().lower() in ("stop", "stop texting me", "unsubscribe", "remove me"))
-                if cust:
-                    last_c = max(ck.ts(m.get("createdAt")) or start for m in cust)
-                    staff_after = [m for m in msgs if m.get("sender") == "business" and not ck.is_automated(m) and (ck.ts(m.get("createdAt")) or start) > last_c]
-                    if not staff_after and (cust[-1].get("text") or "").strip().lower() not in ("thanks", "thank you", "ok", "okay", "stop"):
-                        o["unanswered_threads"] += 1
-                time.sleep(0.25)
+            return save_threads(since, until, d)
         except Exception as e:
-            o["error"] = "%s: %s" % (type(e).__name__, str(e)[:120])
+            log("texts: thread dump failed %s: %s — using the saved file if any" % (type(e).__name__, str(e)[:120]))
+    return load_threads(d)
+
+
+def texts(since, until, d, c, threads):
+    """Per-store text numbers + the list of truly unanswered threads, computed from the saved thread dump."""
+    if not threads:
+        return {}
+    start = dt.datetime.combine(since, dt.time(0), ET)
+    end = dt.datetime.combine(until + dt.timedelta(days=1), dt.time(0), ET)
+    try:
+        calls, _p = load_calls(d, c)
+    except Exception:
+        calls = []
+    by_phone = collections.defaultdict(list)
+    for r in calls:
+        if r.get("_p"):
+            by_phone[r["_p"]].append(r)
+    exclude = {_p10(n) for n in c.get("exclude_numbers", [])}
+    out, cands, pend = {}, [], []
+    for code in STORES:
+        src = (threads.get("stores") or {}).get(code) or {}
+        o = {"conversations": 0, "customer_threads": 0, "customer_msgs": 0, "unanswered_threads": 0, "old_rule_flagged": 0, "automated": 0, "campaign_texts": 0,
+             "stops": 0, "ai_replies": 0, "error": src.get("error", "") if src else "no thread dump for this store", "unanswered": [], "closed_how": {}}
+        how = collections.Counter()
+        for th in src.get("threads") or []:
+            ms = [m for m in th.get("messages") or [] if _mt(m)]
+            wk = [m for m in ms if start <= _mt(m) < end]
+            if not wk:
+                continue
+            p10 = _p10(th.get("phone"))
+            if p10 and p10 in exclude:
+                continue                                           # staff / owner phones (tests) are not customers
+            o["conversations"] += 1
+            cust = [m for m in wk if m.get("sender") == "customer"]
+            o["customer_msgs"] += len(cust)
+            _am = lambda m: _is_auto_msg(m) and any(k in (m.get("text") or "").lower() for k in ("automated reply", "sorry we missed your call", "thanks for reaching out"))
+            o["automated"] += sum(1 for m in wk if _am(m))                      # AI replies + missed-call texts (what the table row says)
+            o["campaign_texts"] += sum(1 for m in wk if _is_auto_msg(m) and not _am(m))   # reminders, birthday, review invites, blasts
+            o["ai_replies"] += sum(1 for m in wk if _is_auto_msg(m) and "automated reply" in (m.get("text") or "").lower())
+            o["stops"] += sum(1 for m in cust if _plain(m.get("text")) in ("stop", "stopall", "stop texting me", "unsubscribe", "remove me"))
+            if not cust:
+                continue
+            o["customer_threads"] += 1
+            last = cust[-1]; li = ms.index(last); lt = _mt(last)
+            after = ms[li + 1:]
+            if not any(_is_staff_msg(m) for m in after) and _plain(last.get("text")) not in ("thanks", "thank you", "ok", "okay", "stop"):
+                o["old_rule_flagged"] += 1                        # what the pre-12/22 rule would have counted (kept for comparison only)
+            closes = [m for m in after if m.get("sender") == "event" and "closed this conversation" in (m.get("text") or "")]
+            closed_by = (closes[-1].get("sentBy") or "") if closes else ""
+            closed_at = _mt(closes[-1]).strftime("%a %m/%d %I:%M %p") if closes else ""
+            # ---- what followed the customer's last message
+            staff_txt = next((m for m in after if _is_staff_msg(m)), None)
+            staff_call = next((r for r in sorted(by_phone.get(p10, []), key=lambda r: r["_t"]) if r["_e"] > lt and r["_s"] in (code, "PRE")
+                               and ((not r["_inb"] and r.get("call_result") == "connected") or (r["_queue"] and r.get("call_result") not in MISS))), None) if p10 else None
+            note = next((m for m in after if m.get("sender") == "note"), None)
+            invite = next((m for m in after if _is_visit_msg(m)), None)
+            nr = _no_request(last)
+            if nr:
+                how["not a request: " + nr] += 1; continue
+            if staff_txt:
+                how["staff text"] += 1; continue
+            if staff_call:
+                how["staff call"] += 1; continue
+            if note:
+                how["staff note (call / visit / purchase recorded)"] += 1; continue
+            if invite:
+                how["recorded visit (after-visit text followed)"] += 1; continue
+            burst = []
+            for m in reversed(ms[:li + 1]):
+                if m.get("sender") == "customer":
+                    burst.insert(0, m)
+                elif m.get("sender") in ("business", "ai"):
+                    break
+            msg = " / ".join(((m.get("text") or "").strip() or "[photo]") for m in burst[-4:])[:220]
+            key = "%s_%s_%s" % (code, th.get("id"), (last.get("t") or "")[:19])
+            cands.append({"id": th.get("id"), "key": key, "store": code, "text": _thread_text({"messages": ms}, li)})
+            pend.append((code, key, {"store": code, "customer": l4(th.get("phone")) if th.get("phone") else "(no number)", "channel": {"phone": "text", "webchat": "web chat", "facebook": "Facebook"}.get(last.get("channel"), last.get("channel") or "text"),
+                                     "time": lt.strftime("%a %m/%d %I:%M %p"), "message": msg, "closed_by": closed_by, "closed_at": closed_at}))
+        o["_how"] = how
         out[code] = o
+    verdicts = _judge_threads(cands, d) if cands else {}
+    for code, key, row in pend:
+        v = verdicts.get(key)
+        o = out[code]
+        if v is None:
+            o["error"] = (o["error"] + "; " if o["error"] else "") + "1 thread could not be judged (listed as unanswered so it gets checked)"
+            v = {"verdict": "waiting", "reason": "not_judged", "note": "could not be judged automatically"}
+        if v["verdict"] == "waiting":
+            try:
+                first = (row["closed_by"] or "").split(" ")[0]
+                if row["closed_by"] and not _staff_ok(first, code):
+                    row["closed_by"] = "a team member"
+            except Exception:
+                row["closed_by"] = "a team member" if row["closed_by"] else ""
+            row["why"] = {"asked_question": "customer asked, nobody answered", "answered_store_question": "customer sent what we asked for, no offer or answer followed",
+                          "not_judged": "could not be judged automatically"}.get(v["reason"], v["reason"])
+            row["note"] = v.get("note", "")
+            o["unanswered"].append(row); o["unanswered_threads"] += 1
+        else:
+            o["_how"]["not a request: " + v["reason"].replace("_", " ")] += 1
+    for code in STORES:
+        o = out[code]
+        o["closed_how"] = dict(o.pop("_how").most_common())
+        o["unanswered"].sort(key=lambda r: dt.datetime.strptime(r["time"][4:], "%m/%d %I:%M %p"))
     return out
 
 
@@ -496,6 +848,12 @@ def narrative(since, until, st, agg, rows, tx_stats, partial_note, d_=None):
               "\"stores\": {\"CUL\": [{\"head\": str, \"body\": str}], \"HAR\": [...], \"WAY\": [...], \"LEX\": [...], \"ROA\": [...]}, "
               "\"texts\": [{\"head\": str, \"body\": str}] (2-4 items), \"top3\": [str, str, str] (the three things the owner should act on this week, one line each)}. "
               "Keep every body under 70 words; the whole answer must stay under 2,500 words."
+              "\nHOW THE PHONE AND TEXT NUMBERS ARE COUNTED (verified 2026-12-22 — people are managed on these, state them exactly): in phone_stats, miss_open is every call LOGGED as missed; "
+              "miss_quick = the caller hung up quickly (NOT a store miss, never blame a store for these); miss_overflow = sent to overflow within seconds (cause unknown, not charged to the store); "
+              "miss_rang = rang out, the ONLY store-side miss; rang_busy = rang-out calls that came in while the store was already on another call; missed_callers = store-side missed callers, each counted once; "
+              "reach_same_day / reach_later / reach_never = whether that caller was called back, got through later, was texted by staff or came into the store afterwards; cb = callers the store called back. "
+              "In texts, unanswered_threads is the count of threads where the customer asked for something and nobody answered, and 'unanswered' lists each one — use only those; old_rule_flagged is a retired count, never mention it. "
+              "Call numbers are store-level and do not identify a person. Never say a store 'never calls back' unless cb is 0 AND reach_never is above 0."
               "\nCURRENT POLICY (2026-10-25) — describe a violation only against these rules; never state a rule that is not here (there is no 'no holds since Oct 1' rule):\n" + POLICY)
     for attempt in range(3):
         try:
@@ -524,14 +882,25 @@ def pct(a, b):
     return "%d (%d%%)" % (a, round(100.0 * a / b)) if b else str(a)
 
 
-def html_doc(since, until, st, agg, tx, nar, n_rows, partial_note):
+def html_doc(since, until, st, agg, tx, nar, n_rows, partial_note, edition_note=""):
     def esc(x):
         return (str(x) if x is not None else "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-    row = lambda label, vals: "<tr><td class='l'>%s</td>%s</tr>" % (label, "".join("<td>%s</td>" % esc(v) for v in vals))
-    T = [row("Calls in while open", [st[s].get("in_open", 0) for s in STORES]),
-         row("Missed while open", [pct(st[s].get("miss_open", 0), st[s].get("in_open", 0)) for s in STORES]),
-         row("Missed callers never reached by phone", [st[s].get("never", 0) for s in STORES]),
-         row("Called back (median minutes)", ["%s (%s)" % (st[s].get("cb", 0), st[s].get("median_cb_min") if st[s].get("median_cb_min") is not None else "–") for s in STORES]),
+    row = lambda label, vals: "<tr><td class='l'>%s</td>%s</tr>" % (label, "".join("<td>%s</td>" % esc(v) for v in vals))   # labels are ours (may hold a span); values are escaped
+    g = lambda s, k: st[s].get(k) or 0
+    dash = lambda s, k, base: g(s, k) if g(s, base) else "–"     # no rang-out misses / no missed callers -> nothing to rate
+    sub = lambda label: "<span class='in'>– %s</span>" % label
+    T = [row("Calls in while open", [g(s, "in_open") for s in STORES]),
+         row("Logged as missed", [g(s, "miss_open") for s in STORES]),
+         row(sub("caller hung up quickly (not a store miss)"), [g(s, "miss_quick") for s in STORES]),
+         row(sub("sent to overflow within seconds"), [g(s, "miss_overflow") for s in STORES]),
+         row(sub("rang out (the store-side miss)"), [pct(g(s, "miss_rang"), g(s, "in_open")) for s in STORES]),
+         row("Rang out while the store was on another call", [dash(s, "rang_busy", "miss_rang") for s in STORES]),
+         row("Store-side missed callers (each counted once)", [g(s, "missed_callers") for s in STORES]),
+         row(sub("reached same day"), [dash(s, "reach_same_day", "missed_callers") for s in STORES]),
+         row(sub("reached later"), [dash(s, "reach_later", "missed_callers") for s in STORES]),
+         row(sub("never reached"), [dash(s, "reach_never", "missed_callers") for s in STORES]),
+         row("Store called the missed caller back (median minutes)", ["%s (%s)" % (g(s, "cb"), st[s].get("median_cb_min") if st[s].get("median_cb_min") is not None else "–") if g(s, "missed_callers") else "–" for s in STORES]),
+         row("Calls that ended at the phone menu (hung up / got hours or app link)", ["%d / %d" % (g(s, "menu_hangup"), g(s, "menu_served")) for s in STORES]),
          row("Past-due loans handled against policy", [agg[s]["holds_past_due"] for s in STORES]),
          row("Account/firearm details given w/o a real ID check", [agg[s]["unverified"] for s in STORES]),
          row("Sell/pawn calls with qualifying questions", ["%d of %d" % (agg[s]["qualifying"], agg[s]["sell_calls"]) for s in STORES]),
@@ -539,32 +908,49 @@ def html_doc(since, until, st, agg, tx, nar, n_rows, partial_note):
          row("Average service rating (1-5)", [agg[s]["rating"] if agg[s]["rating"] is not None else "–" for s in STORES])]
     if tx:
         T += [row("Text conversations / customer msgs", ["%d / %d" % (tx[s]["conversations"], tx[s]["customer_msgs"]) if s in tx and not tx[s].get("error") else "–" for s in STORES]),
-              row("Text threads a customer left waiting", [tx[s]["unanswered_threads"] if s in tx and not tx[s].get("error") else "–" for s in STORES]),
+              row("Text threads truly unanswered", [tx[s]["unanswered_threads"] if s in tx and not tx[s].get("error") else "–" for s in STORES]),
               row("Automated texts (AI + missed-call) / STOPs", ["%d / %d" % (tx[s]["automated"], tx[s]["stops"]) if s in tx and not tx[s].get("error") else "–" for s in STORES])]
     def bullets(items):
         return "".join("<li><b>%s</b> %s</li>" % (esc(i.get("head", "")), esc(i.get("body", ""))) for i in (items or []))
     nar = nar or {}
     sections = "".join("<h2>%s</h2><ul>%s</ul>" % (NAMES[s].upper(), bullets((nar.get("stores") or {}).get(s))) for s in STORES)
-    worst = ", ".join("%s %s %d of %d" % (w["store"], w["day"], w["missed"], w["in"]) for w in st.get("_worst_days", [])[:4])
+    worst = ", ".join("%s %s %d of %d" % (w["store"], w["day"], w["missed"], w["in"]) for w in st.get("_worst_days", [])[:4]) or "none"
+    never_rows = [r for r in st.get("_missed_callers", []) if r.get("status") == "never"]
+    never_html = ("<table><tr><th>Store</th><th>Caller</th><th>Last missed call</th><th>Missed calls this week</th></tr>%s</table>" % "".join(
+        "<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (esc(NAMES[r["store"]]), esc(r["caller"]), esc(r["last_miss"]), esc(r["misses"])) for r in never_rows)
+        ) if never_rows else "<div>None. Every store-side missed caller was called back, got through later, was texted by staff, or came in.</div>"
+    un_rows = [r for s in STORES for r in ((tx or {}).get(s) or {}).get("unanswered", [])]
+    un_html = ("<table><tr><th>Store</th><th>When</th><th>Customer</th><th>Their last message</th><th>What happened</th></tr>%s</table>" % "".join(
+        "<tr><td>%s</td><td>%s</td><td>%s (%s)</td><td>%s</td><td>%s</td></tr>" % (
+            esc(NAMES[r["store"]]), esc(r["time"]), esc(r["customer"]), esc(r["channel"]), esc(r["message"]),
+            esc(("Closed by %s %s with no reply" % (r["closed_by"], r["closed_at"])) if r.get("closed_by") else "Still open, no reply")) for r in un_rows)
+        ) if un_rows else ("<div>None.</div>" if tx else "<div>Text threads were not read this week.</div>")
+    tx_err = "; ".join("%s: %s" % (NAMES[s], tx[s]["error"]) for s in STORES if tx and s in tx and tx[s].get("error"))
     return """<html><head><meta charset='utf-8'><style>
 body{font-family:Calibri,Helvetica,Arial,sans-serif;font-size:10pt;color:#222;margin:0.55in 0.7in}
 h1{color:#2D1A5E;font-size:18pt;margin:0} .brand{color:#0099DD;font-weight:bold;font-size:9pt} .sub{color:#595959;font-size:9.5pt;margin-bottom:6pt}
 h2{color:#0099DD;font-size:11.5pt;margin:10pt 0 3pt} table{border-collapse:collapse;width:100%%;margin:4pt 0} td,th{border:1px solid #999;padding:2pt 4pt;font-size:9pt}
-th{background:#2D1A5E;color:#fff} td.l{width:36%%} ul{margin:2pt 0 2pt 14pt;padding:0} li{margin:0 0 3pt 0} b{color:#2D1A5E} .foot{color:#595959;font-size:8pt;margin-top:8pt}
+th{background:#2D1A5E;color:#fff} td.l{width:36%%} .in{padding-left:12pt;color:#444} ul{margin:2pt 0 2pt 14pt;padding:0} li{margin:0 0 3pt 0} b{color:#2D1A5E} .foot{color:#595959;font-size:8pt;margin-top:8pt}
 .top{background:#F2F0F8;border-left:4px solid #2D1A5E;padding:6pt 8pt;margin:6pt 0}
 </style></head><body>
 <div class='brand'>VALLEY PAWN</div><h1>Phone &amp; Text Review — by Store</h1>
-<div class='sub'>%s – %s &nbsp;·&nbsp; %d recorded calls read, all 5 stores &nbsp;·&nbsp; For Joshua only%s</div>
+<div class='sub'>%s – %s &nbsp;·&nbsp; %d recorded calls read, all 5 stores &nbsp;·&nbsp; For Joshua only%s</div>%s
 <div class='top'><b>Three things to act on this week</b><ol>%s</ol></div>
 <h2>THE NUMBERS</h2><table><tr><th></th>%s</tr>%s</table>
-<div class='foot'>Worst days for missed calls: %s. Store hours come from fleet/missed_call_text_config.json. Text figures are read from the Chekkit API.</div>
+<div class='foot'>How these are counted (rules verified 12/22/2026): a call logged as missed is split three ways. Caller hung up quickly = the caller hung up within about 20 seconds of ringing (total call 31 s or less). Sent to overflow within seconds = the call left the store's phones in under about 20 seconds (total 35 s or less). Rang out = everything else, and it is the only line that is a store-side miss. Each missed caller is counted once; quick hang-ups are left out. Reached = the store called them, or they got through on a later call, or a staff member texted them after the miss, or they came into the store afterwards (a recorded visit). A text thread is unanswered only when the customer's last message asked for something and no staff text, staff call, recorded visit or complete automated answer followed. Ring times: %s. Worst days for rang-out calls: %s. Store hours come from fleet/missed_call_text_config.json. Call numbers are store-level; they do not identify a person.</div>
+<h2>MISSED CALLERS NEVER REACHED</h2>%s
+<h2>TEXT THREADS LEFT UNANSWERED</h2>%s%s
+<div class='foot'>Check each thread in Chekkit before speaking to anyone. Not in the data: walk-in traffic at the time, calls from personal cell phones, who was on shift.</div>
 <h2>WHAT CUTS ACROSS EVERY STORE</h2><ul>%s</ul>
 %s
 <h2>TEXTS (Chekkit)</h2><ul>%s</ul>
 <div class='foot'>Quotes come from machine transcripts. Play the audio in Zoom (Phone → Recordings) before acting. Every call's row is in review_native.json in the week folder.</div>
 </body></html>""" % (since.strftime("%b %d"), until.strftime("%b %d, %Y"), n_rows, (" · " + esc(partial_note)) if partial_note else "",
+                     ("<div class='top'><b>CORRECTED EDITION.</b> %s</div>" % esc(edition_note)) if edition_note else "",
                      "".join("<li>%s</li>" % esc(t) for t in (nar.get("top3") or [])), "".join("<th>%s</th>" % NAMES[s] for s in STORES), "".join(T),
-                     esc(worst), bullets(nar.get("cross_store")), sections, bullets(nar.get("texts")))
+                     esc((st.get("_basis") or {}).get("ring_seconds", "")), esc(worst), never_html, un_html,
+                     ("<div class='foot'>Text audit incomplete: %s</div>" % esc(tx_err)) if tx_err else "",
+                     bullets(nar.get("cross_store")), sections, bullets(nar.get("texts")))
 
 
 def to_pdf(html_path, pdf_path):
@@ -686,12 +1072,45 @@ def _people_scrub(rows):
     vp_people._log("weekly-phone-text-review", dropped)
     return out
 
+# ---------------------------------------------------------------- acceptance check (2026-12-22)
+VERIFIED_2026_12_14 = {"miss_open": [12, 15, 6, 7, 5], "miss_quick": [6, 4, 2, 0, 5], "miss_overflow": [2, 0, 3, 0, 0], "miss_rang": [4, 11, 1, 7, 0],
+                       "rang_busy": [0, 7, 0, 0, 0], "missed_callers": [6, 9, 4, 4, 0], "reach_same_day": [2, 8, 4, 2, 0], "reach_later": [1, 1, 0, 1, 0],
+                       "reach_never": [3, 0, 0, 1, 0], "texts_unanswered": [0, 1, 2, 0, 0]}
+
+
+def check(since, until, d):
+    """Read-only: the counts for a week from the files on disk. Writes nothing (thread verdicts already cached are reused;
+    a thread never judged before is judged and cached). Exit 1 when the verified Dec 14-20 numbers no longer come out."""
+    c = cfg()
+    threads = load_threads(d)
+    st = stats(d, c, threads)
+    tx = texts(since, until, d, c, threads) if threads else {}
+    got = {k: [st[s].get(k) or 0 for s in STORES] for k in VERIFIED_2026_12_14 if k != "texts_unanswered"}
+    got["texts_unanswered"] = [(tx.get(s) or {}).get("unanswered_threads", "?") for s in STORES]
+    print("%-18s %s" % ("", "  ".join(STORES)))
+    bad = 0
+    for k, v in got.items():
+        exp = VERIFIED_2026_12_14[k] if since.isoformat() == "2026-12-14" else None
+        flag = "" if exp is None else ("  ok" if v == exp else "  MISMATCH, verified %s" % exp)
+        bad += bool(exp is not None and v != exp)
+        print("%-18s %s%s" % (k, "  ".join("%3s" % x for x in v), flag))
+    for s in STORES:
+        for r in (tx.get(s) or {}).get("unanswered", []):
+            print("unanswered: %s %s %s closed by %s" % (s, r["time"], r["customer"], r.get("closed_by") or "nobody"))
+    print("CHECK %s" % ("FAILED" if bad else "ok"))
+    return 1 if bad else 0
+
+
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--since"); ap.add_argument("--until"); ap.add_argument("--render", action="store_true")
     ap.add_argument("--week-dir", help="grade into this folder instead of Call Analysis/week_<since> (re-grades: copy the inputs there first, old grades stay untouched)")
     ap.add_argument("--max-calls", type=int); ap.add_argument("--no-pull", action="store_true"); ap.add_argument("--no-texts", action="store_true")
+    ap.add_argument("--check", action="store_true", help="count calls and texts from what is on disk, print the table, write nothing. For 2026-12-14..20 it also compares with the verified numbers and exits 1 on any difference")
+    ap.add_argument("--corrected", metavar="NOTE", help="re-issue an already delivered week as a CORRECTED EDITION: the earlier report files are kept in week/superseded_<today>/, NOTE is printed under the title, the Drive copy is replaced, no DM is sent")
+    ap.add_argument("--save-paths", action="store_true", help="backfill week/call_paths.json from Zoom (read-only) and exit")
+    ap.add_argument("--save-threads", action="store_true", help="backfill week/text_threads.json from Chekkit (read-only) and exit")
     a = ap.parse_args()
     if a.since and a.until:
         since, until = dt.date.fromisoformat(a.since), dt.date.fromisoformat(a.until)
@@ -699,6 +1118,14 @@ def main():
         since, until = last_week()
     d = a.week_dir or os.path.join(CA, "week_%s" % since.isoformat()); os.makedirs(d, exist_ok=True)
     log("week %s..%s -> %s" % (since, until, d))
+    if a.check:
+        return check(since, until, d)
+    if a.save_paths or a.save_threads:
+        if a.save_paths:
+            save_paths(d)
+        if a.save_threads:
+            save_threads(since, until, d)
+        return 0
     notes = []
     ok = pull(since.isoformat(), until.isoformat(), d, not a.no_pull)
     if not ok:
@@ -720,7 +1147,22 @@ def main():
     if a.max_calls:
         notes.append("smoke test: only the first %d calls graded" % a.max_calls)
     c = cfg()
-    st = stats(d, c)
+    if not a.no_pull:
+        try:
+            save_paths(d)       # Zoom's per-leg call path for every call of the week -> exact ring seconds (2026-12-22)
+        except Exception as e:
+            log("paths: not saved (%s: %s) — ring seconds will be derived from total length" % (type(e).__name__, str(e)[:120]))
+    threads = None
+    if not a.no_texts:
+        # fresh Chekkit read on a normal run; with --no-pull the saved week/text_threads.json is used when present
+        threads = get_threads(since, until, d, fetch=not (a.no_pull and os.path.exists(os.path.join(d, THREADS_FILE))))
+        if threads is None:
+            notes.append("text threads could not be read — text figures and staff-text follow-ups are missing")
+    st = stats(d, c, threads)
+    if a.corrected:
+        for n_ in ("stats_native.json", "texts_native.json"):
+            if os.path.exists(os.path.join(d, n_)) and not os.path.exists(os.path.join(d, n_ + ".prev")):
+                shutil.copy2(os.path.join(d, n_), os.path.join(d, n_ + ".prev"))
     json.dump(st, open(os.path.join(d, "stats_native.json"), "w"), indent=1, default=str)
     try:
         rows = _people_scrub(rows)
@@ -730,8 +1172,11 @@ def main():
         ledger("The weekly phone review was not sent: %s." % e)
         print("roster hold: %s" % e); return 2
     agg = aggregate(rows)
-    txs = {} if a.no_texts else texts(since, until)
+    txs = {} if (a.no_texts or not threads) else texts(since, until, d, c, threads)
     json.dump(txs, open(os.path.join(d, "texts_native.json"), "w"), indent=1)
+    for s_ in STORES:
+        if txs and txs.get(s_, {}).get("error"):
+            notes.append("%s text audit: %s" % (NAMES[s_], txs[s_]["error"]))
     partial = "; ".join(notes)
     nar = narrative(since, until, st, agg, rows, txs, partial, d)
     if nar is None:
@@ -739,7 +1184,14 @@ def main():
     tag = "%s_%s" % (since.strftime("%b%d"), until.strftime("%b%d"))
     html_path = os.path.join(d, "Phone_Text_Review_By_Store_%s.html" % tag)
     pdf_path = os.path.join(d, "Phone_Text_Review_By_Store_%s.pdf" % tag)
-    open(html_path, "w").write(html_doc(since, until, st, agg, txs, nar, len(rows), partial))
+    if a.corrected:   # keep the edition that was already delivered, once (a second corrected run never overwrites that copy)
+        keep = os.path.join(d, "superseded_%s" % dt.datetime.now(ET).strftime("%Y%m%d"))
+        if not os.path.isdir(keep):
+            os.makedirs(keep)
+            for f_ in (html_path, pdf_path, os.path.join(d, "stats_native.json.prev"), os.path.join(d, "texts_native.json.prev")):
+                if os.path.exists(f_):
+                    shutil.copy2(f_, os.path.join(keep, os.path.basename(f_).replace(".prev", "")))
+    open(html_path, "w").write(html_doc(since, until, st, agg, txs, nar, len(rows), partial, a.corrected or ""))
     have_pdf = to_pdf(html_path, pdf_path)
     out = pdf_path if have_pdf else html_path
     drive_dst = None
@@ -751,6 +1203,15 @@ def main():
     json.dump({"since": since.isoformat(), "until": until.isoformat(), "calls": len(idx), "graded": len(rows), "failed": failed, "pdf": out,
                "drive": drive_dst, "notes": notes, "finished": dt.datetime.now(ET).isoformat(timespec="seconds")},
               open(os.path.join(d, "review_status.json"), "w"), indent=1)
+    if a.corrected and not a.render:
+        json.dump({"at": dt.datetime.now(ET).isoformat(timespec="seconds"), "note": a.corrected, "pdf": os.path.basename(out), "drive": drive_dst},
+                  open(os.path.join(d, "_corrected.json"), "w"), indent=1)
+        with open(os.path.join(OS_DIR, "CHANGELOG.md"), "r+") as f:
+            body = f.read(); f.seek(0)
+            f.write("## %s (weekly phone & text review, corrected edition) [Fleet MGMT Agent]\n\n- weekly-phone-text-review: %s–%s re-issued as a corrected edition (%s); Drive copy replaced, earlier files kept in the week folder under superseded_*. No DM.\n\n%s" % (
+                dt.datetime.now(ET).strftime("%Y-%m-%d"), since, until, os.path.basename(out), body))
+        log("done (corrected edition, no DM): %s" % out)
+        return 0
     deliver(since, until, nar, out, drive_dst, d, partial, a.render)
     log("done: %s" % out)
     return 0

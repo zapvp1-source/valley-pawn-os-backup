@@ -49,3 +49,15 @@ ADDED 2026-12-19 (Joshua: "we should always audit the BrightLocal sync"). EVERY 
 
 ADDED 2026-12-19 (found in the audit): BrightLocal does NOT put special/holiday hours on Apple Maps. On 12/19 none of the Apple cards had the December holiday hours even though BrightLocal showed Apple sync on with no errors; they were entered by hand in Apple Business (all 5 stores plus both duplicate pins). So for every holiday: Google, Bing and Facebook come from BrightLocal, Apple must be set in Apple Business in a signed-in session, and each public listing is read back to prove it. Never report holiday hours as done from the BrightLocal record alone.
 WEBSITE HOLIDAY BOX: each /locations/<store>/ page on thevalleypawn.com has a "Holiday Hours 2026" box (a core/html block with class vp-holiday-hours, section index 1, added 12/19 at Joshua's OK). On the first run on or after 2027-01-02, remove that block from all five pages (WordPress connector, wpcom-page-sections-list then wpcom-page-sections-remove, pages 419 Culpeper, 420 Waynesboro, 421 Harrisonburg, 422 Lexington, 423 Roanoke) and log it. For future holidays, add the same box about 2 weeks ahead once Joshua gives the hours.
+
+ADDED 2026-12-22 — CUSTOMER-VIEW CHECK, EVERY RUN (Joshua: "always check from a customer's perspective going forward").
+Back-end records (BrightLocal, Apple Business, Bing Places) are NOT proof. Before calling anything correct, look at what a customer sees, signed out, the way they search:
+1. Google search "valley pawn <city> va" for all 5 stores: knowledge panel name, address (Ste 22 / Ste C), phone, today's open/closed line; expand the hours and check this week's holiday rows.
+2. Google Maps place card (cid) hours list for all 5.
+3. Apple Maps public card (maps.apple.com/place?place-id=...) hours block for all 5 — Culpeper is ID5DF383275C32D54.
+4. Bing search "valley pawn <city> va" local card: open line and "More hours" for holiday rows.
+5. Yelp public page for all 5 (valley-pawn-culpeper, valley-pawn-waynesboro-2, valley-pawn-harrisonburg, valley-pawn-lexington, Roanoke) — load at most one Yelp page every 20 seconds; Yelp blocked Chrome on 12/22 after 5 fast loads. WebFetch cannot read Yelp.
+6. Facebook page "Open now" hours dialog for all 5.
+7. Website /locations/<store>/ page.
+Any wrong fact a customer can see (a closed day shown open, wrong hours, wrong address/phone) is P0: fix the same run, re-read the customer view to prove it, and log. In holiday weeks, do this daily.
+KNOWN GAP (12/22): Yelp is NOT synced by BrightLocal. Holiday hours on Yelp must be entered in Yelp for Business (biz.yelp.com), which needs a sign-in.
