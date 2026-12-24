@@ -620,3 +620,12 @@ Consolidation shop accelerated sharply over the 9/29-9/30 window — Joshua is n
 - **Silence sweep (Step 4):** `list_drafts` checked first. Cybertruck commercial auto (`1a284c856c723de9`, sent 12/17) at 3 business days - eligible 12/24. Proper Minut/Moen already has an unsent draft (`1a2986bb5b048715`) - skipped. Standing unsent drafts unchanged; WeShop/Leigh excluded per 9/12. **Zero new nudges (0 of 3).**
 - **Claims:** none; PBIH26050007 unchanged (carrier-closed).
 - **Time-critical (Step 5):** no cancellation, lapse or denial notice; WC installment is being paid by check. **No Slack DM.** No new decision for Joshua, so no Open Items row.
+
+## 2026-12-23 ~6:44 AM ET (insurance-inbox-watch, new-Mac scheduled run, LINKED via device bridge)
+- **Mail scan (Step 2):** sender/broker-shop query over `newer_than:2d`: the workers comp/package billing thread (`1a1833478fccbeb6`) and a GEICO marketing email. Keyword query: same WC thread, a Palencia newsletter, and the Spotswood Valley Square draft lease (`1a29e84600e21881`, Matthew Ransdell for the Harrisonburg landlord, 12/22) - a lease item, not insurance mail; insurance clause to be reviewed with the lease, not here. zapvp1 inbox/sent read from Life OS/Mail Mirror (status ok, 06:43 ET): Kin and GEICO marketing only, plus a ServiceMac sign-in code.
+- **Workers comp / package (VP-WC, VP-PKG):** full thread re-read - no message after Joshua's 12/21 5:12pm ET reply (21 messages, unchanged since the 12/22 log). Still JM's turn (Lauren Farley on the package balance, Edna on the Florida address endorsement). Not re-flagged.
+- **Registry (Step 3):** no dec page, endorsement, renewal, certificate or premium figure. No registry change, no regen, no CLAIMS change.
+- **Silence sweep (Step 4):** `list_drafts` checked first. Cybertruck commercial auto (`1a284c856c723de9`, Joshua 12/17, still 1 message) at 4 business days - eligible 12/24. Proper Minut/Moen has an unsent draft (`1a2986bb5b048715`) - skipped. Standing unsent drafts unchanged; WeShop/Leigh excluded per 9/12. **Zero new nudges (0 of 3).**
+- **Claims:** none; PBIH26050007 unchanged (carrier-closed).
+- **Time-critical (Step 5):** no cancellation, lapse or denial notice. **No Slack DM.** No Open Items row.
+- **Result:** no registry change (no CHANGELOG entry).

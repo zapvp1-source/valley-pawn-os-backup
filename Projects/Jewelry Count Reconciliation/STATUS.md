@@ -3788,3 +3788,7 @@ Jewelry Count — Tuesday 12/22 (expected = system on-hand, counted = PM count s
 
 Waynesboro — count sheet not readable.
 
+
+## RUN RECORD — 2026-12-23 (Wednesday) — native jewelry-onhand-nightly-pull
+
+Nothing posted. Bravo incomplete: ROA (no CSV)

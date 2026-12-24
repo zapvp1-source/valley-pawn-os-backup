@@ -1,6 +1,35 @@
-## 2026-12-22 (review replies, native)
+## 2026-12-23 (review replies, native)
 
-- nightly-chekkit-review-responses (native review_reply.py): 4 replies posted (CUL 0, WAY 1, HAR 1, LEX 1, ROA 1); 0 low-star review(s) sent to Joshua as drafts.
+- nightly-chekkit-review-responses (native review_reply.py): 10 replies posted (CUL 1, WAY 4, HAR 1, LEX 1, ROA 3); 2 low-star review(s) sent to Joshua as drafts.
+
+## 2026-12-23 (listings fix loop, daily run)
+- Apple Maps Lexington (LQ-057) fixed: the public card now shows our About text and Quote action, no "Claim This Place". Holiday hours verified from the customer side on Google, Apple, Bing, Facebook and the website for all 5; Yelp (all 5) and the Roanoke duplicate Apple pin still show Christmas open and need a sign-in.
+
+## 2026-12-23 (vp-hiring-pipeline, Cowork scheduled run — parked, no Slack)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. HIRING_SWITCH.md confirmed STATE: OFF (all 5 listing rows OFF, set 2026-12-20 by Joshua's direction — Indeed shows these listings only with paid sponsorship, which Joshua declined, and no applicant since 11/27). Per the switch file, a run with STATE OFF takes no hiring action: no Indeed contact, no bookings, no reschedules, no texts, no posts. Took none. No Slack (Quiet Rule — nothing changed).
+
+## 2026-12-23 11:40 AM ET (eBay automatic offer replies ON at all five stores — Joshua) [Fleet MGMT Agent]
+- Joshua 11:34 AM: turn the automatic offer replies on at all stores. fleet/vortex_waiting_config.json auto_offer.live_stores = CUL HAR LEX ROA WAY (backup .bak-pre-allstores-20261223). Same two approved wordings, once per buyer per item, offer-only messages under 24 h old, never turns Best Offer on.
+- First real reply sent 11:38 AM: Culpeper buyer men-4347 ("Best price?") got the Make Offer wording; eBay accepted it. Every send is in fleet/state/vortex/waiting/actions.jsonl. Vortex itself is still not live and nothing went to the field.
+
+- 2026-12-23 11:40: account/in-stock answers list the store the customer texted first (was alphabetical). Backups *.bak-pre-homestore-20261223.
+# Valley Pawn - Enterprise Changelog
+
+Newest first. Material changes to the business operating system. Read this BEFORE any build, fix or diagnosis.
+
+## 2026-12-23 (fleet intake run)
+- Field scorecard: a run that starts up to 10 minutes before its slot now counts (bin/field_scorecard.py EARLY_MINUTES; backup .bak-earlyreceipt-20261223). Fixes the false "missed" on bald-rock-15-day-contract (ran 04:06 for 04:08).
+- Staff roster rebuilt from Gusto after Walker Tapley's termination (17 active, Walker removed); roster-checked DMs now skip him. staff_video_prompt.py names a store with no current manager plainly instead of tagging a former employee (backup .bak-formerstaff-20261223); vp-staff-video-chase prompt file matches. HAR customer-text assignment waits for Preston to name cover.
+- Found: new-Mac pointer tasks stop silently when a run starts without the Projects folder (roster refresh missed 4 of the last 5 mornings; guardian covered). Prompt fix needs one approval in a live chat: FLEET_INTAKE 12/23 18:15, HUMAN_QUEUE [FLEET].
+
+## 2026-12-23
+
+- fleet-guardian 12:45: staff roster was 24 h old (daily refresh did not run); rebuilt from Gusto, 18 employees, 16 on Slack, no changes.
+- Financial audit fixes in QuickBooks (Bookeeping Agent, 12/23 midday): paper-check wage liability cut from 60,343.25 to 16,107.61 by pointing 35 existing entries (32 bank withdrawals and Venmo payments, one wire, two till paid-out lines) at the paychecks they paid; the 5/29 wire of 11,911.22 was payroll funding, not Florida repairs (profit +11,911.22); Pawn Service Charges and Cost of Goods Sold now equal Bravo to the cent Jan-Nov; October and November till paid-outs posted (BRAVO-EXP, ids 22307-22316). Jan-Nov net income now 860,408.95. Detail: project doc claude/financial-audit-fixes-2026-12-23.md.
+- books-daily-audit: 4 double counts repaired in QuickBooks (7 feed rows): 12/17 610.00 transfer 6507 to 3563 was in Misc Expense on both sides, now one Transfer; two Amex autopay rows (12/13, 12/16) matched to their card payments; DuPont Line of Credit advances of 12/08 (was booked twice, once to Shareholder Distributions) and 12/16 (was a Misc Expense deposit) are now single Transfers to -S90. New defect type (catch-all rules posting own-account transfers before the keeper) added to the keeper procedure. 7 of 8 accounts tie; Lowe's 225.69 open.
+- books-feed-keeper: DuPont Credit Union feeds (-S90, Savings, LOC) back to Success on the 05:41 ET sync (broken since 12/16); HUMAN_QUEUE 12/18 line closed. Amex 3001 now ties to the bank (1,040.79).
+- Native agent appeared: com.valleypawn.pc-fleet-status.plist
+- Native agent LOADED: com.valleypawn.pc-fleet-status
 
 ## 2026-12-22 (fleet intake run)
 - Edgar Alvarez missing from employee sales rankings: Bravo name "EDGAR ALVAREZ" did not match Gusto "Edgar Alvarez Alvira". Alias added to bin/comms_engine.py and bin/vp_people.py (backups .bak-edgaralias-20261222). Render-only: Edgar 4th MTD (HAR $11,203.09). No Bravo change.
@@ -12710,3 +12739,11 @@ Newest first. Material changes to the business operating system. Read this BEFOR
 - 2026-12-22 10:55 ET — Fleet MGMT: clock-in check (Gusto connector) day 2 — still SHADOW. The 10:16 run again wrote nothing, not even its start mark, and ran exactly as long as the "Mac not reachable, wait 2 minutes, retry, stop" path: that task's runs cannot reach the Mac. Data checked by hand through the connector for the third day (12/19, 12/21, 12/22): identical to the real #basics post (7 in with the same times, Camden Ahern clocked out 10:02 and Joshua Burnett no shift = the 2 not clocked in). Plan: replace it with a copy that needs no Mac at all (Gusto + Slack connectors only, shadow output as an unsent Gmail draft). Creating that scheduled task from this chat was blocked by the approval layer; waiting on Joshua's OK. Native clock-in agent unchanged and posting. Bravo screen: keeper reads OK 1920x1080 since the 12/21 fix.
 
 - 2026-12-22 12:40 ET — Fleet MGMT (Joshua: "yes create it"): NEW scheduled task "Clock-in check (connector, no Mac)" trig_01LJoKS6kpWts59HHdecYBAN, Mon-Sat 10:16 ET, cloud only (Gusto + Slack connectors, no Mac, no browser), full instructions in the task itself. SHADOW: saves the post as an unsent Gmail draft "CLOCKIN SHADOW <date>"; compare 12/23 10:40, then switch its first line to MODE: LIVE and retire the native clock-in gate. Old test task "Clock-in check (Gusto connector)" trig_01AAiipGEagxPErK1Ntd5pVk turned off (fleet/task_prompts/clockin-check-gusto-connector.md no longer used). Native clock-in agent unchanged.
+
+## 2026-12-23 ~10:03 AM ET (vp-hiring-pipeline, Cowork scheduled run — parked, no Slack)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. Confirmed via HIRING_SWITCH.md and SETTLED.md: hiring STATE is OFF (every store row OFF), set 2026-12-20 by Joshua's direction (streamlining; Indeed listings require paid sponsorship he's declined). Per the OFF rule, took no Indeed contact, no bookings, no nudges, no texts, no Slack posts this run. Nothing changed since the last run. Waiting for Joshua to reopen hiring.
+
+## 2026-12-23 ~11:19 AM ET (vp-hiring-pipeline, Cowork scheduled run — parked, no Slack)
+- Re-checked HIRING_SWITCH.md: STATE still OFF, every row OFF, unchanged since 2026-12-20. Cloud-only session (no device bridge available this run; worked via the mounted Projects folder). Per the OFF rule and the Quiet Rule, took no Indeed action and sent no Slack message (nothing changed since the 10:03 AM run today). Waiting for Joshua or Preston to reopen hiring.
+
+- 2026-12-23 11:35 ET — Fleet MGMT: clock-in check switched to the cloud task "Clock-in check (connector, no Mac)" trig_01LJoKS6kpWts59HHdecYBAN (MODE: LIVE from 12/24). Its 12/23 shadow draft was identical to the real #basics post (Wednesday layout, 6 in / 2 not, same times). Native clock-in agent retired: gate renamed fleet/state/native_live/daily-clockin-check.retired-20261223-connector (rollback = rename back + turn the cloud task off). fleet-guardian prompt gained a CLOCK-IN RECEIPT section (writes the receipt the cloud task cannot; backup fleet/_backups/fleet-guardian.md.bak-clockinreceipt-20261223). Shadow draft deleted. Next in the second-browser retirement: Gusto session keeper, review replies, FFL drift check, VSP fee pay.

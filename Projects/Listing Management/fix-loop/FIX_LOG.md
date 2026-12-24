@@ -2,6 +2,18 @@
 
 > **HOLIDAY HOURS 2026 — SET BY JOSHUA 12/15, DO NOT CHANGE:** all stores 12/24 close 3 PM, closed 12/25 and 1/1. **Lexington is OPEN Wed 12/23 and Wed 12/30, 10–6** (12/30 replaces Fri 1/1). These Lexington Wednesday entries are correct, not a defect (LQ-062 closed). Remove each special day only after its date has passed.
 
+## 2026-12-23 — daily run + Wednesday search review (scheduled, unattended, new-Mac copy, Joshua's Chrome, ~4 PM) — 6 actions
+- **Setup:** Projects folder again not attached at start; requested and granted. Claude in Chrome connected.
+- **BrightLocal sync audit: 5 alerts, 0 fixed.** All five are Google adding "Used goods" (not a defect). Active Sync on with no errors for Google, Facebook, Bing and Apple on all 5; regular and holiday hours match Joshua's 12/15 instructions.
+- **Customer view:** Google panels, Apple cards (5 main + Harrisonburg duplicate), Bing cards, Facebook hours dialogs and the website /locations/ pages all show Christmas Eve 10-3 and Christmas closed, with the right name, address and phone. Lexington shows open today (Wed 12/23) everywhere.
+- **FIXED (proved live):** LQ-057 Apple Lexington — the public card now shows our About text and Quote action, and "Claim This Place" is gone.
+- **Still wrong (P0, need a sign-in before Fri 12/25):** LQ-066 Yelp — Culpeper now lists Dec 23 and Dec 24 special hours but still shows Christmas Day open 10-6 and nothing for Jan 1 (Yelp blocked Chrome on the second page load, so the other 4 weren't re-read). LQ-067 Roanoke duplicate Apple pin still shows Friday 10-6; the web card has no report option.
+- **Sign-in probe:** Yelp for Business ❌ ("Edit Business Page" goes to the biz login; "Continue with Google" stopped at the same first-time Google consent screen, cancelled); Apple Business ❌; Bing Places ❌.
+- **Ingest:** presence scorecard and FFL_DRIFT still 12/20 (ingested 12/22). Nothing new.
+- **Search review (week 5):** Search Console flat vs last week (data ends 12/21); "valley pawn culpeper" back at position 1.6. No change made. Bing Webmaster and GBP performance carried to 12/30. File: search-review/SEARCH_REVIEW_2026-12-23.md.
+- Fixed 1, submitted 0. Proof: evidence/2026-12-23_live_checks.txt. No Thursday AI check or Saturday post (Wednesday).
+- search-review: 0 changes
+
 ## 2026-12-22 — daily run (scheduled, unattended, new-Mac copy, Joshua's Chrome, ~4 PM) — 6 actions
 - **Setup:** Projects folder again not attached at start; requested and granted. Claude in Chrome connected.
 - **BrightLocal sync audit: 5 alerts, 0 fixed.** All five are Google adding "Used goods" (not a defect). Active Sync on with no errors for Google, Facebook, Bing and Apple on all 5; regular and holiday hours match Joshua's 12/15 instructions.

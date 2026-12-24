@@ -35,7 +35,7 @@ def load(path):
 def _hay(r):
     return " ".join((r.get(k) or "") for k in ("Category", "Description", "Manufacturer", "Model")).upper()
 
-def search(query, path=None, limit=3):
+def search(query, path=None, limit=3, home=None):
     path = path or newest_file()
     as_of = os.path.basename(path)[:10]
     q = (query or "").lower().strip()
@@ -88,7 +88,8 @@ def search(query, path=None, limit=3):
     for r in hits: by_store.setdefault(r["Store"], []).append(r)
     when = dt.date.fromisoformat(as_of).strftime("%b %-d")
     lines = [f"Yes! Here's what we had as of {when}:"]
-    for store, rs in sorted(by_store.items()):
+    # 12/23: the store the customer texted is listed first
+    for store, rs in sorted(by_store.items(), key=lambda kv: (kv[1][0].get("Store Code") != home, kv[0])):
         for r in rs[:limit]:
             lines.append(f"- {store}: {r['Description'].title().strip()} - ${float(r['Price']):,.2f}")
         if len(rs) > limit: lines.append(f"  ({len(rs) - limit} more at {store})")

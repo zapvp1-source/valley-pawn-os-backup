@@ -65,6 +65,7 @@ KEYCHAIN_SERVICE = "vp-ops-slack-bot-token"
 CLOSE_HOURS = 32          # a calendar date's window is considered fully closed this many hours
                           # after that date's midnight — covers the longest grace_hours (30) plus margin
 LOOKBACK_DAYS = {"daily": 2, "weekdays": 4, "weekly": 9, "monthly": 40, "quarterly": 100}
+EARLY_MINUTES = 10        # 2026-12-23: a run that starts a few minutes before its slot (bald-rock-15-day-contract 04:06 for 04:08) is still that slot's run
 FRESH_MISS_HOURS = 30     # a miss older than this is history (ledger only) — no DM, no channel notice
 NOTICES_ENABLED = False   # Phase 0.5 delay notices: OFF (2026-09-17). See the block in main() for why.
 FLEET_EVENT_MIN = 5       # this many unrelated tasks missing TODAY = one shared outage, not N faults
@@ -335,7 +336,7 @@ def check_entry(entry, instance):
             return None, "mtime check failed: %s" % e
         if "{" in entry.get("path", ""):
             return True, None          # dated artifact exists for this instance — that is the proof
-        if mtime >= instance:
+        if mtime >= instance - dt.timedelta(minutes=EARLY_MINUTES):
             return True, None
         return False, "file stale (mtime %s, expected since %s)" % (mtime, instance)
     if out.startswith("slack:") or out.startswith("slack-dm:"):
@@ -369,7 +370,7 @@ def check_entry(entry, instance):
                 ts = dt.datetime.fromisoformat(r["ts"]).replace(tzinfo=None)
             except (ValueError, KeyError):
                 continue
-            if ts >= instance:
+            if ts >= instance - dt.timedelta(minutes=EARLY_MINUTES):
                 return True, None
             if latest is None or ts > latest:
                 latest = ts

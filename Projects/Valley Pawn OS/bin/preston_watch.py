@@ -40,6 +40,7 @@ PRESTON_CH = 'C0BGXSTT4TY'      # #preston-goldilocks — every Preston message 
 PROSPECTS_CH = 'C0BQDRXRPEJ'    # #employee-prospects — only messages that address Claude
 PRESTON = 'U03BWMEM9GR'
 JOSHUA = 'U03BB52MDSA'
+GOLDILOCKS = 'U0BLQTHLUTA'    # ops bot; since 2026-12-23 answers to Preston are posted by it (not Joshua's account)
 SLACK_SERVICE = 'vp-ops-slack-bot-token'
 FIRE_SERVICE = 'vp-preston-assistant-fire-token'
 DEFAULT_ROUTINE = 'trig_01CjJusgBC2hkcCg5GHziHtC'
@@ -114,7 +115,10 @@ def answered(token, channel, msg, history):
     if msg.get('reply_count'):
         r = slack(token, 'conversations.replies', {'channel': channel, 'ts': msg['ts'], 'limit': 50}, get=True)
         if r.get('ok'):
-            return any(m.get('user') == JOSHUA and float(m['ts']) > ts for m in r.get('messages', [])[1:])
+            # 2026-12-23: a Goldilocks thread reply is an answer too, unless it is only the "Got it, Preston" ack.
+            return any(float(m['ts']) > ts and (m.get('user') == JOSHUA or (
+                m.get('user') == GOLDILOCKS and not (m.get('text') or '').lstrip().startswith('Got it, Preston')))
+                for m in r.get('messages', [])[1:])
     return False
 
 

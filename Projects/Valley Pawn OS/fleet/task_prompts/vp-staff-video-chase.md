@@ -42,6 +42,7 @@ run or an earlier task.
 
 If any store is missing, post ONE short message @-mentioning only those managers: a few hours left,
 one line, friendly, no guilt. If all five are in, post a genuine thanks and skip to Step 2.
+(Added 2026-12-23, fleet intake: @-mention only managers who are on "Valley Pawn OS/hr/ROSTER.json" right now, by its slack_id. A store with no current manager is named plainly, e.g. "Harrisonburg team", with no @-mention. Walker Tapley left Harrisonburg 12/22.)
 Never DM a manager a failure notice, and never escalate a missing video to Preston or to Joshua —
 a missed video is not a performance issue.
 

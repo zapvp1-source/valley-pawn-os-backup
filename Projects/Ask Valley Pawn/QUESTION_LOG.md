@@ -27,3 +27,8 @@ Every question asked and how it was handled. NOT-FOUND rows are the interview li
 | 2026-12-03 11:20 | System test | Culpeper | what is the melt value of 5 dwt of 14k gold | vortex:answer |
 | 2026-12-04 11:29 | Chadd | Waynesboro | Process ebay return through bravo | ANSWERED ac:L7-06 |
 | 2026-12-05 15:26 | Walker | Harrisonburg | What are our Christmas hours? | ANSWERED hb:holidays |
+| 2026-12-23 13:21 | Martin Dowden | Waynesboro | How do you determine the value of used items without considering condition? | vortex:answer |
+| 2026-12-23 13:22 | Martin Dowden | Waynesboro | What is the price of silver today? | vortex:not_covered |
+| 2026-12-23 13:22 | Martin Dowden | Waynesboro | 1 | vortex:clarify |
+| 2026-12-23 13:24 | Martin Dowden | Waynesboro | Why would chadd know? | vortex:not_covered |
+| 2026-12-23 13:25 | Martin Dowden | Waynesboro | What does flagging it do? And who is the flag sent to? | vortex:not_covered |

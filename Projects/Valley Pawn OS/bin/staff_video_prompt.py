@@ -129,7 +129,18 @@ def mentions():
                 ids[e["department"]] = e["slack_id"]
     except (OSError, ValueError):
         pass
-    return ", ".join("<@%s> (%s)" % (ids[s], s) for s in ORDER)
+    # 2026-12-23: never tag someone who is no longer on the active roster (Walker Tapley, HAR, left 12/22).
+    # A store with no current manager gets a plain "Harrisonburg team" instead of a fallback @-mention.
+    current = None
+    try:
+        current = {e.get("slack_id") for e in json.load(open(ROSTER)).get("employees", []) if e.get("slack_id")}
+    except (OSError, ValueError):
+        pass
+    def one(s):
+        if current is not None and ids[s] not in current:
+            return "%s team" % s
+        return "<@%s> (%s)" % (ids[s], s)
+    return ", ".join(one(s) for s in ORDER)
 
 
 def append_log(row):

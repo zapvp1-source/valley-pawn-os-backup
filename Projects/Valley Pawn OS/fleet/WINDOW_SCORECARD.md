@@ -2,7 +2,7 @@
 
 _Written by bin/window_catchup.py (native agent com.valleypawn.window-catchup, daily). Source: fleet/expected_outputs.json + fleet/receipts. A missed window with a registered safe re-run (fleet/window_jobs.json) is re-run automatically; the rest are listed here and carried once into the fleet-guardian digest._
 
-Updated 2026-12-22 17:20 ET — **182 delivered, 13 owed, 0 pending (inside grace)**, 22 tasks not verifiable yet (no receipt file).
+Updated 2026-12-23 17:20 ET — **182 delivered, 13 owed, 0 pending (inside grace)**, 22 tasks not verifiable yet (no receipt file).
 
 ## Owed (missed, not yet delivered)
 
@@ -145,9 +145,9 @@ Updated 2026-12-22 17:20 ET — **182 delivered, 13 owed, 0 pending (inside grac
 | vp-publer-analytics-friday | weekly-friday-1600et | Fri 11/27 | delivered |
 | vp-publer-analytics-friday | weekly-friday-1600et | Fri 12/11 | delivered |
 | vp-publer-analytics-friday | weekly-friday-1600et | Fri 12/18 | delivered |
-| vp-staff-video-chase | weekly-wednesday-1115et | Wed 11/25 | delivered |
 | vp-staff-video-chase | weekly-wednesday-1115et | Wed 12/09 | delivered |
 | vp-staff-video-chase | weekly-wednesday-1115et | Wed 12/16 | delivered |
+| vp-staff-video-chase | weekly-wednesday-1115et | Wed 12/23 | delivered |
 | vp-staff-video-prompt | weekly-tuesday-0900et | Tue 12/01 | delivered |
 | vp-staff-video-prompt | weekly-tuesday-0900et | Tue 12/08 | delivered |
 | vp-staff-video-prompt | weekly-tuesday-0900et | Tue 12/15 | delivered |

@@ -607,3 +607,20 @@ Unverifiable: none. Published-wrong: none.
   - 6b29822ef2df8c06db13fd4b Harrisonburg FB (Dec 23): "21-hole disc golf course" → "free disc golf course that loops around the park"; added verified "Harrisonburg City schools are out on winter break through New Year's".
   - 6b298237f2df8c06db13fd75 GBP_Harrisonburg (Dec 23): "21-hole" → "free disc golf course that loops around the park"; "schools out" made specific (HCPS winter break through Jan 1).
 - Unverifiable / left as is: none. Note: Mac VM home disk was full this run; caption files written to Refine Social Media/factcheck/ instead of $HOME/factcheck.
+
+## 2026-12-23 07:50 ET — daily fact-check (posts through 2026-12-24 19:40 ET)
+- Posts checked: 28 (Dec 23 10:40 ET through Dec 24 14:45 ET). Evergreen landmark/history (Lake Culpeper, Lime Kiln, Fishburne facts), product/price, poll and Pinterest/YouTube posts skipped for claims, except where they stated hours or time of day.
+- Verified:
+  - Waynesboro weather: NWS point forecast issued Dec 23 6:53 AM — today rain mainly after 10am, high near 59, SE wind 5–8 mph (NOT gusty); Thu rain mainly before 1pm, high 64; Thu night rain possibly mixed with snow, low around 26, gusts to 31 mph, little or no snow accumulation; no watches/warnings — https://forecast.weather.gov/MapClick.php?lat=38.0685&lon=-78.8895
+  - Holiday hours: Christmas Eve closes 3 PM at all stores, closed 12/25 and 1/1, Lexington open Wed 12/23 (Joshua 12/15; verified live on Google 12/19 — Life OS/HUMAN_QUEUE.md listings row). Standing Wed hours to 6 for Waynesboro/Harrisonburg match.
+  - "Christmas is two days away" on Dec 23 and Wednesday Dec 23: calendar OK.
+  - HCPS winter break through Jan 1 and Westover Park free disc golf: verified 12/22 run against https://harrisonburg.k12.va.us/District/1139-Calendar.html and https://harrisonburgva.gov/disc-golf
+- Edited (all APPLIED):
+  - 6b298098 Waynesboro FB (12/23): "Rain and gusty wind are in the forecast today" → rain today, cold snap with low near 26 and chance of rain-snow mix Christmas Eve night (NWS).
+  - 6b2980a1 BrandIG (12/23): same correction.
+  - 6b29808a GBP_Waynesboro (12/24 1:15 PM): "Snow storm on the way?" → possible rain-snow mix tonight, gusty wind, low near 26; Mon–Fri hours → "Christmas Eve hours: open until 3pm today, closed Christmas Day".
+  - 6b298061 GBP_Culpeper (12/24 1:00 PM): added Christmas Eve until 3pm / closed Christmas Day ahead of regular hours.
+  - 6b2980e0 GBP_Lexington (12/24 2:15 PM): weekly hours (incl. "closed Wednesday") → Christmas Eve until 3pm / closed Christmas Day.
+  - 6b298215 GBP_Waynesboro + 6b29820c Waynesboro FB (12/24 1:30 PM): "Christmas Eve morning" / "out this morning" → afternoon (posts go out at 1:30 PM).
+- Note (not edited, product posts): GBP_Roanoke 12/24 2:45 PM and GBP_Harrisonburg 1:45 PM say "stop by" without the 3 PM close.
+- Unverifiable: none. PUBLISHED-WRONG: none.

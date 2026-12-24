@@ -115,3 +115,7 @@ Owner: Fleet MGMT Agent project. Intake row: Valley Pawn OS/fleet/FLEET_INTAKE.m
   "Jan 15th" -> verified answer (1 s). No double reply. Backups *.bak-pre-nosilence-20261221.
 
 ## 12/22 9:40 AM — LIVE AT ALL 5 STORES (Joshua: 'turn on all the stores so we can get some better data')
+
+## 12/23 status
+- All 5 stores live since 12/22 9:40 AM: 83 customer messages, 1 reply sent (WAY web chat, apple laptops, 2 s), 3 correctly left to staff, 0 wrong. 1 Chekkit rate-limit blip, recovered.
+- Fix 11:40 AM: in-stock replies list the customer's own store first.

@@ -1,6 +1,6 @@
 # VALLEY PAWN OPS AGENT - KNOWLEDGE BASE (Preston Peters' operational knowledge)
 
-AUTO-GENERATED 2026-12-22 22:09 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
+AUTO-GENERATED 2026-12-23 22:09 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
 To change an entry, edit verified.json (status/correction) and rebuild.
 
 Full Circle Finance Inc DBA Valley Pawn - 5 Virginia stores (Culpeper, Waynesboro,
@@ -2417,6 +2417,12 @@ PRESTON SAID: "I would just post in the facilities channel and make Josh wear an
 SOURCE: zoom-call:87b21f3e56fe437fa462cdbe47a2cc34 | 2026-12-19 | UNK Benjie Moore
 id: facilities-issue-escalation--6a1b2be0
 
+### [MEDIUM] firearm-cancelled-sale-bsp
+RULE: When a firearm sale is cancelled after the ATF/BSP check is approved or denied, a cancelled sale must be entered in the BSP. A sale that was never finished doesn't hurt the day's books. The speaker was unsure whether it can be cancelled while still processing.
+PRESTON SAID: "No, it won't hurt you because it was never finished. You do need to go in and cancel that sale in the BSP. I don't know 100% if you can do it while it's processing, but once it's approved or denied, you have to do a canceled sale."
+SOURCE: zoom-call:ce028029307749be8aa37e43b6215dfa | 2026-12-23 | UNK Uriah Tiglao
+id: firearm-cancelled-sale-bsp-c2f28e10
+
 ### [MEDIUM] firearm-classification-errors
 RULE: A firearm entered under the wrong type (AR-15 logged as a pistol) or wrong manufacturer must be corrected in both the system and the gun log. A barrel length entered as 12 inches on a rifle would make it illegal and must be verified.
 PRESTON SAID: "Winchester Ranger 30-30 - $250 - No photo of item; Barrel length is listed as 12 inches which would make this illegal. Is this accurate?"
@@ -2956,6 +2962,12 @@ PRESTON SAID: "We were having the a simular issue earlier. Restarted Bravo and s
 SOURCE: #general (Sandra Cole, Culpeper manager) | 2026-10-09 | https://valleypawnworkspace.slack.com/archives/C03BETSS669/p1791572618077869
 id: bravo-restart-troubleshootin-b2361800
 
+### [LOW] bsp-cancel-sale-button
+RULE: To cancel a firearm sale in the BSP, pull up the transaction and click the cancel button, then confirm. This records that the firearm was not transferred.
+PRESTON SAID: "Yeah, so when you pull it up and you look at it, you'll have a little button you can click on there to cancel it and confirm it. That just means we didn't transfer it."
+SOURCE: zoom-call:ce028029307749be8aa37e43b6215dfa | 2026-12-23 | UNK Uriah Tiglao
+id: bsp-cancel-sale-button-13a04ee3
+
 ### [LOW] buyback-store-credit-for-returned-console
 RULE: In this case, the console return was handled as a buyback at the original purchase price, paid as store credit because the customer wanted to pick out other merchandise.
 PRESTON SAID: "He wants to get something from us. So just do it in store credit and take care of him."
@@ -3081,6 +3093,18 @@ RULE: An exit sign is supposed to run on its backup battery during a power outag
 PRESTON SAID: "So it gets emergency power from the battery and it lights up."
 SOURCE: zoom-call:2a87d005551d47f5b7651e275779ae25 | 2026-10-15 | UNK Walker Tapley
 id: exit-sign-battery-backup-670a8e6a
+
+### [LOW] expired-pawn-partial-sold-approval
+RULE: When a pawn has expired and the customer wants the items back but some have already sold, work out the price for the remaining item and send it to the manager for approval before selling it back.
+PRESTON SAID: "Yeah, just calculate whatever that would be, and just send me the approval."
+SOURCE: zoom-call:a998d107fb0144c4a1461c1886f19bf5 | 2026-12-23 | UNK Uriah Tiglao
+id: expired-pawn-partial-sold-ap-608e4172
+
+### [LOW] expired-pawn-sellback-price-example
+RULE: On one expired $73 loan where the item was still in stock, the manager approved selling it back to the customer for about $87. This was a judgment on a single deal and is not a set formula.
+PRESTON SAID: "Probably 87 bucks. That'd be fine."
+SOURCE: zoom-call:a998d107fb0144c4a1461c1886f19bf5 | 2026-12-23 | UNK Uriah Tiglao
+id: expired-pawn-sellback-price--08bdf85c
 
 ### [LOW] facebook-no-lending-ads
 RULE: Lending cannot be advertised on Facebook.
@@ -3659,5 +3683,5 @@ id: past-due-75-day-5-percent-ce-30eeab0b
 
 
 ==============================================================================
-COVERAGE: 531 entries - 35 verified by Preston, 170 high-confidence rules, 172 medium, 152 low, 2 superseded.
+COVERAGE: 535 entries - 35 verified by Preston, 170 high-confidence rules, 173 medium, 155 low, 2 superseded.
 ==============================================================================

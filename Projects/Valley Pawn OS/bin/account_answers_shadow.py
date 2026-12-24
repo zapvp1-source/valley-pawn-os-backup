@@ -86,7 +86,7 @@ def after_ask(phone, texts):
         return "account", "", "after ask: name only - waiting for birthday"
     return None
 
-def decide(phone, name_on_thread, text):
+def decide(phone, name_on_thread, text, store=None):
     t = (text or "").strip()
     if not t or t == "[sent photo(s)]":
         return "skip", "", "empty/photo"
@@ -108,14 +108,14 @@ def decide(phone, name_on_thread, text):
         return "account", ASK, "asked for name + birthday"
     hm = re.search(r"\bhow much (?:is|are|for) (?:the|that|those|this|your|a|an) (.{2,40}?)(?: you| y'?all| for sale| in stock|\?|$)", t, re.I)
     if hm and not re.search(r"\b(worth|give me|get for|offer|pawn|loan|sell)\b", t, re.I):
-        r = I.search(hm.group(1))
+        r = I.search(hm.group(1), home=store)
         return "stock", ((r.get("text") or "") + (" (Automated reply)" if r.get("text") else "")), r.get("reason", "%s matches" % r.get("matches"))
     budgeted = re.search(r"\b(budget|under|less than|up to)\b", t, re.I)
     if STOCK_RE.search(t) and (budgeted or not MONEY_RE.search(t)):
         q = stock_query(t) + ((" " + budgeted.group(0) + " " + (re.search(r"\$?\s?\d{2,5}", t[budgeted.start():]) or re.search("x", "x")).group(0)) if budgeted else "")
         if not q or len(q.split()) > 5:
             return "stock", "", "could not tell the item - staff"
-        r = I.search(q)
+        r = I.search(q, home=store)
         return "stock", ((r.get("text") or "") + (" (Automated reply)" if r.get("text") else "")), r.get("reason", "%s matches" % r.get("matches"))
     return "other", "", "left to existing responder"
 
@@ -205,7 +205,7 @@ def owns(store, phone, name, text, received=None):
         rec = dt.datetime.fromisoformat(received).timestamp() if received else time.time()
         if st.get("sent", {}).get(hk, 0) >= rec - 5:
             return True
-        if bool(decide(phone, name, text)[1]) and time.time() - rec < 90:
+        if bool(decide(phone, name, text, store)[1]) and time.time() - rec < 90:
             return "defer"
         return False
     except Exception:
@@ -316,7 +316,7 @@ def watch(interval=3.0):
                         else:
                             pending.pop(phone, None)
                     else:
-                        kind, reply, why = decide(phone, cname, text)
+                        kind, reply, why = decide(phone, cname, text, code)
                     outcome = maybe_send(code, phone, cname, kind, reply, why, str(m.get("id"))) if kind in ("account", "stock") else "n/a"
                     caught = (dt.datetime.now(dt.timezone.utc) - when).total_seconds()
                     with open(LAT, "a") as f:

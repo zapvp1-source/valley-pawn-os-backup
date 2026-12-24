@@ -24,6 +24,8 @@ for j in "$BOX"/*.json; do
   name="$(basename "$j" .json)"
   ch="$(/usr/bin/python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("channel",""))' "$j" 2>/dev/null)"
   f="$(/usr/bin/python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("file",""))' "$j" 2>/dev/null)"
+  # 2026-12-23: optional "thread_ts" -> post as a thread reply (Goldilocks answers to Preston). Absent = unchanged behavior.
+  tts="$(/usr/bin/python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("thread_ts","") or "")' "$j" 2>/dev/null)"
   # 2026-09-28: a Cowork task may write the path it SEES (/sessions/<vm>/mnt/Projects/...) instead of
   # the host path; the chekkit-eod follow-up bounced this way on 9/26. Map it back to the host.
   case "$f" in /sessions/*/mnt/Projects/*) f="$HOME/Documents/Claude/Projects/${f#/sessions/*/mnt/Projects/}" ;; esac
@@ -41,6 +43,14 @@ for j in "$BOX"/*.json; do
   task="${name%%-20*}"
   while [ -n "$task" ] && [ ! -d "$HOME/Documents/Claude/Scheduled/$task" ] && [[ "$task" == *-* ]]; do task="${task%-*}"; done
   [ -d "$HOME/Documents/Claude/Scheduled/$task" ] || task="${name%%-20*}"
+  if [ -n "$tts" ]; then
+    if VP_TASK="$task" /usr/bin/python3 "$OS_DIR/bin/vp_slack_thread.py" "$ch" "$tts" --file "$f" >/dev/null 2>>"$BOX/outbox.log"; then
+      mv "$j" "$SENT/$name.json"; echo "$(date '+%F %T') $name: posted to $ch thread $tts" >> "$BOX/outbox.log"
+    else
+      mv "$j" "$FAIL/$name.json"; echo "$(date '+%F %T') $name: vp_slack_thread refused" >> "$BOX/outbox.log"
+    fi
+    continue
+  fi
   if VP_TASK="$task" /usr/bin/python3 "$OS_DIR/bin/vp_slack.py" post "$ch" --file "$f" >/dev/null 2>>"$BOX/outbox.log"; then
     mv "$j" "$SENT/$name.json"; echo "$(date '+%F %T') $name: posted to $ch" >> "$BOX/outbox.log"
   else

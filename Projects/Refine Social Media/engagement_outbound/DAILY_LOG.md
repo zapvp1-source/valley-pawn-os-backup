@@ -1,5 +1,23 @@
 # Outbound engagement — daily log (newest first)
 
+## 2026-12-23 (daily PREP run, 12:41–13:06 ET by the Mac clock, Wednesday) — 5 new picks queued (8 open in QUEUE) for the next POST-mode chat; this run published nothing
+- Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks. Tab closed.
+- Folders were already connected. The tooltip feed reader (12/14 method, pasted inline per batch) read 11 pages in 4 batches with exact post times.
+- Caps: no POST chat since 12/7 (ledger still 111 rows), no ledger rows dated 12/23; share week Mon 12/21 has no shares.
+- QUEUE cleaned: 4 picks from 12/22 lapsed unposted and were dropped (Roanoke Mill Mountain Zoo, Culpeper Germanna, Lexington News-Gazette winter question, Brand SNP solstice). Still open from 12/22: Roanoke RVSPCA Home for the Holidays share (to 12/23 19:00), Waynesboro First Baptist Christmas Day meal share (to 12/23 18:30), Harrisonburg JMU Fenway Bowl gift exchange comment (to 12/24 10:30; no game result posted yet).
+- New picks (every permalink opened, caption confirmed):
+  - Roanoke comment → Taubman Museum of Art, "It's a Party!" staff-and-volunteer abstract show (12/22 17:20; to 12/24 15:00).
+  - Culpeper comment → Culpeper County Library, Christmas tree contest winner, Nutcracker tree (12/23 12:22; to 12/25 10:00).
+  - Waynesboro comment → Waynesboro.Com, Arch Avenue Christmas lights reel (12/22 18:52; to 12/24 16:30).
+  - Lexington comment → The News-Gazette, Rockbridge boys basketball 64-61 home win (12/22 22:41; to 12/24 20:15). Opponent was Waynesboro: Lexington page only; comment names no students.
+  - Brand comment → Shenandoah National Park, winter sunrise from Skyline Drive (12/23 08:01; to 12/25 06:00).
+  - Harrisonburg: no new pick (JMU pick still open; nothing else checked today).
+- Skipped: Rail Yard Dawgs game night (game is tonight, expires before a POST chat) and Beacon fan photos (sponsor promo); Taubman shop promos; CCHS boys wrestling (expires today, near the 12/21 girls wrestling idea) and teacher degrees (names people); Visit Culpeper merchandise promo; Waynesboro.Com WARM serenade (awareness/fundraising) and KFC closing (business news); YMCA $5/month giving ask; News-Gazette PSA and weather; JMU holiday closure; SNP Skyline Drive closing (weather); Blue Ridge Parkway (nothing new since 12/11).
+- Watchlist: 11 pages' last_checked / last_post_seen updated. No new pages resolved, no status changes. Follow sweep not run (follows are posted in POST mode).
+- Ramp: all pages hold level 1 (no page warnings).
+- Needs a person (carried over): Valley Pawn- Harrisonburg Va page city showing "Virginia Beach" in page search; reply/follow-back candidates (Mark Lyon on Culpeper; "Synster Gates Fan" mention on Valley Pawn; Lexington new followers).
+- Totals this run: comments 0, shares 0, replies 0, follows 0, new pages resolved 0.
+
 ## 2026-12-22 (daily PREP run, 12:41–12:54 ET by the Mac clock, Tuesday) — 7 new picks queued (7 open in QUEUE) for the next POST-mode chat; this run published nothing
 - Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks. Tab closed.
 - Folders were already connected at start. The Mac session's own $HOME scratch disk was full ("No space left on device"), so no backup copies were made; QUEUE.json and WATCHLIST.json were written by an in-memory script and both re-read as valid JSON.
