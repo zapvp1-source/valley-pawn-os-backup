@@ -67,6 +67,11 @@ fee and/or penalty ... The due date for the next annual registration fee is **Ju
   made the corp show Inactive and held up DCCU's annual loan review.
 - Ignore "BBFile / bizfiley.com" emails (Hal Rawlins) — a third-party paid filing service, not the SCC.
 
+### Florida — Full Circle Finance Inc (foreign corporation, added 2026-12-24)
+
+- Certificate of Authority issued by FL Division of Corporations, document number **F26000007555**, filed 11/30/2026 (letter 12/7/2026, filed in Drive: FCF / 09 Compliance & Legal / Entity Set Up Documents).
+- **Florida annual report due every year between Jan 1 and May 1 on sunbiz.org, first one in 2027. $400 late fee after May 1.** Needs the EIN (47-1198118).
+
 ### Registered agent
 
 **Northwest Registered Agent** services FI Virginia, FI Mountains and FI Tennessee (a Virginia

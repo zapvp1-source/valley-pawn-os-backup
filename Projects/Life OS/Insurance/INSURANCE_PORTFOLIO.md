@@ -1,6 +1,6 @@
 # Insurance Portfolio — All Domains
 
-**GENERATED 2026-12-22 from `INSURANCE_REGISTRY.json` — do not hand-edit.**
+**GENERATED 2026-12-24 from `INSURANCE_REGISTRY.json` — do not hand-edit.**
 Update the registry, then run `Life OS/Insurance/bin/regen_portfolio.py`.
 Ownership authority: `Life OS/ENTITY_STRUCTURE.md`. Claims: `CLAIMS.md`. Broker history: `BROKER_PIPELINE.md`.
 
@@ -18,7 +18,7 @@ Ownership authority: `Life OS/ENTITY_STRUCTURE.md`. Claims: `CLAIMS.md`. Broker 
 | 2027-07-28 | Surety | Full Circle Finance Inc | Travelers Bond | 107884069 | — |
 | 2027-08-03 | Surety | Full Circle Finance Inc | American Contractors Indemnity Company (HCC Surety) | 100982291 | — |
 | 2027-10-15 | Homeowners HO3 (Special Form) | Joshua & Hillary Davis personally (no LLC) | Kin Interinsurance Network | KIN-HO-FL-275099318 (servicer shows KINHOFL275099318) | $1,354 |
-| 2027-11-09 | Short-term vacation rental dwelling + liability (correct STR | Joshua Christian Davis; Farming Infinity Mountains LLC (deed still in Joshua's name) | Lloyd's of London (coverholder Concert Specialty) | PIV301688 | $6,507.19 |
+| 2027-11-09 | Short-term vacation rental dwelling + liability (correct STR | Joshua Christian Davis; Farming Infinity Mountains LLC (deed still in Joshua's name) | Lloyd's of London (coverholder Concert Specialty) | PIV301688 | $5,980.60 |
 | 2027-11-17 | Standalone lessor's-risk (LRO) commercial package | Farming Infinity LLC (owner) - see ENTITY_STRUCTURE.md | HDI Global Specialty SE | JM Enterprise # JM77940 - BOUND effective 11/17/2026 (confirmed in writing by JM 11/19/2026 2:14pm ET); formal policy number not yet issued. Was IK29P109337-05 (Loc 5, removal pending). | UPDATE 2026-11-28 (insurance-inbox-watch): DocuSign envelope B08864B5-1A45-8BA0-829D-A7BAE095393B shows ALL PARTIES COMPLETED 11/27/2026 - Joshua Davis signed the ACORD 125/126 application AND the corrected HDI proposal (checked 'Please BIND coverage as quoted', total premium $3,505.31, signed 11/27/2026) AND the TRIA disclosure (elected to INCLUDE terrorism coverage, included in premium). ACORD 125 confirms: named insured Farming Infinity LLC, 844 Cypress Crossing Trail Saint Augustine FL 32095; location 817 Richmond Avenue, Staunton VA 24401; total building area 3,750 sq ft (correction confirmed applied); proposed/bound eff 11/17/2026-11/17/2027; transaction marked BOUND date 11/17/2026. Producer: Krista Peterson. | $3,505.31 |
 | 2027-12-01 | Surety | Full Circle Finance Inc | CNA Surety | Renewal #72603580 (bond number not in email; earlier docs: 'Full Circle Finance Inc. 50K Bond.pdf' in Mail archive) | $250 |
 | 2027-12-12 | Landlord / rental dwelling | Joshua & Hillary Davis (see REAL_ESTATE_OS / woods-walk-property skill) | Southlake Specialty Insurance Company (eligible non-admitted / surplus lines; VA Form SLB-9 - no VA guaranty fund protection) | K0274RE102385-00 (Southlake/Obie, bound 12/11/2026 - replaces Steadily SP3-VA-33470384-00, cancelled eff 12/12/2026) | $1,268.21 |
@@ -129,7 +129,7 @@ Ownership authority: `Life OS/ENTITY_STRUCTURE.md`. Claims: `CLAIMS.md`. Broker 
 - Homesite 39168908 cancellation CONFIRMED by carrier eff. 2026-11-09 (Gmail thread 1a20129d9c670872, received 2026-11-22) — RESOLVED, no gap in coverage. Refund pending to original payment method.
 - Optional $50/yr squatters coverage declined on application - Joshua's call.
 - Update named insured paperwork when deed moves to Farming Infinity Mountains LLC (no premium change per Rikki).
-- OPEN (Joshua's 12/14 email from zapvp1 to Rikki Vallance, cc Reed/account.services): asked whether the Minut noise-monitor credit (10% liability) and Moen water shutoff credit (10% property) were applied and what the revised premium/refund is. The 12/15 underwriting-clearance notice does not answer this; no credit or revised premium on file yet.
+- RESOLVED 2026-12-24: Minut/Moen credits applied (endorsements 01/02, eff 12/8/2026, return premium $526.59 to IPFS loan, installment $562.90 from 1/9/2027). Answers Joshua's 12/14 question to Rikki. The unsent nudge draft on thread 1a27678cf597a3ae is now obsolete.
 
 **RE-HARDINBERRY-LL — Landlord / rental dwelling**
 
@@ -441,7 +441,7 @@ Ownership authority: `Life OS/ENTITY_STRUCTURE.md`. Claims: `CLAIMS.md`. Broker 
 - **Carrier:** Lloyd's of London (coverholder Concert Specialty) · **Program/MGA:** Proper Insurance Services, LLC
 - **Broker:** Proper Insurance · Rikki Vallance rikki@proper.insure 888-631-6680; servicing Reed Newman account.services@proper.insure
 - **Policy #:** PIV301688 · **Term:** 2026-11-09 → 2027-11-09 · **Renews:** 2027-11-09
-- **Premium:** $6,507.19 — Policy premium $6,507.19 per EPI (ACORD 27) dated 11/10/2026. Financed via IPFS: $857.30 down + 10 x $653.69 = $7,394.20 total, i.e. $887.01 finance cost over pay-in-full. FINAL POLICY NUMBER PIV301688 confirmed 11/17/2026 via Proper Insurance Policy Delivery email (supersedes binder ref PIV20260922140051, which remains the binder/quote reference). Total Cost of Insurance $6,507.19 and $10,000 property deductible both reconfirmed on the issued policy.
+- **Premium:** $5,980.60 — UPDATED 2026-12-24 (insurance-inbox-watch): endorsements 01 and 02 dated 12/23/2026, effective 12/08/2026, applied the Minut noise-monitoring credit (CGL: term premium $6,164 -> $6,038, prorated return $116 + $2.61 SL tax = $118.61) and the Moen automatic water shut-off credit (property: term premium $6,038 -> $5,605, prorated return $399 + $8.98 SL tax = $407.98). Total return premium $526.59, applied by Proper to the IPFS finance loan; per Proper's 12/24 notice the installment drops from $626.72 to $562.90 starting with the 1/9/2027 installment (note: registry previously carried $653.69/mo from the 11/6 bind quote; Proper's notice states $626.72 as the original installment). premium_annual 5980.60 = original total cost $6,507.19 less the $526.59 return (arithmetic, not a figure printed on the endorsements); endorsement term premium before taxes/fees is $5,605. PRIOR: Policy premium $6,507.19 per EPI (ACORD 27) dated 11/10/2026. Financed via IPFS: $857.30 down + 10 x $653.69. FINAL POLICY NUMBER PIV301688 confirmed 11/17/2026. $10,000 property deductible. Carrier per endorsements: Certain Underwriters at Lloyd's of London / Convex Insurance UK Limited.
 - **Payment:** IPFS Corporation premium finance, 11-month plan
 - **Key limits:**
   - **dwelling:** $897,000
@@ -453,8 +453,8 @@ Ownership authority: `Life OS/ENTITY_STRUCTURE.md`. Claims: `CLAIMS.md`. Broker 
   - **wind:** $10,000
 - **Mortgagee:** DuPont Community Credit Union ISAOA/ATIMA, PO Box 1365, Waynesboro VA 22980, loan 43240
 - **Status:** BOUND / IN FORCE eff 11/9/2026 (bound email + EPI 11/10, thread 1a1c6ecf1aa62c34). UPDATE 2026-11-18 (insurance-inbox-watch): final issued policy document (PIV301688) delivered 11/17 11:25pm ET — this is the actual policy, not just the EPI/binder. Confirms Total Cost of Insurance $6,507.19 and $10,000 property deductible. One underwriting condition remains open with a hard date: pool depth-marker photos due 12/17/2026 (see open_issues) — the earlier mortgagee-contact and pool-fence asks are no longer repeated in this final delivery, so treat those as satisfied. UPDATE 2026-12-16 (insurance-inbox-watch): Proper confirmed 12/15 that all underwriting items for this term are handled and the account is in good standing; the pool depth-marker condition (due 12/17) is cleared. Premium unchanged at $6,507.19 pending Proper's answer on the Minut/Moen credits.
-- **Documents:** Gmail 1a1c6ecf1aa62c34: EPI - PIV20260922140051.pdf · Gmail 1a1ebd42a73882a2 (11/17/2026 11:25pm ET, Reed Newman/Proper Account Services): Proper Insurance Policy Delivery — PIV301688.pdf attached (final issued policy, not just the EPI/binder). · Gmail 1a27a746d44929f1 (12/15/2026 11:06am ET, Curran Tepe/Proper Account Services): 'Underwriting Items Update - 282 Bald Rock Rd' - underwriting items handled, account in good standing.
-- **Last verified:** 2026-12-16 — source: —
+- **Documents:** Gmail 1a1c6ecf1aa62c34: EPI - PIV20260922140051.pdf · Gmail 1a1ebd42a73882a2 (11/17/2026 11:25pm ET, Reed Newman/Proper Account Services): Proper Insurance Policy Delivery — PIV301688.pdf attached (final issued policy, not just the EPI/binder). · Gmail 1a27a746d44929f1 (12/15/2026 11:06am ET, Curran Tepe/Proper Account Services): 'Underwriting Items Update - 282 Bald Rock Rd' - underwriting items handled, account in good standing. · Gmail 1a2a74a6acfd2df9 (12/24/2026 4:03am ET, Proper Policy Notices): Endorsement Delivery - Endorsement 01 (noise monitoring) + 02 (water shut-off); filed Life OS/Insurance/documents/bald-rock/06_... and 07_...
+- **Last verified:** 2026-12-24 — source: —
 
 ### RE-HARDINBERRY-LL — Landlord / rental dwelling
 

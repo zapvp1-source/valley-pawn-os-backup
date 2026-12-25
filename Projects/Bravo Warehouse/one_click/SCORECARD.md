@@ -1,10 +1,10 @@
 # One-click packet — shadow scorecard
 
-Updated 2026-12-23 10:43. Pass bar: 14 consecutive matching days incl. 2 Mondays, plus a month-end (Dec 31/Jan 1) where month-end affects the workflow.
+Updated 2026-12-24 10:43. Pass bar: 14 consecutive matching days incl. 2 Mondays, plus a month-end (Dec 31/Jan 1) where month-end affects the workflow.
 
 | Workflow | Days compared | Current streak | Mondays in streak | Month-end in streak | Last failed day | Store-days with no one-click data | Status |
 |---|---|---|---|---|---|---|---|
-| jewelry-case-counts | 16 | 10 | 2 | not needed | 2026-12-10 | 3 | testing |
+| jewelry-case-counts | 17 | 11 | 2 | not needed | 2026-12-10 | 3 | testing |
 
 Counting starts on the first day after each workflow's rules were fixed. A day passes only if every store with a live file also has a matching one-click file; a store with no usable one-click data that day fails the day.
 

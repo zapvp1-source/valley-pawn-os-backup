@@ -1,6 +1,111 @@
 # Sent mail — last 7 days (iCloud + all other Mail accounts)
 
-_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-24 00:07 EST._
+_Mirror of Apple Mail on the Mac Studio, refreshed every 10 minutes. Times are Eastern. Mirror run: 2026-12-25 00:12 EST._
+
+**[zapvp1@me.com]** ### 2026-12-24 15:12 EST — Ready to schedule fridge door panel install - Joshua Davis, install order 7442496
+- From: Joshua Davis <zapvp1@me.com>
+- To: NCFL.Installs@ferguson.com
+- Cc: Elizabeth.Hodges@Ferguson.com
+
+> Hi,
+> 
+> We are ready for the fridge door panel install at 844 Cypress Crossing Trail, St. Augustine, FL 32095. This finishes local install order 7442496 (JennAir 48" built-in). The panels are here, and the brackets from the first install need to be corrected at the same visit.
+> 
+> What is the earliest date you can come out?
+> 
+> Thank you,
+> Joshua Davis
+> (804) 930-4221
+> 
+
+Joshua Davis
+
+**[zapvp1@me.com]** ### 2026-12-24 14:58 EST — Payoff amount for IPFS loan MDB-880035 - 282 Bald Rock Rd PIV301688
+- From: Joshua Davis <zapvp1@me.com>
+- To: rikki@proper.insure
+- Cc: account.services@proper.insure
+
+> Hi Rikki,
+> 
+> Thanks for getting the credits applied.
+> 
+> I'd like to pay off the IPFS premium finance loan (MDB-880035) on 282 Bald Rock instead of making the monthly payments. Can you get me the payoff amount good through 1/8, and tell me the best way to pay it so the 1/9 autopay doesnt also draft?
+> 
+> Thank you,
+> Joshua
+> (804) 930-4221
+> 
+
+Joshua Davis
+
+**[zapvp1@me.com]** ### 2026-12-24 14:55 EST — Mailing address update - 148 Hardinberry St policies OB3-TN-22196824 and SP3-TN-34499700-00
+- From: Joshua Davis <zapvp1@me.com>
+- To: Steadily Hardinberry <support@steadily.com>
+
+> Hi,
+> 
+> The renewal notice dated 11/20 for 148 Hardinberry St (OB3-TN-22196824-02) still lists my mailing address as 282 Bald Rock Rd, Verona, VA.
+> 
+> Please update the mailing address on all of my policies, including SP3-TN-34499700-00, to:
+> 
+> 844 Cypress Crossing Trl
+> St. Augustine, FL 32095
+> 
+> The notice also lists the property in Anderson County. I believe it is in Roane County. Can you check that?
+> 
+> Please confirm once updated.
+> 
+> Thank you,
+> Joshua Davis
+> (804) 930-4221
+> 
+
+Joshua Davis
+
+**[zapvp1@me.com]** ### 2026-12-24 14:55 EST — Lease 0597108536 - payment drafted after the buyout
+- From: Joshua Davis <zapvp1@me.com>
+- To: U.S. Bank Personal <mary.ocain@usbank.com>
+
+> Hi Mary,
+> 
+> Thanks again for getting the buyout done. One loose end.
+> 
+> A lease payment of $1,378.43 drafted from my Wells Fargo account on 11/27, two days after we signed the buyout on 11/25. Was that payment credited in the payoff, or is a refund due?
+> 
+> Also please confirm autopay on the old lease (0597108536) is turned off.
+> 
+> Thank you,
+> Joshua Davis
+> (804) 930-4221
+> 
+
+Joshua Davis
+
+**[zapvp1@me.com]** ### 2026-12-24 13:19 EST — Your Upcoming Tesla Lease End
+- From: Joshua Davis <zapvp1@me.com>
+- To: Dusty Laudise <dlaudise@reply.tesla.com>
+
+What are the loyalty benefits?
+
+Joshua Davis
+
+> On Dec 24, 2026, at 12:48 PM, Dusty Laudise <dlaudise@tesla.com> wrote:
+> 
+> Hello Joshua,
+> 
+> My name is Dusty and I’m with Tesla’s Ownership Loyalty Team. I will be your point of contact for your lease ending on April 1st.
+> 
+> We are officially within the window when it would be best to build and reserve your new Tesla to ensure a smooth transition. As a returning customer you have the unique priority to reserve your new car now and put the order on hold until your last monthly payment. This allows you to lock in pricing and ensure a timely transition to your new car. Lease rates are subject to change and based on credit approval/submission.
+> 
+> The next step would be to simply design and reserve directly through your Tesla App. Steps below:
+> 
+> Open the Tesla app.
+> Tap the upper right corner with the three lines (|||).
+> Scroll down and tap "Loyalty Benefits."
+> Swipe to select the model you want, then tap "Order Now."
+> Configure your vehicle, view pricing with taxes/fees included, and place the $250 order payment.
+> 
+> If you have different plans for when the lease ends or want to discuss in more detail, call my direct line 
 
 **[zapvp1@me.com]** ### 2026-12-22 12:17 EST — Discounts applied? 282 Bald Rock Rd - PIV301688
 - From: Joshua Davis <zapvp1@me.com>
@@ -98,68 +203,4 @@ Super appreciate it  Sent from my iPhone
 
  Find order US-222116B151 to see its current status.⁠ 
  Once it leaves the warehouse, you’ll also receive a dispatch email wit
-
-**[zapvp1@me.com]** ### 2026-12-17 15:38 EST — Cancel Wine Club Membership - Joshua Davis
-- From: Joshua Davis <zapvp1@me.com>
-- To: Del Dotto Club <club@deldottovineyards.com>
-
-We like your cabs but you all keep sending wines that are different varietals.
-
-We will still order but just the wines we like
-Joshua Davis
-
-> On Dec 17, 2026, at 1:55 PM, Del Dotto Club <club@deldottovineyards.com> wrote:
-> 
-> Hi Joshua,
-> 
-> I’ll have your Del Dotto Wine Club membership cancelled.
-> May I ask why you’re cancelling?
-> 
-> Sylvia Nguyen-Kamohara | Del Dotto Family Wineries | Customer Service - Wine Club & Allocation Coordinator
-> Direct 707-603-2877 | Main 707-963-2134 Call or Text | sylvia@deldottovineyards.com <mailto:sylvia@deldottovineyards.com>
-> Monday – Friday 8:30am – 5:00pm PST
-> 
-> -Del Dotto Family Winery Tasting Room Locations-
-> ESTATE WINERY & CAVE 1445 St. Helena Hwy South | St. Helena, CA, 94574 – Est. in 2007
-> PIAZZA DEL DOTTO WINERY 7466 St. Helena Hwy | Napa, CA, 94558 – Est. 2017
-> To make a reservation at any of our wineries please call 707-963-2134 or visit our website at www.deldottovineyards.com <https://url.avanan.click/v2/r01/___http://www.deldottovineyards.com/___.YXAzOmRlbGRvdHRvOmE6bzo0N2U4ZmYxODA1NzE2YzMxOWJkYjYxZTM0YmE4NTA3MTo3OmUwYzE6NjA5NjExMzRiODY3YmE5NmQ3YzlmYzJiYzgwYmU2ZTk2ZDQzNDBhMDI1YWRjY2YyY2Y3MWZkZTFlOTI0M2EwZjpoOlQ6Rg>
-> Fol
-
-**[zapvp1@me.com]** ### 2026-12-17 13:50 EST — Quote request: custom SlipSafe marker, 5.75" x 5.75"
-- From: Joshua Davis <zapvp1@me.com>
-- To: customerservice@smartsign.com
-
-> Hi,
-> 
-> Please quote one custom sign, matching your SlipSafe "No Diving" pool marker:
-> 
-> - Size: 5.75" x 5.75"
-> - Material: SlipSafe anti-skid vinyl, 20 mil, adhesive back
-> - Colors: red, black and white, same look as the No Diving marker
-> - Text: CAUTION / STEAM SHOWER / VERY HOT - USE AT YOUR OWN RISK
-> - Quantity: 1
-> - Ship to: Joshua Davis, 282 Bald Rock Rd, Verona, VA 24482
-> 
-> Please send a proof with the quote.
-> 
-> Thanks,
-> Joshua Davis
-> (804) 930-4221
->
-
-**[zapvp1@me.com]** ### 2026-12-17 12:13 EST — Faulty M3 sensor - battery short cycling since purchase
-- From: Joshua Davis <zapvp1@me.com>
-- To: Joe from Minut <hello@minut.com>
-
-I think Christine is replacing it can you double check?
-
-Joshua Davis
-
-> On Dec 17, 2026, at 12:12 PM, Joe from Minut <hello@minut.com> wrote:
-> 
-> Hi Joshua, I’m writing to follow up regarding the replaced M3 sensor for order US-222116B151 and MAC 34dd0403b900, particularly any unexpected battery drain, charging behavior, or offline periods.⁠ Please let me know at your convenience if you’ve noticed anything unusual or need further help.
-> 
-> Joe
-> Minut
-> This answer was composed by Joe, Minut's AI Agent.
 

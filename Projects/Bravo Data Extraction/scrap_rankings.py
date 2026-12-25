@@ -152,6 +152,36 @@ def load_raw():
                 e["status"] = status
             if w and (not e["weight"] or closing):
                 e["weight"] = w
+    # 2026-12-24 (fleet intake): the Bravo grid read cannot always reach a
+    # store's newest buckets (CUL showed "2026-11 GOLD" OPEN and WAY showed
+    # NO BUCKET FOUND after August, though the native closeout closed all 10
+    # November buckets in Bravo on 12/14 and read each one back). The closeout
+    # result files are a verified Bravo read of the same buckets, so a bucket
+    # the closeout CLOSED and verified is added here as CLOSED with its live
+    # weight. build() merges by (store, bucket, period), so a later grid read
+    # of the same bucket never double counts.
+    for f in sorted(glob.glob(os.path.join(BASE, "results-scrap", "scrap-closeout-*.result.json"))):
+        try:
+            res = json.load(open(f, encoding="utf-8-sig"))
+        except Exception:
+            continue
+        dm = re.match(r"(\d{4})-(\d{2})-(\d{2})", res.get("started_at") or "")
+        if not dm:
+            continue
+        posted = f"{int(dm.group(2))}/{int(dm.group(3))}/{dm.group(1)}"
+        for b in res.get("buckets") or []:
+            st, name = b.get("store"), (b.get("bucketName") or "").strip()
+            if st not in STORES or not name or b.get("status") != "closed" or not b.get("verified"):
+                continue
+            sn = parse_standard_name(name)
+            fy = sn[0] if sn else int(dm.group(1))
+            k = (st, name, fy, "closeout")
+            e = rows.setdefault(k, {"created": "", "posted": "", "status": "",
+                                    "weight": "", "file_years": set()})
+            e["file_years"].add(fy)
+            e["status"], e["posted"] = "CLOSED", posted
+            if b.get("liveWeightDwt"):
+                e["weight"] = str(b["liveWeightDwt"])
     return rows
 
 

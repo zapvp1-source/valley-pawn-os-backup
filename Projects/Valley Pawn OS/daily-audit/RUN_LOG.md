@@ -85,3 +85,4 @@ One line per run. Technical detail lives here, never in Slack.
 - 2026-12-21 09:40 ET | date=2026-12-19 | complete=True | sent_to=U03BB52MDSA | path=native | note=14 exceptions; Preston disabled per switch
 - 2026-12-22 09:40 ET | date=2026-12-21 | complete=True | sent_to=U03BB52MDSA | path=native | note=12 exceptions; Preston disabled per switch
 - 2026-12-23 09:40 ET | date=2026-12-22 | complete=True | sent_to=U03BB52MDSA | path=native | note=12 exceptions; Preston disabled per switch
+- 2026-12-24 09:40 ET | date=2026-12-23 | complete=True | sent_to=U03BB52MDSA | path=native | note=17 exceptions; Preston disabled per switch

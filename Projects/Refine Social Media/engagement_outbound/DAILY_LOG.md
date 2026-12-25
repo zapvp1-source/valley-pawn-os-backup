@@ -1,5 +1,20 @@
 # Outbound engagement — daily log (newest first)
 
+## 2026-12-24 (daily PREP run, 12:41–12:48 ET by the Mac clock, Thursday, Christmas Eve) — 3 new picks queued (8 open in QUEUE) for the next POST-mode chat; this run published nothing
+- Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks. Tab closed.
+- Session $HOME scratch disk full again: QUEUE.json and WATCHLIST.json written by an in-memory script, both re-read as valid JSON; no backup copies.
+- Caps: no POST chat since 12/7 (ledger still 111 rows), no ledger rows dated 12/24; share week Mon 12/21 has no shares.
+- QUEUE cleaned: 3 picks lapsed unposted and were dropped (Roanoke RVSPCA Home for the Holidays share, Waynesboro First Baptist Christmas Day meal share, Harrisonburg JMU Fenway Bowl gift exchange comment). Still open from 12/23: Roanoke Taubman (to 12/24 15:00), Waynesboro Arch Avenue lights (to 12/24 16:30), Culpeper Library tree contest (to 12/25 10:00), Lexington News-Gazette RCHS 64-61 (to 12/24 20:15), Brand SNP winter sunrise (to 12/25 06:00).
+- New picks (every permalink opened, caption confirmed):
+  - Harrisonburg comment → Explore More Discovery Museum, Merry Month gingerbread engineering (12/23 10:00; to 12/25 08:00).
+  - Roanoke comment → Roanoke Fire-EMS, Ember and Ash cookie-baking safety tips (first fan comment 12/24 06:53, tooltip 09:45; to 12/26 04:30). One Roanoke comment per day with the Taubman pick.
+  - Waynesboro comment → Waynesboro Fire Department holiday greeting / service members away from home (12/24 08:39; to 12/26 06:15). Comment names no one. One Waynesboro comment per day with the Arch Avenue pick.
+- Skipped: Visit Harrisonburg holiday reel and job posting; Feeding Southwest Virginia sponsor thank-you and matching-gift ask; Center in the Square gift card and Illuminights promos, Great Gingerbread Escape (expires 12/24 afternoon); Roanoke Fire-EMS cat cafe and toy delivery (picked the newer cookie post); Waynesboro Parks & Rec holiday closure and Golden Knights May 2027 save-the-date (no readable post time). No share queued (Christmas Eve, nothing fit inside 48 h).
+- Watchlist: 7 pages' last_checked / last_post_seen updated. No new pages resolved, no status changes. Follow sweep not run (follows are posted in POST mode).
+- Ramp: all pages hold level 1 (no page warnings).
+- Needs a person (carried over): Valley Pawn- Harrisonburg Va page city showing "Virginia Beach" in page search; reply/follow-back candidates (Mark Lyon on Culpeper; "Synster Gates Fan" mention on Valley Pawn; Lexington new followers).
+- Totals this run: comments 0, shares 0, replies 0, follows 0, new pages resolved 0.
+
 ## 2026-12-23 (daily PREP run, 12:41–13:06 ET by the Mac clock, Wednesday) — 5 new picks queued (8 open in QUEUE) for the next POST-mode chat; this run published nothing
 - Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks. Tab closed.
 - Folders were already connected. The tooltip feed reader (12/14 method, pasted inline per batch) read 11 pages in 4 batches with exact post times.

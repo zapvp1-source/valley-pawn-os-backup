@@ -629,3 +629,11 @@ Consolidation shop accelerated sharply over the 9/29-9/30 window — Joshua is n
 - **Claims:** none; PBIH26050007 unchanged (carrier-closed).
 - **Time-critical (Step 5):** no cancellation, lapse or denial notice. **No Slack DM.** No Open Items row.
 - **Result:** no registry change (no CHANGELOG entry).
+
+## 2026-12-24 ~6:44 AM ET (insurance-inbox-watch, new-Mac scheduled run, LINKED via device bridge)
+- **Mail scan (Step 2):** sender/broker-shop query over `newer_than:2d`: one new item, Proper Policy Notices 12/24 4:03am ET (thread `1a2a74a6acfd2df9`). Keyword query: same Proper item plus the Spotswood Valley Square draft lease (lease item, not insurance mail). zapvp1 read from Life OS/Mail Mirror (status ok, 06:38 ET): the same Proper notice, Kin marketing, ServiceMac code only.
+- **Bald Rock / Proper PIV301688 - Minut/Moen credits APPLIED:** Endorsement 01 (noise monitoring, CGL) return $118.61 and Endorsement 02 (water shut-off, property) return $407.98, both eff 12/8/2026, dated 12/23. Total $526.59 applied to the IPFS loan; installment $562.90 from 1/9/2027 (was $626.72 per Proper). Answers Joshua's 12/14 question. PDFs filed to documents/bald-rock/06_ and 07_.
+- **Registry (Step 3):** RE-BALDROCK-STR premium/open_issues/documents updated, last_verified 2026-12-24; portfolio regenerated; CHANGELOG entry added.
+- **Silence sweep (Step 4):** `list_drafts` checked first. **Cybertruck commercial auto** (`1a284c856c723de9`, Joshua 12/17, no reply in Gmail or iCloud mirror, 5 business days): **nudge created as Gmail draft (msg `1a2a7df1d4fd0861`), NOT SENT.** Proper Minut/Moen draft (`1a2986bb5b048715` on `1a27678cf597a3ae`) is now OBSOLETE - Proper answered; Joshua should discard it, not send. WC/package billing thread unchanged since 12/21 (JM's turn, eligible ~12/29). Standing unsent drafts unchanged; WeShop/Leigh excluded per 9/12. **1 of 3 nudges used.**
+- **Claims:** none; PBIH26050007 unchanged (carrier-closed).
+- **Time-critical (Step 5):** none. No Slack DM.

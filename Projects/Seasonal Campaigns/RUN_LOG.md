@@ -304,3 +304,11 @@
 - new-year-2027 EMAIL: SKIP — weekly-chain draft #70, checked after its date
 - new-year-2027 BANNER: PASS — homepage banner set for Dec 27 to Jan 16
 - new-year-2027 BRIEFS: PASS — social brief present
+
+## 2026-12-24 (native check)
+- christmas-2026 EMAIL: PASS — #94 sent
+- christmas-2026 PAGE: PASS — /christmas-sale/ live
+- christmas-2026 BRIEFS: PASS — social brief present
+- new-year-2027 EMAIL: SKIP — weekly-chain draft #70, checked after its date
+- new-year-2027 BANNER: PASS — homepage banner set for Dec 27 to Jan 16
+- new-year-2027 BRIEFS: PASS — social brief present

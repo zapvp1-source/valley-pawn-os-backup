@@ -1,6 +1,6 @@
 # VALLEY PAWN OPS AGENT - KNOWLEDGE BASE (Preston Peters' operational knowledge)
 
-AUTO-GENERATED 2026-12-23 22:09 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
+AUTO-GENERATED 2026-12-24 22:07 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
 To change an entry, edit verified.json (status/correction) and rebuild.
 
 Full Circle Finance Inc DBA Valley Pawn - 5 Virginia stores (Culpeper, Waynesboro,
@@ -1229,6 +1229,12 @@ RULE: When a customer with an expired loan has the money and is ready to reactiv
 PRESTON SAID: "if they but if they got money, they're ready to act and reactivate it. I feel like we should try to do that."
 SOURCE: zoom-call:fa7bf71c53e84e369251149633ae9205 | 2026-10-20 | UNK Sandi Cole
 id: expired-loan-reactivation-vs-1bda7a80
+
+### [LOW] gift-card-customer-name-not-required
+RULE: The gift card transaction does not need to be entered under the name of the person the card is for.
+PRESTON SAID: "No, it doesn't matter, because it'll just make the gift card print out as we're supposed to do."
+SOURCE: zoom-call:e35a12d8d5f14d47897be39070909b9b | 2026-12-24 | UNK Benjie Moore
+id: gift-card-customer-name-not--aad73960
 
 ### [LOW] large-loan-secure-then-rewrite-workaround
 RULE: On a large multi-item jewelry loan where the full amount can't be paid out today, write a partial loan to secure the goods. Screenshot the correct per-item costs first. The next day, redeem it with fees waived and rewrite it for the full amount so the item costs come out right. Securing the loan matters more than how the cost splits later.
@@ -3191,6 +3197,24 @@ PRESTON SAID: "I'd give a call to state police and just let them know exactly wh
 SOURCE: zoom-call:6a4feeae2774452c9d711ba001c6d6a6 | 2026-12-18 | UNK Uriah Tiglao
 id: firearm-transfer-verify-with-8ce77fc1
 
+### [LOW] gift-card-no-label-void-retry
+RULE: If the gift card transaction does not print a label, void it and run it again.
+PRESTON SAID: "Evoid it and try it again."
+SOURCE: zoom-call:e35a12d8d5f14d47897be39070909b9b | 2026-12-24 | UNK Benjie Moore
+id: gift-card-no-label-void-retr-88533eef
+
+### [LOW] gift-card-number-auto-generate
+RULE: Leave the gift card number field blank when ringing up a gift card. The system generates the number automatically.
+PRESTON SAID: "Don't fill it out. That should automatically generate one."
+SOURCE: zoom-call:e35a12d8d5f14d47897be39070909b9b | 2026-12-24 | UNK Benjie Moore
+id: gift-card-number-auto-genera-06dd77e6
+
+### [LOW] gift-card-where-to-ring
+RULE: Ring up a gift card from the Transactions screen, where "Gift Card" is listed at the very bottom. Do not use the miscellaneous sale option.
+PRESTON SAID: "it should be on the transactions at the very bottom. It should say gift card."
+SOURCE: zoom-call:e35a12d8d5f14d47897be39070909b9b | 2026-12-24 | UNK Benjie Moore
+id: gift-card-where-to-ring-1bb4c317
+
 ### [LOW] goodwill-buyback-defective-console-as-is-value
 RULE: For an out-of-policy complaint on a console with a known defect, the offer is to buy it back at its as-is/for-parts value with the defect. Make a fairly strong offer, since recovering our money on eBay after fees is acceptable.
 PRESTON SAID: "we would look up What that PS 5 is worth with the damage? HDMI or whatever as is for parts etc. Make him an offer a fairly strong offer because if we get just You know our money back on eBay after fees It's not the end of the world"
@@ -3683,5 +3707,5 @@ id: past-due-75-day-5-percent-ce-30eeab0b
 
 
 ==============================================================================
-COVERAGE: 535 entries - 35 verified by Preston, 170 high-confidence rules, 173 medium, 155 low, 2 superseded.
+COVERAGE: 539 entries - 35 verified by Preston, 170 high-confidence rules, 173 medium, 159 low, 2 superseded.
 ==============================================================================

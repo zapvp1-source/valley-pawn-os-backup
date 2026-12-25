@@ -75,3 +75,9 @@
 - Dealer pages: gunexpos.com/dealers/va/va-<city>-full-circle-finance-inc-<last5 of FFL> (CUL 25407, WAY 24709, HAR 26284, LEX 26584, ROA 27330; ghost Salem 27258). Site search box on the homepage finds them ("Valley Pawn").
 - No edit form; "Claim Your Listing" needs a new account (don't create). Rung 3 = email support@gunexpos.com (incorrect dealer info) cc dealers@gunexpos.com, per gunexpos.com/contact.
 - Roanoke shows 2362 Peters Creek Rd without the suite — ATF-derived, leave it (2362-D rule).
+
+## openingtimes.co (added 2026-12-24)
+- Listing pages: openingtimes.co/valley-pawn-<city>-va (Lexington found via a Perplexity citation). Unconfirmed listings show placeholder "Typical hours" (Mon-Sat 9-5, Sun 10-4).
+- Fix: "Edit these hours" opens a form in a popup. Set each day's Opens/Closes selects (values like 1000 / 1800; blank = "Not open"), owner = Yes, Your name + Your email (jdavis@fcfpawn.com) -> "Submit details" -> "Changes Logged Successfully". A validation email arrives from premium@openingtimes.co within a minute; open its confirm_update.php link -> "Submission Verified! ... usually updated within 24 hours." No captcha, no account.
+- In-page fetch of other openingtimes URLs returns 403; open each page directly.
+

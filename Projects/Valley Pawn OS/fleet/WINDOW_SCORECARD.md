@@ -2,7 +2,7 @@
 
 _Written by bin/window_catchup.py (native agent com.valleypawn.window-catchup, daily). Source: fleet/expected_outputs.json + fleet/receipts. A missed window with a registered safe re-run (fleet/window_jobs.json) is re-run automatically; the rest are listed here and carried once into the fleet-guardian digest._
 
-Updated 2026-12-23 17:20 ET — **182 delivered, 13 owed, 0 pending (inside grace)**, 22 tasks not verifiable yet (no receipt file).
+Updated 2026-12-24 17:20 ET — **182 delivered, 13 owed, 0 pending (inside grace)**, 22 tasks not verifiable yet (no receipt file).
 
 ## Owed (missed, not yet delivered)
 
@@ -102,7 +102,6 @@ Updated 2026-12-23 17:20 ET — **182 delivered, 13 owed, 0 pending (inside grac
 | review-obtained-last-week | weekly-monday-0900et | Mon 12/14 | delivered |
 | review-obtained-last-week | weekly-monday-0900et | Mon 12/21 | delivered |
 | sales-tax-monthly-update | monthly-day1-0800et | Tue 12/01 | delivered |
-| valley-pawn-blog-publisher | weekly-thursday-0130et | Thu 11/26 | delivered |
 | valley-pawn-blog-publisher | weekly-monday-0130et | Mon 11/30 | delivered |
 | valley-pawn-blog-publisher | weekly-thursday-0130et | Thu 12/03 | delivered |
 | valley-pawn-blog-publisher | weekly-monday-0130et | Mon 12/07 | delivered |
@@ -110,6 +109,7 @@ Updated 2026-12-23 17:20 ET — **182 delivered, 13 owed, 0 pending (inside grac
 | valley-pawn-blog-publisher | weekly-monday-0130et | Mon 12/14 | delivered |
 | valley-pawn-blog-publisher | weekly-thursday-0130et | Thu 12/17 | delivered |
 | valley-pawn-blog-publisher | weekly-monday-0130et | Mon 12/21 | delivered |
+| valley-pawn-blog-publisher | weekly-thursday-0130et | Thu 12/24 | delivered |
 | vp-ai-search-health-check | weekly-monday-0610et | Mon 11/30 | delivered |
 | vp-ai-search-health-check | weekly-monday-0610et | Mon 12/07 | delivered |
 | vp-ai-search-health-check | weekly-monday-0610et | Mon 12/14 | delivered |
@@ -211,10 +211,10 @@ Updated 2026-12-23 17:20 ET — **182 delivered, 13 owed, 0 pending (inside grac
 
 ## Held on purpose (hold file present)
 
-- forfeiture-winback-texts-weekly — due Thu 11/26
 - forfeiture-winback-texts-weekly — due Thu 12/03
 - forfeiture-winback-texts-weekly — due Thu 12/10
 - forfeiture-winback-texts-weekly — due Thu 12/17
+- forfeiture-winback-texts-weekly — due Thu 12/24
 
 ## Not verifiable yet (task writes no receipt — add vp_receipt to make it count)
 

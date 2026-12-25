@@ -1,5 +1,25 @@
 # Hiring Outreach — Indeed Applicant Triple-Contact Process
 
+### Run log — 2026-12-24 ~1:35 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet, blocker unresolved)
+
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge on probe — cloud-only; Projects folder read directly via mounted connector.
+- HIRING_SWITCH.md re-read, authoritative: STATE still OFF (every row OFF), unchanged since 2026-12-20. SETTLED.md confirms: hiring paused until Joshua reopens it, no Indeed sponsorship.
+- Slack DM (D03BHQH5VGT) re-read, full recent history: newest message is still this morning's own 12/24 9:05:59 AM re-flag of the Waynesboro/Harrisonburg/Lexington pause ("did you hire someone?" Yes/No) plus the Roanoke Reopen/Close prompt. No reply from Joshua since (intervening DM is the 12/24 4:04 AM Bald Rock contracts run, unrelated). Holding — reopening touches paid sponsorship, left for his decision.
+- #preston-goldilocks searched for any hiring reopen request since 12/20: none found (only hit is the unrelated 12/22 Academy trainee status thread).
+- Per the OFF rule and the Quiet Rule: no Indeed action taken, no Slack message sent (blocker already re-flagged this morning and still unanswered — would be a duplicate).
+- **Changed this run:** 0 Indeed messages, 0 calendar events, 0 texts, 0 rejections, 0 Slack messages.
+
+
+### Run log — 2026-12-24 ~1:04 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet, blocker unresolved)
+
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge on probe — cloud-only; Projects folder read directly; Indeed worked live via Claude in Chrome.
+- Checked Slack DM (D03BHQH5VGT) first, full recent history: newest message is this morning's own 12/24 9:05:59 AM re-flag of the Waynesboro/Harrisonburg/Lexington pause ("did you hire someone?" Yes/No, plus noting the Roanoke Reopen/Close prompt). No reply from Joshua since (intervening DM is the 12/24 4:04 AM Bald Rock contracts run, unrelated). Holding — reopening touches paid sponsorship, left for his decision.
+- Jobs dashboard re-checked live (screenshot): Lexington (42/0 New), Waynesboro (88/0), Harrisonburg (86/0) still Paused with "Did you hire someone? Yes/No"; Roanoke (58/0) still "This job has been paused. Do you want to reopen this job?" (Reopen/Close Job) — unchanged. Store Manager (Saint Augustine FL, out of scope) unchanged.
+- Indeed Messages inbox checked live (screenshot), full list top to bottom: newest thread still Robert Wilson (Waynesboro) Nov 27, our message last. Robert Brandt ("Sounds good") and Shad Taha ("Absolutely thank you.") remain already-answered pleasantries needing no reply. No candidate-initiated message needing a reply, no booking request, no reschedule, no no-show report.
+- No felony disqualifications, no do-not-contact touches, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: not a 9:30/1:00/6:00 batch window, and no computer-use/full-screen control available anyway (cloud-only session).
+- **Changed this run:** 0 Indeed messages sent, 0 calendar events, 0 texts, 0 rejections, 0 Slack messages (blocker already re-flagged this morning at 9:05 AM and still unanswered — Quiet Rule applies, no duplicate DM sent).
+
 ### Run log — 2026-12-23 ~2:34 PM ET #3 (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet, blocker unresolved)
 
 - Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge on probe — cloud-only; Projects folder read directly; Indeed worked live via Claude in Chrome.

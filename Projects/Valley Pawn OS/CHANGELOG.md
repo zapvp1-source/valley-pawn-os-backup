@@ -1,3 +1,35 @@
+## 2026-12-24 ~9:35 PM ET (vp-hiring-pipeline, Cowork scheduled run — parked, no Slack)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. HIRING_SWITCH.md confirmed STATE: OFF (all 5 listing rows OFF since 2026-12-20, unchanged). Per the switch file, a run with STATE OFF takes no hiring action: no Indeed contact, no bookings, no reschedules, no texts, no posts. Took none. No Slack (Quiet Rule — nothing changed).
+
+## 2026-12-24 (fleet intake run)
+- Scrap board: scrap_rankings.py also reads the native closeout results (verified closed buckets with Bravo read-back weights), so the December board counts all 10 November buckets, including Culpeper (grid showed OPEN) and Waynesboro (grid found none). Backup .bak-closeoutsrc-20261224. November board for CUL/WAY still needs the grid reader's sort fixed (FLEET_INTAKE 12/24 08:45).
+- Staff roster: morning refresh did not run again (pointer-task folder issue, NEEDS JOSHUA 12/23); verified against live Gusto at 18:05, 17 active, 0 changes, timestamp refreshed via roster_write.py.
+- Checked and closed: jewelry-nightly board alarm (catch-up posted the 12/23 count at 07:55), HAR 12/22 month-to-date file restored, iCloud connector row (Mail Mirror covers it per SETTLED).
+
+## 2026-12-24 (vp-hiring-pipeline, Cowork scheduled run — parked, no Slack)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. HIRING_SWITCH.md confirmed STATE: OFF (all 5 listing rows OFF since 2026-12-20, unchanged). Checked #preston-goldilocks live (after 2026-12-23): no reopen instruction, only routine Goldilocks bot updates (scrap board fix, eBay return item names) unrelated to hiring. Per the switch file, a run with STATE OFF takes no hiring action: no Indeed contact, no bookings, no reschedules, no texts, no posts. Took none. No Slack (Quiet Rule — nothing changed).
+
+## 2026-12-24 (vp-hiring-pipeline, Cowork scheduled run — parked, no Slack)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. HIRING_SWITCH.md confirmed STATE: OFF (all 5 listing rows OFF since 2026-12-20, unchanged). Checked #preston-goldilocks live for a reopen instruction: none found — only a 12/23 Harrisonburg *Store Manager* paid-ad request (a different listing, outside this pipeline's scope), already correctly referred to Joshua for the spend decision and not yet approved. Per the switch file, a run with STATE OFF takes no hiring action: no Indeed contact, no bookings, no reschedules, no texts, no posts. Took none. No Slack (Quiet Rule — nothing changed).
+
+## 2026-12-24 (listings fix loop, daily run + Thursday AI check)
+- Playbook added for openingtimes.co (public hours edit form + email confirm). Lexington's openingtimes page (placeholder hours, open Wed/Sun) corrected and confirmed (LQ-068); GunExpos follow-up sent (LQ-060). Yelp holiday hours and the Roanoke duplicate Apple pin still need a sign-in (LQ-066/067). AI check: named 20 of 20, 6 wrong facts. Detail: Listing Management/fix-loop/FIX_LOG.md.
+
+## 2026-12-24 (vp-hiring-pipeline, Cowork scheduled run — parked, no Slack)
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. HIRING_SWITCH.md confirmed STATE: OFF (all 5 listing rows OFF since 2026-12-20, unchanged). Per the switch file, a run with STATE OFF takes no hiring action: no Indeed contact, no bookings, no reschedules, no texts, no posts. Took none. No Slack (Quiet Rule — nothing changed).
+
+## 2026-12-24 08:52 ET (northwest-registered-agent-daily-check, scheduled)
+- Cloud-only session (no device bridge; Projects folder reachable via mounted working directory). Logged into Northwest Registered Agent (Work Chrome, SMS 2FA via sms_codes relay file — code arrived 11s after request). Documents list (filters cleared): 8 documents total, all dated Jul 29, 2026 (Initial Filing + Change Registered Agent for Farming Infinity LLC, Farming Infinity Mountains LLC, Farming Infinity Virginia LLC, Full Circle Finance Inc). Compared against Drive "Registered Agent" folder (1WAYRYy2OXJXaVBYagpTrBys4ZYExUVn0) via search_files: same 8 already filed. No new documents. Posted "nothing new" status to #registered-agent via outbox. No escalation needed.
+
+## 2026-12-24 06:44 AM ET (insurance-inbox-watch, scheduled)
+- Bald Rock STR policy (Proper PIV301688): Minut noise-monitor and Moen water shut-off credits applied by endorsements 01/02 (eff 12/8/2026). Return premium $526.59 applied to the IPFS loan; installment $562.90 from 1/9/2027. Registry RE-BALDROCK-STR updated (premium $5,980.60), portfolio regenerated, PDFs filed to Life OS/Insurance/documents/bald-rock/.
+
+## 2026-12-24 06:25 AM ET (books-daily-audit, scheduled)
+- 2 feed repairs, both re-read after posting: Amex 3001 autopay row 24667 (12/12, 2,206.45) had been added as a self-offsetting record by catch-all 918, now matched to card payment 22002; WF 3563 ATM withdrawal row 25079 (12/22, 1,000.00) had been added to Misc Expense by catch-all 917, now in Bravo POS Clearing (new pattern, added to the keeper procedure). 7 accounts tie, Lowe's 225.69 open (Synchrony statements). Report: Quickbooks Set UP/snapshots/BOOKS_AUDIT_LATEST.md.
+
+## 2026-12-24 05:45 AM ET (books-feed-keeper v2, scheduled)
+- DuPont QuickBooks feeds broke again (sync failed, error 185 bank sign-in; QuickBooks in Chrome signed out at the password step); HUMAN_QUEUE line added 12/24. Wells Fargo, Amex, Mercury synced current; 23 rows posted/matched; Mercury now ties (12/21 reserve transfer matched).
+
 ## 2026-12-23 (review replies, native)
 
 - nightly-chekkit-review-responses (native review_reply.py): 10 replies posted (CUL 1, WAY 4, HAR 1, LEX 1, ROA 3); 2 low-star review(s) sent to Joshua as drafts.
@@ -12747,3 +12779,5 @@ Newest first. Material changes to the business operating system. Read this BEFOR
 - Re-checked HIRING_SWITCH.md: STATE still OFF, every row OFF, unchanged since 2026-12-20. Cloud-only session (no device bridge available this run; worked via the mounted Projects folder). Per the OFF rule and the Quiet Rule, took no Indeed action and sent no Slack message (nothing changed since the 10:03 AM run today). Waiting for Joshua or Preston to reopen hiring.
 
 - 2026-12-23 11:35 ET — Fleet MGMT: clock-in check switched to the cloud task "Clock-in check (connector, no Mac)" trig_01LJoKS6kpWts59HHdecYBAN (MODE: LIVE from 12/24). Its 12/23 shadow draft was identical to the real #basics post (Wednesday layout, 6 in / 2 not, same times). Native clock-in agent retired: gate renamed fleet/state/native_live/daily-clockin-check.retired-20261223-connector (rollback = rename back + turn the cloud task off). fleet-guardian prompt gained a CLOCK-IN RECEIPT section (writes the receipt the cloud task cannot; backup fleet/_backups/fleet-guardian.md.bak-clockinreceipt-20261223). Shadow draft deleted. Next in the second-browser retirement: Gusto session keeper, review replies, FFL drift check, VSP fee pay.
+
+- 2026-12-24 15:25 ET — Fleet MGMT: first LIVE clock-in post from the cloud task verified (10:16, one post, 7 in / 2 not, matches Gusto at post time; Camden Ahern clocked in 10:27, after the post). Task prompt gained a STORES CLOSED rule (nobody with a shift today = post nothing; covers Christmas Day) and a firmer blank-line rule between sections. Gusto session keeper (com.valleypawn.gusto-session-keeper) checked: only the retired native clock-in check used its sign-in; left running through 12/26 as the rollback path, then retire it and com.valleypawn.clockin-check via fleet/retired_agents.txt.

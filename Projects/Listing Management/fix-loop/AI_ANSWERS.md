@@ -6,6 +6,47 @@ Canonical facts: see RUNBOOK.md. Culpeper, Roanoke, Waynesboro and Harrisonburg 
 
 ---
 
+## Week of 2026-12-24 (Thu)
+
+**Named in 20 of 20 city/engine checks. 6 wrong facts, up from 1. Checked ~3:45-4:35 PM on Christmas Eve, after the 3 PM close. Google and Copilot: 0 wrong, and Google's AI Overviews give the Christmas Eve/Christmas/New Year hours for every store. Perplexity (4): it read this week's holiday rows as regular hours (Waynesboro "Thu 10-3, Fri closed"), garbled Lexington ("closed today Thursday", "Google shows Tuesday closed"), and in another Lexington answer said it was open until 6 today with "no holiday-hours listing". ChatGPT (2): Harrisonburg's old hours again (Wed closed, Sat 10-6) while citing our Harrisonburg page, which is correct (LQ-069). Name, address (Suite C / Ste 22) and phone right everywhere. No Dixie Pawn, Gold-N-Pawn, Salem or Staunton store in any answer.**
+
+Cell = named in "best pawn shop" answer (position) · wrong facts across the 3 answers.
+
+| City | Google (AI Overview / local) | Perplexity | ChatGPT | Copilot (Bing AI Mode) |
+|---|---|---|---|---|
+| Culpeper | Yes (#1, AIO) · 0 | Yes (#1) · 0 | Yes (#1) · 0 | Yes (#1) · 0 |
+| Waynesboro | Yes (#1, AIO) · 0 | Yes (#1) · **1** | Yes (#1) · 0 | Yes (#1) · 0 |
+| Harrisonburg | Yes (#1, AIO) · 0 | Yes (#1) · 0 | Yes (#1) · **2** | Yes (#1) · 0 |
+| Lexington | Yes (#1, AIO) · 0 | Yes (#1) · **3** | Yes (#1) · 0 | Yes (#1) · 0 |
+| Roanoke | Yes (#2 behind The PawnShop) · 0 | Yes (#1, tied with The PawnShop) · 0 | Yes (#2 behind The PawnShop - 9th St) · 0 | Yes (#3 behind two PawnShop stores, from pawnspots) · 0 |
+
+Wednesday answers: 20 of 20 correct (ChatGPT Harrisonburg right but says "another page" lists Wednesday closed).
+
+### Wrong facts → FIX_QUEUE
+1. **ChatGPT, Harrisonburg hours (2):** "Wednesday: Closed, Saturday 10 AM-6 PM", citing thevalleypawn.com/locations/harrisonburg/. Live page text, FAQ and LocalBusiness schema all correct (scanned today) → **LQ-069** tracking (stale index copy; re-check 12/31).
+2. **Perplexity, Lexington "best" (2):** "Open Monday, Friday and Saturday... Closed today (Thursday)" and "the Google listing shows [Tuesday] closed". Google showed Thu 10-3 and Tue 10-6. Misread of the holiday week; no source page wrong, no row.
+3. **Perplexity, Lexington hours (1):** "should be open until 6 PM [today]... I found no holiday-hours listing". Every listing and our page showed 10-3. No row.
+4. **Perplexity, Waynesboro "best" (1):** gave this week's holiday rows as "regular hours" (Thu 10-3, Fri closed). No row.
+5. **Source found:** Perplexity's Lexington Wednesday answer (correct) cited **openingtimes.co** with placeholder hours Mon-Sat 9-5, Sun 10-4 → **LQ-068**, corrected through the site's edit form today.
+
+### Not counted as wrong
+- Google Culpeper hours answer gives "571 James Madison Hwy (Suite C)" — the ATF premises address (gun-directory rule); the main address is right.
+- Copilot Lexington: "the only pawn shop in town" (Rockbridge Pawn and Guns exists); not our fact.
+- Copilot Roanoke "best" gives 2362 Peters Creek Rd without Suite C (pawnspots, as before).
+- Perplexity Culpeper hours: "some sources disagree on Wednesday and Sunday" but the answer is right.
+
+### Sources the engines cited
+- Google AIO: thevalleypawn.com location pages, Yelp, thepawnshopinc.com.
+- Perplexity: thevalleypawn.com, Google listing data, gunmade, mapquest, openingtimes.co, loc8nearme, pawnstores.net.
+- ChatGPT: thevalleypawn.com (location pages, "5 Valley Pawn Locations in Virginia"), pawnstores.net.
+- Copilot: thevalleypawn.com, pawnspots.com, pawnstores.net, Loc8NearMe, thepawnshopinc.com.
+
+### Method notes
+- Same as last week: Google signed in (#rcnt text); Perplexity /search?q= in Joshua's session; ChatGPT guest (?q=…&hints=search; guest chats can't be reopened, so read citations before leaving the page); Copilot via bing.com/copilotsearch.
+- Holiday-week caution: engines that read "this week" hours (Perplexity especially) misreport regular hours. Next week (12/31) will also be a holiday week (Jan 1).
+
+---
+
 ## Week of 2026-12-17 (Thu)
 
 **Named in 20 of 20 city/engine checks. 1 wrong fact, down from 4: Perplexity said Lexington was already closed at 3:43 PM on a Thursday (it is open until 6; Google, Yelp and Apple all showed it open at the time). ChatGPT now has Harrisonburg right, so all four engines give the correct Harrisonburg hours (LQ-051 fixed). Copilot no longer says "since 1988" for Culpeper or "Wednesday closed" for Waynesboro (LQ-040 and LQ-060 effects). Every engine had the right name, address (Suite C / Ste 22) and phone. No Dixie Pawn, Gold-N-Pawn, Salem or Staunton store in any answer.**

@@ -15,3 +15,4 @@
 - 2026-12-10 15:19 UTC | filed 0, skipped 3 (2 Bald Rock guest contracts, 1 Roanoke store lease), waiting 0 — no completed HR envelopes (Gmail cross-check 10d: ADT contract only); no manuals to publish (Dec manuals already published 12/1)
 - 2026-12-17 15:18 UTC | filed 0, skipped 2 (1 Bald Rock guest contract, 1 Roanoke store lease), waiting 0 — no completed HR envelopes (Gmail cross-check 10d: ADT contracts only; DocuSign discontinued 12/14, HR docs signed in Gusto); no manuals to publish (Dec published 12/1; Jan not yet sent)
 - 2026-12-21 10:20 — filed 0, skipped 7 (Bald Rock guest agreements + vendor DocuSigns, none HR), waiting 0. Checked Verdocs + DocuSign completed mail, last 45 days.
+- 2026-12-24 10:20 — filed 0, skipped 3 (Verdocs Bald Rock rental agreements 12/17, 12/17, 12/22; none HR), waiting 0. Checked Verdocs + DocuSign completed mail, last 45 days; no new DocuSign completions since 12/10 ADT. Jan manuals: none to publish (no new Handbook/P&P).

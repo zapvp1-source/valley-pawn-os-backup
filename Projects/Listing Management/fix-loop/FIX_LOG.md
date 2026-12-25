@@ -2,6 +2,19 @@
 
 > **HOLIDAY HOURS 2026 — SET BY JOSHUA 12/15, DO NOT CHANGE:** all stores 12/24 close 3 PM, closed 12/25 and 1/1. **Lexington is OPEN Wed 12/23 and Wed 12/30, 10–6** (12/30 replaces Fri 1/1). These Lexington Wednesday entries are correct, not a defect (LQ-062 closed). Remove each special day only after its date has passed.
 
+## 2026-12-24 — daily run + Thursday AI answer check (scheduled, unattended, new-Mac copy, Joshua's Chrome, ~3:40 PM, after the 3 PM Christmas Eve close) — 4 actions
+- **Setup:** Projects folder again not attached at start; requested and granted. Claude in Chrome connected.
+- **BrightLocal sync audit: 5 alerts, 0 fixed.** All five are Google adding "Used goods" (not a defect). Active Sync on with no errors for Google, Facebook, Bing and Apple on all 5; regular and holiday hours match Joshua's 12/15 instructions (12/23 entry has dropped off as passed).
+- **Customer view:** Google panels and Maps cards, Bing Maps cards, Apple cards (5 main + Harrisonburg duplicate), Facebook hours dialogs and the website /locations/ pages all show Christmas Eve 10-3 and Christmas closed, with the right name, address and phone.
+- **Still wrong (P0, both need a sign-in; Jan 1 is now the deadline):** LQ-066 Yelp Culpeper still shows Christmas Day open and nothing for Jan 1 (one page load only). LQ-067 Roanoke duplicate Apple pin still shows Friday 10-6.
+- **SUBMITTED:** LQ-060 GunExpos — pages still wrong, no reply since 12/10; follow-up sent in the same thread (2nd and last rung-3 try; re-check 1/7). New **LQ-068** openingtimes.co Lexington placeholder hours (open Wed and Sun) — found via Perplexity's citation; corrected through the site's edit form and confirmed by its email link (re-check 12/26).
+- **LQ-020:** MapQuest Staunton ghost still live; MapQuest ticket unanswered. Re-check 12/31.
+- **AI answer check (week 6):** named in 20 of 20; 6 wrong facts (Perplexity 4, ChatGPT 2), up from 1. New **LQ-069** (tracking): ChatGPT gives Harrisonburg's old hours again while citing our page, which is correct. Detail: AI_ANSWERS.md.
+- **Sign-in probe:** Yelp for Business ❌, Apple Business ❌, Bing Places ❌.
+- **Ingest:** presence scorecard and FFL_DRIFT unchanged since 12/20 (ingested 12/22). Nothing new.
+- **Playbook:** added openingtimes.co section.
+- Fixed 0, submitted 2. Proof: evidence/2026-12-24_live_checks.txt. No Wednesday review or Saturday post (Thursday).
+
 ## 2026-12-23 — daily run + Wednesday search review (scheduled, unattended, new-Mac copy, Joshua's Chrome, ~4 PM) — 6 actions
 - **Setup:** Projects folder again not attached at start; requested and granted. Claude in Chrome connected.
 - **BrightLocal sync audit: 5 alerts, 0 fixed.** All five are Google adding "Used goods" (not a defect). Active Sync on with no errors for Google, Facebook, Bing and Apple on all 5; regular and holiday hours match Joshua's 12/15 instructions.

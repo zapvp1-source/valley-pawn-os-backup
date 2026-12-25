@@ -344,3 +344,28 @@ Jewelry Count — Thursday 12/17 CATCH-UP (expected = Bravo pulled this morning 
 
 Roanoke — count sheet not filled in.
 
+
+## RUN RECORD — 2026-12-23 (Wednesday) — native jewelry-onhand-catchup
+
+Open: CUL HAR ROA WAY. Bravo freeze-window CSVs: all open stores. Sheets: CUL ok (Sandi-Cole, 18:30); HAR NOT USED — count sheet totals don't match; ROA NOT USED — count sheet not filled in; WAY ok (Chadd, 18:24).
+
+Jewelry Count — Wednesday 12/23 CATCH-UP (expected = Bravo pulled this morning inside freeze window; counted = last night's PM sheet)
+
+| Store | Category | Expected | Counted | Variance |
+|---|---|---|---|---|
+| CUL | Rings | 669 | 670 | +1 |
+| CUL | Bracelets | 113 | 113 | 0 |
+| CUL | Earrings | 158 | 158 | 0 |
+| CUL | Pendants | 216 | 217 | +1 |
+| CUL | Necklaces | 144 | 143 | -1 |
+| **CUL Total** | | **1300** | **1301** | **+1** |
+| WAY | Rings | 365 | 364 | -1 |
+| WAY | Bracelets | 48 | 48 | 0 |
+| WAY | Earrings | 59 | 59 | 0 |
+| WAY | Pendants | 70 | 70 | 0 |
+| WAY | Necklaces | 76 | 77 | +1 |
+| **WAY Total** | | **618** | **618** | **0** |
+
+Harrisonburg — count sheet totals don't match.
+Roanoke — count sheet not filled in.
+

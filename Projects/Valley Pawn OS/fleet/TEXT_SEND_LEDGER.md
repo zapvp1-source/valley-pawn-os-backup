@@ -214,3 +214,5 @@
 | 2026-12-23 15:05 | joshua-text-alert | +18049304221 | iMessage | SENT | 290290 | first try |
 | 2026-12-23 16:34 | joshua-text-alert | +18049304221 | iMessage | SENT | 290306 | first try |
 | 2026-12-23 18:07 | joshua-text-alert | +18049304221 | iMessage | SENT | 290332 | first try |
+| 2026-12-24 09:53 | joshua-text-alert | +18049304221 | iMessage | SENT | 290375 | first try |
+| 2026-12-24 15:38 | joshua-text-alert | +18049304221 | iMessage | SENT | 290440 | first try |
