@@ -150,6 +150,16 @@ def parse_hhmm(tok):
     return int(tok[:2]), int(tok[2:4])
 
 
+def store_closed_days():
+    """Holiday dates when all stores are closed (fleet/store_closed_days.json). Empty set on any error."""
+    try:
+        here = os.path.dirname(os.path.abspath(__file__))
+        p = os.path.join(here, "..", "fleet", "store_closed_days.json")
+        return set(json.load(open(p)).get("closed", []))
+    except Exception:
+        return set()
+
+
 def candidates_for(cadence):
     """Return a list of (datetime) scheduled instances in the lookback window, most recent first.
     None if the cadence is retired/unparseable."""
@@ -170,10 +180,14 @@ def candidates_for(cadence):
             # Mon–Fri / Mon–Sat / Tue–Sun. tuesun (2026-09-28) = the morning store reports: Monday's
             # run reviews Sunday, when every store is closed, and is correctly silent.
             ok = {"weekdays": lambda w: w < 5, "monsat": lambda w: w < 6, "tuesun": lambda w: w != 0}[kind]
+            # 2026-12-25: store-day checks are correctly silent when every store is closed for a
+            # holiday (fleet/store_closed_days.json, from Joshua's holiday hours). tuesun reviews the
+            # prior day and still posts, so it is not skipped.
+            closed = store_closed_days() if kind in ("weekdays", "monsat") else set()
             out = []
             for d in range(days + 1):
                 day = today - dt.timedelta(days=d)
-                if ok(day.weekday()):
+                if ok(day.weekday()) and day.isoformat() not in closed:
                     out.append(dt.datetime.combine(day, dt.time(h, m)))
             return sorted(out, reverse=True)
         if kind == "weekly":

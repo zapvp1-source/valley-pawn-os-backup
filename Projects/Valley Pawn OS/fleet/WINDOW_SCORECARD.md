@@ -2,7 +2,7 @@
 
 _Written by bin/window_catchup.py (native agent com.valleypawn.window-catchup, daily). Source: fleet/expected_outputs.json + fleet/receipts. A missed window with a registered safe re-run (fleet/window_jobs.json) is re-run automatically; the rest are listed here and carried once into the fleet-guardian digest._
 
-Updated 2026-12-24 17:20 ET — **182 delivered, 13 owed, 0 pending (inside grace)**, 22 tasks not verifiable yet (no receipt file).
+Updated 2026-12-25 17:20 ET — **182 delivered, 13 owed, 0 pending (inside grace)**, 22 tasks not verifiable yet (no receipt file).
 
 ## Owed (missed, not yet delivered)
 
@@ -49,14 +49,14 @@ Updated 2026-12-24 17:20 ET — **182 delivered, 13 owed, 0 pending (inside grac
 | ebay-weekly-channel-audit | weekly-monday-1145et | Mon 12/07 | delivered |
 | ebay-weekly-channel-audit | weekly-monday-1145et | Mon 12/14 | delivered |
 | ebay-weekly-channel-audit | weekly-monday-1145et | Mon 12/21 | delivered |
-| email-analytics-weekly | weekly-friday-0330et | Fri 11/27 | delivered |
-| email-analytics-weekly | weekly-friday-0900et | Fri 11/27 | delivered |
 | email-analytics-weekly | weekly-friday-0330et | Fri 12/04 | delivered |
 | email-analytics-weekly | weekly-friday-0900et | Fri 12/04 | delivered |
 | email-analytics-weekly | weekly-friday-0330et | Fri 12/11 | delivered |
 | email-analytics-weekly | weekly-friday-0900et | Fri 12/11 | delivered |
 | email-analytics-weekly | weekly-friday-0330et | Fri 12/18 | delivered |
 | email-analytics-weekly | weekly-friday-0900et | Fri 12/18 | delivered |
+| email-analytics-weekly | weekly-friday-0330et | Fri 12/25 | delivered |
+| email-analytics-weekly | weekly-friday-0900et | Fri 12/25 | delivered |
 | entity-compliance-check | monthly-day1-0900et | Tue 12/01 | delivered |
 | eom-bravo-gl-export | monthly-day1-0600et | Tue 12/01 | delivered |
 | health-weekly-digest | weekly-sunday-0900et | Sun 11/29 | delivered |
@@ -114,10 +114,10 @@ Updated 2026-12-24 17:20 ET — **182 delivered, 13 owed, 0 pending (inside grac
 | vp-ai-search-health-check | weekly-monday-0610et | Mon 12/07 | delivered |
 | vp-ai-search-health-check | weekly-monday-0610et | Mon 12/14 | delivered |
 | vp-ai-search-health-check | weekly-monday-0610et | Mon 12/21 | delivered |
-| vp-ai-visibility-metrics | weekly-friday-0630et | Fri 11/27 | delivered |
 | vp-ai-visibility-metrics | weekly-friday-0630et | Fri 12/04 | delivered |
 | vp-ai-visibility-metrics | weekly-friday-0630et | Fri 12/11 | delivered |
 | vp-ai-visibility-metrics | weekly-friday-0630et | Fri 12/18 | delivered |
+| vp-ai-visibility-metrics | weekly-friday-0630et | Fri 12/25 | delivered |
 | vp-content-batch-weekly | weekly-monday-1340et | Mon 12/07 | delivered |
 | vp-content-batch-weekly | weekly-monday-1430et | Mon 12/07 | delivered |
 | vp-content-batch-weekly | weekly-monday-1340et | Mon 12/14 | delivered |
@@ -142,9 +142,9 @@ Updated 2026-12-24 17:20 ET — **182 delivered, 13 owed, 0 pending (inside grac
 | vp-presence-audit-weekly | weekly-sunday-1620et | Sun 11/29 | delivered |
 | vp-presence-audit-weekly | weekly-sunday-1620et | Sun 12/06 | delivered |
 | vp-presence-audit-weekly | weekly-sunday-1620et | Sun 12/20 | delivered |
-| vp-publer-analytics-friday | weekly-friday-1600et | Fri 11/27 | delivered |
 | vp-publer-analytics-friday | weekly-friday-1600et | Fri 12/11 | delivered |
 | vp-publer-analytics-friday | weekly-friday-1600et | Fri 12/18 | delivered |
+| vp-publer-analytics-friday | weekly-friday-1600et | Fri 12/25 | delivered |
 | vp-staff-video-chase | weekly-wednesday-1115et | Wed 12/09 | delivered |
 | vp-staff-video-chase | weekly-wednesday-1115et | Wed 12/16 | delivered |
 | vp-staff-video-chase | weekly-wednesday-1115et | Wed 12/23 | delivered |

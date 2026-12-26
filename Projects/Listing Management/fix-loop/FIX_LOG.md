@@ -2,6 +2,17 @@
 
 > **HOLIDAY HOURS 2026 — SET BY JOSHUA 12/15, DO NOT CHANGE:** all stores 12/24 close 3 PM, closed 12/25 and 1/1. **Lexington is OPEN Wed 12/23 and Wed 12/30, 10–6** (12/30 replaces Fri 1/1). These Lexington Wednesday entries are correct, not a defect (LQ-062 closed). Remove each special day only after its date has passed.
 
+## 2026-12-25 — daily run (scheduled, unattended, new-Mac copy, Joshua's Chrome, ~3:40 PM, Christmas Day, stores closed) — 5 actions
+- **Setup:** Projects folder again not attached at start; requested and granted. Claude in Chrome connected.
+- **BrightLocal sync audit: 5 alerts, 0 fixed.** All five are Google adding "Used goods" (not a defect). Active Sync on with no errors for Google, Facebook, Bing and Apple on all 5; regular and holiday hours match Joshua's 12/15 instructions (12/24 entry has dropped off as passed; Jan 1 closed and Lexington Dec 30 open remain).
+- **Customer view:** Google panels, Bing Maps cards, Apple cards (5 main + Harrisonburg duplicate), Facebook pages and the website /locations/ pages all show closed today, with the right name, address and phone.
+- **FIXED (proved live):** LQ-061 BaseLocal Roanoke list no longer says "Family owned since 1988" (0 occurrences in page text and a fresh fetch).
+- **Still wrong (P0, both need a sign-in; Jan 1 is the remaining deadline):** LQ-066 Yelp Culpeper showed "Open 10 AM–6 PM" on Christmas Day and nothing for Jan 1 (one page load only). LQ-067 Roanoke duplicate Apple pin showed "Open 10–6" today.
+- **LQ-068** openingtimes.co Lexington: early look, not live yet (~23 h after the verified edit); re-check 12/26.
+- **Sign-in probe:** Yelp for Business ❌, Apple Business ❌, Bing Places ❌.
+- **Ingest:** presence scorecard and FFL_DRIFT unchanged since 12/20 (ingested 12/22). Nothing new.
+- Fixed 1, submitted 0. Proof: evidence/2026-12-25_live_checks.txt. No Wednesday review, Thursday AI check or Saturday post (Friday).
+
 ## 2026-12-24 — daily run + Thursday AI answer check (scheduled, unattended, new-Mac copy, Joshua's Chrome, ~3:40 PM, after the 3 PM Christmas Eve close) — 4 actions
 - **Setup:** Projects folder again not attached at start; requested and granted. Claude in Chrome connected.
 - **BrightLocal sync audit: 5 alerts, 0 fixed.** All five are Google adding "Used goods" (not a defect). Active Sync on with no errors for Google, Facebook, Bing and Apple on all 5; regular and holiday hours match Joshua's 12/15 instructions (12/23 entry has dropped off as passed).

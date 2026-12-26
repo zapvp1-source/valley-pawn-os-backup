@@ -147,3 +147,10 @@ Newest first.
 
 - no 2026-11 bucket and the pull did not succeed for WAY
 - pulls: 2026_CUL_scrap-refining-gold.csv: 29 rows on disk -> 31 after union with backups; 2026_HAR_scrap-refining-gold.csv: 55 rows on disk -> 55 after union with backups; backup _backups_20261205 (10 files); CUL pull ok (scrap-monthly-a-1796510442-CUL); HAR pull ok (scrap-monthly-a-1796510635-HAR); LEX pull ok (scrap-monthly-a-1796511511-LEX); ROA pull ok (scrap-monthly-a-1796512557-ROA); WAY pull FAILED twice (scrap-monthly-b-1796513666-WAY)
+
+## 2026-12-25 20:02 ET — POSTED (2026-11, native agent)
+
+- Window 2026-10..2026-11, one trigger per store: 2026_HAR_scrap-refining-gold.csv: 55 rows on disk -> 55 after union with backups; 2026_LEX_scrap-refining-gold.csv: 50 rows on disk -> 51 after union with backups; backup _backups_20261225 (10 files); CUL pull ok (scrap-monthly-a-1798246948-CUL); HAR pull ok (scrap-monthly-a-1798247125-HAR); LEX pull ok (scrap-monthly-a-1798247960-LEX); ROA pull ok (scrap-monthly-a-1798249021-ROA); WAY pull ok (scrap-monthly-a-1798250187-WAY)
+- Company 679 dwt; stores with nothing posted: none
+- Trend workbook rewritten (scrap_trend_sheet.py)
+- Slack ts 1798251355.745179

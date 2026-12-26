@@ -3828,3 +3828,17 @@ Jewelry Count — Thursday 12/24 (expected = system on-hand, counted = PM count 
 
 Harrisonburg — count sheet totals don't match.
 
+
+## RUN RECORD — 2026-12-25 (Friday) — native jewelry-onhand-nightly-pull
+
+Open: CUL HAR LEX ROA WAY. Bravo freeze-window CSVs: all open stores. Sheets: none.
+
+Jewelry Count — Friday 12/25 (expected = system on-hand, counted = PM count sheet)
+
+
+Culpeper — count sheet not posted tonight.
+Harrisonburg — count sheet not posted tonight.
+Lexington — count sheet not posted tonight.
+Roanoke — count sheet not posted tonight.
+Waynesboro — count sheet not posted tonight.
+

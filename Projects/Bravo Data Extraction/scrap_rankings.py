@@ -171,7 +171,9 @@ def load_raw():
         posted = f"{int(dm.group(2))}/{int(dm.group(3))}/{dm.group(1)}"
         for b in res.get("buckets") or []:
             st, name = b.get("store"), (b.get("bucketName") or "").strip()
-            if st not in STORES or not name or b.get("status") != "closed" or not b.get("verified"):
+            # 2026-12-25: "already-closed" + verified = Bravo read the bucket back as closed
+            # (CUL 2026-10 GOLD WITH STONES, final2 run 11/17) -- same fact, so it counts too.
+            if st not in STORES or not name or b.get("status") not in ("closed", "already-closed") or not b.get("verified"):
                 continue
             sn = parse_standard_name(name)
             fy = sn[0] if sn else int(dm.group(1))

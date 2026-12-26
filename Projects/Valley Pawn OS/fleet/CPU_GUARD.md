@@ -1,32 +1,36 @@
-# CPU Guard — 2026-12-25 00:11 EST
+# CPU Guard — 2026-12-26 00:12 EST
 
 Native agent com.valleypawn.cpu-guard (bin/cpu_guard.sh), every 5 min. See header of the script.
 
 ## Load
-0:11  up 12 days, 10:26, 1 user, load averages: 2.81 3.53 3.47
+0:12  up 13 days, 10:28, 1 user, load averages: 2.74 2.91 3.18
 
 ## Process states (R=running, U=waiting on disk)
 ```
-   4 R 1527 S    2 U 
+   6 R 1544 S 
+2 awk
 1 ps
-1 awk
+1 /usr/sbin/filecoordinationd
+1 /usr/libexec/runningboardd
 1 /bin/bash
+1 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+1 /System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd
 ```
 
 ## Top CPU right now
 ```
  %CPU NI   PID COMM
- 30.9  0   448 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
- 15.4  0 87875 /Applications/Microsoft Word.app/Contents/MacOS/Microsoft Word
- 14.3  0  1331 /Applications/Parallels Desktop.app/Contents/MacOS//Parallels VM.app/Contents/MacOS/prl_vm_app
-  6.3  0   651 /usr/libexec/sysmond
-  5.8  0   453 /usr/libexec/runningboardd
-  5.6  0 90886 /System/Library/ExtensionKit/Extensions/Flurry.appex/Contents/MacOS/Flurry
-  5.5  0   790 /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd
-  4.1  0   807 /usr/libexec/nsurlsessiond
-  3.6  0   641 /System/Library/Audio/Plug-Ins/usbaudio.bundle/Contents/MacOS/usbaudiod
-  3.5  0 89660 /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd
-  3.2  0 98638 /bin/bash
+120.0  0  1331 /Applications/Parallels Desktop.app/Contents/MacOS//Parallels VM.app/Contents/MacOS/prl_vm_app
+ 30.8  0   448 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+ 18.4  0   771 /System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd
+ 16.1  0 87875 /Applications/Microsoft Word.app/Contents/MacOS/Microsoft Word
+ 10.9  0   453 /usr/libexec/runningboardd
+ 10.7  0   763 /System/Library/PrivateFrameworks/iCloudDriveCore.framework/Versions/A/Support/bird
+  6.1  0   790 /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd
+  6.0  0   651 /usr/libexec/sysmond
+  5.9  0 90886 /System/Library/ExtensionKit/Extensions/Flurry.appex/Contents/MacOS/Flurry
+  3.6  0   807 /usr/libexec/nsurlsessiond
+  3.5  0 44287 /System/Applications/Utilities/Activity Monitor.app/Contents/MacOS/Activity Monitor
 ```
 
 ## Memory
@@ -37,6 +41,7 @@ System-wide memory free percentage: 80%
 
 ## Camera agents (nice should be 10)
 ```
+72983  0   0.0 /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /Users
 ```
 
 ## Hot processes (pid, consecutive 5-min samples >150%, %cpu, name)
@@ -65,8 +70,8 @@ drwxr-xr-x@ 9 joshuadavis  staff  288 Nov  7 13:25 tracks
 
 /Users/joshuadavis/.vp-studio/offsync/unified-search:
 total 16013368
-drwxr-xr-x@ 5 joshuadavis  staff         160 Dec 24 05:16 .
+drwxr-xr-x@ 5 joshuadavis  staff         160 Dec 25 05:03 .
 drwxr-xr-x@ 4 joshuadavis  staff         128 Nov  7 13:23 ..
--rw-r--r--@ 1 joshuadavis  staff  8185647104 Dec 24 23:48 index.db
--rw-r--r--  1 joshuadavis  staff       32768 Dec 24 23:48 index.db-shm
+-rw-r--r--@ 1 joshuadavis  staff  8185647104 Dec 25 23:50 index.db
+-rw-r--r--  1 joshuadavis  staff       32768 Dec 25 23:50 index.db-shm
 ```

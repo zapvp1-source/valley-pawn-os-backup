@@ -624,3 +624,12 @@ Unverifiable: none. Published-wrong: none.
   - 6b298215 GBP_Waynesboro + 6b29820c Waynesboro FB (12/24 1:30 PM): "Christmas Eve morning" / "out this morning" → afternoon (posts go out at 1:30 PM).
 - Note (not edited, product posts): GBP_Roanoke 12/24 2:45 PM and GBP_Harrisonburg 1:45 PM say "stop by" without the 3 PM close.
 - Unverifiable: none. PUBLISHED-WRONG: none.
+
+## 2026-12-25 07:45 ET — daily fact-check (posts through 2026-12-26 19:40 ET)
+- Posts checked: 18 (Dec 25 10:40 ET through Dec 26 13:20 ET). Product/price posts (Switch 2, Citizen watch, Boneyard Les Paul, Bezak pendant, five-deals roundup) and evergreen Christmas greetings skipped for claims except where they state days or hours.
+- Verified:
+  - Calendar: Fri Dec 25 2026 → Sat Dec 26, Sun Dec 27 closed, Mon Dec 28 regular hours.
+  - Saturday Dec 26 hours 10–5 (Culpeper FB 6b2981bf, GBP_Culpeper 6b2981c8, Waynesboro FB 6b2981fb, Roanoke FB 6b298125 "open until 5 today" posting Sat 10:40): match standing Sat 10–5 hours. Holiday exceptions on file are only Christmas Eve 3 PM close, Dec 25 and Jan 1 closed (Joshua 12/15; see 12/23 block) — no special Dec 26 hours recorded in SETTLED.md, HUMAN_QUEUE.md or Seasonal Campaigns.
+  - Monday regular 10–6 (Culpeper FB): matches standing Mon–Fri hours.
+  - GBP_Culpeper channel rules: no hashtags, no phone, 1 emoji.
+- Edited: 0. Unverifiable claims: none. PUBLISHED-WRONG: none.

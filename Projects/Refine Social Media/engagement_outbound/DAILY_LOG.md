@@ -1,5 +1,19 @@
 # Outbound engagement — daily log (newest first)
 
+## 2026-12-25 (daily PREP run, 12:41–13:20 ET by the Mac clock, Friday, Christmas Day) — 2 new picks queued (4 open in QUEUE) for the next POST-mode chat; this run published nothing
+- Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks. Tab closed.
+- Caps: no POST chat since 12/7 (ledger still 111 rows), no ledger rows dated 12/25; share week Mon 12/21 has no shares.
+- QUEUE cleaned: 6 picks lapsed unposted and were dropped (2026-12-23-roa-c1, 2026-12-23-cul-c1, 2026-12-23-way-c1, 2026-12-23-lex-c1, 2026-12-23-brand-c1, 2026-12-24-har-c1). Still open: Roanoke Fire-EMS cookie-safety comment (to 12/26 04:30), Waynesboro Fire Dept holiday greeting comment (to 12/26 06:15).
+- New picks (permalinks opened, captions confirmed):
+  - Culpeper comment → Culpeper Renaissance, downtown business owners holiday video reel (12/24 10:00; to 12/26 08:00). Comment names no one.
+  - Harrisonburg comment → Massanutten Regional Library, kids' pizza-box keepsake craft (12/24 16:00; to 12/26 14:00).
+  - Roanoke and Waynesboro: no new pick (one comment per day, each already has an open pick). Lexington and Brand: nothing fit.
+- Skipped: News-Gazette Maury River flooding (weather damage) and Parry McCluer 53-31 win (expires tonight, before any likely POST chat); RRL Libby cookbooks (near Lexington's 11/2 digital-access comment) and closings; Lexington tourism and Main Street Lexington shop-small promos; SNP holiday "survival strategies" (photos come from a National Park Service post; permalink could not be confirmed as SNP's own); DNR Smithland variety show (expires today) and Rockingham photo book (names a private person); MRL Day Out Downtown (post says Monday, January 28, but Jan 28 2027 is a Thursday — date conflict); Visit Harrisonburg greeting, JMU closure, Virginia Is For Lovers (nothing new). No share queued (Christmas Day, nothing fit inside 48 h).
+- Watchlist: 14 pages' last_checked / last_post_seen updated. No new pages resolved, no status changes. Follow sweep not run (follows are posted in POST mode).
+- Ramp: all pages hold level 1 (no page warnings).
+- Needs a person (carried over): Valley Pawn- Harrisonburg Va page city showing "Virginia Beach" in page search; reply/follow-back candidates (Mark Lyon on Culpeper; "Synster Gates Fan" mention on Valley Pawn; Lexington new followers).
+- Totals this run: comments 0, shares 0, replies 0, follows 0, new pages resolved 0.
+
 ## 2026-12-24 (daily PREP run, 12:41–12:48 ET by the Mac clock, Thursday, Christmas Eve) — 3 new picks queued (8 open in QUEUE) for the next POST-mode chat; this run published nothing
 - Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks. Tab closed.
 - Session $HOME scratch disk full again: QUEUE.json and WATCHLIST.json written by an in-memory script, both re-read as valid JSON; no backup copies.

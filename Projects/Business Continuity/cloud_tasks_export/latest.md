@@ -1,6 +1,6 @@
 # Claude Scheduled Tasks Export
 
-Exported 2026-12-24T03:22:47-05:00 — 193 tasks
+Exported 2026-12-25T02:44:59-05:00 — 193 tasks
 
 ## Academy training brief (Mondays)
 
@@ -1759,7 +1759,7 @@ If the run has nothing to report, write nothing. The all-or-nothing and silence 
 ```
 MODE: LIVE
 
-Daily clock-in check for Valley Pawn (Full Circle Finance Inc), Mon-Sat about 10:16 AM Eastern. Set up 2026-12-22 by the Fleet MGMT Agent project, approved by Joshua Davis that day, to retire the second automation browser. Shadow-tested 12/23 (identical to the old check's post) and switched to LIVE that day; it is now the only clock-in check. This task needs NO computer, NO browser and NO files: only the Gusto connector, plus Slack (live) or Gmail (shadow). This prompt is the complete instruction set. Unattended: ask no questions.
+Daily clock-in check for Valley Pawn (Full Circle Finance Inc), Mon-Sat about 10:16 AM Eastern. Set up 2026-12-22 by the Fleet MGMT Agent project, approved by Joshua Davis that day, to retire the second automation browser. Shadow-tested 12/23 (identical to the old check's post) and LIVE since 12/24; it is the only clock-in check. This task needs NO computer, NO browser and NO files: only the Gusto connector, plus Slack (live) or Gmail (shadow). This prompt is the complete instruction set. Unattended: ask no questions.
 
 The first line of this prompt is the MODE. SHADOW = build the post and save it as an unsent Gmail draft; post nothing to Slack. LIVE = post to Slack #basics.
 
@@ -1772,6 +1772,8 @@ STEP 2 - data (Gusto connector; load the tools with ToolSearch if needed):
 
 STEP 3 - who can appear. ALL must hold: department is Culpeper, Harrisonburg, Lexington, Roanoke or Waynesboro; the primary job's payment_unit is "Hour"; last name is not Davis; not Preston Peters. On WEDNESDAY Lexington is closed: drop Lexington staff. Never mention who was left out.
 
+STORES CLOSED (added 2026-12-24): if NOT ONE person who can appear has a shift today (nobody clocked in at all, e.g. Christmas Day, Thanksgiving, a weather closure), the stores are closed. Post nothing, draft nothing, and stop. This is not a failure.
+
 STEP 4 - status for each person who can appear (join shifts to employees by employeeUuid = the employee's uuid):
   - Clocked In: a shift today with a clockInTimestamp, no clockOutTimestamp, and no open break.
   - On Break: a break started and not ended.
@@ -1779,7 +1781,7 @@ STEP 4 - status for each person who can appear (join shifts to employees by empl
   Time = earliest clockInTimestamp today, Eastern, as h:mm AM/PM with the seconds cut off, not rounded (09:29:47 -> 9:29 AM). A 12:00 AM clock-in is a rollover from the night before: use the next real clock-in and add " _(shift rolled over from previous night)_" after the time.
   Name = preferredName from the time records' workers list (it lists everyone, with or without a shift). Show "George Moore" / "George B Moore" as "Benjie Moore" and "Bridgett Grayson" as "Bree Grayson". Sort each section by last name A-Z.
 
-STEP 5 - build the post in exactly this shape (skip a section that is empty; N = count in that section):
+STEP 5 - build the post in exactly this shape (skip a section that is empty; N = count in that section; keep ONE EMPTY LINE between the header and the first section and between sections):
 
 🕙 *Valley Pawn — Daily Clock-In Check* | [Weekday, Month D, YYYY] @ 10:15 AM
 
@@ -7132,6 +7134,15 @@ Scheduled task "Quarterly capex sweep" for Joshua Davis's automation fleet. This
 Scheduled task "Real Estate weekly summary" for Joshua Davis (created 2026-12-14 at his request). Its full instructions are kept on the Mac Studio. Use device_bash to read, in full, "$HOME/mnt/Projects/Valley Pawn OS/fleet/task_prompts/real-estate-weekly-summary.md" and follow it exactly as this task's instructions. If the Mac cannot be reached or the file is missing, wait 2 minutes and retry once; if it still fails, stop and send no messages.
 ```
 
+## Retire Gusto keeper + next browser step
+
+- Schedule: `once at 2026-12-26T15:40:00Z`
+- Enabled: yes
+
+```
+Clock-in cloud task trig_01LJoKS6kpWts59HHdecYBAN: confirm 12/25 posted nothing (stores closed rule) and today's 12/26 #basics post is correct (one post, blank lines between sections, matches Gusto). If good: add com.valleypawn.gusto-session-keeper and com.valleypawn.clockin-check to fleet/retired_agents.txt (with reasons) and queue bin/uninstall_agent.sh for each via fleet/host_queue; add both labels to fleet/log_triage_expectations.json retired_labels; log CHANGELOG. Then begin the next second-browser retirement: review replies (bin/review_reply.py), FFL drift check (bin/ffl_drift_check.py), VSP fee pay (bin/vsp_fee_pay.py) - for each, first look for a key/connector path (INTEGRATIONS_REGISTRY.md), else a Work Chrome scheduled task, shadow-tested before switching. If the clock-in post is wrong: roll back (rename native gate back, turn the cloud task off).
+```
+
 ## Sales tax monthly update
 
 - Schedule: `CRON_TZ=America/New_York 0 8 1 * *`
@@ -8041,15 +8052,6 @@ End with <run-summary>title, pillar, URL, HTTP status</run-summary>.
 
 ```
 Scheduled task "Valley pawn blog publisher" for Joshua Davis's automation fleet. This is the new-Mac copy, made 2026-12-14 at Joshua's request because the old copy (trig_0185SCjZ7mLBCAKknGvsKrAq) was approved on the old Mac and could no longer reach the Mac Studio. Its full instructions are Joshua's original prompt for this task, word for word, kept on the Mac Studio. Use device_bash to read, in full, "$HOME/mnt/Projects/Valley Pawn OS/fleet/task_prompts/valley-pawn-blog-publisher.md" and follow it exactly as this task's instructions. If the Mac cannot be reached or the file is missing, wait 2 minutes and retry once; if it still fails, stop and send no messages.
-```
-
-## Verify first live clock-in post
-
-- Schedule: `once at 2026-12-24T15:40:00Z`
-- Enabled: yes
-
-```
-First LIVE day of the cloud clock-in task trig_01LJoKS6kpWts59HHdecYBAN. Check #basics (C0CCH89BUNL) for today's "Daily Clock-In Check" post (exactly one, correct layout), cross-check people/times against Gusto list_time_records for today. If missing or wrong: rename fleet/state/native_live/daily-clockin-check.retired-20261223-connector back to daily-clockin-check (rollback), look for a Gmail draft "CLOCKIN CHECK DID NOT RUN", fix. If good: start the next second-browser retirement step (Gusto session keeper: confirm nothing else needs the pw-vp Gusto session, then retire it), then review replies, FFL drift check, VSP fee pay, each shadow-tested, logging CHANGELOG.
 ```
 
 ## Vp ai search health check

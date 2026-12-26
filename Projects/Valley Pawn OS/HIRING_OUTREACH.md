@@ -1,5 +1,28 @@
 # Hiring Outreach — Indeed Applicant Triple-Contact Process
 
+### Run log — 2026-12-25 ~04:49 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet, blocker unresolved)
+
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge on probe — cloud-only; Projects folder read directly; Indeed worked live via Claude in Chrome.
+- HIRING_SWITCH.md re-read, authoritative: STATE still OFF (every row OFF), unchanged since 2026-12-20.
+- Checked Slack DM (D03BHQH5VGT) first, full recent history: two re-flags already sent today by earlier runs (9:20:34 AM and 1:22:14 PM) asking Joshua Yes/No on reopening Waynesboro/Harrisonburg (sponsorship cost). No reply from Joshua since either. Intervening DMs (4:08 AM Bald Rock contracts, 9:47 PM 12/24 fleet note) are unrelated. Holding — reopening touches paid sponsorship, left for his decision. Per Quiet Rule, did not send a third duplicate re-flag today.
+- Searched #preston-goldilocks for any hiring reopen request since 12/20: none found (only hit is the 12/22 Academy trainee status thread, unrelated).
+- Jobs dashboard re-checked live (screenshot): Lexington (42/0 New), Waynesboro (88/0), Harrisonburg (86/0) still Paused with "Did you hire someone? Yes/No"; Saint Augustine FL (24/0, out of scope) unchanged.
+- Indeed Messages inbox checked live (screenshot), full list top to bottom: newest thread still Robert Wilson (Waynesboro) Nov 27, our message last. No candidate-initiated message needing a reply, no booking request, no reschedule, no no-show report.
+- No felony disqualifications, no do-not-contact touches, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: no computer-use/full-screen control available (cloud-only session).
+- **Changed this run:** 0 Indeed messages, 0 calendar events, 0 texts, 0 rejections, 0 Slack messages (two re-flags already sent today by earlier runs and still unanswered — Quiet Rule applies, no third duplicate DM sent).
+
+### Run log — 2026-12-25 ~morning ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet, blocker unresolved)
+
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge on probe — cloud-only; Projects folder read directly; Indeed worked live via Claude in Chrome.
+- HIRING_SWITCH.md re-read, authoritative: STATE still OFF (every row OFF), unchanged since 2026-12-20.
+- Checked Slack DM (D03BHQH5VGT) first, full recent history: newest message is already today's own 12/25 9:20:34 AM re-flag of the Waynesboro/Harrisonburg pause (reopen Y/N). No reply from Joshua since (intervening DM is the 12/25 4:08 AM Bald Rock contracts run, unrelated). Holding — reopening touches paid sponsorship, left for his decision.
+- Jobs dashboard re-checked live (screenshot): Lexington (42/0 New), Waynesboro (88/0), Harrisonburg (86/0) still Paused with "Did you hire someone? Yes/No"; Saint Augustine FL (24/0, out of scope) unchanged.
+- Indeed Messages inbox checked live (screenshot), full list top to bottom: newest thread still Robert Wilson (Waynesboro) Nov 27, our message last. No candidate-initiated message needing a reply, no booking request, no reschedule, no no-show report.
+- No felony disqualifications, no do-not-contact touches, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: no computer-use/full-screen control available (cloud-only session).
+- **Changed this run:** 0 Indeed messages, 0 calendar events, 0 texts, 0 rejections, 0 Slack messages (blocker already re-flagged this morning and still unanswered — Quiet Rule applies, no duplicate DM sent).
+
 ### Run log — 2026-12-24 ~1:35 PM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only — quiet, blocker unresolved)
 
 - Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge on probe — cloud-only; Projects folder read directly via mounted connector.
@@ -10823,3 +10846,15 @@ Scope per HIRING_SWITCH.md (re-read, authoritative, unchanged): Waynesboro, Harr
 - Checked #preston-goldilocks (after:2026-12-17): no hiring/Indeed-related message from Preston or Joshua; all traffic was Camden/Stephanie/BK 30-60-90 performance data, unrelated.
 - Per QUIET RULE and switch-OFF behavior: no Slack DM, no #employee-prospects post, nothing hiring-related sent this run.
 - Changed this run: nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Slack posts: 0.
+
+### Run log — 2026-12-25 ~late AM ET (vp-hiring-pipeline, Cowork scheduled run, cloud-only)
+
+- Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. No remote-devices bridge on probe ("+remote-devices" returned none) -- cloud-only.
+- Read HIRING_SWITCH.md (authoritative, overrides this task's own prompt): STATE: OFF, unchanged since 2026-12-20 ~4:05 PM ET -- hiring paused because Indeed now requires paid sponsorship on these listings and Joshua said no to sponsorship (12/17). All rows (Waynesboro, Harrisonburg, Lexington, Roanoke, Culpeper, Saint Augustine FL) OFF.
+- Per switch rules, STATE OFF means no Indeed messages, no bookings, no reschedules, no nudges, no texts, no hiring Slack posts/DMs this run -- confirmed and followed; did not touch Indeed, the calendar, or any candidate thread.
+- Checked Slack DM (D03BHQH5VGT): an earlier run today (9:20 AM ET) already re-asked Joshua whether to reopen the Waynesboro/Harrisonburg listings (no sponsorship change) or leave paused on purpose. No reply from Joshua as of this run (checked via targeted search, after:2026-12-24, and a full DM re-read back through 12/21) -- not re-flagging, same question already pending.
+- Checked #preston-goldilocks (after:2026-12-20): only the Walker termination thread (12/23, already fully handled by Joshua/Preston, no hiring-pipeline action needed) and Preston's paid Indeed ad request for the separate Harrisonburg **Store Manager** listing ($10/day through 1/1/2027) -- that is a different listing/role than this skill's Sales & Loan Associate scope, still pending Joshua's own okay per Preston's message, not something vp-hiring-pipeline sends or actions.
+- No felony disqualifications, no do-not-contact touches, no new no-show reports, no 2-business-day nudges newly due, no unanswered candidate question.
+- Texts: not a 9:30/1:00/6:00 batch window, and no computer-use/full-screen control available anyway (cloud-only session).
+- Per QUIET RULE and switch-OFF behavior: no Slack DM, no #employee-prospects post, nothing hiring-related sent this run.
+- **Changed this run:** nothing. Indeed messages sent: 0. Calendar events created/changed/deleted: 0. Texts: 0. Rejections: 0. Slack posts: 0.
