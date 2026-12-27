@@ -55,6 +55,11 @@ def main(argv=None) -> int:
             caps += subjects.check_plan(pl)
         except Exception as e:
             caps.append(f"subject check failed: {e}")
+        try:                                # 2026-12-26 one use per image, per page
+            from . import media_guard
+            caps += media_guard.check_plan(pl)
+        except Exception as e:
+            caps.append(f"image check failed: {e}")
         print(json.dumps({"plan_level": errs, "captions_missing": missing, "caption_problems": caps}, indent=1))
         return 0 if not (errs or caps) else 1
     if a.cmd == "publish":

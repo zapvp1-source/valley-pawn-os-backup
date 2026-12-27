@@ -80,6 +80,10 @@ def recap(days: int = 7, end: dt.date | None = None) -> str:
         from . import subjects
         rep = subjects.repeats_in_window(start.isoformat(), end.isoformat())
         lines += ["", f"Repeated local subjects this week: {len(rep)}"]
+        from . import media_guard
+        import datetime as _dt
+        _mon = (end - _dt.timedelta(days=end.weekday())).isoformat()
+        lines += [f"Repeated pictures this week: {len(media_guard.repeats_in_week(_mon))}"]
     except Exception:
         pass
     return "\n".join(lines)

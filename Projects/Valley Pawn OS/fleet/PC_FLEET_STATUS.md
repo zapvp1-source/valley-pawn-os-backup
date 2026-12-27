@@ -1,21 +1,21 @@
 # Store PC fleet status
 
-Generated 2026-12-25 06:40:04 (Mac Studio, read-only keys; nothing on the PCs is changed).
+Generated 2026-12-26 06:40:05 (Mac Studio, read-only keys; nothing on the PCs is changed).
 
 | PC | Action1 | Last restart (UTC) | Restart needed | Critical updates missing | Other updates missing | Security holes (critical 9+) | Intune | Encrypted | Free disk |
 |---|---|---|---|---|---|---|---|---|---|
-| Culpeper1 | Connected | 2026-12-15_02-30-11 | No | none | 1 | 0 (0) | compliant | False | 159 GB |
-| Culpeper2 | Connected | 2026-12-14_03-45-04 | No | none | 1 | 2 (1) | compliant | False | 154 GB |
-| Culpeper3 | Connected | 2026-12-15_02-29-44 | No | none | 1 | 4 (0) | compliant | False | 904 GB |
-| Harrisonburg1 | Disconnected | 2026-12-21_14-47-21 | No | none | 3 | 0 (0) | compliant | False | 385 GB |
-| Harrisonburg2 | Disconnected | 2026-12-15_07-42-15 | No | none | 4 | 0 (0) | compliant | False | 412 GB |
-| Lexington1 | Disconnected | 2026-12-24_19-08-05 | No | none | 6 | 1 (0) | compliant | True | 451 GB |
-| Roanoke1 | Connected | 2026-12-15_02-29-29 | No | none | 4 | 0 (0) | compliant | False | 105 GB |
-| Roanoke2 | Connected | 2026-12-14_02-29-38 | No | none | 4 | 0 (0) | compliant | False | 930 GB |
-| Roanoke3 | Connected | 2026-12-22_21-45-42 | Yes | none | 4 | 1 (0) | compliant | False | 445 GB |
-| WAYNESBORO1 | Connected | 2026-12-24_19-07-22 | No | none | 1 | 25 (0) | compliant | False | 895 GB |
+| Culpeper1 | Connected | 2026-12-15_02-30-14 | No | none | 2 | 0 (0) | compliant | False | 159 GB |
+| Culpeper2 | Connected | 2026-12-14_03-45-05 | No | none | 2 | 2 (1) | compliant | False | 154 GB |
+| Culpeper3 | Connected | 2026-12-15_02-29-44 | No | none | 2 | 4 (0) | compliant | False | 904 GB |
+| Harrisonburg1 | Disconnected | 2026-12-21_14-47-21 | No | none | 2 | 0 (0) | compliant | False | 388 GB |
+| Harrisonburg2 | Disconnected | 2026-12-15_07-42-15 | No | none | 4 | 0 (0) | compliant | False | 413 GB |
+| Lexington1 | Disconnected | 2026-12-24_19-08-05 | No | none | 5 | 1 (0) | compliant | True | 451 GB |
+| Roanoke1 | Connected | 2026-12-15_02-29-29 | No | none | 5 | 0 (0) | compliant | False | 105 GB |
+| Roanoke2 | Connected | 2026-12-14_02-29-38 | No | none | 5 | 0 (0) | compliant | False | 930 GB |
+| Roanoke3 | Disconnected | 2026-12-22_21-45-42 | Yes | none | 4 | 1 (0) | compliant | False | 445 GB |
+| WAYNESBORO1 | Connected | 2026-12-24_19-07-22 | No | none | 2 | 25 (0) | compliant | False | 897 GB |
 | WAYNESBORO2 | Disconnected | 2026-12-14_06-17-22 | No | none | 6 | 0 (0) | compliant | False | 442 GB |
-| Waynesboro3 | Connected | 2026-12-17_04-59-50 | No | none | 3 | 0 (0) | compliant | False | 415 GB |
+| Waynesboro3 | Connected | 2026-12-17_04-59-51 | No | none | 4 | 0 (0) | compliant | False | 415 GB |
 
 ## Last Action1 runs
 

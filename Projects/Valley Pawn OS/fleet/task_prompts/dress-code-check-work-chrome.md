@@ -7,6 +7,10 @@ window or profile, never run vp_signin_front.sh. Work in one new tab in the Clau
 0. Read "$HOME/mnt/Projects/Life OS/SETTLED.md" (device_bash). If it is after 14:30 ET, write the receipt (ok=false,
    note "after cutoff") and stop. Dedupe: read Slack #basics (C0CCH89BUNL) today; if a message starting
    ":camera: Dress Code Check — <today>" is already there, write the receipt (ok=true, note "already posted") and stop.
+0b. CLOSED DAY (added 2026-12-26; on 12/25 this check reported "All in dress code" for five closed stores): with the
+   Gusto connector call list_time_records(start_date=today, end_date=today). If NO shift today has a clockInTimestamp
+   later than 6:00 AM today (nobody has clocked in: holiday or closure), post nothing, write the receipt
+   (ok=true, note "stores closed, nothing posted") and stop. If the Gusto call fails, carry on and use the camera rule in step 3.
 1. Open stores today: device_bash `bash -c '. "$HOME/mnt/Projects/Valley Pawn OS/bin/vp_lib.sh" >/dev/null 2>&1; open_stores $(date +%F)'`
    (codes CUL HAR LEX ROA WAY). If the shell's date -j fails (Linux), use: Sunday none; Wednesday CUL HAR ROA WAY; else all five.
    Post order: Harrisonburg, Lexington, Culpeper, Roanoke, Waynesboro (only the open ones).
@@ -28,6 +32,9 @@ window or profile, never run vp_signin_front.sh. Work in one new tab in the Clau
    - Outerwear over the shirt = compliant; shirt not visible = compliant; unclear angle/blur = compliant; nobody behind
      the counter = compliant. Flag ONLY at >= 90% certainty of clearly non-work attire (plain hoodie, casual t-shirt, tank top).
    - Never identify anyone by name. A black/offline/loading tile is NOT a live picture.
+   - CLOSED STORES: if across ALL the open stores not one person (employee or customer) is visible on any live tile,
+     the stores are closed: post nothing, write the receipt (ok=true, note "stores closed, nothing posted") and stop.
+     Never report "All in dress code" for a day when nobody is in any store.
 4. Post ONE message to #basics (C0CCH89BUNL) via the Slack connector, exactly this format (time = now, ET):
    :camera: Dress Code Check — Thursday, December 17, 2026 @ 10:31 AM
    • Harrisonburg — :white_check_mark: All in dress code

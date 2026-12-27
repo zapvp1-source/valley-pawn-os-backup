@@ -1,6 +1,6 @@
 # VALLEY PAWN OPS AGENT - KNOWLEDGE BASE (Preston Peters' operational knowledge)
 
-AUTO-GENERATED 2026-12-24 22:07 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
+AUTO-GENERATED 2026-12-26 22:09 by kb_build.py. DO NOT HAND-EDIT - edits are overwritten.
 To change an entry, edit verified.json (status/correction) and rebuild.
 
 Full Circle Finance Inc DBA Valley Pawn - 5 Virginia stores (Culpeper, Waynesboro,
@@ -3034,6 +3034,12 @@ PRESTON SAID: "Should be a custom purity option"
 SOURCE: #deal-questions (Preston Peters, Operations Manager) | 2026-10-09 | https://valleypawnworkspace.slack.com/archives/C03BWGT5F5X/p1791577890719919
 id: custom-purity-unlisted-karat-e5c8e827
 
+### [LOW] desktop-pc-wifi-weak-antenna-fix
+RULE: If a desktop PC connects to a phone hotspot held right next to it but won't connect to the router, the likely cause is a Wi-Fi card antenna too weak to reach the router. The suggested fix is to look up a universal screw-on Wi-Fi antenna for desktop PCs, which the speaker guessed would cost under $50.
+PRESTON SAID: "It probably picks that up but anything that's further away doesn't have the antenna to see it"
+SOURCE: zoom-call:aa4365113c27435f848b7bd7c86d0128 | 2026-12-26 | UNK Chadd McClintic
+id: desktop-pc-wifi-weak-antenna-152d97a6
+
 ### [LOW] ebay-account-recovery-options
 RULE: For an eBay account with bad seller-metric instances, a new account may be the best option. Boosting transaction count with many low-cost sales is costly, and bad instances take a year to drop off.
 PRESTON SAID: "We have a couple options, new eBay account might be the best option. Second option would be lots of low cost sales to boost the transaction count but the math on that is quite high. Takes a year for bad instances to drop off."
@@ -3707,5 +3713,5 @@ id: past-due-75-day-5-percent-ce-30eeab0b
 
 
 ==============================================================================
-COVERAGE: 539 entries - 35 verified by Preston, 170 high-confidence rules, 173 medium, 159 low, 2 superseded.
+COVERAGE: 540 entries - 35 verified by Preston, 170 high-confidence rules, 173 medium, 160 low, 2 superseded.
 ==============================================================================

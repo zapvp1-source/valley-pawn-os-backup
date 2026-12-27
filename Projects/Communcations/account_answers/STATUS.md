@@ -119,3 +119,10 @@ Owner: Fleet MGMT Agent project. Intake row: Valley Pawn OS/fleet/FLEET_INTAKE.m
 ## 12/23 status
 - All 5 stores live since 12/22 9:40 AM: 83 customer messages, 1 reply sent (WAY web chat, apple laptops, 2 s), 3 correctly left to staff, 0 wrong. 1 Chekkit rate-limit blip, recovered.
 - Fix 11:40 AM: in-stock replies list the customer's own store first.
+
+## 12/26 status + in-stock matcher fix (1:15 PM)
+- 12/22 9:40 AM -> 12/25: 163 customer messages read (median 1.5 s). In-stock answers sent: 2 (both WAY, apple laptops). Account answers sent: 0 (no customer asked an account question). Left to staff: 6.
+- Miss found: 12/23 WAY "Hey what is the price on chainsaws if y'all have any" got no answer while 69 chainsaws were in stock; greeting/filler words were treated as part of the item name.
+- Fix in instock.py (backup instock.py.bak-pre-filler-20261226): filler words ignored (FILLER set), plural consoles ("PlayStation 5s", "switches") recognised, "tvs" = television. Replay of every logged stock question + 15 test phrases: 8 more answered, 0 changed for the worse; sell/loan/layaway phrasing still goes to staff.
+- NOT LIVE YET: the watcher loads instock.py at start; the restart job was not run. Takes effect at the watcher's next restart.
+- PS5 questions (12/24 HAR) correctly left to staff: the only two PS5 consoles on file are marked missing/broken.

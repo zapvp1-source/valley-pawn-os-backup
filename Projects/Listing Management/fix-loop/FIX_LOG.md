@@ -2,6 +2,19 @@
 
 > **HOLIDAY HOURS 2026 — SET BY JOSHUA 12/15, DO NOT CHANGE:** all stores 12/24 close 3 PM, closed 12/25 and 1/1. **Lexington is OPEN Wed 12/23 and Wed 12/30, 10–6** (12/30 replaces Fri 1/1). These Lexington Wednesday entries are correct, not a defect (LQ-062 closed). Remove each special day only after its date has passed.
 
+## 2026-12-26 — daily run (scheduled, unattended, new-Mac copy, Joshua's Chrome, ~3:40 PM, Saturday) — 4 actions
+- **Setup:** Projects folder again not attached at start; requested and granted. Claude in Chrome connected.
+- **BrightLocal sync audit: 5 alerts, 0 fixed.** All five are Google adding "Used goods" (not a defect). Active Sync on with no errors for Google, Facebook, Bing and Apple on all 5; regular and holiday hours match Joshua's 12/15 instructions (Jan 1 closed; Lexington Dec 30 open).
+- **Customer view:** Google panels and Maps show Jan 1 closed and Lexington Wed 12/30 open on all 5. Apple main cards correct for this week (Jan 1 not yet in the displayed week). Facebook and the website /locations/ pages correct.
+- **NEW P0 LQ-070 Bing:** all 5 Bing cards show New Year's Day open 10-6 ("hours may vary") although BrightLocal holds it closed. Re-sent the same hours to all 5 through BrightLocal (records unchanged, no errors); Bing not updated yet. Re-check 12/28; if still wrong, it needs a Bing Places sign-in.
+- **Still wrong (P0, need a sign-in; deadline Jan 1):** LQ-066 Yelp Culpeper shows Jan 1 open (Yelp page loaded fine and shows Joshua's consumer login, but Yelp for Business is still signed out). LQ-067 Roanoke duplicate Apple pin has no Jan 1 closure.
+- **SUBMITTED:** LQ-068 openingtimes.co Lexington still placeholder after 2 days; resubmitted and verified by email link (2nd and last try at this rung; re-check 12/29).
+- **Sign-in probe:** Yelp for Business ❌, Apple Business ❌, Bing Places ❌.
+- **Ingest:** presence scorecard and FFL_DRIFT unchanged since 12/20. Nothing new.
+- **Saturday line:** fixed this week 3 (LQ-064, LQ-057, LQ-061); written to the #ai-marketing outbox.
+- BrightLocal sync audit: 5 alerts, 0 fixed
+- Fixed 0, submitted 2 (LQ-068 resubmit, LQ-070). Proof: evidence/2026-12-26_live_checks.txt.
+
 ## 2026-12-25 — daily run (scheduled, unattended, new-Mac copy, Joshua's Chrome, ~3:40 PM, Christmas Day, stores closed) — 5 actions
 - **Setup:** Projects folder again not attached at start; requested and granted. Claude in Chrome connected.
 - **BrightLocal sync audit: 5 alerts, 0 fixed.** All five are Google adding "Used goods" (not a defect). Active Sync on with no errors for Google, Facebook, Bing and Apple on all 5; regular and holiday hours match Joshua's 12/15 instructions (12/24 entry has dropped off as passed; Jan 1 closed and Lexington Dec 30 open remain).

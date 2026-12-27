@@ -1,5 +1,22 @@
 # Outbound engagement — daily log (newest first)
 
+## 2026-12-26 (daily PREP run, 13:09–13:20 ET by the Mac clock, Saturday) — 4 new picks queued (5 open in QUEUE) for the next POST-mode chat; this run published nothing
+- Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks. Tab closed.
+- Session $HOME scratch disk full again: QUEUE.json and WATCHLIST.json written by an in-memory script and validated; no backup copies.
+- Caps: no POST chat since 12/7 (ledger still 111 rows), no ledger rows dated 12/26; share week Mon 12/21 has no shares.
+- QUEUE cleaned: 3 picks lapsed unposted and were dropped (2026-12-24-roa-c1, 2026-12-24-way-c1, 2026-12-25-cul-c1). Still open: Harrisonburg Massanutten Regional Library pizza-box craft comment (to 12/26 14:00).
+- New picks (permalinks opened, captions confirmed):
+  - Roanoke comment → Roanoke Valley SPCA, Winter Pet Portraits thank-you (12/25 16:00; to 12/27 14:00).
+  - Waynesboro comment → Waynesboro Public Library, BookFaceFriday Bad Kitty Christmas (12/25 07:00; to 12/27 05:00).
+  - Lexington comment → The News-Gazette, Christmas morning photo project (fan comments from 12/25 11:22; to 12/27 09:15). Names no child.
+  - Brand comment → Shenandoah National Park, 12 Days of Reasons #2 clear winter views (12/26 10:00; to 12/28 08:00).
+  - Culpeper and Harrisonburg: nothing new fit.
+- Skipped: Rail Yard Dawgs OT win reel (past 48 h) and game-day post; RVSPCA Frank adoption feature (near-repeat of Roanoke's 11/29 Zipper comment); Mill Mountain Zoo closings and gift promo; Roanoke and Culpeper library Christmas greetings (past 48 h); Eastern View student spotlight (names a student); Waynesboro.Com winter storm watch (weather) and Rosser Avenue holiday house (expires today, near the 12/23 lights pick); Wayne Theatre show promos; News-Gazette snow forecast; SNP Whiteoak Canyon flooding closure; DNR data center and school-meals stories (political/business) and holiday lights (past 48 h); Downtown Harrisonburg (nothing new). No share queued (Saturday of a share week; nothing fit that stays inside 48 h into Monday).
+- Watchlist: 15 pages' last_checked / last_post_seen updated. No new pages resolved, no status changes. Follow sweep not run (follows are posted in POST mode).
+- Ramp: all pages hold level 1 (no page warnings).
+- Needs a person (carried over): Valley Pawn- Harrisonburg Va page city showing "Virginia Beach" in page search; reply/follow-back candidates (Mark Lyon on Culpeper; "Synster Gates Fan" mention on Valley Pawn; Lexington new followers).
+- Totals this run: comments 0, shares 0, replies 0, follows 0, new pages resolved 0.
+
 ## 2026-12-25 (daily PREP run, 12:41–13:20 ET by the Mac clock, Friday, Christmas Day) — 2 new picks queued (4 open in QUEUE) for the next POST-mode chat; this run published nothing
 - Mode: PREP (per RUNBOOK). Claude in Chrome opened with no browser-choice prompt. facebook.com loaded signed in, no checkpoint; composer read "What's on your mind, Joshua?" at start and end. Never switched into a store page; no Post/Share/Follow clicks. Tab closed.
 - Caps: no POST chat since 12/7 (ledger still 111 rows), no ledger rows dated 12/25; share week Mon 12/21 has no shares.

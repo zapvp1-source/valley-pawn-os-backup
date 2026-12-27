@@ -161,6 +161,14 @@ def _proven_community(store: str, monday: dt.date, formats_by_id: dict) -> dict:
     return out
 
 
+def _unused_heroes(account: str, week: str) -> list:
+    try:
+        from . import media_guard
+        return media_guard.unused_heroes(account, week)
+    except Exception:
+        return []
+
+
 COMMUNITY_RULE = ("text only; real named place/event from CITY_COMMUNITY_KB with its [C26]/[PATTERN] tag; "
                                                  "no CTA, no product, no price; FB and GBP captions must differ. "
                                                  "TIME-SENSITIVE + SPECIFIC (Joshua 2026-10-21: 'authenticity sells, we truly want to inform the "
@@ -277,8 +285,13 @@ def build(week: str, deals_path: Path | None, seed: int | None = None) -> dict:
             slots.append(_slot(f"brand-{pid}", "brand", f"brand:{week}:{pid}", accts, "photo",
                                _at(monday, [0, 2, 4][i], "14:00"), week, media_path=None,
                                contract={"pillar": pid, "brief": brief, "season": season,
-                                         "media_contract": "pick one hero from Valley Pawn Studios/asset-library/heroes not used in 30 days "
-                                                           "matching the pillar; set media_path; never a firearm; never a named make/model without a real photo",
+                                         "media_contract": "NEVER REUSE A PICTURE (Joshua 2026-12-26): every Brand post gets a picture that has never run on "
+                                                           "these accounts. In order: (1) a real photo taken this week (deal_of_week_uploads, staff-video-inbox still); "
+                                                           "(2) a NEW graphic made for this post in the brand palette (vp-brand-studio; save it under "
+                                                           "Valley Pawn Studios/output/<date>/); (3) a library hero ONLY if it is listed in contract.unused_heroes. "
+                                                           "Set media_path; never a firearm; never a named make/model without a real photo. "
+                                                           "The publisher refuses any picture that already ran on the page.",
+                                         "unused_heroes": _unused_heroes("Brand", week),
                                          "footer": config.FIVE_STORE_FOOTER, "min_words": {"fb": 40, "ig": 40, "x": 12}}))
 
     # ---- Community (Lane C): fill each store FB + GBP to target with drift picks ----
@@ -342,7 +355,10 @@ def build(week: str, deals_path: Path | None, seed: int | None = None) -> dict:
         slots.append(_slot(sid, "engagement", f"{f.id}:{week}:{j}", accts, "photo",
                            _at(monday, day, tm), week, media_path=None, format_id=f.id,
                            contract={"pillar": "engagement", "format": {"id": f.id, "title": f.title, "template": f.template},
-                                     "media_contract": "a real deal photo from deal_of_week_uploads or an engagement card from engagement_lane/make_cards.py",
+                                     "media_contract": "PICTURE RULE (Joshua 2026-12-26): use a real photo of the item the question is about, from THIS week's "
+                                                       "deal photos (the media_path of this plan's deal_photo slots), and only one that has not run on this page. "
+                                                       "If there is no such photo, leave media_path empty and post the question as text only. "
+                                                       "The navy text card (engagement_lane) is retired -- the publisher refuses it.",
                                      "min_words": {"fb": 20, "ig": 20, "x": 8}}))
         if "guess" in f.id or "answer" in f.id:
             slots.append(_slot(f"{sid}-reveal", "reveal", f"{f.id}:{week}:{j}:reveal", list(accts), "status",

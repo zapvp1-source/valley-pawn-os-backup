@@ -644,3 +644,10 @@ Consolidation shop accelerated sharply over the 9/29-9/30 window — Joshua is n
 - **Silence sweep (Step 4):** `list_drafts` checked first. Cybertruck commercial auto (`1a284c856c723de9`) has the unsent 12/24 nudge draft - skipped. WC/package billing (`1a1833478fccbeb6`, Joshua last 12/21) at 3 business days - eligible ~12/29. Standing unsent drafts (Howard x2, 817 Richmond Loc-5, Proper - obsolete) unchanged; WeShop/Leigh excluded per 9/12. **Zero new nudges (0 of 3).**
 - **Claims:** none; PBIH26050007 unchanged (carrier-closed).
 - **Time-critical (Step 5):** none - today's item closes an address/county error. **No Slack DM.** No new decision for Joshua, so no Open Items row.
+
+## 2026-12-26 ~6:44 AM ET (insurance-inbox-watch, new-Mac scheduled run, LINKED via device bridge)
+- **Mail scan (Step 2):** sender/broker-shop query over `newer_than:2d`: only Steadily `1a2a9a20d30032cf` (already processed 12/25). Keyword query: same thread plus an Action1 account-verification email (not insurance). zapvp1 read from Life OS/Mail Mirror (refreshed 12/26 06:38 ET): Steadily 12/24 (already logged), Proper 12/24 (already logged), USAA marketing only.
+- **Registry (Step 3):** nothing new - RE-HARDINBERRY-LL already carries the 12/24 dec facts (last_verified 2026-12-25). No registry change, no regen, no CLAIMS change.
+- **Silence sweep (Step 4):** Cybertruck commercial auto (`1a284c856c723de9`) still has the unsent 12/24 nudge draft - skipped. WC/package billing (`1a1833478fccbeb6`, Joshua last 12/21) at 3 business days (12/25 holiday) - eligible ~12/29. Standing unsent drafts unchanged; WeShop/Leigh excluded per 9/12. **Zero new nudges (0 of 3).**
+- **Claims:** none; PBIH26050007 unchanged (carrier-closed).
+- **Time-critical (Step 5):** none. **No Slack DM.** No Open Items row. No CHANGELOG entry.

@@ -2,7 +2,7 @@
 
 _Written by bin/window_catchup.py (native agent com.valleypawn.window-catchup, daily). Source: fleet/expected_outputs.json + fleet/receipts. A missed window with a registered safe re-run (fleet/window_jobs.json) is re-run automatically; the rest are listed here and carried once into the fleet-guardian digest._
 
-Updated 2026-12-25 17:20 ET — **182 delivered, 13 owed, 0 pending (inside grace)**, 22 tasks not verifiable yet (no receipt file).
+Updated 2026-12-26 17:20 ET — **182 delivered, 13 owed, 0 pending (inside grace)**, 22 tasks not verifiable yet (no receipt file).
 
 ## Owed (missed, not yet delivered)
 

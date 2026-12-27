@@ -15,13 +15,18 @@ GUN_WORDS = ("PISTOL", "RIFLE", "SHOTGUN", "REVOLVER", "FIREARM", "AMMUNITION", 
 # intent -> (category must contain, words that must appear in category/description/model)
 # intent -> (category must contain, description/model must contain one of, minimum believable price)
 INTENTS = [
-    (r"\b(ps5|playstation ?5)\b(?!.*\bgames?\b)", "PLAYSTATION 5", ("SYSTEM", "CONSOLE", "CFI-"), 150),
-    (r"\b(ps4|playstation ?4)\b(?!.*\bgames?\b)", "PLAYSTATION 4", ("SYSTEM", "CONSOLE", "CUH-"), 60),
+    (r"\b(ps5|playstation ?5)s?\b(?!.*\bgames?\b)", "PLAYSTATION 5", ("SYSTEM", "CONSOLE", "CFI-"), 150),
+    (r"\b(ps4|playstation ?4)s?\b(?!.*\bgames?\b)", "PLAYSTATION 4", ("SYSTEM", "CONSOLE", "CUH-"), 60),
     (r"\bxbox series ?x\b(?!.*\bgames?\b)", "SERIES X", ("SYSTEM", "CONSOLE", "1882", "SERIES X -"), 150),
-    (r"\b(nintendo )?switch\b(?!.*\bgames?\b)", "SWITCH", ("SYSTEM", "CONSOLE", "HANDHELD", "HAC-", "HEG-", "OLED"), 60),
+    (r"\b(nintendo )?switch(es)?\b(?!.*\bgames?\b)", "SWITCH", ("SYSTEM", "CONSOLE", "HANDHELD", "HAC-", "HEG-", "OLED"), 60),
     (r"\bxbox(es)?\b(?!.*\b(games?|series ?x)\b)", "XBOX", ("SYSTEM", "CONSOLE", "1882", "SERIES S", "SERIES X", "ONE X", "ONE S", "XBOX ONE -"), 80),
 ]
-SYN = {"PS5": "PLAYSTATION 5", "PS4": "PLAYSTATION 4", "TV": "TELEVISION", "AMMO": "AMMUNITION", "HANDGUN": "PISTOL", "HANDGUNS": "PISTOL", "GUN": "", "GUNS": ""}
+# 12/26: greeting and filler words never name an item ("Hey what is the price on chainsaws if y'all have any")
+FILLER = {"hey", "hi", "hello", "is", "are", "on", "if", "it", "of", "what", "whats", "price", "prices", "how", "much", "yall", "ya",
+          "all", "guys", "im", "me", "can", "could", "tell", "know", "wondering", "was", "by", "chance", "happen", "to", "right", "now",
+          "today", "currently", "and", "or", "just", "thanks", "thank", "them", "they", "that", "ps5s", "ps4s",
+          "your", "trying", "see", "looking", "switches"}
+SYN = {"PS5": "PLAYSTATION 5", "PS4": "PLAYSTATION 4", "TV": "TELEVISION", "TVS": "TELEVISION", "AMMO": "AMMUNITION", "HANDGUN": "PISTOL", "HANDGUNS": "PISTOL", "GUN": "", "GUNS": ""}
 
 def newest_file(out_dir=OUT_DIR):
     fs = sorted(glob.glob(os.path.join(out_dir, "20??-??-??_ALL_instock.csv")))
@@ -49,7 +54,7 @@ def search(query, path=None, limit=3, home=None):
         if re.search(pat, q):
             extra = [w.upper() for w in re.findall(r"[a-z0-9]+", re.sub(pat, " ", q)) if w not in {
                 "do", "you", "have", "any", "a", "an", "the", "in", "stock", "console", "system", "consoles", "systems", "is", "there",
-                "still", "available", "for", "sale", "got", "nintendo", "sony", "microsoft", "s", "es", "xbox", "xboxes"}]
+                "still", "available", "for", "sale", "got", "nintendo", "sony", "microsoft", "s", "es", "xbox", "xboxes"} and w not in FILLER]
             if extra:   # "ps5 pro", "switch oled": the qualifier must be on the item, or hand to staff
                 rows = [r for r in rows if all(e in _hay(r) for e in extra)]
             hits = [r for r in rows if cat in r["Category"].upper() and "GAME" not in r["Category"].upper()
@@ -58,7 +63,7 @@ def search(query, path=None, limit=3, home=None):
             break
     if hits is None:
         toks = [SYN.get(t.upper(), t.upper()) for t in re.findall(r"[a-z0-9]+", q) if (len(t) > 1 or t.isdigit())
-                and t not in {"do", "you", "have", "any", "a", "an", "the", "for", "sale", "got", "in", "stock", "is", "there", "your", "store", "still", "available", "any", "anymore", "sell", "please"}]
+                and t not in {"do", "you", "have", "any", "a", "an", "the", "for", "sale", "got", "in", "stock", "is", "there", "your", "store", "still", "available", "any", "anymore", "sell", "please"} and t not in FILLER]
         toks = [t for t in toks if t]
         for t in list(toks):
             if " " in t: toks.remove(t); toks += t.split()

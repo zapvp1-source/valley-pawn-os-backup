@@ -1,6 +1,6 @@
 # Claude Scheduled Tasks Export
 
-Exported 2026-12-25T02:44:59-05:00 — 193 tasks
+Exported 2026-12-26T02:43:32-05:00 — 193 tasks
 
 ## Academy training brief (Mondays)
 

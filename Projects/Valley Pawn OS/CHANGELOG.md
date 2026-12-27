@@ -1,3 +1,24 @@
+## 2026-12-26 (review replies, native)
+
+- nightly-chekkit-review-responses (native review_reply.py): 1 replies posted (CUL 0, WAY 1, HAR 0, LEX 0, ROA 0); 0 low-star review(s) sent to Joshua as drafts.
+
+## 2026-12-26 (fleet intake run)
+- Morning reviews on closed days: daily_report.sh exits cleanly for a date in fleet/store_closed_days.json, and catchup.py no longer re-fires the pawn/sold/discount reviews when yesterday was a Sunday or a full-closure holiday (stops the all-day re-fires and false "missed" marks seen 12/26 and on Mondays). Backups .bak-closeddays-20261226. First real test 2027-01-02.
+- Outage self-heal: catchup.py now re-fires loan-reminders-send (only inside 09:15-09:45; the sender's own guard still refuses any late send) and brevo-welcome (10:00-22:00) when the Mac misses their slot. Today's welcome emails re-run at 17:53: 0 new contacts waiting, nothing missed. Today's 152 loan reminder texts could not be sent late by design.
+- Drive doc FLEET-INTAKE 2026-12-25 hiring-pipeline-duplicate-DMs copied into the 12/21 hiring row and trashed; the repeat ask has already stopped (switch OFF runs send nothing).
+
+## 2026-12-26 ~1:30 PM ET (fleet-guardian 12:45 pass)
+- The Mac Studio was off or asleep from about 8:38 AM to 1:05 PM; morning jobs in that window missed. Re-ran the disk check and jewelry watchdog (both OK). The 12/25 pawn/sold/discount reviews were closed-day (nothing owed). Today's loan reminder texts and welcome emails did not go out (customer-facing, not re-run by the guardian). Two FLEET_INTAKE rows: find the outage cause; make the daily reviews skip closed days.
+
+## 2026-12-26 ~6:30 PM ET (social: one use per picture, per page; Social Media project)
+- Joshua 12/26: "still seeing old images being used on posts, we need a clear and solid process." Found in the weekly plans: Brand page/IG/X drew from 39 library graphics made July-September under a "not used in 30 days" note nobody enforced (warranty graphic ran 8 weeks, gold-buy 7, how-pawn-works 4 incl. Christmas Day); the same navy question card ran 31 times Aug-Dec; Pinterest re-pinned the same listing photo up to 5 weeks running. Store deal photos were new every week.
+- NEW `Refine Social Media/vp_social/media_guard.py`: a picture (by file content and library file name) runs on a page once. `publish.py` skips any slot whose picture already ran on that page or is the retired navy card; `cli.py validate` lists them; `report.py` recap adds "Repeated pictures this week: N"; `plan.py` picture rules rewritten (Brand: real photo from this week, else a new graphic, else a never-used library graphic listed in the contract; questions: this week's item photo or text only) ; `pinterest.py` never picks a listing that was pinned before. Backups `*.bak-pre-mediaguard-20261226`.
+- Checked: selftest 35/35; replay on past plans flags 11 placements wk 12/21, 5 wk 12/14, 6 wk 12/7, 11 wk 11/23, 0 deal photos or videos; next week's pin picks are 5 never-pinned listings; 27 of 39 library graphics never used on Brand; live Publer queue through 1/4 holds only this week's deals video and text posts (no repeat pictures queued). A test build left `state/_to_delete/plan_2026-12-28.TEST-BUILD-20261226.json` (moved out of plans; safe to delete).
+- Logged to FLEET_INTAKE: weekly writer instructions + monthly new-graphics batch + Pinterest ledger gap.
+
+## 2026-12-26 1:15 PM ET (in-stock answers: filler words and plurals; Fleet MGMT Agent)
+- `Communcations/account_answers/instock.py`: greeting/filler words no longer block a match ("Hey what is the price on chainsaws if y'all have any" went to staff 12/23 with 69 in stock); "PlayStation 5s", "switches", "tvs" recognised. Backup `instock.py.bak-pre-filler-20261226`. Replay: 8 more answered, 0 worse. Watcher NOT yet restarted, so live at its next restart. Detail: account_answers/STATUS.md.
+
 ## 2026-12-25 (fleet intake run)
 - Scrap board: the November board now has all 5 stores. CUL and WAY come from the October-bucket closeout read-backs (CUL 287, WAY 119 dwt, matching Bravo's verified weights); scrap_rankings.py also accepts a verified "already-closed" read-back. Backup .bak-alreadyclosed-20261225. Not reposted by the intake run; the preston-assistant can requeue the 12/24 repost job.
 - Fleet board: field_scorecard.py skips store-day checks on full-closure holidays (NEW fleet/store_closed_days.json: 12/25, 1/1, per Joshua's 12/15 holiday hours), so Christmas's correctly silent clock-in and Cloud Cover checks no longer count as misses. Backup .bak-closeddays-20261225.
@@ -12808,3 +12829,5 @@ Newest first. Material changes to the business operating system. Read this BEFOR
 
 ## 2026-12-25 (vp-hiring-pipeline, Cowork scheduled run — parked, no Slack)
 - Loaded enterprise-map, hiring-contact-check, indeed-access, vp-hiring-pipeline. Re-checked HIRING_SWITCH.md: STATE still OFF, every row OFF, unchanged since 2026-12-20. Cloud-only session (no device bridge this run; worked via the mounted Projects folder). Per the OFF rule and the Quiet Rule, took no Indeed action and sent no Slack message (nothing changed since the 12/23 runs). Waiting for Joshua or Preston to reopen hiring.
+
+- 2026-12-26 13:15 ET — Fleet MGMT (Joshua: "ok lets keep refining"): cloud clock-in check verified 12/25 (posted nothing, stores closed) and 12/26 (one post, matches Gusto). Retired com.valleypawn.gusto-session-keeper and com.valleypawn.clockin-check (both confirmed unloaded; plists in fleet/_retired-oneshots; listed in fleet/retired_agents.txt and log_triage retired_labels). Restore = move the plist back + bin/install_agent.sh, and rename fleet/state/native_live/daily-clockin-check.retired-20261223-connector back. Dress code check: on 12/25 it posted "All in dress code" for five closed stores; fleet/task_prompts/dress-code-check-work-chrome.md now has a CLOSED DAY rule (nobody clocked in per Gusto, or nobody visible in any store = post nothing). Backups in fleet/_backups/*-20261226. Open: clock-in post still drops the blank line before "Not Clocked In"; the prompt change for it is waiting on Joshua's approval.

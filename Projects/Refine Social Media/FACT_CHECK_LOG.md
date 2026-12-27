@@ -633,3 +633,17 @@ Unverifiable: none. Published-wrong: none.
   - Monday regular 10–6 (Culpeper FB): matches standing Mon–Fri hours.
   - GBP_Culpeper channel rules: no hashtags, no phone, 1 emoji.
 - Edited: 0. Unverifiable claims: none. PUBLISHED-WRONG: none.
+
+## 2026-12-26 07:45 ET — daily fact-check (posts through 2026-12-27 19:40 ET)
+- Posts checked: 13 (Dec 26 10:40 ET through Dec 27 15:00 ET). Product/price posts (Boneyard Les Paul, Bezak pendant, five-deals roundup) skipped for claims except stated hours.
+- Verified:
+  - Roanoke FB 6b298125 "open until 5 today" (Sat Dec 26): standing Sat 10–5; no Dec 26 exception on file (same as 12/25 block).
+  - Calendar: Sun Dec 27 closed; Mon Dec 28 = "tomorrow"; Fri Jan 1 2027 falls in the coming week.
+  - Holiday hours on file (Joshua 12/15, live on Google 12/19; Life OS/HUMAN_QUEUE.md listings row item 10): all stores closed Fri 1/1; Lexington open Wed 12/30 (replaces Fri 1/1). No New Year's Eve early close recorded.
+- Edited (all APPLIED; caption files in Refine Social Media/factcheck/):
+  - 6b298204 Waynesboro FB (12/27 3 PM): "Monday through Friday 10 to 6" → this week Mon–Thu 10–6, closed Fri Jan 1, Sat 10–5.
+  - 6b298248 Lexington FB (12/27): "We're closed Wednesdays and Sundays" → open this Wed Dec 30 10–6, closed Fri Jan 1.
+  - 6b29827c Roanoke FB (12/27): "The week runs Monday through Friday, 10 to 6" → Mon–Thu 10–6, closed Fri Jan 1, Sat 10–5.
+  - 6b2981d0 Culpeper FB (12/27): "Stop in anytime this week" → added closed Fri Jan 1 for New Year's Day.
+  - 6b298251 GBP_Lexington (12/27): standing hours (closed Wed, open Fri) → holiday-week hours Mon–Thu Dec 28–31 10–6 incl. Wed, closed Fri Jan 1, Sat Jan 2 10–6.
+- Unverifiable: none. PUBLISHED-WRONG: none.

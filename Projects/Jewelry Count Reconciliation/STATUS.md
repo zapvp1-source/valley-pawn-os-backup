@@ -3842,3 +3842,39 @@ Lexington — count sheet not posted tonight.
 Roanoke — count sheet not posted tonight.
 Waynesboro — count sheet not posted tonight.
 
+
+## RUN RECORD — 2026-12-26 (Saturday) — native jewelry-onhand-nightly-pull
+
+Open: CUL HAR LEX ROA WAY. Bravo freeze-window CSVs: all open stores. Sheets: CUL ok (Sandi-Cole, 17:21); LEX ok (Uriah, 18:10); ROA ok (Benjie-Moore, 17:31); WAY ok (Martin-D, 17:58).
+
+Jewelry Count — Saturday 12/26 (expected = system on-hand, counted = PM count sheet)
+
+| Store | Category | Expected | Counted | Variance |
+|---|---|---|---|---|
+| CUL | Rings | 667 | 667 | 0 |
+| CUL | Bracelets | 117 | 116 | -1 |
+| CUL | Earrings | 157 | 157 | 0 |
+| CUL | Pendants | 216 | 217 | +1 |
+| CUL | Necklaces | 145 | 143 | -2 |
+| **CUL Total** | | **1302** | **1300** | **-2** |
+| LEX | Rings | 309 | 310 | +1 |
+| LEX | Bracelets | 33 | 33 | 0 |
+| LEX | Earrings | 43 | 43 | 0 |
+| LEX | Pendants | 44 | 44 | 0 |
+| LEX | Necklaces | 37 | 37 | 0 |
+| **LEX Total** | | **466** | **467** | **+1** |
+| ROA | Rings | 552 | 552 | 0 |
+| ROA | Bracelets | 120 | 120 | 0 |
+| ROA | Earrings | 66 | 65 | -1 |
+| ROA | Pendants | 175 | 175 | 0 |
+| ROA | Necklaces | 133 | 132 | -1 |
+| **ROA Total** | | **1046** | **1044** | **-2** |
+| WAY | Rings | 362 | 395 | +33 |
+| WAY | Bracelets | 47 | 36 | -11 |
+| WAY | Earrings | 59 | 48 | -11 |
+| WAY | Pendants | 70 | 86 | +16 |
+| WAY | Necklaces | 76 | 102 | +26 |
+| **WAY Total** | | **614** | **667** | **+53** |
+
+Harrisonburg — count sheet not posted tonight.
+

@@ -89,10 +89,17 @@ def pick(monday: dt.date, n: int) -> list[dict]:
     items = raw.get("items", raw) if isinstance(raw, dict) else raw
     ids = board_ids()
     pool = []
+    try:                                    # 2026-12-26: an item is pinned once, ever (media_guard)
+        from . import media_guard
+        _pinned = media_guard.used_item_keys("pinterest")
+    except Exception:
+        _pinned = set()
     for it in items:
         if not eligible(it):
             continue
         k = item_key(it)
+        if k in _pinned:
+            continue
         if ledger.recent_item_posts(k, "BrandPinterest", COOLDOWN_DAYS):
             continue
         t = clean_title(it["t"])

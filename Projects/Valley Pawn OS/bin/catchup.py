@@ -85,7 +85,17 @@ if (wd == 6 and now >= mp_slot) or (wd == 0 and now < at(7, 30)):
     JOBS.append(("com.valleypawn.monday-pull", "monday_pull.sh", mp_slot, at(7, 30, sunday + dt.timedelta(days=1)),
                  lambda s: any(os.path.exists(os.path.join(BRAVO, "logs", "_monday_pull_status_%s.txt" % d)) for d in cert_dates)))
 # daily morning reports (they decide themselves whether yesterday needs a post)
-for label, task, h, m in [("com.valleypawn.daily-report-pawn", "daily-report-pawn", 7, 15),
+# 2026-12-26 (fleet intake): nothing is owed when yesterday was a Sunday or a full-closure holiday
+# (fleet/store_closed_days.json) — the scripts exit without posting, so the post-receipt check would re-fire them all day.
+def _closed_yesterday():
+    y = today - dt.timedelta(days=1)
+    if y.weekday() == 6:
+        return True
+    try:
+        return y.isoformat() in json.load(open(os.path.join(OS_DIR, "fleet/store_closed_days.json"))).get("closed", [])
+    except (OSError, ValueError):
+        return False
+for label, task, h, m in [] if _closed_yesterday() else [("com.valleypawn.daily-report-pawn", "daily-report-pawn", 7, 15),
                           ("com.valleypawn.daily-report-sold", "daily-report-sold", 7, 45),
                           ("com.valleypawn.daily-report-discount", "daily-report-discount", 8, 25)]:
     JOBS.append((label, "daily_report.sh " + task.split("-")[-1], at(h, m), at(20, 0),
@@ -95,6 +105,14 @@ for label, task, h, m in [("com.valleypawn.backup-health", "backup-health-watchd
                           ("com.valleypawn.health-episode", "health-episode-capture", 9, 15)]:
     JOBS.append((label, task.replace("-watchdog", "").replace("-capture", ""), at(h, m), at(22, 0),
                  (lambda t: lambda s: receipt_since(t, s) or file_since(LOGF(t), s))(task)))
+# 2026-12-26 (fleet intake): the Mac was down 08:38-13:05 and both of these missed their slot with nothing to re-fire them.
+# loan-reminders-send guards itself (sends only before 09:45 and only from last night's post-close list, one text per
+# phone per kind per day), so a kick inside 09:15-09:45 can never send late or twice. brevo-welcome marks each contact
+# WELCOMED as it sends and looks back 4 days, so a later kick is safe. Evidence = each job's own log written since its slot.
+JOBS.append(("com.valleypawn.loan-reminders-send", "loan_reminders_send.py", at(9, 15), at(9, 45),
+             lambda s: file_since(LOGF("loan-reminders-send"), s)))
+JOBS.append(("com.valleypawn.brevo-welcome", "brevo_welcome.py", at(10, 0), at(22, 0),
+             lambda s: file_since(LOGF("brevo-welcome-new-contacts"), s)))
 JOBS.append(("com.valleypawn.funds-verification", "funds_verification.py", at(18, 30), at(23, 30),
              lambda s: os.path.exists(os.path.join(HOME, "Documents/Claude/Projects/Daily Funds Verification/%s Funds Verification.md" % today))
              or file_since(LOGF("daily-funds-verification"), s)))

@@ -283,6 +283,12 @@ def publish_plan(plan_path: Path, dry_run: bool | None = None, sleep_between: fl
     except Exception as _e:                 # the gate must never take the publisher down
         subject_probs = {}
         results["subject_gate_error"] = str(_e)[:200]
+    try:                                    # 2026-12-26 one use per image, per page (vp_social/media_guard.py)
+        from . import media_guard as _media_guard
+        for _k, _v in _media_guard.check_plan_map(plan).items():
+            subject_probs.setdefault(_k, []).extend(_v)
+    except Exception as _e:
+        results["media_gate_error"] = str(_e)[:200]
     for s in plan["slots"]:
         kind = s.get("kind", "photo")
         for acct in s.get("accounts", []):

@@ -22,6 +22,8 @@ case "$KIND" in
   *) echo "usage: daily_report.sh <pawn|sold|discount> [date]"; exit 2 ;;
 esac
 OPEN=$(open_stores "$Y"); [ -z "$OPEN" ] && { vlog "$Y was a Sunday — nothing to review"; exit 0; }
+# 2026-12-26 (fleet intake): a full-closure holiday (fleet/store_closed_days.json, e.g. 12/25, 1/1) has no data to review.
+if grep -q "\"$Y\"" "$OS_DIR/fleet/store_closed_days.json" 2>/dev/null; then vlog "$Y stores closed (holiday) — nothing to review"; exit 0; fi
 vlog "=== $TASK for $Y (open: $OPEN) ==="
 
 # ---- 1. data: wait up to 25 min for the morning pull, then fall back to our own pull ----
